@@ -1,0 +1,51 @@
+import React from 'react';
+import {Composition, Still, staticFile} from 'remotion';
+import {Avatar, Banner, BrandProps, Watermark} from './brand/Brand';
+import {MotionKitDemo} from './engine/Motion';
+import {EpisodeProps, EpisodeView, EpisodeModule, baseId} from './engine/Episode';
+import {FPS, Timeline} from './engine/kit';
+import {taipei101} from './episodes/taipei101';
+import {emuwar} from './episodes/emuwar';
+import {pilotmeals} from './episodes/pilotmeals';
+import {dancingplague} from './episodes/dancingplague';
+import {japantrain} from './episodes/japantrain';
+import {yamaguchi} from './episodes/yamaguchi';
+import {elevator} from './episodes/elevator';
+import {planewindows} from './episodes/planewindows';
+import {pinlock} from './episodes/pinlock';
+import {panama} from './episodes/panama';
+import {ballast} from './episodes/ballast';
+import {eiffelsold} from './episodes/eiffelsold';
+import {pisatower} from './episodes/pisatower';
+import {greatwallrice} from './episodes/greatwallrice';
+import {eiffelgrows} from './episodes/eiffelgrows';
+
+/** Register every episode module here (id must match public/episodes/<id>). */
+export const EPISODES: Record<string, EpisodeModule> = {taipei101, emuwar, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows};
+
+const Ep: React.FC<EpisodeProps> = ({id, tl}) => <EpisodeView mod={EPISODES[baseId(id)]} tl={tl as Timeline} />;
+
+const BRAND_DEFAULT: BrandProps = {name: 'Bean Explains', handle: '@BeanExplains', tagline: 'Weird true stories. How things really work.', subline: 'In 60 seconds', schedule: 'NEW SHORT EVERY DAY',
+  primary: '#FFC83D', secondary: '#1D1D22', accent: '#2F6FD6', background: '#FFF4D6', mascot: '#2F6FD6', lang: 'en'};
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Still id="BrandAvatar" component={Avatar} width={800} height={800} defaultProps={BRAND_DEFAULT} />
+    <Still id="BrandBanner" component={Banner} width={2560} height={1440} defaultProps={BRAND_DEFAULT} />
+    <Still id="BrandWatermark" component={Watermark} width={150} height={150} defaultProps={BRAND_DEFAULT} />
+    <Composition id="MotionKitDemo" component={MotionKitDemo} fps={FPS} width={1080} height={1920} durationInFrames={150} />
+    <Composition
+      id="Episode"
+      component={Ep}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      durationInFrames={300}
+      defaultProps={{id: 'taipei101'} as EpisodeProps}
+      calculateMetadata={async ({props}) => {
+        const tl: Timeline = await fetch(staticFile(`episodes/${props.id}/timeline.json`)).then((r) => r.json());
+        return {durationInFrames: Math.ceil(tl.duration * FPS), props: {...props, tl}};
+      }}
+    />
+  </>
+);

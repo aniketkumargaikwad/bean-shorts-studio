@@ -1,0 +1,84 @@
+{
+  "slug": "bean-samjhaye",
+  "yta_key": "beansamjhaye",
+  "name": "Bean Samjhaye",
+  "name_native": "बीन समझाए",
+  "handle": "@BeanSamjhaye",
+  "handle_backup": "@BeanExplainsHindi",
+  "language": "hi",
+  "voice": "hi-IN-MadhurNeural",
+  "episode_suffix": "_hi",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "default_privacy": "public",
+    "timezone": "Asia/Kolkata",
+    "posting_slots_local": [
+      13,
+      19
+    ],
+    "per_day_start": 1,
+    "per_day_after_ramp": 2,
+    "ramp_after_days": 14
+  },
+  "brand": {
+    "primary": "#FF8A1F",
+    "secondary": "#1D1D22",
+    "accent": "#2F6FD6",
+    "background": "#FFE9D1",
+    "mascot_body": "#2F6FD6",
+    "tagline": "अजीब सच। चीज़ें असल में कैसे काम करती हैं।",
+    "subline": "60 सेकंड में · 2D और 3D एनिमेशन",
+    "schedule_text": "रोज़ एक नया SHORT"
+  },
+  "about": {
+    "description": "अजीब सच और चीज़ें असल में कैसे काम करती हैं, 60 सेकंड के 2D और 3D एनिमेटेड Shorts में। Hindi facts, how it works, science और history, आसान हिंदी में।\n\nप्लेन की खिड़कियां गोल क्यों होती हैं? लिफ्ट की केबल टूटे तो भी हम क्यों नहीं गिरते? ऑस्ट्रेलिया पक्षियों से जंग कैसे हार गया? Bean समझाए, तेज़, मज़ेदार और रिसर्च के साथ।\n\n🎬 रोज़ एक नया Short\n🧠 इतिहास • इंजीनियरिंग • विज्ञान • अजीब सच\n✅ हर कहानी असली स्रोतों से रिसर्च की हुई\n\nसब्सक्राइब करें और दुनिया को नए नज़रिए से देखें।",
+    "keywords": [
+      "hindi facts",
+      "facts in hindi",
+      "kaise kaam karta hai",
+      "science in hindi",
+      "history in hindi",
+      "amazing facts hindi",
+      "engineering in hindi",
+      "rochak tathya",
+      "did you know hindi",
+      "animated facts hindi",
+      "hindi shorts",
+      "bean samjhaye"
+    ],
+    "default_hashtags": [
+      "#shorts",
+      "#hindifacts",
+      "#factsinhindi"
+    ],
+    "video_footer": "🔔 रोज़ एक नया Short: अजीब सच और चीज़ें कैसे काम करती हैं।\n#shorts #hindifacts #factsinhindi",
+    "links": [],
+    "playlists": [
+      {
+        "title": "चीज़ें कैसे काम करती हैं (3D)",
+        "description": "लिफ्ट, ताले, नहरें, प्लेन और ट्रेन: रोज़ की इंजीनियरिंग 3D में।"
+      },
+      {
+        "title": "अजीब लेकिन सच (2D)",
+        "description": "ऐसा इतिहास जो झूठ लगता है, पर सच है।"
+      }
+    ],
+    "watermark_text": "Subscribe"
+  },
+  "posting_priority": [
+    "emuwar",
+    "elevator",
+    "pilotmeals",
+    "planewindows",
+    "japantrain",
+    "panama",
+    "dancingplague",
+    "pinlock",
+    "yamaguchi",
+    "ballast",
+    "taipei101"
+  ]
+}

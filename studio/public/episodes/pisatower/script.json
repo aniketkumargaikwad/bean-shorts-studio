@@ -1,0 +1,47 @@
+{
+  "id": "pisatower", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "Why the Leaning Tower of Pisa never fell",
+  "lines": [
+    "The Leaning Tower of Pisa should have fallen centuries ago. Here's why it didn't.",
+    "If you build a tower on solid rock, it stands straight.",
+    "But in eleven seventy three, Pisa built theirs on soft, wet clay, with a foundation just three metres deep.",
+    "Five years later, it started to sink to one side.",
+    "Then construction stopped, for almost a hundred years.",
+    "And that pause saved it.",
+    "The tower's weight squeezed the water out of the clay, and the clay got stronger. This is called consolidation.",
+    "If they had kept building, the soil would have failed, and the tower would have toppled.",
+    "So when work restarted, they built the floors taller on the low side. That's why the tower is curved, like a banana.",
+    "But the lean kept growing. By nineteen ninety, it tilted five and a half degrees, and it was closed to visitors.",
+    "So engineers drilled under the high side, and pulled out the soil, a little at a time.",
+    "The high side sank, and the tower leaned back about forty centimetres. This is called under excavation.",
+    "In two thousand one, it reopened. Still leaning. Just not falling."
+  ],
+  "shots": [
+    {"id": "hook", "at": "The Leaning"}, {"id": "why", "at": "Here's why"}, {"id": "rock", "at": "If you build"},
+    {"id": "clay", "at": "But in eleven"}, {"id": "found", "at": "with a foundation"}, {"id": "sink", "at": "Five years"},
+    {"id": "stop", "at": "Then construction"}, {"id": "saved", "at": "And that pause"}, {"id": "squeeze", "at": "The tower's weight"},
+    {"id": "consol", "at": "This is called"}, {"id": "topple", "at": "If they had"}, {"id": "restart", "at": "So when work"},
+    {"id": "curve", "at": "That's why"}, {"id": "grow", "at": "But the lean"}, {"id": "deg", "at": "By nineteen"},
+    {"id": "closed", "at": "and it was closed"}, {"id": "drill", "at": "So engineers"}, {"id": "pull", "at": "and pulled"},
+    {"id": "sank", "at": "The high side"}, {"id": "underx", "at": "This is called"}, {"id": "end", "at": "In two thousand"},
+    {"id": "still", "at": "Still leaning"}
+  ],
+  "keywords": ["Leaning", "Pisa", "fallen", "rock", "soft", "clay", "foundation", "sink", "stopped", "pause", "saved", "water", "stronger", "consolidation", "toppled", "taller", "curved", "banana", "closed", "drilled", "high", "soil", "sank", "under-excavation", "reopened", "falling"],
+  "caption_replace": {"eleven seventy three": "1173", "three metres": "3 metres", "Five years": "5 years", "a hundred years": "100 years", "nineteen ninety": "1990", "five and a half degrees": "5.5 degrees", "forty centimetres": "40 cm", "under excavation": "under-excavation", "two thousand one": "2001"},
+  "ambience": "medieval",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "https://www.britannica.com/topic/Leaning-Tower-of-Pisa",
+    "https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/",
+    "https://www.ice.org.uk/what-is-civil-engineering/what-do-civil-engineers-do/stabilising-the-leaning-tower-of-pisa/",
+    "https://www.building.co.uk/focus/the-man-who-saved-the-leaning-tower-of-pisa/1455.article",
+    "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean",
+    "https://www.pbs.org/wgbh/nova/pisa/panorighttowe.html",
+    "https://www.livescience.com/33379-leaning-tower-pisa-fall-over.html"
+  ],
+  "post": {
+    "hook_text": "The Leaning Tower of Pisa should have FALLEN by now",
+    "caption": "A 100-year pause in construction saved it, and in the 1990s engineers pulled soil out from under the high side to tip it back about 40 cm 🏛️ Send this to someone who has done the 'holding it up' photo.",
+    "hashtags": ["#pisa", "#engineering", "#history", "#3danimation", "#didyouknow", "#shorts"]
+  }
+}

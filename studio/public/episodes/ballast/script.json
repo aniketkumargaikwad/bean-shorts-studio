@@ -1,0 +1,27 @@
+{
+  "id": "ballast", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "Why train tracks have stones",
+  "lines": [
+    "Those stones under train tracks aren't decoration. Without them, trains would derail.",
+    "They're called ballast, and every single stone has a job.",
+    "A train can weigh thousands of tons. The rails take that weight, and pass it to the sleepers.",
+    "The sleepers spread it into the ballast, and the ballast spreads it into the ground, so the track doesn't sink.",
+    "But why sharp, broken stones? Why not smooth pebbles?",
+    "Because sharp stones lock into each other like puzzle pieces. Pebbles would roll away like marbles.",
+    "That grip holds the sleepers in place, so the track can't slide sideways when a train takes a curve.",
+    "In summer, steel rails expand in the heat, and try to buckle. The ballast holds them down.",
+    "When it rains, water drains straight through the gaps, instead of turning the ground into mud.",
+    "It even stops plants from growing, and soaks up vibration and noise.",
+    "So next time you see those stones, that's not gravel. That's the reason your train stays on the track."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Those stones"}, {"id": "derail", "at": "Without them"}, {"id": "name", "at": "They're called"},
+    {"id": "weight", "at": "A train can"}, {"id": "sleepers", "at": "The rails take"}, {"id": "spread", "at": "The sleepers spread"},
+    {"id": "why", "at": "But why"}, {"id": "lock", "at": "Because sharp"}, {"id": "marbles", "at": "Pebbles would"},
+    {"id": "grip", "at": "That grip"}, {"id": "heat", "at": "In summer"}, {"id": "rain", "at": "When it rains"},
+    {"id": "plants", "at": "It even"}, {"id": "end", "at": "So next time"}
+  ],
+  "keywords": ["stones", "decoration", "derail", "ballast", "job", "thousands", "tons", "rails", "sleepers", "spread", "ground", "sink", "sharp", "smooth", "pebbles", "lock", "puzzle", "marbles", "grip", "sideways", "curve", "expand", "heat", "buckle", "drains", "mud", "plants", "vibration", "noise", "gravel"],
+  "caption_replace": {},
+  "post": {"hook_text": "The stones under train tracks stop derailments", "caption": "Ballast: the most underrated engineering on Earth 🚆 Sharp stones lock together, pebbles roll like marbles.", "hashtags": ["#engineering", "#trains", "#railway", "#howitworks", "#3danimation", "#science", "#didyouknow", "#shorts", "#fyp"]}
+}

@@ -1,0 +1,30 @@
+{
+  "id": "yamaguchi", "lang": "en", "rate": "+20%", "format": "story-2d",
+  "title": "The man who survived both atomic bombs",
+  "lines": [
+    "One man survived the atomic bomb in Hiroshima. Then he took a train home, to Nagasaki.",
+    "August sixth, nineteen forty five. Tsutomu Yamaguchi, a ship engineer, is on a business trip in Hiroshima.",
+    "It's his last day. He's walking to the shipyard.",
+    "Then, a flash. Brighter than the sun.",
+    "He's about three kilometres away. The blast throws him to the ground. His eardrums burst. His arms and face are burned.",
+    "He spends the night in a shelter. The next day, he gets on a train, home to Nagasaki.",
+    "On August ninth, covered in bandages, he goes back to work.",
+    "He's telling his boss about the strange bomb that destroyed a whole city.",
+    "His boss says, that's impossible.",
+    "And right then, through the window, the same white flash.",
+    "Again, about three kilometres away. And again, he survived.",
+    "Tsutomu Yamaguchi lived to be ninety three.",
+    "Japan officially recognized him as the only person to survive both bombs."
+  ],
+  "shots": [
+    {"id": "hook", "at": "One man"}, {"id": "train1", "at": "Then he took"}, {"id": "date", "at": "August sixth"},
+    {"id": "trip", "at": "Tsutomu"}, {"id": "walk", "at": "It's his"}, {"id": "flash", "at": "Then, a flash"},
+    {"id": "blast", "at": "He's about"}, {"id": "hurt", "at": "His eardrums"}, {"id": "shelter", "at": "He spends"},
+    {"id": "train2", "at": "The next day"}, {"id": "work", "at": "On August ninth"}, {"id": "boss", "at": "He's telling"},
+    {"id": "impossible", "at": "His boss says"}, {"id": "flash2", "at": "And right then"}, {"id": "again", "at": "Again"},
+    {"id": "old", "at": "Tsutomu Yamaguchi lived"}, {"id": "end", "at": "Japan officially"}
+  ],
+  "keywords": ["survived", "Hiroshima", "Nagasaki", "engineer", "last", "flash", "sun", "kilometres", "eardrums", "burned", "train", "bandages", "boss", "impossible", "same", "again", "ninety", "only", "both"],
+  "caption_replace": {"nineteen forty five": "1945", "three": "3", "ninety three": "93"},
+  "post": {"hook_text": "He survived Hiroshima… then took a train to Nagasaki", "caption": "Tsutomu Yamaguchi, the only officially recognized survivor of both atomic bombings. He lived to 93. 🕊️", "hashtags": ["#history", "#ww2", "#japan", "#survivor", "#truestory", "#didyouknow", "#animation", "#shorts", "#fyp"]}
+}

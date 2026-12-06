@@ -1,0 +1,31 @@
+# heavy / generated
+node_modules/
+studio/out/
+channels/*/videos/
+channels/_shared/*.log
+channels/_shared/.render_*.log
+channels/_shared/render_log.txt
+channels/_shared/autopilot.lock
+channels/_shared/voice_samples/
+__pycache__/
+*.pyc
+.impeccable/
+**/.impeccable/
+package.json.bak
+
+# not ours to publish (downloaded reference videos, transcripts of other channels)
+Reference/
+analysis/
+.agents/
+skills-lock.json
+
+# never commit secrets
+.env
+*.env
+secrets/
+rclone.conf
+
+# third-party skill (linked from .agents) and laptop leftovers
+.claude/skills/remotion-best-practices/
+channels/_shared/*.out
+.claude/settings.local.json

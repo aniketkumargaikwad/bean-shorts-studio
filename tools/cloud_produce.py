@@ -1,0 +1,162 @@
+"""Cloud producer: runs on GitHub Actions (.github/workflows/produce.yml), never on a laptop.
+
+Each run:
+  1. counts the Shorts waiting in Drive StudioShorts/<channel>/queue/ (one .mp4 per queued Short)
+  2. if a channel has fewer than TARGET_DAYS of posts waiting, makes up to MAX_TOPICS new topics:
+     research (Claude + web search, when the backlog is low) -> author EN + HI (Claude, fact-checked,
+     self-reviewed stills) -> render + master + QA (tools/render_all.sh)
+  3. uploads each finished video to StudioShorts/<channel>/queue/:
+     <ep>.mp4, <ep>.jpg, <ep>.sm.jpg, then <ep>.post.json last (the signal that it is complete)
+  4. the YTAutomation hourly tick picks those up (engine/studio_ingest.py), posts them at the slots,
+     and shows this run's result on the dashboard (from StudioShorts/_studio_runs.json).
+
+    python tools/cloud_produce.py              normal run
+    python tools/cloud_produce.py --force 1    make 1 topic even if the queue is full
+    python tools/cloud_produce.py --dry-run    only report the queue
+Env: DRIVE_REMOTE (gdrive), STUDIO_DRIVE_ROOT (YoutubeAutomation/StudioShorts), PER_DAY (2),
+     TARGET_DAYS (5), MAX_TOPICS (2), CLAUDE_CODE_OAUTH_TOKEN, REMOTION_GL=swangle.
+"""
+import argparse, datetime as dt, json, os, subprocess, sys, tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import autopilot as ap  # noqa: E402  (shares topic handling, Claude calls and the render/QA gate)
+import chanlib  # noqa: E402
+
+REMOTE = os.environ.get("DRIVE_REMOTE", "gdrive")
+DRIVE_ROOT = os.environ.get("STUDIO_DRIVE_ROOT", "YoutubeAutomation/StudioShorts")
+PER_DAY = int(os.environ.get("PER_DAY", "2"))
+TARGET_DAYS = float(os.environ.get("TARGET_DAYS", "5"))
+MAX_TOPICS = int(os.environ.get("MAX_TOPICS", "2"))
+RUNS_FILE = f"{REMOTE}:{DRIVE_ROOT}/_studio_runs.json"
+
+_claude = ap.claude
+
+
+def guarded_claude(*args, **kw):
+    """The writer browses the web and runs commands, so the Drive login file is moved out of reach
+    while it works (this repo is public; a hostile page must not be able to read it)."""
+    conf = os.environ.get("RCLONE_CONFIG")
+    hidden = f"{conf}.away" if conf else None
+    if conf and os.path.exists(conf):
+        os.replace(conf, hidden)
+    try:
+        return _claude(*args, **kw)
+    finally:
+        if hidden and os.path.exists(hidden):
+            os.replace(hidden, conf)
+
+
+ap.claude = guarded_claude
+
+
+def rclone(*args, timeout=900, check=True):
+    p = subprocess.run(["rclone", *args, "--contimeout", "60s", "--timeout", "120s", "--retries", "3"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    if check and p.returncode != 0:
+        raise RuntimeError(f"rclone {args[0]} failed: {p.stderr[-400:]}")
+    return p.stdout
+
+
+def folder(slug):
+    return f"{REMOTE}:{DRIVE_ROOT}/{slug}"
+
+
+def queued_days():
+    out = {}
+    for slug in chanlib.all_channels():
+        names = rclone("lsf", "--files-only", f"{folder(slug)}/queue", check=False).split()
+        out[slug] = sum(1 for n in names if n.endswith(".mp4")) / PER_DAY
+    return out
+
+
+def report(status, msg):
+    """Add a line to StudioShorts/_studio_runs.json; the tick copies new lines to the dashboard's Pipeline page."""
+    ap.log(f"report {status}: {msg}")
+    try:
+        runs = json.loads(rclone("cat", RUNS_FILE, check=False) or "[]")
+    except ValueError:
+        runs = []
+    runs.insert(0, {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "status": status,
+                    "message": msg[:300], "run": os.environ.get("GITHUB_RUN_ID", "")})
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(runs[:40], f, ensure_ascii=False, indent=1)
+    try:
+        rclone("copyto", f.name, RUNS_FILE)
+    except Exception as exc:  # noqa: BLE001
+        ap.log(f"report upload failed: {exc}")
+    finally:
+        os.unlink(f.name)
+
+
+def upload(ep):
+    """Send one finished episode to its channel's Drive queue folder (post.json last)."""
+    slug = chanlib.channel_of(ep)
+    d = Path(chanlib.video_dir(ep))
+    mp4, thumb = d / f"{ep}.mp4", d / "thumb.jpg"
+    post = json.loads((d / "post.json").read_text(encoding="utf-8"))
+    dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                         capture_output=True, text=True).stdout.strip()
+    post["seconds"] = round(float(dur), 2) if dur else None
+    post["made_by"] = "cloud-studio"
+    dest = f"{folder(slug)}/queue"
+    rclone("copyto", str(mp4), f"{dest}/{ep}.mp4", timeout=1800)
+    if thumb.exists():
+        rclone("copyto", str(thumb), f"{dest}/{ep}.jpg")
+        from PIL import Image
+        sm = d / "thumb.sm.jpg"
+        with Image.open(thumb) as im:
+            im = im.convert("RGB")
+            im.thumbnail((360, 640))
+            im.save(sm, "JPEG", quality=72, optimize=True, progressive=True)
+        rclone("copyto", str(sm), f"{dest}/{ep}.sm.jpg")
+    pj = d / "post.cloud.json"
+    pj.write_text(json.dumps(post, ensure_ascii=False, indent=1), encoding="utf-8")
+    rclone("copyto", str(pj), f"{dest}/{ep}.post.json")
+    ap.log(f"uploaded {ep} -> {dest}")
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--force", type=int, default=0, help="make N topics even if the queue is full")
+    a.add_argument("--dry-run", action="store_true")
+    opts = a.parse_args()
+    days = queued_days()
+    ap.log("queued days: " + ", ".join(f"{k} {v:.1f}" for k, v in days.items()))
+    todo = opts.force or (MAX_TOPICS if min(days.values()) < TARGET_DAYS else 0)
+    if opts.dry_run or not todo:
+        ap.log(f"{'DRY: ' if opts.dry_run else ''}nothing to make" if not todo else f"DRY: would make {todo}")
+        return
+    made = []
+    for i in range(todo):
+        if i and not opts.force:
+            days = queued_days()
+            if min(days.values()) >= TARGET_DAYS:
+                break
+        topic = None
+        try:
+            ap.ensure_backlog()
+            topic = ap.next_topic()
+            if not topic:
+                report("warn", "cloud studio: no topic available")
+                break
+            ap.produce(topic)
+            for ep in (topic["id"], f"{topic['id']}_hi"):
+                upload(ep)
+            made.append(topic["id"])
+            report("ok", f"cloud studio: made '{topic['id']}' (EN + HI) and queued it")
+        except ap.ClaudeLoginError as exc:
+            if topic:
+                ap.set_status(topic["id"], "new")
+            report("error", f"cloud studio paused: {exc}")
+            break
+        except Exception as exc:  # noqa: BLE001
+            tid = topic["id"] if topic else "?"
+            if topic:
+                ap.set_status(tid, "failed", reason=str(exc)[:300])
+            report("error", f"cloud studio {tid}: {str(exc)[:250]}")
+    ap.log(f"done: made {made or 'nothing'}")
+
+
+if __name__ == "__main__":
+    main()

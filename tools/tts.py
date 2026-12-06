@@ -1,0 +1,74 @@
+"""Narration with word-level timings via Edge neural TTS (free).
+Usage: python tools/tts.py <episode_dir>   (reads script.json, writes vo.mp3 + words.json)
+
+Hindi is synthesized sentence by sentence and re-joined with a short natural breath, because the
+Hindi voice inserts ~0.9 s pauses at every sentence end (too slow for Shorts). English keeps its native pacing.
+"""
+import asyncio, json, sys, os, re, subprocess, tempfile, time
+import numpy as np
+import edge_tts
+
+VOICES = {"en": ("en-US-AndrewMultilingualNeural", "+20%"), "hi": ("hi-IN-MadhurNeural", "+22%")}
+SR = 24000
+BREATH = {"hi": 0.3}
+
+
+async def synth(text, voice, rate, mp3):
+    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    words = []
+    with open(mp3, "wb") as f:
+        async for ch in comm.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append({"w": ch["text"], "s": ch["offset"] / 1e7, "e": (ch["offset"] + ch["duration"]) / 1e7})
+    return words
+
+
+def synth_retry(text, voice, rate, mp3):
+    for attempt in range(5):  # the free endpoint occasionally drops a request
+        try:
+            w = asyncio.run(synth(text, voice, rate, mp3))
+            if w: return w
+        except Exception as e:
+            print("tts retry", attempt + 1, e)
+        time.sleep(3 * (attempt + 1))
+    raise SystemExit("TTS failed")
+
+
+def decode(mp3):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32)
+
+
+def main(ep):
+    spec = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+    lang = spec.get("lang", "en")
+    voice, rate = VOICES[lang]
+    voice = spec.get("voice", voice); rate = spec.get("rate", rate)
+    out_mp3 = os.path.join(ep, "vo.mp3")
+    if lang not in BREATH:
+        words = synth_retry(" ".join(spec["lines"]), voice, rate, out_mp3)
+    else:
+        text = " ".join(spec["lines"]).replace(",", " ")
+        sents = [s.strip() for s in re.split(r"(?<=[।.?!])\s+", text) if s.strip()]
+        pieces, words, cursor = [], [], 0.0
+        gap = np.zeros(int(SR * BREATH[lang]), dtype=np.float32)
+        with tempfile.TemporaryDirectory() as td:
+            for i, s in enumerate(sents):
+                mp3 = os.path.join(td, f"s{i}.mp3")
+                w = synth_retry(s, voice, rate, mp3)
+                pcm = decode(mp3)
+                a = max(0, int((w[0]["s"] - 0.04) * SR)); b = min(len(pcm), int((w[-1]["e"] + 0.14) * SR))
+                seg = pcm[a:b]
+                for x in w: words.append({"w": x["w"], "s": round(cursor + x["s"] - a / SR, 3), "e": round(cursor + x["e"] - a / SR, 3)})
+                pieces += [seg, gap]; cursor += len(seg) / SR + len(gap) / SR
+        pcm = np.concatenate(pieces[:-1]).astype(np.int16)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "128k", out_mp3], input=pcm.tobytes(), check=True)
+    json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    dur = words[-1]["e"] if words else 0
+    print(f"{len(words)} words, {dur:.1f}s, {len(words) / dur * 60:.0f} wpm")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

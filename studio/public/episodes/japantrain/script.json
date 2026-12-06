@@ -1,0 +1,28 @@
+{
+  "id": "japantrain", "lang": "en", "rate": "+22%", "format": "story-2d",
+  "title": "Japan apologized for a train leaving 20 seconds early",
+  "lines": [
+    "In Japan, a train left twenty seconds early, and the company apologized to the whole country.",
+    "November twenty seventeen. Just outside Tokyo.",
+    "The train was supposed to leave at nine forty four and forty seconds.",
+    "It left at nine forty four and twenty seconds.",
+    "Nobody complained. Nobody even missed it.",
+    "But the company still posted an official apology, for the severe inconvenience.",
+    "You see, in Japan, bullet trains are late by less than a minute, on average. For the whole year.",
+    "And if your train is late by five minutes, the station hands you a delay certificate, to show your boss.",
+    "So leaving twenty seconds early isn't a small mistake. It's a broken promise.",
+    "And a few months later, it happened again. Another train, twenty five seconds early.",
+    "Another apology.",
+    "Meanwhile, your train is twenty minutes late, and nobody says a word."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In Japan"}, {"id": "date", "at": "November"}, {"id": "sched", "at": "The train was"},
+    {"id": "left", "at": "It left"}, {"id": "nobody", "at": "Nobody complained"}, {"id": "apology", "at": "But the company"},
+    {"id": "bullet", "at": "You see"}, {"id": "year", "at": "For the whole"}, {"id": "cert", "at": "And if your"},
+    {"id": "promise", "at": "So leaving"}, {"id": "again", "at": "And a few"}, {"id": "again2", "at": "Another apology"},
+    {"id": "end", "at": "Meanwhile"}
+  ],
+  "keywords": ["twenty", "seconds", "early", "apologized", "Tokyo", "nobody", "official", "apology", "inconvenience", "bullet", "minute", "five", "minutes", "certificate", "promise", "again", "late"],
+  "caption_replace": {"twenty seventeen": "2017", "nine forty four and forty seconds": "9:44:40", "nine forty four and twenty seconds": "9:44:20", "twenty five": "25", "twenty": "20", "five": "5"},
+  "post": {"hook_text": "Japan apologized because a train left 20 SECONDS early", "caption": "Tsukuba Express, Nov 2017 🚄 20 seconds early = national apology. Meanwhile my train... Send this to your late friend.", "hashtags": ["#japan", "#japantravel", "#train", "#didyouknow", "#culture", "#animation", "#funfacts", "#shorts", "#fyp"]}
+}

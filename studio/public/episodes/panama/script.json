@@ -1,0 +1,29 @@
+{
+  "id": "panama", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "Ships climb a mountain of water in Panama",
+  "lines": [
+    "To cross Panama, ships climb a mountain of water, twenty six metres high, with no pumps.",
+    "In nineteen fourteen, America opened a canal through the middle of Panama.",
+    "But the land in the middle is higher than the sea. The French had tried digging it all down to sea level. They failed.",
+    "So America did the opposite. They built a dam, and flooded the valley into a giant lake, high above the ocean.",
+    "At the time, the biggest man made lake on Earth.",
+    "Now ships just need a staircase to get up there. So they built locks.",
+    "A ship sails into a concrete chamber. The gates close behind it.",
+    "Then valves open, and water from the lake pours in from below, purely by gravity.",
+    "The ship rises, like a toy in a bathtub.",
+    "The front gates open. Next chamber. Three steps up.",
+    "Cross the lake, then three steps back down, to the other ocean.",
+    "Every ship that crosses uses about fifty million gallons of fresh water, and it all flows out to sea.",
+    "Congratulations. You have crossed the Panama Canal."
+  ],
+  "shots": [
+    {"id": "hook", "at": "To cross"}, {"id": "y1914", "at": "In nineteen"}, {"id": "land", "at": "But the land"},
+    {"id": "french", "at": "The French"}, {"id": "dam", "at": "So America"}, {"id": "flood", "at": "and flooded"},
+    {"id": "biggest", "at": "At the time"}, {"id": "stairs", "at": "Now ships"}, {"id": "enter", "at": "A ship sails"},
+    {"id": "valves", "at": "Then valves"}, {"id": "rise", "at": "The ship rises"}, {"id": "next", "at": "The front gates"},
+    {"id": "cross", "at": "Cross the lake"}, {"id": "water", "at": "Every ship"}, {"id": "title", "at": "Congratulations"}
+  ],
+  "keywords": ["Panama", "mountain", "water", "metres", "pumps", "canal", "higher", "French", "failed", "opposite", "dam", "lake", "biggest", "staircase", "locks", "chamber", "gates", "valves", "gravity", "rises", "Three", "steps", "fifty", "million", "gallons"],
+  "caption_replace": {"twenty six": "26", "nineteen fourteen": "1914", "fifty million": "50 million"},
+  "post": {"hook_text": "Ships climb a 26 m mountain of water to cross Panama", "caption": "The Panama Canal lifts ships 26 metres using only gravity 🚢 No pumps. Just a lake and a staircase of water.", "hashtags": ["#engineering", "#panamacanal", "#ships", "#howitworks", "#3danimation", "#geography", "#didyouknow", "#shorts", "#fyp"]}
+}

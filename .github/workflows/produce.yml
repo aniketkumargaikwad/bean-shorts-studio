@@ -1,0 +1,103 @@
+name: produce (research, write, render, queue)
+
+# Fully in the cloud: no laptop involved. Twice a day; exits in ~2 minutes when both channels
+# already have TARGET_DAYS of Shorts waiting on Drive. Finished videos go to
+# Drive YoutubeAutomation/StudioShorts/<channel>/queue/, where the YTAutomation hourly tick picks them up.
+on:
+  schedule:
+    - cron: "17 1,13 * * *"   # 06:47 and 18:47 IST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Make this many topics even if the queue is full (0 = normal run)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: produce
+  cancel-in-progress: false
+
+env:
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  REMOTION_GL: swangle
+  REMOTION_CONCURRENCY: "4"
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PER_DAY: "2"
+  TARGET_DAYS: "5"
+  MAX_TOPICS: "2"
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the push token is only handed to the save step
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: System packages (ffmpeg, fonts, headless Chrome libraries)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-dejavu >/dev/null
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxrandr2 libxfixes3 \
+                   libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libasound2t64; do
+            sudo apt-get install -y -qq "$p" >/dev/null 2>&1 || true
+          done
+      - name: Python packages
+        run: pip install -q -r requirements.txt
+      - name: Studio packages + headless browser
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+      - name: Claude Code (writer; uses the CLAUDE_CODE_OAUTH_TOKEN secret)
+        run: npm install -g --silent @anthropic-ai/claude-code
+      - name: rclone (Google Drive)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+          mkdir -p "$RUNNER_TEMP/rc"
+          printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rc/rclone.conf"
+          echo "RCLONE_CONFIG=$RUNNER_TEMP/rc/rclone.conf" >> "$GITHUB_ENV"
+          RCLONE_CONFIG="$RUNNER_TEMP/rc/rclone.conf" rclone lsf --max-depth 1 gdrive:YoutubeAutomation/StudioShorts >/dev/null
+      - name: Make new episodes when the queue is low
+        run: python tools/cloud_produce.py --force "${{ inputs.force || '0' }}"
+      - name: Save the new episodes and topic list
+        if: always()
+        env:
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config user.name "bean-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine
+            git diff --cached --quiet && break
+            git commit -qm "produce: $(date -u +%FT%H:%MZ)"
+            git push -q "$PUSH_URL" HEAD:main && break
+            git pull -q --rebase -X ours "$PUSH_URL" main || git rebase --abort
+          done
+      - name: Keep logs and QA sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: produce-logs
+          path: |
+            channels/_shared/*.log
+            channels/_shared/render_log.txt
+            channels/_shared/.render_*.log
+            channels/*/videos/*/qa/sheet.jpg
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,0 +1,29 @@
+{
+  "id": "pinlock", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "How a key actually opens a lock",
+  "lines": [
+    "Your house key is a password, made of metal. Here's how it works.",
+    "Inside the lock is a cylinder, called the plug. If the plug turns, the door opens.",
+    "But five little pin stacks block it.",
+    "Each stack has a key pin on the bottom, a driver pin on top, and a spring pushing them down.",
+    "The driver pins cross the gap between the plug and the housing, so the plug can't turn.",
+    "That gap is called the shear line.",
+    "Now slide in the right key.",
+    "Each bump lifts its stack to exactly the right height.",
+    "The key pins sit inside the plug. The driver pins sit above it.",
+    "Every gap lines up with the shear line, and the plug turns.",
+    "Use the wrong key, and just one pin is off by less than a millimetre. Locked.",
+    "This is the pin tumbler lock. Linus Yale Junior perfected it in the eighteen sixties.",
+    "But the idea is ancient. Egyptians used wooden pin locks four thousand years ago."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Your house"}, {"id": "plug", "at": "Inside the lock"}, {"id": "turns", "at": "If the plug"},
+    {"id": "pins", "at": "But five"}, {"id": "stack", "at": "Each stack"}, {"id": "block", "at": "The driver pins cross"},
+    {"id": "shear", "at": "That gap"}, {"id": "key", "at": "Now slide"}, {"id": "lift", "at": "Each bump"},
+    {"id": "align", "at": "The key pins sit"}, {"id": "open", "at": "Every gap"}, {"id": "wrong", "at": "Use the wrong"},
+    {"id": "yale", "at": "This is the pin"}, {"id": "egypt", "at": "But the idea"}
+  ],
+  "keywords": ["password", "metal", "plug", "turns", "five", "pin", "stacks", "key", "driver", "spring", "gap", "shear", "line", "right", "bump", "height", "wrong", "millimetre", "Locked", "tumbler", "Yale", "ancient", "Egyptians", "wooden"],
+  "caption_replace": {"eighteen sixties": "1860s", "four thousand": "4,000", "five": "5"},
+  "post": {"hook_text": "Your key is a password made of metal", "caption": "How a pin tumbler lock actually works 🔑 Less than a millimetre is the difference between open and locked.", "hashtags": ["#howitworks", "#engineering", "#lock", "#3danimation", "#science", "#satisfying", "#didyouknow", "#shorts", "#fyp"]}
+}

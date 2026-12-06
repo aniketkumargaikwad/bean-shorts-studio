@@ -1,0 +1,142 @@
+{
+  "note": "Autopilot topic backlog. status: new -> in_progress -> done | failed. The autopilot researches 10 more (fact-checked, scored) whenever fewer than 4 are 'new'. Formats alternate between story-2d and build-up-3d.",
+  "topics": [
+    {
+      "id": "eiffelsold",
+      "format": "story-2d",
+      "status": "done",
+      "score": 23,
+      "hook": "A man sold the Eiffel Tower… twice.",
+      "angle": "Victor Lustig's 1925 con: fake government letters, scrap-metal dealers, the second attempt.",
+      "started": "2026-12-03T13:44:42",
+      "finished": "2026-12-03T14:27:16",
+      "title": "The man who sold the Eiffel Tower twice"
+    },
+    {
+      "id": "pisatower",
+      "format": "build-up-3d",
+      "status": "failed",
+      "score": 23,
+      "hook": "The Leaning Tower of Pisa should have fallen 600 years ago. Here's why it didn't.",
+      "angle": "Soft clay, construction pauses that let soil settle, 1990s soil extraction that straightened it 45 cm.",
+      "started": "2026-12-05T10:00:10",
+      "reason": "pisatower: render failed (see channels/_shared/render_log.txt)"
+    },
+    {
+      "id": "deadtown",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "In this town, dying is illegal.",
+      "angle": "Longyearbyen, Svalbard: permafrost preserves bodies (1918 flu virus found), so the seriously ill are flown out."
+    },
+    {
+      "id": "greatwallrice",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 22,
+      "hook": "Parts of the Great Wall of China are held together with rice.",
+      "angle": "Sticky rice-lime mortar (amylopectin), Ming dynasty, why it outlasted plain lime.",
+      "started": "2026-12-05T19:03:13"
+    },
+    {
+      "id": "hachiko",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "A dog waited at the same train station for almost 10 years.",
+      "angle": "Hachiko, Shibuya 1925-1935, the professor who never came back, the statue."
+    },
+    {
+      "id": "eiffelgrows",
+      "format": "build-up-3d",
+      "status": "in_progress",
+      "score": 21,
+      "hook": "The Eiffel Tower grows about 15 cm every summer.",
+      "angle": "Thermal expansion of iron, why it also leans away from the sun, how engineers design for it.",
+      "started": "2026-12-06T06:47:51"
+    },
+    {
+      "id": "dutchdropping",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "In the Netherlands, parents drop their kids in a forest at night, on purpose.",
+      "angle": "Dropping: a scouting tradition, how it works, the safety rules, what kids learn."
+    },
+    {
+      "id": "submarinedive",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 21,
+      "hook": "A submarine weighs thousands of tons. So how does it float, then sink on command?",
+      "angle": "Ballast tanks, buoyancy, trim, compressed air to surface.",
+      "started": "2026-12-06T10:00:06"
+    },
+    {
+      "id": "zanzibarwar",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "The shortest war in history lasted 38 minutes.",
+      "angle": "Anglo-Zanzibar War 1896: the succession, the ultimatum, the bombardment, the flag."
+    },
+    {
+      "id": "romanaqueduct",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 21,
+      "hook": "The Romans moved water 50 km using nothing but gravity.",
+      "angle": "Pont du Gard / Nimes aqueduct: a drop of only ~12 m over 50 km, arches, settling tanks.",
+      "started": "2026-12-06T10:00:39"
+    },
+    {
+      "id": "phineasgage",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "An iron rod shot through his skull, and he got up and talked.",
+      "angle": "Phineas Gage 1848: the tamping iron, survival, personality change, what it taught neuroscience."
+    },
+    {
+      "id": "arenatunnel",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 21,
+      "hook": "How do you dig a tunnel under the sea without flooding it?",
+      "angle": "Tunnel boring machine: cutter head, pressurised face, segment rings, the Channel Tunnel."
+    },
+    {
+      "id": "molassesflood",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "In 1919, a wave of molasses flooded Boston.",
+      "angle": "Great Molasses Flood: a tank burst, a 7 m wave at ~56 km/h, why sticky syrup was so deadly, 21 died."
+    },
+    {
+      "id": "microwave",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 20,
+      "hook": "Your microwave doesn't heat food. It shakes it.",
+      "angle": "Magnetron, 2.45 GHz waves, water molecules rotating, why the plate spins, the melted chocolate bar discovery."
+    },
+    {
+      "id": "londonbeer",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "In 1814, a beer flood swept through London.",
+      "angle": "London Beer Flood: a brewery vat burst, over a million litres, the St Giles slum."
+    },
+    {
+      "id": "burjkhalifa",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 21,
+      "hook": "The tallest building on Earth is shaped to confuse the wind.",
+      "angle": "Burj Khalifa Y-shaped buttressed core, setbacks that break up vortex shedding, piles in sand."
+    }
+  ]
+}

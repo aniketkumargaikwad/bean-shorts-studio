@@ -1,0 +1,53 @@
+{
+  "id": "emuwar",
+  "lang": "en",
+  "rate": "+24%",
+  "format": "story-2d",
+  "title": "Australia lost a war to birds",
+  "lines": [
+    "In nineteen thirty two, Australia declared war on birds.",
+    "And lost.",
+    "After World War One, the government gave soldiers land in Western Australia to grow wheat.",
+    "But then, twenty thousand emus showed up, and started eating everything.",
+    "So the farmers begged for help, and the army sent machine guns.",
+    "Major Meredith, two soldiers, two Lewis guns, and ten thousand bullets.",
+    "Easy, right?",
+    "But here's the weird part.",
+    "The emus split into tiny groups, and ran at fifty kilometres an hour.",
+    "On the very first ambush, the gun jammed.",
+    "So they bolted a gun onto a truck, but the emus outran the truck.",
+    "After a month, they'd fired almost ten thousand bullets. That's about ten bullets for every emu.",
+    "The Major said the birds could face machine guns with the invulnerability of tanks.",
+    "So the army went home.",
+    "And the emus? They kept eating the wheat.",
+    "Australia lost a war, to birds."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In"},
+    {"id": "lost", "at": "And lost"},
+    {"id": "farm", "at": "After World"},
+    {"id": "emus", "at": "But then"},
+    {"id": "eat", "at": "started eating"},
+    {"id": "help", "at": "So the farmers"},
+    {"id": "guns", "at": "the army sent"},
+    {"id": "team", "at": "Major Meredith"},
+    {"id": "easy", "at": "Easy"},
+    {"id": "weird", "at": "But here's"},
+    {"id": "split", "at": "The emus split"},
+    {"id": "jam", "at": "On the very"},
+    {"id": "truck", "at": "So they bolted"},
+    {"id": "bullets", "at": "After a month"},
+    {"id": "ratio", "at": "That's about"},
+    {"id": "tanks", "at": "The Major said"},
+    {"id": "home", "at": "So the army"},
+    {"id": "keep", "at": "And the emus"},
+    {"id": "end", "at": "Australia lost a war"}
+  ],
+  "keywords": ["war", "birds", "lost", "wheat", "emus", "machine", "guns", "Lewis", "bullets", "weird", "jammed", "truck", "tanks", "Australia"],
+  "caption_replace": {"nineteen thirty two": "1932", "twenty thousand": "20,000", "two": "2", "ten thousand": "10,000", "fifty": "50", "ten": "10"},
+  "post": {
+    "hook_text": "Australia declared war on birds… and LOST",
+    "caption": "The Great Emu War of 1932 is real. 10,000 bullets vs 20,000 emus. Guess who won 🪶 Tag someone who'd lose to an emu.",
+    "hashtags": ["#history", "#emuwar", "#australia", "#weirdhistory", "#didyouknow", "#animation", "#funfacts", "#shorts", "#fyp"]
+  }
+}

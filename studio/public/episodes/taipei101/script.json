@@ -1,0 +1,50 @@
+{
+  "id": "taipei101",
+  "lang": "en", "rate": "+18%",
+  "format": "build-up-3d",
+  "title": "You have built Taipei 101",
+  "lines": [
+    "If you want to build one of the tallest towers on Earth, on soft wet clay, in a city hit by typhoons and earthquakes, you start by digging.",
+    "But soft clay can't hold seven hundred thousand tons.",
+    "So you drive three hundred and eighty concrete piles, eighty metres into the ground.",
+    "These are foundation piles.",
+    "Then you lock them together with a giant concrete slab.",
+    "Now you go up.",
+    "A steel core in the middle, and eight mega columns around it, filled with concrete.",
+    "But at five hundred metres, typhoon winds push the top sideways, and people on the top floors get seasick.",
+    "So you hang a six hundred and sixty ton steel ball near the top.",
+    "This is a tuned mass damper.",
+    "When the wind pushes the tower one way, the ball swings the other way, and cancels the sway.",
+    "In twenty fifteen, a typhoon swung the ball a full metre, and the tower barely moved.",
+    "Add a hundred and one floors, a glass skin shaped like bamboo, and some of the fastest elevators on the planet.",
+    "Congratulations. You have built Taipei one oh one."
+  ],
+  "shots": [
+    {"id": "land", "at": "If"},
+    {"id": "hazards", "at": "typhoons"},
+    {"id": "dig", "at": "digging"},
+    {"id": "weight", "at": "But soft"},
+    {"id": "piles", "at": "So you drive"},
+    {"id": "depth", "at": "eighty metres"},
+    {"id": "pilesLabel", "at": "These are foundation"},
+    {"id": "slab", "at": "Then you lock"},
+    {"id": "up", "at": "Now you go"},
+    {"id": "core", "at": "A steel core"},
+    {"id": "columns", "at": "eight mega"},
+    {"id": "wind", "at": "But at five"},
+    {"id": "sick", "at": "people on"},
+    {"id": "ball", "at": "So you hang"},
+    {"id": "damperLabel", "at": "This is a tuned"},
+    {"id": "swing", "at": "When the wind"},
+    {"id": "y2015", "at": "In twenty"},
+    {"id": "finish", "at": "Add a hundred"},
+    {"id": "title", "at": "Congratulations"}
+  ],
+  "keywords": ["tallest", "typhoons", "earthquakes", "seven", "hundred", "thousand", "tons", "three", "eighty", "foundation", "piles", "slab", "eight", "mega", "columns", "five", "seasick", "sixty", "ton", "tuned", "mass", "damper", "twenty", "fifteen", "metre", "one", "Taipei"],
+  "caption_replace": {"seven hundred thousand": "700,000", "three hundred and eighty": "380", "eighty": "80", "five hundred": "500", "six hundred and sixty": "660", "twenty fifteen": "2015", "a hundred and one": "101", "one oh one": "101"},
+  "post": {
+    "hook_text": "This 660-ton ball saves a skyscraper",
+    "caption": "Taipei 101 hangs a 660-ton steel ball near its top to fight typhoons 🌪️ Would you stand next to it?",
+    "hashtags": ["#engineering", "#taipei101", "#howitsmade", "#architecture", "#3danimation", "#science", "#didyouknow", "#shorts", "#fyp"]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "bean-explains",
+  "yta_key": "beanexplains",
+  "name": "Bean Explains",
+  "handle": "@BeanExplains",
+  "handle_backup": "@BeanExplainsShorts",
+  "language": "en",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "episode_suffix": "",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "default_privacy": "public",
+    "timezone": "America/New_York",
+    "posting_slots_local": [
+      12,
+      19
+    ],
+    "per_day_start": 1,
+    "per_day_after_ramp": 2,
+    "ramp_after_days": 14
+  },
+  "brand": {
+    "primary": "#FFC83D",
+    "secondary": "#1D1D22",
+    "accent": "#2F6FD6",
+    "background": "#FFF4D6",
+    "mascot_body": "#2F6FD6",
+    "tagline": "Weird true stories. How things really work.",
+    "subline": "In 60 seconds · 2D & 3D animated",
+    "schedule_text": "NEW SHORT EVERY DAY"
+  },
+  "about": {
+    "description": "Weird true stories and how everyday things really work, explained in 60 seconds with 2D & 3D animation.\n\nWhy are plane windows round? How did Australia lose a war to birds? Why won't you fall if an elevator cable snaps? Bean explains: fast, visual and fact-checked.\n\n🎬 New animated Short every day\n🧠 History • Engineering • Science • Weird true facts\n✅ Every story is researched from real sources\n\nSubscribe and you'll never look at the world the same way again.",
+    "keywords": [
+      "explained",
+      "how it works",
+      "how things work",
+      "weird history",
+      "true stories",
+      "engineering explained",
+      "science facts",
+      "did you know",
+      "fun facts",
+      "history facts",
+      "animated shorts",
+      "3d animation",
+      "educational shorts",
+      "bean explains"
+    ],
+    "default_hashtags": [
+      "#shorts",
+      "#explained",
+      "#didyouknow"
+    ],
+    "video_footer": "🔔 New Short every day: weird true stories & how things really work.\n#shorts #explained #didyouknow",
+    "links": [],
+    "playlists": [
+      {
+        "title": "How Things Really Work (3D)",
+        "description": "3D build-ups of everyday engineering: elevators, locks, canals, planes, trains."
+      },
+      {
+        "title": "Weird True Stories (2D)",
+        "description": "Real history that sounds made up."
+      }
+    ],
+    "watermark_text": "Subscribe"
+  },
+  "posting_priority": [
+    "emuwar",
+    "elevator",
+    "pilotmeals",
+    "planewindows",
+    "japantrain",
+    "panama",
+    "dancingplague",
+    "pinlock",
+    "yamaguchi",
+    "ballast",
+    "taipei101"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "planewindows", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "Why airplane windows are round",
+  "lines": [
+    "Airplane windows used to be square, until planes started falling out of the sky.",
+    "In nineteen fifty two, the de Havilland Comet became the world's first jet airliner. Fast, quiet, and beautiful.",
+    "But in nineteen fifty four, two Comets broke apart in mid air, just months apart.",
+    "So investigators put a whole Comet in a giant water tank, and pressurized it again and again, like thousands of flights.",
+    "And the body tore open, starting at the corner of a window.",
+    "You see, at high altitude, the cabin is pumped full of air, so the body stretches like a balloon, every single flight.",
+    "And stress can't flow around a sharp corner. It piles up there.",
+    "Thousands of flights later, a tiny crack becomes a tear.",
+    "So engineers made the windows round. Now the stress flows smoothly around the curve, with no corner to crack.",
+    "And that tiny hole at the bottom of your window? It's a breather hole, so the outer pane takes the pressure."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Airplane"}, {"id": "fall", "at": "until planes"}, {"id": "comet", "at": "In nineteen fifty two"},
+    {"id": "crash", "at": "But in"}, {"id": "tank", "at": "So investigators"}, {"id": "tear", "at": "And the body"},
+    {"id": "pressure", "at": "You see"}, {"id": "stress", "at": "And stress"}, {"id": "crack", "at": "Thousands of flights later"},
+    {"id": "round", "at": "So engineers"}, {"id": "flow", "at": "Now the stress"}, {"id": "hole", "at": "And that tiny"}
+  ],
+  "keywords": ["square", "falling", "Comet", "first", "jet", "broke", "apart", "water", "tank", "pressurized", "corner", "window", "balloon", "stress", "sharp", "piles", "crack", "tear", "round", "smoothly", "breather", "hole", "pressure"],
+  "caption_replace": {"nineteen fifty two": "1952", "nineteen fifty four": "1954"},
+  "post": {"hook_text": "Plane windows were square… until planes fell out of the sky", "caption": "The de Havilland Comet disasters of 1954 are why every plane window is round ✈️ Never looking at that tiny hole the same way.", "hashtags": ["#aviation", "#engineering", "#planes", "#howitworks", "#3danimation", "#didyouknow", "#science", "#shorts", "#fyp"]}
+}

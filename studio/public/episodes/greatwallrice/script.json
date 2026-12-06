@@ -1,0 +1,49 @@
+{
+  "id": "greatwallrice", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "The 600-year-old wall held together with rice",
+  "lines": [
+    "This wall in China is held together with rice.",
+    "It's six hundred years old. Here's how.",
+    "If you stack bricks with nothing in between, one push, and they slide apart.",
+    "So you add mortar. Burn limestone, add water, and you get slaked lime.",
+    "Spread it between the bricks, and it soaks up carbon dioxide, and slowly turns back into stone.",
+    "But the crystals grow big and messy, full of little gaps. Rain seeps in, and the mortar crumbles.",
+    "So, about fifteen hundred years ago, Chinese builders tried something strange.",
+    "They cooked sticky rice into a thick soup, and stirred it into the lime.",
+    "Sticky rice is full of a starch called amylopectin.",
+    "It gets between the growing crystals and keeps them tiny, so they pack tight, with almost no gaps.",
+    "This is sticky rice mortar. Stronger, and better at keeping water out.",
+    "In the Ming dynasty, builders used it in tombs, temples and city walls, like this one in Nanjing.",
+    "One Ming tomb was so solid, a bulldozer couldn't break it.",
+    "Today, restorers still use rice to repair ancient buildings.",
+    "Congratulations. You just built a wall out of lunch."
+  ],
+  "shots": [
+    {"id": "hook", "at": "This wall"}, {"id": "how", "at": "It's six"}, {"id": "stack", "at": "If you stack"},
+    {"id": "push", "at": "one push"}, {"id": "mortar", "at": "So you add"}, {"id": "burn", "at": "Burn limestone"},
+    {"id": "spread", "at": "Spread it"}, {"id": "co2", "at": "and it soaks"}, {"id": "stone", "at": "and slowly turns"},
+    {"id": "crystals", "at": "But the crystals"}, {"id": "rain", "at": "Rain seeps"}, {"id": "strange", "at": "about fifteen"},
+    {"id": "cook", "at": "They cooked"}, {"id": "stir", "at": "and stirred"}, {"id": "amylo", "at": "Sticky rice is"},
+    {"id": "tiny", "at": "It gets between"}, {"id": "tight", "at": "so they pack"}, {"id": "term", "at": "This is sticky"},
+    {"id": "strong", "at": "Stronger"}, {"id": "ming", "at": "In the Ming"}, {"id": "nanjing", "at": "like this one"},
+    {"id": "tomb", "at": "One Ming tomb"}, {"id": "dozer", "at": "a bulldozer"}, {"id": "today", "at": "Today"},
+    {"id": "end", "at": "Congratulations"}, {"id": "lunch", "at": "You just built"}
+  ],
+  "keywords": ["rice", "wall", "mortar", "limestone", "slaked", "lime", "carbon", "dioxide", "stone", "crystals", "gaps", "crumbles", "sticky", "soup", "starch", "amylopectin", "tiny", "tight", "Stronger", "water", "Ming", "Nanjing", "tomb", "bulldozer", "restorers", "lunch", "600", "1,500"],
+  "caption_replace": {"six hundred years": "600 years", "fifteen hundred years": "1,500 years"},
+  "ambience": "medieval",
+  "sources": [
+    "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+    "https://phys.org/news/2010-05-revealing-ancient-chinese-secret-sticky.html",
+    "https://www.nbcnews.com/id/wbna37569779",
+    "https://pubmed.ncbi.nlm.nih.gov/20455571/",
+    "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+    "https://en.wikipedia.org/wiki/City_Wall_of_Nanjing",
+    "https://www.ancient-origins.net/node/1474"
+  ],
+  "post": {
+    "hook_text": "This 600-year-old wall is held together with RICE 🍚",
+    "caption": "Ming builders cooked sticky rice into soup and stirred it into lime mortar. The rice starch keeps the crystals tiny, so the mortar packs tight and keeps water out. Send this to someone who wastes rice 🍚",
+    "hashtags": ["#history", "#china", "#engineering", "#3danimation", "#didyouknow", "#shorts"]
+  }
+}

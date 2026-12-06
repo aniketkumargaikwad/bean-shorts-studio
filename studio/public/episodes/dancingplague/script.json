@@ -1,0 +1,30 @@
+{
+  "id": "dancingplague", "lang": "en", "rate": "+22%", "format": "story-2d",
+  "title": "The Dancing Plague of 1518",
+  "lines": [
+    "In fifteen eighteen, a woman stepped into the street and started dancing.",
+    "And she couldn't stop.",
+    "No music. No reason. She danced for days.",
+    "Within a week, dozens of people had joined her.",
+    "Within a month, some say four hundred people were dancing in the streets of Strasbourg.",
+    "Their feet were bleeding. They collapsed from exhaustion. But they kept dancing.",
+    "So the city called the doctors.",
+    "And the doctors said, the cure is more dancing.",
+    "So they built a stage, and hired musicians, to help everyone dance it out.",
+    "It made everything worse.",
+    "Finally, the dancers were taken to a shrine in the hills, and slowly, it stopped.",
+    "To this day, nobody knows exactly why it happened.",
+    "The best guess? A town broken by famine and disease, and a panic spreading from mind to mind.",
+    "Basically, a dance that went viral."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In fifteen"}, {"id": "stop", "at": "And she"}, {"id": "days", "at": "No music"},
+    {"id": "week", "at": "Within a week"}, {"id": "month", "at": "Within a month"}, {"id": "pain", "at": "Their feet"},
+    {"id": "doctors", "at": "So the city"}, {"id": "cure", "at": "And the doctors"}, {"id": "stage", "at": "So they built"},
+    {"id": "worse", "at": "It made"}, {"id": "shrine", "at": "Finally"}, {"id": "mystery", "at": "To this day"},
+    {"id": "guess", "at": "The best"}, {"id": "end", "at": "Basically"}
+  ],
+  "keywords": ["dancing", "couldn't", "stop", "days", "dozens", "Strasbourg", "bleeding", "doctors", "cure", "more", "stage", "musicians", "worse", "shrine", "nobody", "famine", "panic", "viral"],
+  "caption_replace": {"fifteen eighteen": "1518", "four hundred": "400"},
+  "post": {"hook_text": "In 1518, hundreds of people couldn't stop dancing", "caption": "The Dancing Plague of 1518 is real history 💃 The doctors' cure? More dancing. Tag the friend who'd be first on the street.", "hashtags": ["#history", "#weirdhistory", "#dancingplague", "#mystery", "#didyouknow", "#animation", "#shorts", "#fyp"]}
+}

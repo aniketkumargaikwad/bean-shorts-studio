@@ -1,0 +1,30 @@
+{
+  "id": "elevator", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "Why you won't fall if an elevator cable snaps",
+  "lines": [
+    "If your elevator cable snaps, you won't fall. Here's why.",
+    "In the eighteen fifties, elevators hung from a single rope. If it broke, you dropped.",
+    "So a mechanic named Elisha Otis built a safety brake.",
+    "Along both sides of the shaft, he added rails with teeth.",
+    "On top of the car, a curved steel spring, held tight by the rope.",
+    "If the rope snaps, the spring is released, and it springs outward.",
+    "Two steel arms jam into the teeth, and the car stops dead.",
+    "In eighteen fifty four, Otis stood on a platform high above a crowd in New York, and had the rope cut.",
+    "The platform dropped a few inches, and stopped.",
+    "All safe, gentlemen. All safe.",
+    "Today, elevators hang from several steel cables, and each one can hold the car on its own.",
+    "And if the car ever goes too fast, a governor trips the brakes, and clamps it to the rails.",
+    "That's why elevators are one of the safest ways to travel on Earth."
+  ],
+  "shots": [
+    {"id": "hook", "at": "If your"}, {"id": "why", "at": "Here's why"}, {"id": "rope", "at": "In the eighteen"},
+    {"id": "drop", "at": "If it broke"}, {"id": "otis", "at": "So a mechanic"}, {"id": "rails", "at": "Along both"},
+    {"id": "spring", "at": "On top"}, {"id": "snap", "at": "If the rope"}, {"id": "jam", "at": "Two steel"},
+    {"id": "demo", "at": "In eighteen fifty"}, {"id": "cut", "at": "and had"}, {"id": "stop", "at": "The platform dropped"},
+    {"id": "safe", "at": "All safe"}, {"id": "cables", "at": "Today"}, {"id": "governor", "at": "And if the car"},
+    {"id": "end", "at": "That's why"}
+  ],
+  "keywords": ["snaps", "won't", "fall", "single", "rope", "Otis", "safety", "brake", "rails", "teeth", "spring", "jam", "stops", "dead", "New", "York", "cut", "safe", "several", "cables", "own", "governor", "safest"],
+  "caption_replace": {"eighteen fifties": "1850s", "eighteen fifty four": "1854"},
+  "post": {"hook_text": "If your elevator cable snaps, you WON'T fall", "caption": "Elisha Otis proved it in 1854 by cutting his own rope in front of a crowd 😳 Tag someone who takes the stairs.", "hashtags": ["#engineering", "#elevator", "#howitworks", "#3danimation", "#science", "#didyouknow", "#history", "#shorts", "#fyp"]}
+}

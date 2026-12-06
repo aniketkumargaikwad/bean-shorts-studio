@@ -1,0 +1,30 @@
+{
+  "id": "pilotmeals", "lang": "en", "rate": "+22%", "format": "story-2d",
+  "title": "Why pilots never eat the same meal",
+  "lines": [
+    "Pilots on the same flight are never supposed to eat the same meal.",
+    "And it's because of one omelette.",
+    "In nineteen seventy five, a Japan Air Lines jumbo jet took off from Alaska, heading to Copenhagen, with over three hundred passengers.",
+    "A few hours in, breakfast is served. Ham and omelette.",
+    "But back in Anchorage, the cook who made it had an infected cut on his hand.",
+    "Bacteria got into the ham, and the food sat warm for hours.",
+    "Before landing, people start throwing up.",
+    "Then more. Then almost two hundred passengers are sick.",
+    "Over one hundred and forty end up in hospital.",
+    "But here's the scary part.",
+    "If the pilots had eaten that omelette, nobody would be flying the plane.",
+    "Luckily, they skipped breakfast.",
+    "So today, many airlines have a rule. The captain and the co-pilot get different meals, made by different cooks.",
+    "So if one of them gets sick, the other one lands the plane."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Pilots"}, {"id": "omelette", "at": "And it's"}, {"id": "year", "at": "In nineteen"},
+    {"id": "plane", "at": "took off"}, {"id": "breakfast", "at": "A few hours"}, {"id": "cook", "at": "But back"},
+    {"id": "germs", "at": "Bacteria"}, {"id": "sick1", "at": "Before landing"}, {"id": "sick2", "at": "Then more"},
+    {"id": "hospital", "at": "Over one hundred"}, {"id": "scary", "at": "But here's"}, {"id": "cockpit", "at": "If the pilots"},
+    {"id": "skip", "at": "Luckily"}, {"id": "rule", "at": "So today"}, {"id": "meals", "at": "The captain"}, {"id": "end", "at": "So if one"}
+  ],
+  "keywords": ["never", "same", "meal", "omelette", "Japan", "Alaska", "Copenhagen", "breakfast", "infected", "bacteria", "sick", "hospital", "scary", "pilots", "nobody", "rule", "captain", "co-pilot", "different"],
+  "caption_replace": {"nineteen seventy five": "1975", "three hundred": "300", "two hundred": "200", "one hundred and forty": "140"},
+  "post": {"hook_text": "Pilots are never supposed to eat the same meal. Here's why", "caption": "One omelette in 1975 changed airline rules forever ✈️🍳 Send this to someone who always orders the chicken.", "hashtags": ["#aviation", "#pilot", "#didyouknow", "#history", "#travel", "#animation", "#funfacts", "#shorts", "#fyp"]}
+}

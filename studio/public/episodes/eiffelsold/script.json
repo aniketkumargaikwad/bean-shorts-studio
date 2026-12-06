@@ -1,0 +1,174 @@
+{
+  "id": "eiffelsold",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "The man who sold the Eiffel Tower twice",
+  "lines": [
+    "A man sold the Eiffel Tower. Twice.",
+    "In nineteen twenty five, con man Victor Lustig read that the tower was costing Paris a fortune.",
+    "So he printed fake government letters, and called himself a deputy director of the Ministry of Posts and Telegraphs.",
+    "Then he invited six scrap dealers to a secret meeting at a luxury hotel.",
+    "His pitch? The city is tearing the tower down. Seven thousand tons of iron, to the highest bidder.",
+    "But keep it secret, because Paris would be furious.",
+    "One dealer, André Poisson, wanted it badly. But he had doubts.",
+    "So Lustig confessed. He was a poorly paid official who needed extra cash.",
+    "A bribe! Now Poisson was sure the deal was real.",
+    "He paid for the tower, plus the bribe, and Lustig fled to Austria.",
+    "But here's the weird part.",
+    "Poisson was so embarrassed, he never told the police.",
+    "So Lustig came back to Paris, and tried to sell the tower again, to new dealers.",
+    "This time, a dealer went to the police, and Lustig escaped to America.",
+    "And the Eiffel Tower? Still standing. Still not for sale."
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "A man"
+    },
+    {
+      "id": "twice",
+      "at": "Twice"
+    },
+    {
+      "id": "news",
+      "at": "In nineteen"
+    },
+    {
+      "id": "lustig",
+      "at": "con man Victor"
+    },
+    {
+      "id": "fake",
+      "at": "So he printed"
+    },
+    {
+      "id": "ministry",
+      "at": "called himself"
+    },
+    {
+      "id": "dealers",
+      "at": "Then he invited"
+    },
+    {
+      "id": "hotel",
+      "at": "a secret meeting"
+    },
+    {
+      "id": "pitch",
+      "at": "His pitch"
+    },
+    {
+      "id": "tons",
+      "at": "Seven thousand"
+    },
+    {
+      "id": "bidder",
+      "at": "to the highest"
+    },
+    {
+      "id": "secret",
+      "at": "But keep"
+    },
+    {
+      "id": "poisson",
+      "at": "One dealer"
+    },
+    {
+      "id": "doubts",
+      "at": "But he had"
+    },
+    {
+      "id": "confess",
+      "at": "So Lustig confessed"
+    },
+    {
+      "id": "poor",
+      "at": "He was a poorly"
+    },
+    {
+      "id": "bribe",
+      "at": "A bribe"
+    },
+    {
+      "id": "paid",
+      "at": "He paid"
+    },
+    {
+      "id": "fled",
+      "at": "and Lustig fled"
+    },
+    {
+      "id": "weird",
+      "at": "But here's"
+    },
+    {
+      "id": "shame",
+      "at": "Poisson was so"
+    },
+    {
+      "id": "back",
+      "at": "So Lustig came"
+    },
+    {
+      "id": "again",
+      "at": "and tried"
+    },
+    {
+      "id": "police",
+      "at": "This time"
+    },
+    {
+      "id": "america",
+      "at": "and Lustig escaped"
+    },
+    {
+      "id": "end",
+      "at": "And the Eiffel"
+    }
+  ],
+  "keywords": [
+    "Eiffel",
+    "Tower",
+    "Twice",
+    "Lustig",
+    "fake",
+    "Ministry",
+    "scrap",
+    "secret",
+    "iron",
+    "bidder",
+    "Poisson",
+    "bribe",
+    "Austria",
+    "embarrassed",
+    "police",
+    "America",
+    "sale"
+  ],
+  "caption_replace": {
+    "nineteen twenty five": "1925",
+    "seven thousand": "7,000",
+    "six": "6"
+  },
+  "ambience": "station",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Victor_Lustig",
+    "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/",
+    "https://www.mentalfloss.com/article/12809/smooth-operator-how-victor-lustig-sold-eiffel-tower",
+    "https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower",
+    "https://www.ripleys.com/stories/sold-eiffel-tower"
+  ],
+  "post": {
+    "hook_text": "This con man sold the Eiffel Tower… TWICE",
+    "caption": "In 1925 Victor Lustig faked being a government official and sold the Eiffel Tower for scrap. The buyer was too embarrassed to tell anyone, so he came back and tried again 🗼 Send this to the most gullible person you know.",
+    "hashtags": [
+      "#history",
+      "#eiffeltower",
+      "#conman",
+      "#weirdhistory",
+      "#didyouknow",
+      "#shorts"
+    ]
+  }
+}
