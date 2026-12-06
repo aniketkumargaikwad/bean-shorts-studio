@@ -7,7 +7,6 @@ a config change, not a code change.
 channels/
   README.md                  ← this file
   _shared/voice_samples/     ← free_voices.html gallery + Hindi voice comparison
-  _shared/autopilot.log      ← what the daily autopilot did (research, produce, render, queue)
   _shared/render_log.txt     ← render + QA + flash-check results
   INSTAGRAM_SETUP.md         ← one-time Instagram setup for both channels (Reels post automatically)
   bean-explains/             ← English · @BeanExplains
@@ -63,7 +62,7 @@ hybrid is the pattern that works best for faceless channels.
    To put a video on a specific channel, set `"channel": "<slug>"` in its script.json.
 4. In YTAutomation, add a channel entry with `"renderer": "studio"` and `"studio_channel": "<slug>"`,
    `"drive_folder": "YoutubeAutomation/StudioShorts/<slug>"`, `"auto_approve": true`, and add it to
-   `youtube_api.reserve`; add its key to `STUDIO_CHANNELS` in `tools/autopilot.py`.
+   `youtube_api.reserve`. The cloud run finds the new folder by itself.
 
 ## Commands
 
@@ -75,26 +74,29 @@ python tools/brand.py [slug]                 re-render brand kit(s)
 bash tools/render_all.sh <ep> <ep>…          render + master + QA + flash-check into the channel folders
 ```
 
-## Autopilot (no human in the loop)
+## Autopilot (no human in the loop, all in the cloud)
+
+Nothing runs on the laptop. Production is the GitHub Actions workflow of the public repo
+[bean-shorts-studio](https://github.com/aniketkumargaikwad/bean-shorts-studio); posting is YTAutomation.
 
 ```
-Windows Task Scheduler "BeanShorts Autopilot"  (daily 10:00, or as soon as the laptop is on after a missed run)
-  └ python tools/autopilot.py
-      1. sync ../Short3DVideo/YTAutomation-auto (detached at origin/main)
-      2. enqueue_studio.py --push   → Drive YoutubeAutomation/StudioShorts/<slug>/queue + state/queue.json (auto-approved)
-      3. if a channel has < 5 days queued:
-           research (tools/prompts/research.md, when < 4 new topics in studio/topics.json)
-           author EN + HI (tools/prompts/author.md: fact-check, script, .tsx, Hindi, tts, timeline, stills self-review)
-           render_all.sh → QA + flash-check must pass → enqueue + push
-YTAutomation tick (GitHub Actions, hourly) → uploads at the reserved slot → moves the file to …/published/
-                                           → posts the same video as an Instagram Reel at its own slot (engine/ig.py)
-Dashboard: https://aniketkumargaikwad.github.io/YTAutomation-dashboard/   (failures show as "studio" runs)
+bean-shorts-studio · .github/workflows/produce.yml   (06:47 + 18:47 IST)
+  └ python tools/cloud_produce.py
+      1. count Shorts waiting in Drive YoutubeAutomation/StudioShorts/<slug>/queue  → stop if ≥ 5 days stocked
+      2. research (tools/prompts/research.md, when < 4 new topics in studio/topics.json)
+      3. author EN + HI (tools/prompts/author.md: fact-check, script, .tsx, Hindi, tts, timeline, stills self-review)
+      4. render_all.sh → QA + flash-check must pass
+      5. upload <ep>.mp4 / .jpg / .sm.jpg / .post.json to …/queue, commit the episode sources to the repo
+YTAutomation tick (GitHub Actions, hourly)
+  ├ engine/studio_ingest.py: new .post.json on Drive → YouTube queue (auto-approved) + Instagram queue
+  ├ uploads at the reserved slot → moves the file to …/published/
+  └ posts the same video as an Instagram Reel at its own slot (engine/ig.py)
+Dashboard: https://aniketkumargaikwad.github.io/YTAutomation-dashboard/   (Pipeline page, lines "cloud studio …")
 ```
 
-**Claude login for the autopilot (one time, valid ~1 year):** the autopilot runs Claude Code headless, which needs
-its own long-lived login. In PowerShell: `claude setup-token`, then
-`setx CLAUDE_CODE_OAUTH_TOKEN (Read-Host "Paste the token")`. If it ever expires, the autopilot pauses
-(topic kept) and the dashboard's Pipeline page says "autopilot paused".
+**Secrets** (bean-shorts-studio → Settings → Secrets → Actions): `CLAUDE_CODE_OAUTH_TOKEN` (from
+`claude setup-token`, valid ~1 year) and `RCLONE_CONF` (the Drive rclone config). If the token expires or the
+Claude usage limit is hit, the run pauses, keeps the topic and the Pipeline page says so; the next run retries.
 
-Run by hand: `python tools/autopilot.py --dry-run` (report only), `python tools/autopilot.py --produce 1` (make one now).
-Pause: `Disable-ScheduledTask "BeanShorts Autopilot"` · remove: `Unregister-ScheduledTask "BeanShorts Autopilot"`.
+Make one now: Actions → *produce* → Run workflow (force = 1). Pause: Actions → *produce* → ⋯ → Disable workflow.
+Settings: `PER_DAY`, `TARGET_DAYS`, `MAX_TOPICS` in `produce.yml`. Each run's logs and QA sheets: the run's Artifacts.

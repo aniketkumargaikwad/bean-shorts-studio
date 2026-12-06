@@ -71,6 +71,10 @@ jobs:
           curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
           mkdir -p "$RUNNER_TEMP/rc"
           printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rc/rclone.conf"
+          if ! grep -q '"access_token"' "$RUNNER_TEMP/rc/rclone.conf"; then
+            echo "::error::The RCLONE_CONF secret lost its quote marks. Set it again by piping the file in PowerShell: Get-Content (Join-Path \$env:APPDATA 'rclone\rclone.conf') -Raw | gh secret set RCLONE_CONF --repo ${{ github.repository }}"
+            exit 1
+          fi
           echo "RCLONE_CONFIG=$RUNNER_TEMP/rc/rclone.conf" >> "$GITHUB_ENV"
           RCLONE_CONFIG="$RUNNER_TEMP/rc/rclone.conf" rclone lsf --max-depth 1 gdrive:YoutubeAutomation/StudioShorts >/dev/null
       - name: Make new episodes when the queue is low
