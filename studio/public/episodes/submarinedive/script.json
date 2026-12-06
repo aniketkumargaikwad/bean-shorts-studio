@@ -1,0 +1,31 @@
+{
+  "id": "submarinedive", "lang": "en", "rate": "+18%", "format": "build-up-3d", "ambience": "port",
+  "title": "How a 19,000-ton submarine floats, then sinks on command",
+  "lines": [
+    "A submarine weighs thousands of tons. So how does it float, then sink on command?",
+    "An Ohio class submarine weighs almost nineteen thousand tons.",
+    "The secret: it's hollow. Steel wrapped around air, so it floats like any ship.",
+    "Around the hull sit giant ballast tanks.",
+    "To dive, the crew opens vents on top. Air rushes out, and seawater floods in below.",
+    "Now it's heavier than the water it pushes aside, so it sinks.",
+    "But not like a rock. They stop when its weight equals the water it pushes aside. This is neutral buoyancy.",
+    "Now it hovers, going neither up nor down.",
+    "Small trim tanks at the front and back shift water to keep it level. This is trim.",
+    "And fins called hydroplanes steer it up or down.",
+    "To come back up, the crew closes the vents, and blasts compressed air into the tanks.",
+    "The air shoves the water out, the submarine gets lighter, and it rises.",
+    "In an emergency, they blow every tank at once, and it shoots to the surface.",
+    "So a submarine never really floats or sinks. It just swaps water for air, and air for water."
+  ],
+  "shots": [
+    {"id": "hook", "at": "A submarine"}, {"id": "weight", "at": "An Ohio"}, {"id": "hollow", "at": "The secret"},
+    {"id": "tanks", "at": "Around the hull"}, {"id": "dive", "at": "To dive"}, {"id": "heavy", "at": "Now it's heavier"},
+    {"id": "neutral", "at": "But not like"}, {"id": "hover", "at": "Now it hovers"}, {"id": "trim", "at": "Small trim"},
+    {"id": "planes", "at": "And fins"}, {"id": "up", "at": "To come back"}, {"id": "blow", "at": "The air shoves"},
+    {"id": "emergency", "at": "In an emergency"}, {"id": "end", "at": "So a submarine"}
+  ],
+  "keywords": ["submarine", "thousands", "tons", "float", "sink", "nineteen", "hollow", "air", "ballast", "tanks", "vents", "heavier", "neutral", "buoyancy", "hovers", "trim", "hydroplanes", "compressed", "lighter", "rises", "emergency", "surface", "water"],
+  "caption_replace": {"nineteen thousand": "19,000"},
+  "sources": ["https://science.howstuffworks.com/transport/engines-equipment/submarine1.htm", "https://en.wikipedia.org/wiki/Ballast_tank", "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169580/ballistic-missile-submarines-ssbn/", "https://en.wikipedia.org/wiki/Ohio-class_submarine"],
+  "post": {"hook_text": "A 19,000-ton submarine sinks on command. How?", "caption": "A submarine never floats or sinks, it just swaps water for air 🌊 Send this to someone who loves engineering.", "hashtags": ["#submarine", "#engineering", "#howitworks", "#3danimation", "#science", "#didyouknow", "#shorts", "#fyp"]}
+}
