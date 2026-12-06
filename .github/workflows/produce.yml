@@ -1,11 +1,11 @@
 name: produce (research, write, render, queue)
 
-# Fully in the cloud: no laptop involved. Twice a day; exits in ~2 minutes when both channels
+# Fully in the cloud: no laptop involved. Three times a day; exits in ~2 minutes when both channels
 # already have TARGET_DAYS of Shorts waiting on Drive. Finished videos go to
 # Drive YoutubeAutomation/StudioShorts/<channel>/queue/, where the YTAutomation hourly tick picks them up.
 on:
   schedule:
-    - cron: "17 1,13 * * *"   # 06:47 and 18:47 IST
+    - cron: "17 1,9,17 * * *"   # 06:47, 14:47 and 22:47 IST (one topic a run, ~3 h each)
   workflow_dispatch:
     inputs:
       force:
@@ -28,12 +28,16 @@ env:
   PYTHONIOENCODING: utf-8
   PER_DAY: "2"
   TARGET_DAYS: "5"
-  MAX_TOPICS: "2"
+  MAX_TOPICS: "1"            # a topic takes ~3 h here (software 3D render, ~2 s a frame)
+  RENDER_TIMEOUT: "8400"     # 140 min per video
+  RENDER_ATTEMPTS: "1"
+  RENDER_ALL_TIMEOUT: "18000"
+  RENDER_TRIES: "3"          # runs that may render a written episode before it is given up
 
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:

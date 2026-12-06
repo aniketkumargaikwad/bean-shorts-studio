@@ -80,7 +80,7 @@ Nothing runs on the laptop. Production is the GitHub Actions workflow of the pub
 [bean-shorts-studio](https://github.com/aniketkumargaikwad/bean-shorts-studio); posting is YTAutomation.
 
 ```
-bean-shorts-studio · .github/workflows/produce.yml   (06:47 + 18:47 IST)
+bean-shorts-studio · .github/workflows/produce.yml   (06:47 + 14:47 + 22:47 IST, one topic a run)
   └ python tools/cloud_produce.py
       1. count Shorts waiting in Drive YoutubeAutomation/StudioShorts/<slug>/queue  → stop if ≥ 5 days stocked
       2. research (tools/prompts/research.md, when < 4 new topics in studio/topics.json)

@@ -170,13 +170,23 @@ def set_status(tid, status, **extra):
 
 
 # ---------- produce ----------
-def produce(topic):
+class RenderError(RuntimeError):
+    """The episode is written but did not render; it can be rendered again without re-writing it."""
+
+
+def author(topic):
+    """Claude researches, fact-checks and writes the EN + HI episode. Ends with status 'authored'."""
     tid = topic["id"]
     log(f"producing '{tid}' ({topic['format']}): {topic['hook']}")
     set_status(tid, "in_progress", started=dt.datetime.now().isoformat(timespec="seconds"))
     prompt = (ROOT / "tools" / "prompts" / "author.md").read_text(encoding="utf-8")
     prompt = prompt.replace("{id}", tid).replace("{format}", topic["format"]).replace("{topic}", json.dumps(topic, ensure_ascii=False))
     claude(prompt)
+    authored_ok(tid)
+    set_status(tid, "authored")
+
+
+def authored_ok(tid):
     status_f = ROOT / "studio" / "public" / "episodes" / tid / "autopilot.json"
     if not status_f.exists():
         raise RuntimeError("authoring did not finish (no autopilot.json)")
@@ -186,18 +196,28 @@ def produce(topic):
     for ep in (tid, f"{tid}_hi"):
         if not (ROOT / "studio" / "public" / "episodes" / ep / "timeline.json").exists():
             raise RuntimeError(f"{ep}: no timeline.json")
-    # deterministic render + master + QA into the channel folders
-    run([BASH, "tools/render_all.sh", tid, f"{tid}_hi"], timeout=4 * 3600, check=False)
+    return st
+
+
+def render(tid):
+    """Deterministic render + master + QA into the channel folders. Raises RenderError on failure."""
+    st = authored_ok(tid)
+    run([BASH, "tools/render_all.sh", tid, f"{tid}_hi"], timeout=int(os.environ.get("RENDER_ALL_TIMEOUT", 4 * 3600)), check=False)
     rlog = (SHARED / "render_log.txt").read_text(encoding="utf-8", errors="replace")
     for ep in (tid, f"{tid}_hi"):
         qa = re.findall(rf"^{re.escape(ep)}: 1080x1920 .*$", rlog, re.M)
         fl = re.findall(rf"^{re.escape(ep)}: frames=\d+ broken=(\d+)", rlog, re.M)
         if not qa:
-            raise RuntimeError(f"{ep}: render failed (see channels/_shared/render_log.txt)")
+            raise RenderError(f"{ep}: render failed (see channels/_shared/render_log.txt)")
         if fl and int(fl[-1]) > 0 and not st.get("allow_flash"):
-            raise RuntimeError(f"{ep}: {fl[-1]} broken (white/black) frames")
+            raise RenderError(f"{ep}: {fl[-1]} broken (white/black) frames")
         log(f"rendered {qa[-1]}")
     set_status(tid, "done", finished=dt.datetime.now().isoformat(timespec="seconds"), title=st.get("title"))
+
+
+def produce(topic):
+    author(topic)
+    render(topic["id"])
 
 
 def main():

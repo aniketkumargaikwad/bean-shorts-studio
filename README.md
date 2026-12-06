@@ -5,7 +5,7 @@ Everything runs in the cloud on GitHub Actions. No laptop and no person is invol
 
 ## How it runs
 ```
-produce.yml (GitHub Actions, 06:47 + 18:47 IST)
+produce.yml (GitHub Actions, 06:47 + 14:47 + 22:47 IST, one topic a run, ~3 h)
   ├─ counts Shorts waiting in Drive StudioShorts/<channel>/queue/  → stops if ≥ 5 days are stocked
   ├─ research new topics (Claude + web search)        tools/prompts/research.md
   ├─ write + fact-check EN and HI episode (Claude)     tools/prompts/author.md
@@ -20,7 +20,9 @@ YTAutomation tick (hourly, private repo)
 - **Secrets** (Settings → Secrets → Actions): `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) and
   `RCLONE_CONF` (the Google Drive rclone config). The AI writer never sees the Drive login or the push token.
 - **Settings** (env in `.github/workflows/produce.yml`): `PER_DAY` (Shorts per channel per day), `TARGET_DAYS`
-  (days of stock to keep), `MAX_TOPICS` (episodes per run).
+  (days of stock to keep), `MAX_TOPICS` (episodes per run), `RENDER_TIMEOUT` (seconds per video).
+- A written episode whose render fails stays `authored` in `studio/topics.json`; the next run renders it
+  without re-writing it (up to `RENDER_TRIES` runs).
 
 ## Make a video by hand (optional)
 - Ask Claude Code "make a short about <topic>" (project skill `.claude/skills/make-short`), or

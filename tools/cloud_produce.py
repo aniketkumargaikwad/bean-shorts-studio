@@ -28,6 +28,7 @@ DRIVE_ROOT = os.environ.get("STUDIO_DRIVE_ROOT", "YoutubeAutomation/StudioShorts
 PER_DAY = int(os.environ.get("PER_DAY", "2"))
 TARGET_DAYS = float(os.environ.get("TARGET_DAYS", "5"))
 MAX_TOPICS = int(os.environ.get("MAX_TOPICS", "2"))
+RENDER_TRIES = int(os.environ.get("RENDER_TRIES", "3"))  # runs that may try to render a written episode
 RUNS_FILE = f"{REMOTE}:{DRIVE_ROOT}/_studio_runs.json"
 
 _claude = ap.claude
@@ -116,6 +117,10 @@ def upload(ep):
     ap.log(f"uploaded {ep} -> {dest}")
 
 
+def waiting_render():
+    return [x for x in ap.load_topics()["topics"] if x["status"] == "authored"]
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--force", type=int, default=0, help="make N topics even if the queue is full")
@@ -135,12 +140,17 @@ def main():
                 break
         topic = None
         try:
-            ap.ensure_backlog()
-            topic = ap.next_topic()
-            if not topic:
-                report("warn", "cloud studio: no topic available")
-                break
-            ap.produce(topic)
+            topic = next(iter(waiting_render()), None)  # written earlier, only the render is missing
+            if topic:
+                ap.log(f"rendering '{topic['id']}' (written earlier, render try {topic.get('render_tries', 0) + 1})")
+            else:
+                ap.ensure_backlog()
+                topic = ap.next_topic()
+                if not topic:
+                    report("warn", "cloud studio: no topic available")
+                    break
+                ap.author(topic)
+            ap.render(topic["id"])
             for ep in (topic["id"], f"{topic['id']}_hi"):
                 upload(ep)
             made.append(topic["id"])
@@ -150,6 +160,15 @@ def main():
                 ap.set_status(topic["id"], "new")
             report("error", f"cloud studio paused: {exc}")
             break
+        except ap.RenderError as exc:
+            tries = (topic.get("render_tries") or 0) + 1
+            if tries >= RENDER_TRIES:
+                ap.set_status(topic["id"], "failed", reason=str(exc)[:300], render_tries=tries)
+                report("error", f"cloud studio {topic['id']}: gave up after {tries} render tries: {str(exc)[:200]}")
+            else:
+                ap.set_status(topic["id"], "authored", reason=str(exc)[:300], render_tries=tries)
+                report("error", f"cloud studio {topic['id']}: render failed (try {tries} of {RENDER_TRIES}), next run renders it again")
+            break  # a render problem will hit the next topic too
         except Exception as exc:  # noqa: BLE001
             tid = topic["id"] if topic else "?"
             if topic:
