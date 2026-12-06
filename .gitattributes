@@ -1,0 +1,10 @@
+# Everything runs on Linux (GitHub Actions): store text with LF so bash and python never see a stray \r.
+* text=auto eol=lf
+*.mp3 binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.woff2 binary

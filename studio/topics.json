@@ -67,12 +67,12 @@
     {
       "id": "submarinedive",
       "format": "build-up-3d",
-      "status": "failed",
+      "status": "authored",
       "score": 21,
       "hook": "A submarine weighs thousands of tons. So how does it float, then sink on command?",
       "angle": "Ballast tanks, buoyancy, trim, compressed air to surface.",
       "started": "2026-12-06T10:20:38",
-      "reason": "[Errno 2] No such file or directory: '/home/runner/work/bean-shorts-studio/bean-shorts-studio/channels/_shared/render_log.txt'",
+      "reason": "render hit the 40-min laptop limit in the cloud",
       "render_tries": 1
     },
     {

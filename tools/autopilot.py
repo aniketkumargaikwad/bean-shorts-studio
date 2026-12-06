@@ -202,8 +202,11 @@ def authored_ok(tid):
 def render(tid):
     """Deterministic render + master + QA into the channel folders. Raises RenderError on failure."""
     st = authored_ok(tid)
-    run([BASH, "tools/render_all.sh", tid, f"{tid}_hi"], timeout=int(os.environ.get("RENDER_ALL_TIMEOUT", 4 * 3600)), check=False)
-    rlog = (SHARED / "render_log.txt").read_text(encoding="utf-8", errors="replace")
+    p = run([BASH, "tools/render_all.sh", tid, f"{tid}_hi"], timeout=int(os.environ.get("RENDER_ALL_TIMEOUT", 4 * 3600)), check=False)
+    if p.returncode != 0:
+        raise RenderError(f"render_all.sh exit {p.returncode}: {(p.stderr or p.stdout)[-300:]}")
+    rlog_f = SHARED / "render_log.txt"
+    rlog = rlog_f.read_text(encoding="utf-8", errors="replace") if rlog_f.exists() else ""
     for ep in (tid, f"{tid}_hi"):
         qa = re.findall(rf"^{re.escape(ep)}: 1080x1920 .*$", rlog, re.M)
         fl = re.findall(rf"^{re.escape(ep)}: frames=\d+ broken=(\d+)", rlog, re.M)
