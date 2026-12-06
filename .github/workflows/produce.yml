@@ -104,4 +104,5 @@ jobs:
             channels/_shared/.render_*.log
             channels/*/videos/*/qa/sheet.jpg
           retention-days: 7
+          include-hidden-files: true   # the per-episode .render_<ep>.log files
           if-no-files-found: ignore

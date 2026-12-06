@@ -1,0 +1,57 @@
+name: render speed test
+
+# Times a short piece of an episode with each software-GL mode, to size the render limits.
+# No secrets, no uploads. Run by hand: Actions -> render speed test -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode id to time"
+        default: "submarinedive"
+      frames:
+        description: "Frame range"
+        default: "0-89"
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        gl: [swangle, swiftshader, angle, vulkan]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji fonts-dejavu >/dev/null
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxrandr2 libxfixes3 \
+                   libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libasound2t64; do
+            sudo apt-get install -y -qq "$p" >/dev/null 2>&1 || true
+          done
+          nproc; free -g
+      - name: Studio packages + headless browser
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+      - name: Time the render
+        working-directory: studio
+        shell: bash
+        run: |
+          start=$(date +%s)
+          npx remotion render src/index.ts Episode /tmp/bench.mp4 --props='{"id":"${{ inputs.episode }}"}' \
+            --gl=${{ matrix.gl }} --concurrency=4 --crf=16 --frames=${{ inputs.frames }} 2>&1 | tail -15
+          end=$(date +%s)
+          echo "::notice title=${{ matrix.gl }}::$(( end - start )) s for frames ${{ inputs.frames }}"
