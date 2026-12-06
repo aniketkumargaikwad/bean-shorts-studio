@@ -25,10 +25,13 @@
     {
       "id": "deadtown",
       "format": "story-2d",
-      "status": "new",
+      "status": "authored",
       "score": 22,
       "hook": "In this town, dying is illegal.",
-      "angle": "Longyearbyen, Svalbard: permafrost preserves bodies (1918 flu virus found), so the seriously ill are flown out."
+      "angle": "Longyearbyen, Svalbard: permafrost preserves bodies (1918 flu virus found), so the seriously ill are flown out.",
+      "started": "2026-12-06T23:25:30",
+      "reason": "deadtown: 6 broken (white/black) frames",
+      "render_tries": 1
     },
     {
       "id": "greatwallrice",

@@ -1,0 +1,55 @@
+{
+  "id": "deadtown",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "The town where dying is illegal",
+  "ambience": "somber",
+  "lines": [
+    "In this town, dying is illegal.",
+    "Well, not exactly. But close.",
+    "This is Longyearbyen, in Norway, far above the Arctic Circle.",
+    "Here the ground is permafrost, frozen solid all year.",
+    "But frozen ground does not let bodies rot.",
+    "So the dead just stay there, for decades, cold and almost untouched.",
+    "In nineteen ninety eight, scientists even dug up victims of the nineteen eighteen flu, hunting for the virus.",
+    "So the town made a rule. No burials, since nineteen fifty. And that rule still stands today.",
+    "But what if you are very sick, and about to die?",
+    "Then you get flown to the mainland, before it happens.",
+    "And if you die anyway, your body is flown out too.",
+    "You see, the governor says dying is not against the law.",
+    "You just can not be buried here, not in the ground.",
+    "So in Longyearbyen, nobody is allowed to stay dead.",
+    "Dying is not illegal. Being buried is."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In this"},
+    {"id": "notreally", "at": "Well, not"},
+    {"id": "town", "at": "This is"},
+    {"id": "ground", "at": "Here the"},
+    {"id": "rot", "at": "But frozen"},
+    {"id": "stay", "at": "So the dead"},
+    {"id": "dig", "at": "In nineteen"},
+    {"id": "rule", "at": "So the town"},
+    {"id": "dying", "at": "But what"},
+    {"id": "flown", "at": "Then you"},
+    {"id": "body", "at": "And if"},
+    {"id": "gov", "at": "You see"},
+    {"id": "buried", "at": "You just"},
+    {"id": "stayDead", "at": "So in"},
+    {"id": "end", "at": "Dying is"}
+  ],
+  "keywords": ["dying", "illegal", "Longyearbyen", "Arctic", "permafrost", "rot", "flu", "virus", "buried", "burials", "flown", "mainland", "law"],
+  "caption_replace": {"nineteen ninety eight": "1998", "nineteen eighteen": "1918", "nineteen fifty": "1950"},
+  "sources": [
+    "https://en.wikipedia.org/wiki/Longyearbyen",
+    "https://www.iflscience.com/it-is-against-the-law-to-die-in-this-town-for-very-good-reason-46724",
+    "https://www.mentalfloss.com/article/561935/is-it-illegal-to-die-longyearbyen-norway",
+    "https://svalbardmuseum.no/en/the-spanish-flu"
+  ],
+  "post": {
+    "hook_text": "In this town, dying is illegal… sort of",
+    "caption": "Longyearbyen, Svalbard has banned burials since 1950 because the permafrost keeps bodies from rotting. Dying isn't illegal, but you can't be buried there, so the seriously ill are flown to mainland Norway. 🥶 Would you live here?",
+    "hashtags": ["#shorts", "#svalbard", "#longyearbyen", "#norway", "#didyouknow", "#weirdfacts", "#funfacts"]
+  }
+}
