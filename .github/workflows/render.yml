@@ -1,0 +1,79 @@
+name: render (test episodes, no upload)
+
+# Renders hand-built episodes in the cloud and keeps the finished MP4s as a downloadable artifact.
+# Nothing goes to Drive or YouTube. Used for new formats and channels before they join the autopilot.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Episode ids as a JSON list, e.g. ["monalisa","silkyara"]'
+        required: true
+        default: '["monalisa","silkyara"]'
+
+permissions:
+  contents: read
+
+env:
+  REMOTION_GL: swangle
+  REMOTION_CONCURRENCY: "4"
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  RENDER_TIMEOUT: "18000"
+  RENDER_ATTEMPTS: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJSON(inputs.episodes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: System packages (ffmpeg, fonts, headless Chrome libraries)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-dejavu >/dev/null
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxrandr2 libxfixes3 \
+                   libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libasound2t64; do
+            sudo apt-get install -y -qq "$p" >/dev/null 2>&1 || true
+          done
+      - name: Python packages
+        run: pip install -q -r requirements.txt
+      - name: Studio packages + headless browser
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+      - name: Render, master and check
+        run: |
+          start=$(date +%s)
+          bash tools/render_all.sh "${{ matrix.ep }}"
+          echo "render minutes: $(( ($(date +%s) - start) / 60 ))"
+          cat channels/_shared/render_log.txt
+          tail -n 30 "channels/_shared/.render_${{ matrix.ep }}.log" 2>/dev/null || true
+          ls channels/*/videos/${{ matrix.ep }}/${{ matrix.ep }}.mp4
+      - name: Keep the video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ep }}
+          path: |
+            channels/*/videos/${{ matrix.ep }}/
+            channels/_shared/render_log.txt
+            channels/_shared/.render_*.log
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: warn

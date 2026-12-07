@@ -1,0 +1,70 @@
+{
+  "slug": "bach-nikle",
+  "yta_key": "bachnikle",
+  "name": "Bach Nikle",
+  "name_native": "बच निकले",
+  "handle": "@BachNikle",
+  "handle_backup": "@BachNikleStories",
+  "language": "hi",
+  "voice": "hi-IN-MadhurNeural",
+  "episode_suffix": "",
+  "format": "real-3d",
+  "caption_mode": "clean",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "default_privacy": "public",
+    "timezone": "Asia/Kolkata",
+    "posting_slots_local": [
+      19,
+      21
+    ],
+    "per_day_start": 1,
+    "per_day_after_ramp": 2,
+    "ramp_after_days": 14
+  },
+  "brand": {
+    "primary": "#FFB020",
+    "secondary": "#10161F",
+    "accent": "#E8413A",
+    "background": "#0E141C",
+    "mascot_body": "#FFB020",
+    "tagline": "Asli rescue. Asli log. 3D mein.",
+    "subline": "Sacchi kahaniyan · 60 second",
+    "schedule_text": "ROZ EK NAYI KAHANI"
+  },
+  "about": {
+    "description": "Woh pal jab sab khatam lag raha tha... aur phir woh bach nikle.\n\nBharat aur duniya ke asli rescue aur survival ki kahaniyan, 3D mein dobara banayi gayi: kaun phansa, kya kya try hua, aur aakhir unhe nikala kaise.\n\n🎬 Roz ek nayi kahani\n✅ Har kahani asli khabron aur sarkari sources se\n🧩 Videos 3D reconstruction hain, asli footage nahi\n\nSubscribe karo, agli kahani miss mat karna.",
+    "keywords": [
+      "rescue",
+      "survival story",
+      "sacchi kahani",
+      "true story hindi",
+      "indian army rescue",
+      "ndrf",
+      "3d animation",
+      "hindi story",
+      "real story",
+      "bach nikle"
+    ],
+    "default_hashtags": [
+      "#shorts",
+      "#rescue",
+      "#sacchikahani"
+    ],
+    "video_footer": "🔔 Roz ek asli rescue ki kahani, 3D mein.\n#shorts #rescue #sacchikahani",
+    "links": [],
+    "playlists": [
+      {
+        "title": "Bharat ke Rescue",
+        "description": "Army, NDRF aur aam logon ke kamaal ke rescue."
+      }
+    ],
+    "watermark_text": "Subscribe"
+  },
+  "posting_priority": [
+    "silkyara"
+  ]
+}

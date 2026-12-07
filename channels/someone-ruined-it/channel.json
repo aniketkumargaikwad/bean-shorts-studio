@@ -1,0 +1,70 @@
+{
+  "slug": "someone-ruined-it",
+  "yta_key": "someoneruinedit",
+  "name": "Someone Ruined It",
+  "handle": "@SomeoneRuinedIt",
+  "handle_backup": "@ThisGuyRuinedIt",
+  "language": "en",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "episode_suffix": "",
+  "format": "doodle-3d",
+  "caption_mode": "word",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "24",
+    "category_name": "Entertainment",
+    "made_for_kids": false,
+    "default_privacy": "public",
+    "timezone": "Asia/Kolkata",
+    "posting_slots_local": [
+      20,
+      23
+    ],
+    "per_day_start": 1,
+    "per_day_after_ramp": 2,
+    "ramp_after_days": 14
+  },
+  "brand": {
+    "primary": "#FF4D3D",
+    "secondary": "#22201F",
+    "accent": "#2F7FE0",
+    "background": "#FFF6E8",
+    "mascot_body": "#F2C230",
+    "tagline": "Every rule exists because someone ruined it.",
+    "subline": "True stories · 60 seconds",
+    "schedule_text": "NEW STORY EVERY DAY"
+  },
+  "about": {
+    "description": "Every warning label, every lock, every weird rule exists because someone, somewhere, ruined it.\n\nThis channel tells their true stories in 60 seconds: the thief, the scammer, the guy who just had to try it, and what the rest of us live with now because of them.\n\n🎬 New animated story every day\n✅ Every story is true and researched from real sources\n\nSubscribe, and you'll never look at a rule the same way again.",
+    "keywords": [
+      "true stories",
+      "history",
+      "why things are the way they are",
+      "origin story",
+      "weird history",
+      "crime stories",
+      "animated stories",
+      "story time",
+      "funny history",
+      "did you know",
+      "someone ruined it"
+    ],
+    "default_hashtags": [
+      "#shorts",
+      "#history",
+      "#truestory"
+    ],
+    "video_footer": "🔔 A new true story every day: the people who ruined it for everyone.\n#shorts #history #truestory",
+    "links": [],
+    "playlists": [
+      {
+        "title": "Heists & Scams",
+        "description": "The schemes that changed the rules."
+      }
+    ],
+    "watermark_text": "Subscribe"
+  },
+  "posting_priority": [
+    "monalisa"
+  ]
+}

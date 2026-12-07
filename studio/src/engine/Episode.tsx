@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Captions} from './Captions';
+import {Captions, CaptionStyle} from './Captions';
 import {FPS, Sfx, Timeline} from './kit';
 import {TextCtx} from './text';
 
@@ -9,6 +9,9 @@ export type EpisodeModule = {
   sfx: (tl: Timeline) => Sfx[];
   music?: {file: string; vol: number};
   captionY?: number;
+  captionStyle?: CaptionStyle;
+  /** end card drawn over the last seconds (channel branding) */
+  EndCard?: React.FC<{tl: Timeline}>;
 };
 
 export type EpisodeProps = {id: string; tl?: Timeline};
@@ -38,13 +41,14 @@ export const EpisodeView: React.FC<{mod: EpisodeModule; tl: Timeline}> = ({mod, 
   // ambience: known episodes from the table, new ones from script.json "ambience" (a bed in public/amb/)
   const tAmb = (tl as any).ambience as string | undefined;
   const amb = AMBIENCE[baseId(tl.id)] ?? (tAmb ? {amb: tAmb, vol: tAmb === 'medieval' || tAmb === 'somber' ? 0.18 : 0.15, music: tAmb === 'medieval' || tAmb === 'somber' ? 0 : 0.07} : undefined);
-  const music = {...(mod.music ?? {file: 'music/curious_100bpm.wav', vol: 0.13}), ...(amb ? {vol: amb.music} : {})};
+  const music = mod.music?.vol === 0 ? mod.music : {...(mod.music ?? {file: 'music/curious_100bpm.wav', vol: 0.13}), ...(amb ? {vol: amb.music} : {})}; // vol 0 = no music, whatever the ambience
   const env = (f: number) => interpolate(f, [0, 10, total - 25, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <TextCtx.Provider value={(tl as any).text ?? {}}>
       <AbsoluteFill style={{background: '#000'}}>
         <mod.Visual tl={tl} />
-        <Captions tl={tl} y={mod.captionY ?? 0.7} />
+        <Captions tl={tl} y={mod.captionY ?? 0.7} style={mod.captionStyle} />
+        {mod.EndCard && <mod.EndCard tl={tl} />}
         <Audio src={staticFile(`episodes/${tl.id}/vo.mp3`)} />
         {music.vol > 0 && <Audio src={staticFile(music.file)} volume={(f) => music.vol * env(f)} />}
         {amb && <Audio src={staticFile(`amb/${amb.amb}.wav`)} volume={(f) => amb.vol * env(f)} />}
