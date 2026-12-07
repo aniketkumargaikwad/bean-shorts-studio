@@ -21,8 +21,10 @@ YTAutomation tick (hourly, private repo)
   `RCLONE_CONF` (the Google Drive rclone config). The AI writer never sees the Drive login or the push token.
 - **Settings** (env in `.github/workflows/produce.yml`): `PER_DAY` (Shorts per channel per day), `TARGET_DAYS`
   (days of stock to keep), `MAX_TOPICS` (episodes per run), `RENDER_TIMEOUT` (seconds per video).
-- A written episode whose render fails stays `authored` in `studio/topics.json`; the next run renders it
-  without re-writing it (up to `RENDER_TRIES` runs).
+- A written episode whose render fails stays `authored` in `studio/topics.json` and is rendered again
+  without re-writing it (up to `RENDER_TRIES` renders). When the check finds the episode itself at fault
+  (white/black frames, a crash in its code), Claude first repairs it from the problem
+  (`tools/prompts/repair.md`), in the same run if there is time, otherwise in the next.
 
 ## Make a video by hand (optional)
 - Ask Claude Code "make a short about <topic>" (project skill `.claude/skills/make-short`), or

@@ -171,7 +171,13 @@ def set_status(tid, status, **extra):
 
 # ---------- produce ----------
 class RenderError(RuntimeError):
-    """The episode is written but did not render; it can be rendered again without re-writing it."""
+    """The episode is written but did not render; it can be rendered again without re-writing it.
+    fixable: the episode itself is at fault (broken frames, a crash in its code), so rendering it again
+    unchanged would fail the same way; repair() hands the problem to the writer first."""
+
+    def __init__(self, msg, fixable=False):
+        super().__init__(msg)
+        self.fixable = fixable
 
 
 def author(topic):
@@ -199,23 +205,58 @@ def authored_ok(tid):
     return st
 
 
+def shot_at(ep, sec):
+    """The timeline shot that is on screen at `sec` seconds: (id, start) or (None, None)."""
+    f = ROOT / "studio" / "public" / "episodes" / ep / "timeline.json"
+    try:
+        shots = json.loads(f.read_text(encoding="utf-8")).get("shots", [])
+    except (OSError, ValueError):
+        return None, None
+    cur = None
+    for s in shots:
+        if s.get("s", 0) <= sec:
+            cur = s
+    return (cur["id"], cur["s"]) if cur else (None, None)
+
+
 def render(tid):
     """Deterministic render + master + QA into the channel folders. Raises RenderError on failure."""
     st = authored_ok(tid)
+    rlog_f = SHARED / "render_log.txt"
+    start = rlog_f.stat().st_size if rlog_f.exists() else 0  # judge only what this render writes
     p = run([BASH, "tools/render_all.sh", tid, f"{tid}_hi"], timeout=int(os.environ.get("RENDER_ALL_TIMEOUT", 4 * 3600)), check=False)
     if p.returncode != 0:
         raise RenderError(f"render_all.sh exit {p.returncode}: {(p.stderr or p.stdout)[-300:]}")
-    rlog_f = SHARED / "render_log.txt"
-    rlog = rlog_f.read_text(encoding="utf-8", errors="replace") if rlog_f.exists() else ""
+    with open(rlog_f, "rb") as fh:
+        fh.seek(start)
+        rlog = fh.read().decode("utf-8", errors="replace")
     for ep in (tid, f"{tid}_hi"):
         qa = re.findall(rf"^{re.escape(ep)}: 1080x1920 .*$", rlog, re.M)
-        fl = re.findall(rf"^{re.escape(ep)}: frames=\d+ broken=(\d+)", rlog, re.M)
+        fl = re.search(rf"^{re.escape(ep)}: frames=\d+ broken=(\d+)(?: first@([\d.]+)s ranges=\[([\d, ]*)\])?", rlog, re.M)
         if not qa:
-            raise RenderError(f"{ep}: render failed (see channels/_shared/render_log.txt)")
-        if fl and int(fl[-1]) > 0 and not st.get("allow_flash"):
-            raise RenderError(f"{ep}: {fl[-1]} broken (white/black) frames")
+            failed = re.search(rf"^FAILED {re.escape(ep)} exit (\d+)", rlog, re.M)
+            code = int(failed.group(1)) if failed else None
+            if code == 124:
+                raise RenderError(f"{ep}: render hit the time limit")
+            elog = SHARED / f".render_{ep}.log"
+            tail = elog.read_text(encoding="utf-8", errors="replace")[-1500:] if elog.exists() else ""
+            raise RenderError(f"{ep}: render crashed (exit {code}). End of its log:\n{tail}", fixable=bool(tail))
+        if fl and int(fl.group(1)) > 0 and not st.get("allow_flash"):
+            first = float(fl.group(2) or 0)
+            secs = [int(x) for x in (fl.group(3) or "").replace(" ", "").split(",") if x]
+            where = sorted({f"'{sid}' (starts {ss:.2f}s)" for sid, ss in (shot_at(ep, s + 0.5) for s in secs or [first]) if sid})
+            raise RenderError(f"{ep}: {fl.group(1)} broken (near-white/near-black) frames from {first:.2f}s "
+                              f"(seconds {secs}), in shot {', '.join(where) or '?'}", fixable=True)
         log(f"rendered {qa[-1]}")
     set_status(tid, "done", finished=dt.datetime.now().isoformat(timespec="seconds"), title=st.get("title"))
+
+
+def repair(tid, problem):
+    """The writer fixes an episode that rendered badly, from the render problem. Keeps status 'authored'."""
+    log(f"repairing '{tid}': {problem[:200]}")
+    prompt = (ROOT / "tools" / "prompts" / "repair.md").read_text(encoding="utf-8")
+    claude(prompt.replace("{id}", tid).replace("{problem}", problem))
+    authored_ok(tid)
 
 
 def produce(topic):

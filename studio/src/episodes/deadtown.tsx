@@ -5,7 +5,7 @@ import {Sfx, Timeline, clamp, easeOut, pop, shotOf, FPS} from '../engine/kit';
 import {Shots2D, ShotDef} from '../engine/Shots2D';
 import {Bean, Defs, Germ, Label, Paper, PlainBG, Plane, SkyBG, Sign, SW, INK, Vignette} from '../engine/Toon';
 import {Banner, BigText, Icon, Pill} from '../engine/Overlays';
-import {Annotate, DrawArrow, KineticTitle, LightLeak, StarBurst} from '../engine/Motion';
+import {Annotate, DrawArrow, KineticTitle, StarBurst} from '../engine/Motion';
 import type {EpisodeModule} from '../engine/Episode';
 import {wordT} from '../engine/words';
 
@@ -170,7 +170,6 @@ const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
       <Pill text="THE GOVERNOR" from={S('gov') + 0.05} to={wordT(tl, 'law')} y={0.25} size={50} />
       <KineticTitle text="CAN'T BE BURIED" from={S('buried') + 0.05} to={S('stayDead')} y={0.3} size={96} accent={['buried']} maxWidth={900} />
       <StarBurst at={S('end') + 0.25} y={0.4} />
-      <LightLeak at={S('dig') - 0.1} />
     </AbsoluteFill>
   );
 };

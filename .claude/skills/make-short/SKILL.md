@@ -62,7 +62,7 @@ Use these to keep a pattern interrupt every ~4 s. All take times in seconds on t
 - `KineticTitle`: word-by-word slam/rise/pop titles, with `accent` words in yellow.
 - `Annotate`: hand-drawn highlight/circle/underline/box/strike around a word (rough-notation).
 - `DrawArrow`: an arrow that draws itself along any SVG path.
-- `StarBurst`: reveal sparkle. `LightLeak`: cinematic flash. `tr: 'leak'` in Shots2D gives a light-leak cut.
+- `StarBurst`: reveal sparkle. `LightLeak`: cinematic flash. `tr: 'leak'` in Shots2D gives a light-leak cut. Never add a `LightLeak` overlay at a `tr: 'leak'` cut: the two flashes stack into pure-white frames and fail the flash check.
 - `Blur`: real motion blur for fast movers. `FitTitle`: one-line auto-sized title. `wobble()`: organic drift.
 - `LottieClip`: plays a LottieFiles JSON placed in `studio/public/lottie/`.
 - Preview everything: Studio composition `MotionKitDemo`.

@@ -16,10 +16,12 @@ for ep in "$@"; do
   ok=0
   for attempt in $(seq 1 "${RENDER_ATTEMPTS:-2}"); do
     echo "[$(date +%H:%M)] START $ep (try $attempt)" >> "$LOG"
-    if timeout "${RENDER_TIMEOUT:-2400}" python tools/make.py "$ep" --skip-tts > "channels/_shared/.render_$ep.log" 2>&1; then ok=1; break; fi
+    timeout "${RENDER_TIMEOUT:-2400}" python tools/make.py "$ep" --skip-tts > "channels/_shared/.render_$ep.log" 2>&1
+    rc=$?
+    if [ $rc = 0 ]; then ok=1; break; fi
     kill_render; rm -f channels/*/videos/"$ep"/"${ep}_raw.mp4"
   done
   if [ $ok = 1 ]; then python tools/qa.py "$ep" 8 | head -1 >> "$LOG"; python tools/flashcheck.py "$ep" >> "$LOG"; rm -f "channels/_shared/.render_$ep.log"
-  else echo "FAILED $ep (see channels/_shared/.render_$ep.log)" >> "$LOG"; fi
+  else echo "FAILED $ep exit $rc (124 = time limit; see channels/_shared/.render_$ep.log)" >> "$LOG"; fi
 done
 echo "[$(date +%H:%M)] ALL DONE" >> "$LOG"
