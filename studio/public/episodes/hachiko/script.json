@@ -1,0 +1,55 @@
+{
+  "id": "hachiko",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "ambience": "station",
+  "title": "The dog who waited ten years",
+  "lines": [
+    "A dog waited at the same train station for almost ten years.",
+    "His name was Hachiko.",
+    "In nineteen twenty four, a professor in Tokyo took him home.",
+    "Every morning, Hachiko walked him to Shibuya station.",
+    "Every evening, he came back to meet his train.",
+    "But on May twenty first, nineteen twenty five, the professor died at work, and never came home.",
+    "Hachiko didn't know. So that evening, he went to the station, and waited.",
+    "The next day, he came back. And the next day. And the next.",
+    "Through rain, snow, and years, he never stopped.",
+    "In nineteen thirty two, a newspaper told his story, and all Japan fell in love with him.",
+    "In nineteen thirty four, they built a bronze statue of him, and he came to see it himself.",
+    "On March eighth, nineteen thirty five, Hachiko was found dead near the station.",
+    "Nearly ten years of waiting.",
+    "Today, his statue stands outside Shibuya station, and people meet there every day.",
+    "This is called loyalty."
+  ],
+  "shots": [
+    {"id": "hook", "at": "A dog waited"},
+    {"id": "name", "at": "His name"},
+    {"id": "adopt", "at": "In nineteen twenty four"},
+    {"id": "walk", "at": "Every morning"},
+    {"id": "evening", "at": "Every evening"},
+    {"id": "died", "at": "But on May"},
+    {"id": "didnt", "at": "Hachiko didn't"},
+    {"id": "wait", "at": "The next day"},
+    {"id": "rain", "at": "Through rain"},
+    {"id": "news", "at": "In nineteen thirty two"},
+    {"id": "statue", "at": "In nineteen thirty four"},
+    {"id": "dead", "at": "On March eighth"},
+    {"id": "nearly", "at": "Nearly ten"},
+    {"id": "today", "at": "Today, his"},
+    {"id": "end", "at": "This is called"}
+  ],
+  "keywords": ["dog", "Hachiko", "station", "professor", "Shibuya", "died", "waited", "years", "statue", "bronze", "loyalty", "Japan", "ten"],
+  "caption_replace": {"nineteen twenty four": "1924", "nineteen twenty five": "1925", "nineteen thirty two": "1932", "nineteen thirty four": "1934", "nineteen thirty five": "1935", "twenty first": "21st", "eighth": "8th"},
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hachik%C5%8D",
+    "https://www.nippon.com/en/japan-glances/jg00137/hachiko-the-faithful-dog.html",
+    "https://www.irishtimes.com/opinion/an-irish-diary/2025/05/20/hachiko-the-wonder-dog-frank-mcnally-on-the-devoted-pets-nine-year-vigil-for-his-late-master",
+    "https://gulfnews.com/world/asia/japans-ever-faithful-dog-hachiko-turns-100-1.1699500387198"
+  ],
+  "post": {
+    "hook_text": "A dog waited at a train station for ten years",
+    "caption": "Hachiko waited at Shibuya station from 1925 until 1935 for the professor who never came back. 🐕💔 Tag someone loyal like Hachiko.",
+    "hashtags": ["#hachiko", "#history", "#japan", "#dogs", "#didyouknow", "#animation", "#shorts"]
+  }
+}

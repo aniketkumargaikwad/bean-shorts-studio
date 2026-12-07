@@ -47,10 +47,13 @@
     {
       "id": "hachiko",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "A dog waited at the same train station for almost 10 years.",
-      "angle": "Hachiko, Shibuya 1925-1935, the professor who never came back, the statue."
+      "angle": "Hachiko, Shibuya 1925-1935, the professor who never came back, the statue.",
+      "started": "2026-12-07T09:52:30",
+      "finished": "2026-12-07T10:07:57",
+      "title": "The dog who waited ten years"
     },
     {
       "id": "eiffelgrows",
