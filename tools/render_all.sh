@@ -4,6 +4,7 @@
 # laptops can stall the headless browser). The cloud renders in software (~2 s a frame): 140 min, 1 try.
 cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8
+mkdir -p channels/_shared
 LOG=channels/_shared/render_log.txt
 kill_render() {
   if command -v powershell >/dev/null 2>&1; then
