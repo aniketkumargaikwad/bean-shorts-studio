@@ -30,7 +30,7 @@ def main():
     scale = ["--scale=0.5"] if "--preview" in args else []
     gl = os.environ.get("REMOTION_GL", "angle")  # cloud servers have no GPU: REMOTION_GL=swangle
     conc = os.environ.get("REMOTION_CONCURRENCY", "2")
-    run(f'npx remotion render src/index.ts Episode "{raw}" --props="{{\\"id\\":\\"{ep}\\"}}" --gl={gl} --concurrency={conc} --crf=16 ' + " ".join(scale), cwd=STUDIO)
+    run(f'npx remotion render src/index.ts Episode "{raw}" --props="{{\\"id\\":\\"{ep}\\"}}" --gl={gl} --concurrency={conc} --timeout=180000 --crf=16 ' + " ".join(scale), cwd=STUDIO)
     final = os.path.join(out, f"{ep}.mp4")
     # two-pass loudnorm -> exactly -14 LUFS integrated, -1 dBTP
     meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
