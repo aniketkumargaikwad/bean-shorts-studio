@@ -1,0 +1,59 @@
+{
+  "id": "molassesflood",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "The day a wave of molasses flooded Boston",
+  "lines": [
+    "In nineteen nineteen, a wave of molasses flooded Boston.",
+    "It sounds sweet. It wasn't.",
+    "If you store two million gallons of syrup in one tank, in the middle of a city, what could go wrong?",
+    "But the tank was weak, and it leaked from day one.",
+    "Then one warm January afternoon, it burst.",
+    "A wave seven metres high roared down the street, at fifty six kilometres an hour.",
+    "Faster than you can run.",
+    "It knocked a train off its tracks, and crushed whole buildings.",
+    "But here's the weird part. Why was syrup so deadly?",
+    "You see, molasses is thick, and cold makes it even thicker.",
+    "So as the wave spread out, it cooled, and set like glue.",
+    "This is viscosity.",
+    "People couldn't swim, couldn't run, couldn't climb out.",
+    "Rescuers waded in, but every step sank.",
+    "Twenty one people died, and a hundred and fifty were hurt.",
+    "Boston harbour stayed brown until summer.",
+    "A sweet idea, with a deadly ending."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In nineteen"},
+    {"id": "sweet", "at": "It sounds"},
+    {"id": "tank", "at": "If you store"},
+    {"id": "weak", "at": "But the tank"},
+    {"id": "burst", "at": "Then one warm"},
+    {"id": "wave", "at": "A wave seven"},
+    {"id": "run", "at": "Faster than"},
+    {"id": "train", "at": "It knocked"},
+    {"id": "weird", "at": "But here's"},
+    {"id": "thick", "at": "You see"},
+    {"id": "cool", "at": "So as the"},
+    {"id": "visc", "at": "This is viscosity"},
+    {"id": "stuck", "at": "People couldn't"},
+    {"id": "rescue", "at": "Rescuers waded"},
+    {"id": "toll", "at": "Twenty one"},
+    {"id": "harbour", "at": "Boston harbour"},
+    {"id": "end", "at": "A sweet idea"}
+  ],
+  "keywords": ["molasses", "Boston", "wave", "burst", "deadly", "thick", "cold", "glue", "viscosity", "seven", "fifty", "died", "tank", "syrup", "train"],
+  "caption_replace": {"nineteen nineteen": "1919", "two million": "2 million", "seven": "7", "fifty six": "56", "twenty one": "21", "a hundred and fifty": "150"},
+  "ambience": "somber",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+    "https://www.britannica.com/topic/Great-Molasses-Flood",
+    "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+    "https://www.npr.org/2019/01/13/684894921/after-100-years-a-look-back-at-bostons-great-molasses-flood-of-1919"
+  ],
+  "post": {
+    "hook_text": "In 1919, a wave of molasses flooded Boston",
+    "caption": "The Great Molasses Flood was real: a 2 million gallon tank burst, a wave of syrup hit 56 km/h, and 21 people died. Sweet, until it wasn't 🍯 Tag someone who thinks syrup is harmless.",
+    "hashtags": ["#history", "#molassesflood", "#boston", "#weirdhistory", "#didyouknow", "#science", "#shorts"]
+  }
+}

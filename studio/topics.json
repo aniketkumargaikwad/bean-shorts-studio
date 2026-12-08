@@ -124,10 +124,13 @@
     {
       "id": "molassesflood",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "In 1919, a wave of molasses flooded Boston.",
-      "angle": "Great Molasses Flood: a tank burst, a 7 m wave at ~56 km/h, why sticky syrup was so deadly, 21 died."
+      "angle": "Great Molasses Flood: a tank burst, a 7 m wave at ~56 km/h, why sticky syrup was so deadly, 21 died.",
+      "started": "2026-12-08T21:24:59",
+      "finished": "2026-12-08T21:40:43",
+      "title": "The day a wave of molasses flooded Boston"
     },
     {
       "id": "microwave",
