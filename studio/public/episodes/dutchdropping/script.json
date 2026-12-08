@@ -1,0 +1,58 @@
+{
+  "id": "dutchdropping",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Dutch kids get dropped in a forest at night",
+  "ambience": "cabin",
+  "lines": [
+    "In the Netherlands, kids get dropped in a forest at night, on purpose.",
+    "It's called a dropping.",
+    "It's a scouting tradition, and parents sign them up for it.",
+    "First, the kids get blindfolded, and loaded into a car.",
+    "The leaders drive in circles, so nobody knows where they are.",
+    "Then the car stops, and the kids are left in the dark woods.",
+    "No adults. Just a small group, and a simple map.",
+    "So they have to work together, find the road, and walk back to camp.",
+    "But here's the part people miss.",
+    "Leaders are hiding nearby, and carry a phone for emergencies.",
+    "The kids wear bright safety vests, so cars can see them.",
+    "And the Netherlands is small and crowded, with no bears, and no mountains.",
+    "Some leaders even make spooky noises in the bushes, just for fun.",
+    "Sure, accidents have happened, which is why the rules exist.",
+    "But most Dutch adults remember it fondly.",
+    "Because the kids learn to trust each other, and themselves.",
+    "In the Netherlands, getting lost is a lesson."
+  ],
+  "shots": [
+    {"id": "hook", "at": "In the Netherlands, kids"},
+    {"id": "name", "at": "It's called"},
+    {"id": "scout", "at": "It's a scouting"},
+    {"id": "blind", "at": "First, the"},
+    {"id": "circles", "at": "The leaders"},
+    {"id": "left", "at": "Then the car"},
+    {"id": "map", "at": "No adults"},
+    {"id": "walk", "at": "So they have"},
+    {"id": "weird", "at": "But here's"},
+    {"id": "phone", "at": "Leaders are"},
+    {"id": "vest", "at": "The kids wear"},
+    {"id": "small", "at": "And the Netherlands"},
+    {"id": "spooky", "at": "Some leaders"},
+    {"id": "acc", "at": "Sure, accidents"},
+    {"id": "fond", "at": "But most"},
+    {"id": "trust", "at": "Because the kids"},
+    {"id": "end", "at": "In the Netherlands, getting"}
+  ],
+  "keywords": ["Netherlands", "forest", "night", "dropping", "scouting", "blindfolded", "map", "phone", "vests", "bears", "mountains", "trust", "lesson", "lost"],
+  "caption_replace": {},
+  "sources": [
+    "https://www.sbs.com.au/news/dateline/article/a-peculiarly-dutch-summer-rite-children-abandoned-in-the-night-woods/ernzjkszk",
+    "https://dutchreview.com/culture/society/americans-confused-about-droppings/",
+    "https://www.dutchnews.nl/features/2019/07/yet-another-dutch-lifestyle-craze-nix-it-stop-reaching-and-drop-it/"
+  ],
+  "post": {
+    "hook_text": "Dutch scouts get dropped in a forest at night",
+    "caption": "The Dutch 'dropping' is a real scouting tradition: blindfolded, driven around, left to find the way back. Would you survive it? 🌲 Tag a friend.",
+    "hashtags": ["#netherlands", "#dutch", "#scouting", "#didyouknow", "#funfacts", "#animation", "#shorts"]
+  }
+}

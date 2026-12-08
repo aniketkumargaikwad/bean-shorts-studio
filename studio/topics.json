@@ -67,10 +67,13 @@
     {
       "id": "dutchdropping",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "In the Netherlands, parents drop their kids in a forest at night, on purpose.",
-      "angle": "Dropping: a scouting tradition, how it works, the safety rules, what kids learn."
+      "angle": "Dropping: a scouting tradition, how it works, the safety rules, what kids learn.",
+      "started": "2026-12-08T05:43:48",
+      "finished": "2026-12-08T06:01:35",
+      "title": "Dutch kids get dropped in a forest at night"
     },
     {
       "id": "submarinedive",
