@@ -1,0 +1,29 @@
+{
+  "id": "romanaqueduct", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "How the Romans moved water 50 km using only gravity",
+  "lines": [
+    "The Romans moved water fifty kilometres using nothing but gravity.",
+    "If your city has no water, but a spring is far away, you dig a channel.",
+    "But water only flows downhill. So the channel must slope, just a tiny bit.",
+    "Near Nîmes, in France, the whole drop was only about seventeen metres, over fifty kilometres.",
+    "That's less than half a metre per kilometre. Too steep, and the water rushes. Too flat, and it stops.",
+    "But then you hit a deep river valley. You can't dig down, or the water would stop.",
+    "So you carry the channel over it, on stone arches stacked in three tiers. This is an aqueduct.",
+    "The Pont du Gard is forty nine metres tall, and the water ran in a channel along the very top.",
+    "Next problem: dirt. So the water slows down in a settling tank, and the mud sinks to the bottom.",
+    "At the end, a round basin in Nîmes split the clean water across the city.",
+    "No pumps. No engines. Just stone, patience, and a slope.",
+    "Congratulations. You have built a Roman aqueduct."
+  ],
+  "shots": [
+    {"id": "hook", "at": "The Romans"}, {"id": "dig", "at": "If your city"}, {"id": "slope", "at": "But water only"},
+    {"id": "nimes", "at": "Near Nîmes"}, {"id": "steep", "at": "That's less"}, {"id": "valley", "at": "But then you"},
+    {"id": "arches", "at": "So you carry"}, {"id": "gard", "at": "The Pont du Gard"}, {"id": "tank", "at": "Next problem"},
+    {"id": "basin", "at": "At the end"}, {"id": "nopump", "at": "No pumps"}, {"id": "end", "at": "Congratulations"}
+  ],
+  "keywords": ["gravity", "fifty", "kilometres", "slope", "tiny", "seventeen", "metres", "valley", "arches", "three", "tiers", "aqueduct", "forty", "nine", "top", "settling", "tank", "basin", "stone", "Roman"],
+  "caption_replace": {"fifty": "50", "seventeen": "17", "forty nine": "49"},
+  "ambience": "outback",
+  "sources": ["https://en.wikipedia.org/wiki/Pont_du_Gard", "https://pontdugard.fr/en/discover/monument", "https://www.france.fr/en/article/5-facts-about-the-pont-du-gard-to-impress-your-friends/", "https://www.britannica.com/topic/Pont-du-Gard"],
+  "post": {"hook_text": "The Romans moved water 50 km using only gravity", "caption": "A drop of just ~17 m over 50 km carried water to Nîmes for centuries 🏛️💧 Tag an engineer.", "hashtags": ["#romanempire", "#engineering", "#aqueduct", "#history", "#howitworks", "#shorts", "#3danimation"]}
+}
