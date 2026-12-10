@@ -1,0 +1,17 @@
+{
+  "style": "Cinematic realistic 3D render, Unreal Engine 5 game cinematic, physically based materials, volumetric light, atmospheric haze, high detail, documentary reconstruction look, no text, no letters, no logos, no watermark",
+  "plates": [
+    {"id": "valley", "seed": 101, "prompt": "Himalayan valley in Uttarakhand India, steep mountain slopes covered in pine forest, a new concrete road tunnel portal at the foot of the mountain with a small construction yard, a winding mountain road leading to it, early morning sun, mist in the valley, view from a hillside looking down at the tunnel entrance"},
+    {"id": "portal", "seed": 102, "prompt": "concrete arched entrance of a road tunnel under construction cut into a steep rocky Himalayan mountain, scaffolding, a few construction vehicles and site containers parked, morning light, eye-level view from the access road, no people"},
+    {"id": "tunnel", "seed": 103, "prompt": "inside a long road tunnel under construction, arched grey shotcrete walls, a line of bright work lights along the ceiling, a large ventilation duct along the top, wet gravel floor, deep perspective toward the far end, no people"},
+    {"id": "collapse", "seed": 104, "prompt": "inside a road tunnel, a huge wall of collapsed rock, broken concrete and twisted steel rebar completely blocking the tunnel from floor to ceiling, thick dust hanging in the air lit by work lights, dramatic, no people"},
+    {"id": "trapped", "seed": 105, "prompt": "dim dusty section of a road tunnel behind a collapse, a few yellow hard hats, water bottles and a tarp on the gravel floor, a single work lamp glowing, long shadows, quiet and tense, no people"},
+    {"id": "pipe", "seed": 106, "prompt": "a single wide steel rescue pipe pushed horizontally into a huge pile of rubble inside a tunnel, close view of the round open pipe mouth at the base of the rubble, work lights, dust, no people"},
+    {"id": "auger", "seed": 107, "prompt": "a big heavy yellow horizontal auger boring machine on steel rails inside a tunnel, pushing a wide steel pipe into a wall of rubble, hydraulic hoses, bright industrial lights, dust, no people"},
+    {"id": "rig", "seed": 108, "prompt": "a tall vertical drilling rig standing on a cleared flat platform on top of a forested Himalayan mountain ridge, steel drill tower, cloudy sky, distant snow peaks, wide view, no people"},
+    {"id": "night", "seed": 109, "prompt": "the concrete arched tunnel entrance in the mountains at night, bright white floodlights on tall stands, parked ambulances with red and blue lights glowing, metal barricades, mist and dust in the light beams, deep blue night sky"},
+    {"id": "shrine", "seed": 110, "prompt": "a small roadside Hindu shrine with marigold garlands and glowing clay diya lamps beside a tunnel construction site in the Himalayas at dusk, mountains behind, warm and hopeful light, no people"},
+    {"id": "inpipe", "seed": 111, "prompt": "view inside a narrow round steel pipe about 80 centimetres wide, looking down its length, the far end blocked by rocks and soil lit by a headlamp beam, a hammer and a chisel lying on the pipe floor, gritty and claustrophobic"},
+    {"id": "dawn", "seed": 112, "prompt": "golden sunrise over the Himalayan mountains, warm light flooding a green valley, a small concrete tunnel entrance far below with tiny ambulances, peaceful, wide establishing shot"}
+  ]
+}

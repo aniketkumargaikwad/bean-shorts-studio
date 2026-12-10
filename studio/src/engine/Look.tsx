@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three-stdlib';
 import {EffectComposer, N8AO, Bloom, Vignette, SMAA, BrightnessContrast, HueSaturation} from '@react-three/postprocessing';
 
-export const Look: React.FC<{env?: number; exposure?: number; bloom?: number; ao?: number; sat?: number}> = ({env = 0.9, exposure = 1.0, bloom = 0.35, ao = 1.6, sat = 0.08}) => {
+/** keepEnv: leave scene.environment alone (an <HDRI> from CC0.tsx provides it). */
+export const Look: React.FC<{env?: number; exposure?: number; bloom?: number; ao?: number; sat?: number; keepEnv?: boolean; vignette?: number}> = ({env = 0.9, exposure = 1.0, bloom = 0.35, ao = 1.6, sat = 0.08, keepEnv = false, vignette = 0.55}) => {
   const {gl, scene} = useThree();
   const envMap = useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
@@ -18,8 +19,7 @@ export const Look: React.FC<{env?: number; exposure?: number; bloom?: number; ao
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = exposure;
   gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  scene.environment = envMap;
-  (scene as any).environmentIntensity = env;
+  if (!keepEnv) { scene.environment = envMap; (scene as any).environmentIntensity = env; }
   useEffect(() => () => envMap.dispose(), [envMap]);
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
@@ -27,7 +27,7 @@ export const Look: React.FC<{env?: number; exposure?: number; bloom?: number; ao
       {bloom > 0 ? <Bloom intensity={bloom} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       <HueSaturation saturation={sat} />
       <BrightnessContrast contrast={0.06} />
-      <Vignette offset={0.3} darkness={0.55} />
+      <Vignette offset={0.3} darkness={vignette} />
       <SMAA />
     </EffectComposer>
   );

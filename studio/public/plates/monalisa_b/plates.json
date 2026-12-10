@@ -1,0 +1,16 @@
+{
+  "style": "Stylized 3D animated film still, vibrant saturated colours, soft global illumination, clean shapes, game-engine render, cinematic, sharp focus, no people, no characters, no text, no letters, no watermark",
+  "plates": [
+    {"id": "street", "seed": 11, "prompt": "Paris in 1911, the grand pale limestone facade of the Louvre museum seen straight on at eye level, tall arched windows, a big closed wooden museum door in the centre, empty cobblestone street in front, ornate gas street lamps, bright blue sky with fluffy white clouds"},
+    {"id": "street_close", "seed": 12, "prompt": "close view of a big old wooden double door of a grand limestone museum in Paris 1911, cobblestones in front, brass handles, morning light, seen straight on at eye level"},
+    {"id": "gallery", "seed": 21, "prompt": "grand museum gallery interior, deep crimson red walls, several ornate gilded framed landscape paintings hung on the walls, an empty bare wall space in the exact centre of the back wall at eye level, polished herringbone wooden parquet floor, long wooden bench, warm skylight from above, view facing the back wall"},
+    {"id": "gallery_side", "seed": 22, "prompt": "corner of a grand museum gallery, deep crimson red walls with gilded framed paintings, herringbone parquet floor, doorway to the next room on the left, warm light, eye-level view along the wall"},
+    {"id": "gallery_wall", "seed": 23, "prompt": "close view of a deep crimson red museum wall with four small empty iron picture hooks in the centre and a faint lighter rectangle where a painting used to hang, gilded frames at the edges, eye level"},
+    {"id": "stairs", "seed": 31, "prompt": "narrow old service staircase inside a museum, worn stone steps rising up on the left, a small green painted service door on the right wall, beige plaster walls, a metal pipe on the wall, warm dim light, eye-level view"},
+    {"id": "flat", "seed": 41, "prompt": "small shabby Paris apartment room in 1911, faded yellow striped wallpaper, a tall window with daylight on the left, a small wooden table with a red tablecloth in the centre, a big old wooden steamer trunk with iron bands on the right, wooden floorboards, eye-level view"},
+    {"id": "flat_low", "seed": 42, "prompt": "low view from the floor under a wooden table with a red tablecloth hanging down, old wooden floorboards, warm light from a window behind, shabby apartment"},
+    {"id": "police", "seed": 51, "prompt": "early 1900s police station room, grey blue walls, an iron-barred jail cell on the left side, a wooden desk with a green banker lamp on the right side, concrete floor, warm lamp light, eye-level view"},
+    {"id": "shop", "seed": 61, "prompt": "antique art dealer shop in Florence in 1913, warm ochre walls covered with framed old paintings, a polished wooden counter in the centre, wooden floor, an open wooden door on the left, warm sunlight, eye-level view"},
+    {"id": "today", "seed": 71, "prompt": "modern museum room with dark blue walls, a single small painting inside a large bulletproof glass display case on the centre of the back wall, spotlights, velvet rope barrier, polished floor, eye-level view"}
+  ]
+}

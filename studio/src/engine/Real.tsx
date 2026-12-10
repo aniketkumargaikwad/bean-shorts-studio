@@ -2,7 +2,7 @@
    with grass/rock/snow by height and slope, instanced pines and rubble, a shotcrete road tunnel with steel
    ribs, an auger machine, procedural posed humans (hard hats, hi-vis), plus the reference-style overlays
    (dot tags, date cards, dashed measuring lines, target rings) drawn on top. */
-import React, {useMemo} from 'react';
+import React, {useContext, useMemo} from 'react';
 import * as THREE from 'three';
 import {Sky} from 'three-stdlib';
 import {ImprovedNoise} from 'three-stdlib';
@@ -11,9 +11,17 @@ import {FPS, V3, clamp, easeOut, prog, rng} from './kit';
 import {procTex} from './Look';
 import {POPPINS} from './Captions';
 import {Cam, project} from './Doodle';
+import {Person} from './CC0';
+
+/** Optional "real assets" skin (Option A): PBR texture sets from CC0.usePBR and animated CC0 people.
+ *  Empty by default, so every existing episode renders exactly as before. */
+type PBRProps = Record<string, any>;
+export type Skin = {lining?: PBRProps; floor?: PBRProps; rock?: PBRProps; soil?: PBRProps; terrain?: PBRProps; portal?: PBRProps; people?: boolean; noSky?: boolean};
+export const RealSkin = React.createContext<Skin>({});
 
 /* ---------- sky ---------- */
-export const PhysSky: React.FC<{elev?: number; azim?: number; turbidity?: number; rayleigh?: number}> = ({elev = 12, azim = 160, turbidity = 6, rayleigh = 1.6}) => {
+export const PhysSky: React.FC<{elev?: number; azim?: number; turbidity?: number; rayleigh?: number}> = (props) => (useContext(RealSkin).noSky ? null : <PhysSkyInner {...props} />);
+const PhysSkyInner: React.FC<{elev?: number; azim?: number; turbidity?: number; rayleigh?: number}> = ({elev = 12, azim = 160, turbidity = 6, rayleigh = 1.6}) => {
   const sky = useMemo(() => { const s = new Sky(); s.scale.setScalar(4000); return s; }, []);
   const u = (sky.material as THREE.ShaderMaterial).uniforms;
   const phi = THREE.MathUtils.degToRad(90 - elev), th = THREE.MathUtils.degToRad(azim);
@@ -23,7 +31,8 @@ export const PhysSky: React.FC<{elev?: number; azim?: number; turbidity?: number
 };
 
 /** Night sky: dark gradient dome with stars. */
-export const NightSky: React.FC = () => {
+export const NightSky: React.FC = () => (useContext(RealSkin).noSky ? null : <NightSkyInner />);
+const NightSkyInner: React.FC = () => {
   const mat = useMemo(() => new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false,
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -77,6 +86,8 @@ export const Terrain: React.FC<{size?: number; seg?: number; cx?: number; cz?: n
     return g;
   }, [size, seg, cx, cz, snow]);
   const det = procTex('stone', size / 6, size / 6);
+  const skin = useContext(RealSkin).terrain;
+  if (skin) return <mesh geometry={geo} receiveShadow castShadow><meshStandardMaterial vertexColors {...skin} metalness={0} roughness={1} color={night ? '#8090b0' : '#ffffff'} /></mesh>;
   return <mesh geometry={geo} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={0.95} bumpMap={det} bumpScale={2} color={night ? '#8090b0' : '#ffffff'} /></mesh>;
 };
 
@@ -140,7 +151,8 @@ export const Rubble: React.FC<{x0: number; x1: number; z0: number; z1: number; h
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
   };
   const tex = procTex('stone', 1, 1);
-  return <instancedMesh ref={ref} args={[geo, undefined, data.length]} castShadow receiveShadow><meshStandardMaterial roughness={0.95} map={tex} bumpMap={tex} bumpScale={2} /></instancedMesh>;
+  const skin = useContext(RealSkin).rock;
+  return <instancedMesh ref={ref} args={[geo, undefined, data.length]} castShadow receiveShadow>{skin ? <meshStandardMaterial {...skin} metalness={0} roughness={1} /> : <meshStandardMaterial roughness={0.95} map={tex} bumpMap={tex} bumpScale={2} />}</instancedMesh>;
 };
 
 /** Packed debris slope: a noisy heap filling the tunnel between z0 (near) and z1 (far). */
@@ -157,7 +169,8 @@ export const Mound: React.FC<{z0: number; z1: number; w?: number; h?: number; se
     g.computeVertexNormals(); return g;
   }, [z0, z1, w, h, seed]);
   const tex = procTex('soil', 3, 6);
-  return <mesh geometry={geo} position={[0, 0, (z0 + z1) / 2]} receiveShadow castShadow><meshStandardMaterial color={color} roughness={0.97} map={tex} bumpMap={tex} bumpScale={4} transparent={opacity < 1} opacity={opacity} depthWrite={opacity >= 1} /></mesh>;
+  const skin = useContext(RealSkin).soil;
+  return <mesh geometry={geo} position={[0, 0, (z0 + z1) / 2]} receiveShadow castShadow>{skin ? <meshStandardMaterial {...skin} color="#d8cfc0" metalness={0} roughness={1} transparent={opacity < 1} opacity={opacity} depthWrite={opacity >= 1} /> : <meshStandardMaterial color={color} roughness={0.97} map={tex} bumpMap={tex} bumpScale={4} transparent={opacity < 1} opacity={opacity} depthWrite={opacity >= 1} />}</mesh>;
 };
 
 /* ---------- tunnel ---------- */
@@ -165,14 +178,15 @@ export const Mound: React.FC<{z0: number; z1: number; w?: number; h?: number; se
 export const Tunnel: React.FC<{len?: number; r?: number; wall?: number; lights?: boolean; ribs?: boolean; dark?: number; crown?: boolean}> = ({len = 80, r = 4.6, wall = 1.6, lights = true, ribs = true, dark = 0, crown = true}) => {
   const tex = procTex('concrete', len / 4, 3);
   const fl = procTex('soil', 3, len / 4);
-  const mat = <meshStandardMaterial color={dark ? '#9a9588' : '#bdb6a8'} roughness={0.92} map={tex} bumpMap={tex} bumpScale={3} side={THREE.BackSide} />;
+  const sk = useContext(RealSkin);
+  const mat = sk.lining ? <meshStandardMaterial {...sk.lining} color={dark ? '#b8b2a6' : '#e2dccf'} metalness={0} roughness={1} side={THREE.BackSide} /> : <meshStandardMaterial color={dark ? '#9a9588' : '#bdb6a8'} roughness={0.92} map={tex} bumpMap={tex} bumpScale={3} side={THREE.BackSide} />;
   return (
     <group>
       {crown && <mesh position={[0, wall, -len / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <cylinderGeometry args={[r, r, len, 48, 1, true, -Math.PI / 2, Math.PI]} />{mat}
       </mesh>}
-      {[-1, 1].map((sx) => <mesh key={sx} position={[sx * r, wall / 2, -len / 2]} rotation={[0, sx * -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[len, wall]} /><meshStandardMaterial color="#9b9588" roughness={0.92} map={tex} bumpMap={tex} bumpScale={3} /></mesh>)}
-      <mesh position={[0, 0.01, -len / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2 * r, len]} /><meshStandardMaterial color="#5e564a" roughness={0.55} metalness={0.1} map={fl} bumpMap={fl} bumpScale={2} /></mesh>
+      {[-1, 1].map((sx) => <mesh key={sx} position={[sx * r, wall / 2, -len / 2]} rotation={[0, sx * -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[len, wall]} />{sk.lining ? <meshStandardMaterial {...sk.lining} color="#cfc8ba" metalness={0} roughness={1} /> : <meshStandardMaterial color="#9b9588" roughness={0.92} map={tex} bumpMap={tex} bumpScale={3} />}</mesh>)}
+      <mesh position={[0, 0.01, -len / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2 * r, len]} />{sk.floor ? <meshStandardMaterial {...sk.floor} color="#bdb3a2" metalness={0} roughness={0.8} /> : <meshStandardMaterial color="#5e564a" roughness={0.55} metalness={0.1} map={fl} bumpMap={fl} bumpScale={2} />}</mesh>
       {ribs && crown && Array.from({length: Math.floor(len / 3)}, (_, i) => (
         <mesh key={i} position={[0, wall, -1.5 - i * 3]}><torusGeometry args={[r - 0.12, 0.09, 6, 32, Math.PI]} /><meshStandardMaterial color="#5b4636" roughness={0.6} metalness={0.5} /></mesh>
       ))}
@@ -188,12 +202,13 @@ export const Tunnel: React.FC<{len?: number; r?: number; wall?: number; lights?:
 /** Concrete portal face with the tunnel mouth at the origin (facing +z), built into the slope. */
 export const Portal: React.FC<{r?: number; wall?: number}> = ({r = 4.6, wall = 1.6}) => {
   const tex = procTex('concrete', 6, 3);
+  const skP = useContext(RealSkin).portal;
   const shape = useMemo(() => {
     const s = new THREE.Shape(); s.moveTo(-14, 0); s.lineTo(14, 0); s.lineTo(14, 12); s.lineTo(-14, 12); s.lineTo(-14, 0);
     const h = new THREE.Path(); h.moveTo(-r, 0); h.lineTo(-r, wall); h.absarc(0, wall, r, Math.PI, 0, true); h.lineTo(r, 0); h.lineTo(-r, 0); s.holes.push(h); return s;
   }, [r, wall]);
   return <group>
-    <mesh position={[0, 0, 0]} castShadow receiveShadow><extrudeGeometry args={[shape, {depth: 1.2, bevelEnabled: false}]} /><meshStandardMaterial color="#b9b4a8" roughness={0.9} map={tex} bumpMap={tex} bumpScale={2} /></mesh>
+    <mesh position={[0, 0, 0]} castShadow receiveShadow><extrudeGeometry args={[shape, {depth: 1.2, bevelEnabled: false}]} />{skP ? <meshStandardMaterial {...skP} color="#e6e0d4" metalness={0} roughness={1} /> : <meshStandardMaterial color="#b9b4a8" roughness={0.9} map={tex} bumpMap={tex} bumpScale={2} />}</mesh>
     <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[2 * r, 0.1]} /><meshBasicMaterial color="#111" /></mesh>
     {/* dark interior so the mouth reads as deep */}
     <mesh position={[0, wall, -6]} rotation={[-Math.PI / 2, 0, 0]}><cylinderGeometry args={[r - 0.05, r - 0.05, 12, 32, 1, true, -Math.PI / 2, Math.PI]} /><meshBasicMaterial color="#0c0b0a" side={THREE.BackSide} /></mesh>
@@ -232,7 +247,19 @@ const M = (c: string, r = 0.8, m = 0) => <meshStandardMaterial color={c} roughne
 const Limb: React.FC<{len: number; r: number; c: string}> = ({len, r, c}) => <mesh position={[0, -len / 2, 0]} castShadow><capsuleGeometry args={[r, len - 2 * r, 4, 10]} />{M(c)}</mesh>;
 
 /** Procedural person, about 1.72 m. Origin at the feet (for 'lie' / 'prone' the body is laid along -z). */
-export const Human: React.FC<HumanProps> = ({p, rotY = 0, pose = 'stand', t = 0, seed = 0, skin = '#8a5a3c', shirt = '#5a6f8a', pants = '#3a3a40', helmet = '#f07a1c', vest = true, lamp, scale = 1, hair = '#1b1612'}) => {
+const ANIM: Record<HPose, string> = {stand: 'Idle', walk: 'Walk', sit: 'Idle_Neutral', lie: 'Idle', prone: 'Punch_Right', wave: 'Wave', hammer: 'Punch_Right', carry: 'Walk', kneel: 'Interact', cheer: 'Wave'};
+export const Human: React.FC<HumanProps> = (props) => {
+  const sk = useContext(RealSkin);
+  if (!sk.people) return <HumanProc {...props} />;
+  const {p, rotY = 0, pose = 'stand', t = 0, seed = 0, helmet = '#f07a1c', vest = true, scale = 1} = props;
+  const person = <Person p={[0, 0, 0]} rotY={0} anim={ANIM[pose]} t={t + seed * 0.37} h={1.72 * scale} vest={vest ? '#f2c21c' : '#5a6f8a'} helmet={helmet ?? '#3a3a3a'} />;
+  if (pose === 'prone' || pose === 'lie' || pose === 'hammer') {
+    // lying on the front, head toward -z (like the procedural 'prone')
+    return <group position={p} rotation={[0, rotY, 0]}><group position={[0, 0.16 * scale, 0]} rotation={[-Math.PI / 2, 0, 0]}><group rotation={[0, Math.PI, 0]}>{person}</group></group></group>;
+  }
+  return <group position={p} rotation={[0, rotY, 0]}>{person}</group>;
+};
+const HumanProc: React.FC<HumanProps> = ({p, rotY = 0, pose = 'stand', t = 0, seed = 0, skin = '#8a5a3c', shirt = '#5a6f8a', pants = '#3a3a40', helmet = '#f07a1c', vest = true, lamp, scale = 1, hair = '#1b1612'}) => {
   const ph = t * 6 + seed;
   let hipY = 0.92, lHip = 0, rHip = 0, lKnee = 0, rKnee = 0, lSh = 0.05, rSh = 0.05, lShZ = 0.14, rShZ = -0.14, lEl = -0.15, rEl = -0.15, spine = 0, head = 0, bodyRotX = 0, liftY = 0;
   switch (pose) {

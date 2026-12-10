@@ -15,9 +15,9 @@ import {Bars, Cloud, Door, Facade, Frame, Hooks, Room, Stairs, Table, ToonSky, T
 import type {EpisodeModule} from '../engine/Episode';
 import {wordT} from '../engine/words';
 
-const FOV = 40;
-type SetId = 'street' | 'gallery' | 'stairs' | 'flat' | 'police' | 'shop' | 'today';
-const SET: Record<string, SetId> = {
+export const FOV = 40;
+export type SetId = 'street' | 'gallery' | 'stairs' | 'flat' | 'police' | 'shop' | 'today';
+export const SET: Record<string, SetId> = {
   hook: 'street', walkout: 'gallery', vincenzo: 'gallery', glass: 'gallery', monday: 'street', smock: 'gallery', nobody: 'gallery',
   lift: 'gallery', stairs: 'stairs', locked: 'stairs', plumber: 'stairs', gone: 'gallery', guards: 'gallery', police: 'flat', table: 'flat',
   under: 'flat', thumb: 'gallery', nocheck: 'gallery', picasso: 'police', trunk: 'flat', wall: 'gallery', florence: 'shop', arrest: 'shop',
@@ -25,7 +25,7 @@ const SET: Record<string, SetId> = {
 };
 
 // camera: one pose per shot, hard cuts (every shot is its own set-up), always drifting
-const camKeys: CamKey[] = [
+export const camKeys: CamKey[] = [
   {shot: 'hook', pos: [0.8, 1.7, 5.5], look: [0, 2.6, -8], drift: [-0.4, 0, -1.6]},
   {shot: 'walkout', pos: [3.2, 1.7, 3.5], look: [0, 1.5, -3.5], drift: [-1.0, 0, -0.6], cut: true},
   {shot: 'vincenzo', pos: [0.4, 1.55, -0.6], look: [0, 1.45, -3.2], drift: [-0.2, 0, -0.35], cut: true},
@@ -54,8 +54,8 @@ const camKeys: CamKey[] = [
 ];
 
 /* ---------- the cast ---------- */
-const VIN = {hair: 'side', hairColor: '#2a1d14', mustache: true, shirt: '#6a8fd0'} as const;
-const GUARD = {hair: 'kepi', shirt: '#1f2b55', pants: '#1f2b55', mustache: true} as const;
+export const VIN = {hair: 'side', hairColor: '#2a1d14', mustache: true, shirt: '#6a8fd0'} as const;
+export const GUARD = {hair: 'kepi', shirt: '#1f2b55', pants: '#1f2b55', mustache: true} as const;
 const PLUMBER = {hair: 'cap', hairColor: '#d6412f', shirt: '#3c6fd1', pants: '#2d4f99'} as const;
 const PAINTER = {hair: 'beret', shirt: '#c2563a', mustache: true} as const;
 const DETECTIVE = {hair: 'bowler', mustache: true, shirt: '#5a4a3a', pants: '#3a3029'} as const;
@@ -65,7 +65,7 @@ const DEALER = {hair: 'bald', glasses: true, mustache: true, shirt: '#8a3a3a'} a
 const CROWD = ['#e2574c', '#4c9be2', '#5dbb63', '#f2c230', '#b06ad9', '#f28c38', '#3fbfb0'];
 
 /** The painting as a 2D prop in a doodle's hands. */
-const MonaProp: React.FC<{s?: number}> = ({s = 1}) => (
+export const MonaProp: React.FC<{s?: number}> = ({s = 1}) => (
   <g transform={`scale(${s})`}>
     <rect x={-58} y={-80} width={116} height={160} rx={4} fill="#5f7d5c" stroke={DINK} strokeWidth={5} />
     <path d="M-58,10 Q0,-20 58,10 L58,80 L-58,80 Z" fill="#2a2116" />
@@ -88,7 +88,7 @@ const Gallery: React.FC<{mona: boolean; monaP?: V3; monaRot?: number; glass?: bo
 );
 
 let _thumb: THREE.CanvasTexture | null = null;
-const thumbTex = () => {
+export const thumbTex = () => {
   if (_thumb) return _thumb;
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')!;
   g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 3.5;
@@ -97,7 +97,7 @@ const thumbTex = () => {
 };
 
 let _sign: THREE.CanvasTexture | null = null;
-const signTex = () => {
+export const signTex = () => {
   if (_sign) return _sign;
   const c = document.createElement('canvas'); c.width = 320; c.height = 160; const g = c.getContext('2d')!;
   g.fillStyle = '#f4ecd6'; g.fillRect(0, 0, 320, 160); g.strokeStyle = '#7a1f1f'; g.lineWidth = 10; g.strokeRect(6, 6, 308, 148);
@@ -174,7 +174,7 @@ const Shop: React.FC = () => (
 );
 
 /** Falling newspapers ("the whole world read about it"). */
-const Papers: React.FC<{t: number; t0: number}> = ({t, t0}) => {
+export const Papers: React.FC<{t: number; t0: number}> = ({t, t0}) => {
   const r = rng(7);
   const heads = ['LA JOCONDE\nVOLÉE !', 'MONA LISA\nSTOLEN!', 'WHERE IS\nSHE?', 'LA JOCONDE\nRETROUVÉE'];
   return <group>{Array.from({length: 22}, (_, i) => {
@@ -188,7 +188,7 @@ const Papers: React.FC<{t: number; t0: number}> = ({t, t0}) => {
 };
 
 /* ---------- per-shot staging ---------- */
-const stage = (tl: Timeline, id: string, t: number) => {
+export const stage = (tl: Timeline, id: string, t: number) => {
   const S = (k: string) => shotOf(tl, k).s; const tt = t - S(id);
   const walkZ = (z0: number, z1: number, d: number) => lerp(z0, z1, clamp(tt / d));
   let actors: Actor[] = []; const g: Record<string, number> = {};
@@ -254,10 +254,10 @@ const sceneFor = (tl: Timeline, id: string, t: number, g: Record<string, number>
   }
 };
 
-const curShot = (tl: Timeline, t: number) => { let i = 0; while (i + 1 < tl.shots.length && t >= tl.shots[i + 1].s) i++; return tl.shots[i].id; };
+export const curShot = (tl: Timeline, t: number) => { let i = 0; while (i + 1 < tl.shots.length && t >= tl.shots[i + 1].s) i++; return tl.shots[i].id; };
 
 /** Thought bubble with a little camera (the guards' theory). */
-const Bubble: React.FC<{from: number; to: number}> = ({from, to}) => {
+export const Bubble: React.FC<{from: number; to: number}> = ({from, to}) => {
   const t = useCurrentFrame() / FPS; if (t < from || t >= to) return null;
   const s = easeOut(prog(t, from, 0.25));
   return <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -270,7 +270,7 @@ const Bubble: React.FC<{from: number; to: number}> = ({from, to}) => {
 };
 
 /** Cell bars in front of the camera (the jailed poet). */
-const CellBars: React.FC = () => (
+export const CellBars: React.FC = () => (
   <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
     {Array.from({length: 6}, (_, i) => <rect key={i} x={70 + i * 190} y={0} width={34} height={1920} fill="#3f454d" stroke={DINK} strokeWidth={5} />)}
     <rect x={0} y={1180} width={1080} height={40} fill="#3f454d" stroke={DINK} strokeWidth={5} />
@@ -278,7 +278,7 @@ const CellBars: React.FC = () => (
 );
 
 /** Rubber-stamp text that slams in at an angle. */
-const Stamp: React.FC<{text: string; from: number; to?: number; y?: number; color?: string}> = ({text, from, to, y = 0.36, color = '#e0302a'}) => {
+export const Stamp: React.FC<{text: string; from: number; to?: number; y?: number; color?: string}> = ({text, from, to, y = 0.36, color = '#e0302a'}) => {
   const t = useCurrentFrame() / FPS; if (t < from || (to !== undefined && t >= to)) return null;
   const p = prog(t, from, 0.16); const s = 2.4 - 1.4 * easeOut(p);
   return <div style={{position: 'absolute', left: '50%', top: `${y * 100}%`, transform: `translate(-50%,-50%) rotate(-9deg) scale(${s})`, opacity: Math.min(1, p * 4)}}>
@@ -286,8 +286,8 @@ const Stamp: React.FC<{text: string; from: number; to?: number; y?: number; colo
   </div>;
 };
 
-const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
-  const t = useCurrentFrame() / FPS;
+/** Camera for time t, including the two set-ups inside the picasso shot. Returns the split time qT too. */
+export const camFor = (tl: Timeline, t: number) => {
   const S = (id: string) => shotOf(tl, id).s;
   const id = curShot(tl, t);
   let cam = cameraAt(tl, camKeys, t);
@@ -297,18 +297,14 @@ const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
     const k = t < qT ? clamp((t - S('picasso')) / (qT - S('picasso'))) : clamp((t - qT) / 2.5);
     cam = t < qT ? {pos: [-2.6 + 0.3 * k, 1.5, 1.6 - 0.4 * k], look: [-2.6, 1.15, -1.6]} : {pos: [2.5 - 0.3 * k, 1.5, 2.6 - 0.4 * k], look: [2.55, 1.05, -0.8]};
   }
-  const {actors, g} = stage(tl, id, t);
-  const shake = id === 'arrest' && t - S('arrest') < 0.35 ? 0.04 : 0;
+  return {id, cam, qT};
+};
+
+/** Every label, stamp and title on top of the picture (shared by all looks of this episode). */
+export const MonaOverlays: React.FC<{tl: Timeline; qT: number; id: string; t: number}> = ({tl, qT, id, t}) => {
+  const S = (k: string) => shotOf(tl, k).s;
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{background: '#87c3ef'}} />
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: FOV, position: [0, 1.6, 4]}}>
-        <CameraRig pos={cam.pos} look={cam.look} t={t} fov={FOV} shake={shake} />
-        <Lights sun={[6, 14, 10]} intensity={2.3} shadowSize={14} />
-        {sceneFor(tl, id, t, g)}
-        <Look env={1.0} exposure={1.05} bloom={0.3} ao={1.2} sat={0.2} />
-      </ThreeCanvas>
-      <Actors cam={{pos: cam.pos, look: cam.look, fov: FOV}} t={t} actors={actors} />
+    <>
       {id === 'picasso' && t < qT && <CellBars />}
       <Pill text="● PARIS · 1911" from={0.15} to={S('walkout')} y={0.2} color="#ffffff" size={46} />
       <Pill text="THE MONA LISA" from={S('walkout') + 0.1} to={S('vincenzo')} y={0.22} size={50} />
@@ -329,12 +325,33 @@ const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
       <Stamp text="ARRESTED" from={wordT(tl, 'arrested', S('arrest')) - 0.05} to={S('before')} />
       <KineticTitle text="THE MOST FAMOUS PAINTING IN THE WORLD" from={wordT(tl, 'famous', S('end')) - 0.3} y={0.24} size={84} accent={['famous']} />
       <BrandBug from={S('end')} />
+    </>
+  );
+};
+
+const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
+  const t = useCurrentFrame() / FPS;
+  const S = (id: string) => shotOf(tl, id).s;
+  const {id, cam, qT} = camFor(tl, t);
+  const {actors, g} = stage(tl, id, t);
+  const shake = id === 'arrest' && t - S('arrest') < 0.35 ? 0.04 : 0;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{background: '#87c3ef'}} />
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: FOV, position: [0, 1.6, 4]}}>
+        <CameraRig pos={cam.pos} look={cam.look} t={t} fov={FOV} shake={shake} />
+        <Lights sun={[6, 14, 10]} intensity={2.3} shadowSize={14} />
+        {sceneFor(tl, id, t, g)}
+        <Look env={1.0} exposure={1.05} bloom={0.3} ao={1.2} sat={0.2} />
+      </ThreeCanvas>
+      <Actors cam={{pos: cam.pos, look: cam.look, fov: FOV}} t={t} actors={actors} />
+      <MonaOverlays tl={tl} qT={qT} id={id} t={t} />
     </AbsoluteFill>
   );
 };
 
 /** Small channel mark in the last shot. */
-const BrandBug: React.FC<{from: number}> = ({from}) => {
+export const BrandBug: React.FC<{from: number}> = ({from}) => {
   const t = useCurrentFrame() / FPS; if (t < from) return null;
   const a = easeOut(prog(t, from + 0.4, 0.4));
   return <div style={{position: 'absolute', left: 0, right: 0, top: '86%', display: 'flex', justifyContent: 'center', opacity: a}}>
@@ -344,7 +361,7 @@ const BrandBug: React.FC<{from: number}> = ({from}) => {
   </div>;
 };
 
-const sfx = (tl: Timeline): Sfx[] => {
+export const sfx = (tl: Timeline): Sfx[] => {
   const S = (id: string) => shotOf(tl, id).s;
   const out: Sfx[] = [{at: 0, name: 'riser', vol: 0.25}];
   tl.shots.slice(1).forEach((s) => out.push({at: s.s - 0.06, name: 'whoosh', vol: 0.22}));

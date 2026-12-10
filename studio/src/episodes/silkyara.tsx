@@ -11,17 +11,17 @@ import {POPPINS} from '../engine/Captions';
 import {Auger, Human, HPose, Label, Measure, Mound, NightSky, PhysSky, Pines, Pipe, Portal, Ring, Rubble, Stretcher, Tag, Terrain, Tunnel, heightAt} from '../engine/Real';
 import type {EpisodeModule} from '../engine/Episode';
 
-const FOV = 38;
-const R0 = -30, R1 = -90;
-const RIG_Y = heightAt(0, -70); // rubble plug: rescue side face at R0, trapped side face at R1 (60 m)
-type SetId = 'valley' | 'night' | 'tunnel' | 'trapped' | 'cutaway' | 'pipeIn' | 'rig';
-const SET: Record<string, SetId> = {
+export const FOV = 38;
+export const R0 = -30, R1 = -90;
+export const RIG_Y = heightAt(0, -70); // rubble plug: rescue side face at R0, trapped side face at R1 (60 m)
+export type SetId = 'valley' | 'night' | 'tunnel' | 'trapped' | 'cutaway' | 'pipeIn' | 'rig';
+export const SET: Record<string, SetId> = {
   hook: 'valley', inside: 'trapped', machine: 'tunnel', question: 'tunnel', date: 'valley', collapse: 'trapped', fall: 'trapped',
   blocked: 'cutaway', pipe: 'cutaway', camera: 'trapped', auger: 'tunnel', dig47: 'cutaway', break: 'tunnel', nine: 'cutaway',
   vertical: 'rig', wait: 'night', miners: 'tunnel', dig: 'pipeIn', through: 'pipeIn', out: 'night', end: 'night',
 };
 
-const camKeys: CamKey[] = [
+export const camKeys: CamKey[] = [
   {shot: 'hook', pos: [12, 7, 56], look: [0, 8, -12], drift: [-4, 1, -14]},
   {shot: 'inside', pos: [1.6, 1.4, -100.5], look: [-0.3, 0.9, -96], drift: [-0.3, 0, 0.6], cut: true},
   {shot: 'machine', pos: [2.6, 1.6, -15.5], look: [0, 1.0, -30], drift: [-0.6, 0, -1.4], cut: true},
@@ -244,9 +244,9 @@ const RigSet: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const curShot = (tl: Timeline, t: number) => { let i = 0; while (i + 1 < tl.shots.length && t >= tl.shots[i + 1].s) i++; return tl.shots[i].id; };
+export const curShot = (tl: Timeline, t: number) => { let i = 0; while (i + 1 < tl.shots.length && t >= tl.shots[i + 1].s) i++; return tl.shots[i].id; };
 
-const sceneFor = (id: string, t: number, tt: number) => {
+export const sceneFor = (id: string, t: number, tt: number) => {
   switch (SET[id]) {
     case 'valley': return <Valley t={tt} dawn={id === 'date'} walkers={id === 'date'} />;
     case 'night': return <NightValley t={t} tt={tt} mode={id as 'wait' | 'out' | 'end'} />;
@@ -258,7 +258,7 @@ const sceneFor = (id: string, t: number, tt: number) => {
   }
 };
 
-const DateCard: React.FC<{from: number; to: number; a: string; b: string}> = ({from, to, a, b}) => {
+export const DateCard: React.FC<{from: number; to: number; a: string; b: string}> = ({from, to, a, b}) => {
   const t = useCurrentFrame() / FPS; if (t < from || t >= to) return null;
   const k = easeOut(prog(t, from, 0.5)); const out = clamp((to - t) / 0.25);
   return <div style={{position: 'absolute', left: 0, right: 0, top: '30%', textAlign: 'center', opacity: k * out, transform: `translateY(${(1 - k) * 20}px)`}}>
@@ -268,7 +268,7 @@ const DateCard: React.FC<{from: number; to: number; a: string; b: string}> = ({f
 };
 
 /** Endoscope-camera look for the 'camera' shot: round mask, green REC, timestamp. */
-const ScopeView: React.FC<{on: boolean}> = ({on}) => {
+export const ScopeView: React.FC<{on: boolean}> = ({on}) => {
   const t = useCurrentFrame() / FPS; if (!on) return null;
   return <AbsoluteFill>
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -283,7 +283,7 @@ const ScopeView: React.FC<{on: boolean}> = ({on}) => {
 };
 
 /** Days ticking by (the wait). */
-const DayCount: React.FC<{from: number; to: number}> = ({from, to}) => {
+export const DayCount: React.FC<{from: number; to: number}> = ({from, to}) => {
   const t = useCurrentFrame() / FPS; if (t < from || t >= to) return null;
   const d = Math.round(lerp(10, 16, clamp((t - from) / (to - from - 0.6))));
   return <div style={{position: 'absolute', left: 0, right: 0, top: '24%', textAlign: 'center', fontFamily: POPPINS, fontWeight: 800, fontSize: 92, color: '#fff', textShadow: '0 4px 12px rgba(0,0,0,0.9)'}}>
@@ -291,29 +291,20 @@ const DayCount: React.FC<{from: number; to: number}> = ({from, to}) => {
   </div>;
 };
 
-const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
-  const t = useCurrentFrame() / FPS;
-  const S = (id: string) => shotOf(tl, id).s;
-  const id = curShot(tl, t); const tt = t - S(id);
-  const c = cameraAt(tl, camKeys, t);
-  const shakeAmt = id === 'fall' ? 0.12 * (1 - clamp((tt - 0.6) / 1.5)) : id === 'break' && tt < 1.6 ? 0.03 : 0;
-  const cam = {pos: [c.pos[0] + noise(t, 1) * shakeAmt, c.pos[1] + noise(t, 2) * shakeAmt, c.pos[2]] as V3, look: c.look, fov: FOV};
+/** All tags, labels, rings and measuring lines (shared by every look of this episode).
+ *  cam3d: the 3D camera the Ring/Measure overlays project through (plate looks pass only for 3D shots). */
+export const SilkOverlays: React.FC<{tl: Timeline; cam: {pos: V3; look: V3; fov: number}; id: string; plate?: boolean}> = ({tl, cam, id, plate}) => {
+  const S = (k: string) => shotOf(tl, k).s;
   const portal: V3 = [0, 3, 0];
   const rigTop: V3 = [0, RIG_Y + 2, -70];
+  const three = !plate || ['blocked', 'pipe', 'dig47', 'nine'].includes(id);
   return (
-    <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{filter: id === 'camera' ? 'saturate(0.55) contrast(1.15) brightness(1.1) hue-rotate(-8deg)' : id === 'nine' || id === 'blocked' || id === 'pipe' || id === 'dig47' ? 'none' : 'contrast(1.04)'}}>
-        <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: FOV, position: [0, 30, 120], far: 6000}}>
-          <CameraRig pos={cam.pos} look={cam.look} t={t} fov={FOV} />
-          {sceneFor(id, t, tt)}
-          <Look env={0.35} exposure={id === 'wait' || id === 'out' || id === 'end' ? 1.1 : id === 'through' || id === 'dig' ? 0.8 : 0.95} bloom={0.45} ao={1.0} sat={0.02} />
-        </ThreeCanvas>
-      </AbsoluteFill>
+    <>
       <ScopeView on={id === 'camera'} />
       {/* hook */}
       <Tag text="UTTARKASHI, UTTARAKHAND" from={0.2} to={S('inside')} dot="green" />
-      <Ring cam={cam} p={portal} r={110} from={0.3} to={S('inside')} label="41 MAZDOOR" />
-      <Measure cam={cam} a={[0, 2.5, 2]} b={[0, 2.5, -200]} text="200 M ANDAR" from={1.0} to={S('inside')} />
+      {three && <Ring cam={cam} p={portal} r={110} from={0.3} to={S('inside')} label="41 MAZDOOR" />}
+      {three && <Measure cam={cam} a={[0, 2.5, 2]} b={[0, 2.5, -200]} text="200 M ANDAR" from={1.0} to={S('inside')} />}
       <Tag text="17 DIN" from={S('inside') + 0.05} to={S('machine')} dot="red" y={0.2} size={44} />
       <Tag text="AUGER MACHINE" from={S('machine') + 0.2} to={S('machine') + 2.2} dot="amber" />
       <Tag text="TOOT GAYI" from={S('machine') + 2.2} to={S('question')} dot="red" />
@@ -330,18 +321,39 @@ const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
       <Tag text="BLADE TOOT GAYE" from={S('break') + 0.5} to={S('nine')} dot="red" />
       <Label text={'SIRF 9 METER BAAKI'} from={S('nine') + 0.2} to={S('vertical')} y={0.2} size={60} color="#ff6a4a" />
       <Tag text="UPAR SE DRILLING" from={S('vertical') + 0.3} to={S('vertical') + 2.4} dot="amber" />
-      <Measure cam={cam} a={rigTop} b={[0, RIG_Y - 30, -70]} text="DHEERE..." from={S('vertical') + 0.8} to={S('wait')} color="#ff6a4a" />
+      {three && <Measure cam={cam} a={rigTop} b={[0, RIG_Y - 30, -70]} text="DHEERE..." from={S('vertical') + 0.8} to={S('wait')} color="#ff6a4a" />}
       <DayCount from={S('wait') + 0.2} to={S('miners')} />
       <Tag text="12 RAT-HOLE MINERS" from={S('miners') + 0.3} to={S('dig')} dot="green" />
       <Tag text="HAATH SE KHUDAI" from={S('dig') + 0.4} to={S('through')} dot="amber" />
       <Tag text="28 NOV · DIN 17" from={S('through') + 0.2} to={S('out')} dot="green" />
       <Label text={'41 / 41 BAHAR'} from={S('out') + 1.2} to={S('end')} y={0.22} size={72} color="#3ee07a" />
+    </>
+  );
+};
+
+const Visual: React.FC<{tl: Timeline}> = ({tl}) => {
+  const t = useCurrentFrame() / FPS;
+  const S = (id: string) => shotOf(tl, id).s;
+  const id = curShot(tl, t); const tt = t - S(id);
+  const c = cameraAt(tl, camKeys, t);
+  const shakeAmt = id === 'fall' ? 0.12 * (1 - clamp((tt - 0.6) / 1.5)) : id === 'break' && tt < 1.6 ? 0.03 : 0;
+  const cam = {pos: [c.pos[0] + noise(t, 1) * shakeAmt, c.pos[1] + noise(t, 2) * shakeAmt, c.pos[2]] as V3, look: c.look, fov: FOV};
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{filter: id === 'camera' ? 'saturate(0.55) contrast(1.15) brightness(1.1) hue-rotate(-8deg)' : id === 'nine' || id === 'blocked' || id === 'pipe' || id === 'dig47' ? 'none' : 'contrast(1.04)'}}>
+        <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: FOV, position: [0, 30, 120], far: 6000}}>
+          <CameraRig pos={cam.pos} look={cam.look} t={t} fov={FOV} />
+          {sceneFor(id, t, tt)}
+          <Look env={0.35} exposure={id === 'wait' || id === 'out' || id === 'end' ? 1.1 : id === 'through' || id === 'dig' ? 0.8 : 0.95} bloom={0.45} ao={1.0} sat={0.02} />
+        </ThreeCanvas>
+      </AbsoluteFill>
+      <SilkOverlays tl={tl} cam={cam} id={id} />
     </AbsoluteFill>
   );
 };
 
 /** End card: our emblem (an amber ring opening upward = "out"), name, follow line. */
-const EndCard: React.FC<{tl: Timeline}> = ({tl}) => {
+export const EndCard: React.FC<{tl: Timeline}> = ({tl}) => {
   const t = useCurrentFrame() / FPS; const last = tl.words[tl.words.length - 1].e; const from = last + 0.05;
   if (t < from) return null;
   const k = easeOut(prog(t, from, 0.5));
@@ -358,7 +370,7 @@ const EndCard: React.FC<{tl: Timeline}> = ({tl}) => {
   </AbsoluteFill>;
 };
 
-const sfx = (tl: Timeline): Sfx[] => {
+export const sfx = (tl: Timeline): Sfx[] => {
   const S = (id: string) => shotOf(tl, id).s;
   const out: Sfx[] = [{at: 0, name: 'riser', vol: 0.3}];
   tl.shots.slice(1).forEach((s) => out.push({at: s.s - 0.06, name: 'whoosh', vol: 0.16}));
