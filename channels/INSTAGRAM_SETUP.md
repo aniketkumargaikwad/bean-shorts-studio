@@ -1,5 +1,9 @@
 # Instagram: Bean Explains & Bean Samjhaye, one-time setup
 
+> **Updated guide (10 Dec 2026):** `docs/GROWTH_PLAN.md` section 7 covers Instagram **and** the Facebook Page for all four brands,
+> including the auto-share that turns each Reel into one cross-posted video, and the extra Page permissions. Follow that one; this
+> file stays for the bios and slot reasoning.
+
 **Goal:** every Short also goes out as an Instagram Reel, with no work from you after this setup.
 Once set up, the laptop autopilot makes the videos and queues the Reels, and the cloud scheduler (YTAutomation,
 hourly) posts them at the Instagram slots and pulls their numbers into the dashboard's **Instagram** tab.
