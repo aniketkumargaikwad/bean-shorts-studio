@@ -99,14 +99,16 @@
     {
       "id": "romanaqueduct",
       "format": "build-up-3d",
-      "status": "authored",
+      "status": "done",
       "score": 21,
       "hook": "The Romans moved water 50 km using nothing but gravity.",
       "angle": "Pont du Gard / Nimes aqueduct: a drop of only ~12 m over 50 km, arches, settling tanks.",
       "started": "2026-12-09T12:50:52",
-      "reason": "romanaqueduct: 48 broken (near-white/near-black) frames from 0.10s (seconds [0, 4, 10, 11, 13, 14, 15, 16, 19, 45, 49, 50]), in shot 'basin' (starts 45.09s), 'dig' (starts 4.44s), 'hook' (starts 0.00s), 'nimes' (starts 13.37s), 'nopump' (starts 49.54s), 'slope' (starts 8.85s), 'steep' (starts 18.99s",
-      "render_tries": 1,
-      "fix": "romanaqueduct: 48 broken (near-white/near-black) frames from 0.10s (seconds [0, 4, 10, 11, 13, 14, 15, 16, 19, 45, 49, 50]), in shot 'basin' (starts 45.09s), 'dig' (starts 4.44s), 'hook' (starts 0.00s), 'nimes' (starts 13.37s), 'nopump' (starts 49.54s), 'slope' (starts 8.85s), 'steep' (starts 18.99s)"
+      "reason": "romanaqueduct: 21 broken (near-white/near-black) frames from 14.17s (seconds [14, 15, 16, 19, 45, 49, 50, 51, 52, 53]), in shot 'basin' (starts 45.09s), 'nimes' (starts 13.37s), 'nopump' (starts 49.54s), 'steep' (starts 18.99s)",
+      "render_tries": 2,
+      "fix": null,
+      "finished": "2026-12-10T10:06:19",
+      "title": "How the Romans moved water 50 km using only gravity"
     },
     {
       "id": "phineasgage",

@@ -34,6 +34,15 @@ const lineY = (x: number) => LEFT[1] + (x - LEFT[0]) * ((LEFT[3] - LEFT[1]) / (L
 
 const STONE = '#d8c39a';
 
+/** Plain (unbevelled, no bump) box for the channel: thin rounded boxes with bump maps put NaN/inf pixels
+ *  through Look's bloom at some camera angles, which turned whole frames white. */
+const Slab: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; e?: string; ei?: number; tex?: boolean | 'grass'; tile?: number; rot?: [number, number, number]; shadow?: boolean; o?: number}> = ({p, s, c, e, ei = 0, tex, tile = 2, rot, shadow = true, o = 1}) => (
+  <mesh position={p} rotation={rot} castShadow={shadow && !e && o > 0.5} receiveShadow>
+    <boxGeometry args={s} />
+    <meshStandardMaterial color={c} roughness={0.85} emissive={e || '#000'} emissiveIntensity={ei} transparent={o < 1} opacity={o} depthWrite={o > 0.5} map={tex ? procTex(tex === true ? 'stone' : tex, Math.max(s[0], s[2]) / tile, s[1] / tile) : undefined} />
+  </mesh>
+);
+
 const Seg: React.FC<{seg: [number, number, number, number]; p: number; flow: boolean; t: number}> = ({seg, p, flow, t}) => {
   const [x0, y0, x1, y1] = seg;
   const L = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0);
@@ -41,9 +50,9 @@ const Seg: React.FC<{seg: [number, number, number, number]; p: number; flow: boo
   if (p <= 0) return null;
   return (
     <group position={[x0, y0, 0]} rotation={[0, 0, ang]}>
-      <Box p={[len / 2, 0, 0]} s={[len, 0.25, 1.8]} c={STONE} tex="stone" />
-      {[-1, 1].map((sd) => <Box key={sd} p={[len / 2, 0.3, sd * 0.8]} s={[len, 0.45, 0.2]} c={STONE} tex="stone" />)}
-      <Box p={[len / 2, 0.22, 0]} s={[len, 0.2, 1.4]} c="#3fa7e0" e="#2b8fd0" ei={0.35} shadow={false} />
+      <Slab p={[len / 2, 0, 0]} s={[len, 0.25, 1.8]} c={STONE} tex />
+      {[-1, 1].map((sd) => <Slab key={sd} p={[len / 2, 0.3, sd * 0.8]} s={[len, 0.45, 0.2]} c={STONE} tex />)}
+      <Slab p={[len / 2, 0.22, 0]} s={[len, 0.2, 1.4]} c="#3fa7e0" e="#2b8fd0" ei={0.35} />
       {flow && p >= 1 && Array.from({length: Math.max(3, Math.round(L / 1.6))}, (_, i) => {
         const n = Math.max(3, Math.round(L / 1.6));
         const x = (((t * 2.2 + (i * L) / n) % L) + L) % L;
@@ -98,7 +107,7 @@ const Terrain: React.FC = () => {
   const aR = Math.atan2(RIGHT[3] - RIGHT[1], RIGHT[2] - RIGHT[0]);
   const grass = (x0: number, x1: number, a: number) => {
     const y0 = topY(x0), y1 = topY(x1), L = Math.hypot(x1 - x0, y1 - y0);
-    return <Box p={[(x0 + x1) / 2, (y0 + y1) / 2 - GRASS_T / 2, -3]} s={[L, GRASS_T, 10]} c="#7cc457" tex="grass" tile={4} rot={[0, 0, a]} />;
+    return <Slab p={[(x0 + x1) / 2, (y0 + y1) / 2 - GRASS_T / 2, -3]} s={[L, GRASS_T, 10]} c="#7cc457" tex="grass" tile={4} rot={[0, 0, a]} />;
   };
   return (
     <group>
@@ -107,8 +116,8 @@ const Terrain: React.FC = () => {
       </mesh>
       {grass(-32, -5, aL)}
       {grass(5, 11, aR)}
-      <Box p={[21.5, 6.775 - GRASS_T / 2, -3]} s={[21, GRASS_T, 10]} c="#7cc457" tex="grass" tile={4} />
-      <Box p={[0, 0.15, -3]} s={[10, 0.3, 9]} c="#3fa7e0" e="#2b8fd0" ei={0.3} shadow={false} />
+      <Slab p={[21.5, 6.775 - GRASS_T / 2, -3]} s={[21, GRASS_T, 10]} c="#7cc457" tex="grass" tile={4} />
+      <Slab p={[0, 0.15, -3]} s={[10, 0.3, 9]} c="#3fa7e0" e="#2b8fd0" ei={0.3} shadow={false} />
     </group>
   );
 };
@@ -140,12 +149,12 @@ const Scene: React.FC<{tl: Timeline; t: number}> = ({tl, t}) => {
         {[[-0.4, 0, -0.4, 1.0], [0.1, 0.1, -0.7, 1.3], [-0.9, -0.1, 0.3, 0.8]].map(([x, y, z, s], i) => <Box key={i} p={[x, y + 0.4, z]} s={[s, s * 0.8, s]} c="#8b8f94" tex="stone" rot={[0, i, 0]} />)}
         <mesh position={[0.5, 0.45, 0.15]}><sphereGeometry args={[0.55, 16, 12]} /><meshStandardMaterial color="#58b9f0" emissive="#2b8fd0" emissiveIntensity={0.6} /></mesh>
       </group>
-      <Seg seg={LEFT} p={leftP} flow={true} t={t} />
-      <Seg seg={RIGHT} p={rightP} flow={rightFlow} t={t} />
-      <Seg seg={DECK} p={deckP} flow={t >= S('gard') + 0.6 || hookDone} t={t} />
       <Tier y0={0} h={3.5} n={2} pierW={0.9} depth={2.4} p={tierP(0)} />
       <Tier y0={3.5} h={2.5} n={4} pierW={0.6} depth={2.1} p={tierP(1)} />
       <Tier y0={6} h={1.6} n={8} pierW={0.35} depth={1.9} p={tierP(2)} />
+      <Seg seg={LEFT} p={leftP} flow={true} t={t} />
+      <Seg seg={RIGHT} p={rightP} flow={rightFlow} t={t} />
+      <Seg seg={DECK} p={deckP} flow={t >= S('gard') + 0.6 || hookDone} t={t} />
       {/* water spilling into the gorge */}
       {spill && Array.from({length: 7}, (_, i) => {
         const f = (t * 1.3 + i / 7) % 1;
@@ -154,8 +163,8 @@ const Scene: React.FC<{tl: Timeline; t: number}> = ({tl, t}) => {
       {/* settling tank */}
       {tankP > 0.01 && !hookDone && (
         <group position={[-9.5, tankY + 0.55, 0]} scale={[tankP, tankP, tankP]}>
-          <Box p={[0, 0, 0]} s={[3.6, 1.3, 3.2]} c="#cfe9f8" o={0.4} />
-          <Box p={[0, -0.6 + 0.05 + 0.18 * prog(t, S('tank') + 0.8, 3), 0]} s={[3.5, 0.1 + 0.36 * prog(t, S('tank') + 0.8, 3), 3.1]} c="#7a5a3a" shadow={false} />
+          <Slab p={[0, 0, 0]} s={[3.6, 1.3, 3.2]} c="#cfe9f8" o={0.4} />
+          <Slab p={[0, -0.6 + 0.05 + 0.18 * prog(t, S('tank') + 0.8, 3), 0]} s={[3.5, 0.1 + 0.36 * prog(t, S('tank') + 0.8, 3), 3.1]} c="#7a5a3a" shadow={false} />
           {Array.from({length: 14}, (_, i) => {
             const d = easeIn(prog(t, S('tank') + 0.5 + (i % 7) * 0.2, 1.3));
             return <mesh key={i} position={[(i % 7 - 3) * 0.45, 0.5 - d * 1.0, i < 7 ? -0.7 : 0.7]}><sphereGeometry args={[0.1, 8, 6]} /><meshStandardMaterial color="#7a5a3a" /></mesh>;
@@ -178,8 +187,8 @@ const Scene: React.FC<{tl: Timeline; t: number}> = ({tl, t}) => {
       )}
       {/* 17 m drop marker */}
       {dropLine && <>
-        <Box p={[-1, 9.2, 1.4]} s={[27 * lineP, 0.07, 0.07]} c="#ffc83d" e="#ffc83d" ei={1} shadow={false} />
-        <Box p={[12.6, 8.0 - 1.2 * (1 - lineP), 1.4]} s={[0.12, 2.5 * lineP, 0.12]} c="#ffc83d" e="#ffc83d" ei={1} shadow={false} />
+        <Slab p={[-1, 9.2, 1.4]} s={[27 * lineP, 0.07, 0.07]} c="#ffc83d" e="#ffc83d" ei={1} shadow={false} />
+        <Slab p={[12.6, 8.0 - 1.2 * (1 - lineP), 1.4]} s={[0.12, 2.5 * lineP, 0.12]} c="#ffc83d" e="#ffc83d" ei={1} shadow={false} />
       </>}
       {/* little Roman bean watching the spring */}
       {!hookDone && t < S('nimes') && <Bean3D p={[-12, lineY(-12) - 0.1, -1.6]} s={1.5} body="#b5483a" hat="cap" t={t} wave={t > S('dig') + 0.4} rotY={0.3} />}
