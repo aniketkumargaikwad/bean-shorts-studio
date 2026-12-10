@@ -5,6 +5,7 @@ Hindi is synthesized sentence by sentence and re-joined with a short natural bre
 Hindi voice inserts ~0.9 s pauses at every sentence end (too slow for Shorts). English keeps its native pacing.
 """
 import asyncio, json, sys, os, re, subprocess, tempfile, time
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np
 import edge_tts
 
@@ -44,6 +45,12 @@ def decode(mp3):
 def main(ep):
     spec = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
     lang = spec.get("lang", "en")
+    if lang == "hi" and spec.get("hinglish", True):
+        # everyday Hinglish, not textbook Hindi (user feedback 2026-12-10); rewrites script.json in place
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import hinglish
+        if hinglish.main(ep):
+            spec = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
     voice, rate = VOICES[lang]
     voice = spec.get("voice", voice); rate = spec.get("rate", rate)
     out_mp3 = os.path.join(ep, "vo.mp3")
