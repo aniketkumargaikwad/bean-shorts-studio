@@ -21,7 +21,9 @@ MODELS = ["mountainside", "boulder_01", "namaqualand_boulder_02", "rock_moss_set
           "concrete_road_barrier", "fancy_picture_frame_01", "fancy_picture_frame_02", "painted_wooden_bench", "Chandelier_01", "treasure_chest",
           "street_lamp_01", "metal_office_desk", "desk_lamp_arm_01", "marble_bust_01", "vintage_suitcase"]
 # Quaternius characters on poly.pizza (CC0 checked on each model page)
-PEOPLE = {"worker": ("https://static.poly.pizza/3a5f3056-ffe6-42eb-bd52-122afcbd22b2.glb", "https://poly.pizza/m/Yg2bQZO6Hj")}
+PEOPLE = {"worker": ("https://static.poly.pizza/3a5f3056-ffe6-42eb-bd52-122afcbd22b2.glb", "https://poly.pizza/m/Yg2bQZO6Hj"),
+          "man": ("https://static.poly.pizza/3746be88-6799-4817-929b-6bc067c47caa.glb", "https://poly.pizza/m/HMnuH5geEG"),
+          "woman": ("https://static.poly.pizza/cf08b740-dd48-443e-9fde-6d3d54abf119.glb", "https://poly.pizza/m/9kF7eTDbhO")}
 
 
 def get(url, dst):

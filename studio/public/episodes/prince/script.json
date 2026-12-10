@@ -1,0 +1,137 @@
+{
+  "id": "prince",
+  "channel": "bach-nikle",
+  "lang": "hi",
+  "rate": "+12%",
+  "format": "real-3d",
+  "caption_mode": "clean",
+  "title": "60 feet borewell, 50 ghante: Army ne Prince ko kaise nikala",
+  "ambience": "outback",
+  "lines": [
+    "साठ फीट नीचे। एक फुट चौड़ा बोरवेल। और अंदर, पांच साल का एक बच्चा।",
+    "कोई बड़ा आदमी उसमें उतर ही नहीं सकता था।",
+    "तो आर्मी ने उसे निकाला कैसे?",
+    "इक्कीस जुलाई, टू थाउज़ेंड सिक्स। हरियाणा का हल्दाहेड़ी गांव।",
+    "खेलते खेलते, प्रिंस एक खुले बोरवेल में गिर गया।",
+    "बाहर निकलने की कोशिश की, तो वो और नीचे फिसल गया।",
+    "ऊपर से एक कैमरा अंदर डाला गया, और पाइप से ऑक्सीजन।",
+    "रस्सी से दूध, खाना और चॉकलेट भेजे गए।",
+    "फिर आर्मी के इंजीनियर्स आए।",
+    "प्लान था, बोरवेल के बगल में एक दूसरा गड्ढा खोदो।",
+    "पर ज़्यादा ज़ोर से खोदा, तो बोरवेल ही धंस सकता था।",
+    "किस्मत से, पास में एक सूखा कुआं था। उसी को और गहरा किया गया।",
+    "पूरा देश टीवी पर लाइव देख रहा था। लोग दुआ कर रहे थे।",
+    "फिर जवानों ने हाथ से एक छोटी सी टनल खोदी, सीधे बोरवेल तक।",
+    "और तेईस जुलाई को, करीब पचास घंटे बाद, प्रिंस बाहर आया।",
+    "पूरे गांव में जश्न मन गया।",
+    "और प्रिंस? बड़ा होकर वो भी आर्मी में जाना चाहता था।"
+  ],
+  "captions_roman": [
+    "60 feet neeche. Ek foot chauda borewell. Aur andar, 5 saal ka ek baccha.",
+    "Koi bada aadmi usmein utar hi nahi sakta tha.",
+    "Toh Army ne use nikala kaise?",
+    "21 July 2006. Haryana ka Haldaheri gaon.",
+    "Khelte khelte, Prince ek khule borewell mein gir gaya.",
+    "Bahar nikalne ki koshish ki, toh woh aur neeche phisal gaya.",
+    "Upar se ek camera andar daala gaya, aur pipe se oxygen.",
+    "Rassi se doodh, khaana aur chocolate bheje gaye.",
+    "Phir Army ke engineers aaye.",
+    "Plan tha, borewell ke bagal mein ek doosra gaddha khodo.",
+    "Par zyada zor se khoda, toh borewell hi dhans sakta tha.",
+    "Kismat se, paas mein ek sookha kuaan tha. Usi ko aur gehra kiya gaya.",
+    "Poora desh TV par live dekh raha tha. Log dua kar rahe the.",
+    "Phir jawaanon ne haath se ek chhoti si tunnel khodi, seedhe borewell tak.",
+    "Aur 23 July ko, kareeb 50 ghante baad, Prince bahar aaya.",
+    "Poore gaon mein jashn mann gaya.",
+    "Aur Prince? Bada hokar woh bhi Army mein jaana chahta tha."
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "साठ फीट"
+    },
+    {
+      "id": "narrow",
+      "at": "कोई बड़ा"
+    },
+    {
+      "id": "question",
+      "at": "तो आर्मी"
+    },
+    {
+      "id": "date",
+      "at": "इक्कीस जुलाई,"
+    },
+    {
+      "id": "fell",
+      "at": "खेलते खेलते,"
+    },
+    {
+      "id": "slip",
+      "at": "बाहर निकलने"
+    },
+    {
+      "id": "camera",
+      "at": "ऊपर से"
+    },
+    {
+      "id": "rope",
+      "at": "रस्सी से"
+    },
+    {
+      "id": "army",
+      "at": "फिर आर्मी"
+    },
+    {
+      "id": "plan",
+      "at": "प्लान था,"
+    },
+    {
+      "id": "risk",
+      "at": "पर ज़्यादा"
+    },
+    {
+      "id": "well",
+      "at": "किस्मत से,"
+    },
+    {
+      "id": "tv",
+      "at": "पूरा देश"
+    },
+    {
+      "id": "tunnel",
+      "at": "फिर जवानों"
+    },
+    {
+      "id": "out",
+      "at": "और तेईस"
+    },
+    {
+      "id": "joy",
+      "at": "पूरे गांव"
+    },
+    {
+      "id": "end",
+      "at": "और प्रिंस?"
+    }
+  ],
+  "keywords": [],
+  "sources": [
+    "https://en.wikipedia.org/wiki/2006_borewell_rescue_of_Prince_Kumar",
+    "http://news.bbc.co.uk/2/hi/south_asia/5207510.stm",
+    "https://www.outlookindia.com/national/india-news-forgotten-newsmakers-rescued-from-60-feet-borewell-by-armymen-prince-kumar-wants-to-be-a-soldier-news-301925",
+    "https://business-standard.com/article/economy-policy/prince-freed-after-50-hour-ordeal-nation-celebrates-106072300010_1.html"
+  ],
+  "post": {
+    "hook_text": "60 feet borewell, 1 foot chauda. Army ne kaise nikala? 😳",
+    "caption": "21 July 2006, Haryana ke Haldaheri gaon mein 5 saal ka Prince ek khule borewell mein gir gaya. Camera, oxygen pipe aur rassi se khaana bheja gaya. Army engineers ne paas ke sookhe kuein ko gehra kiya, aur jawaanon ne haath se tunnel khod kar 50 ghante baad use bahar nikala. (3D reconstruction)",
+    "hashtags": [
+      "#shorts",
+      "#prince",
+      "#borewell",
+      "#indianarmy",
+      "#rescue",
+      "#sacchikahani"
+    ]
+  }
+}

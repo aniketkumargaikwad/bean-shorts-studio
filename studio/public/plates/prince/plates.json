@@ -1,0 +1,19 @@
+{
+  "style": "Cinematic realistic 3D render, Unreal Engine 5 game cinematic, physically based materials, volumetric light, atmospheric haze, rural north India, high detail, documentary reconstruction look, no text, no letters, no logos, no watermark",
+  "plates": [
+    {"id": "hook", "seed": 201, "prompt": "low dramatic view of a narrow steel-cased borewell opening in dry cracked soil in a farm field, a rope going down into the dark hole, green army trucks and floodlights blurred in the background at dusk, no people"},
+    {"id": "shaft", "seed": 202, "prompt": "looking straight down into a very narrow dark borewell shaft about one foot wide, rough damp soil walls, a thin rope and a thin plastic pipe going down into the darkness, lit by a torch from above"},
+    {"id": "trucks", "seed": 203, "prompt": "green Indian Army trucks and a yellow excavator parked on a dirt road beside green paddy fields in a Haryana village, morning sun, dust in the air, empty road, no people"},
+    {"id": "village", "seed": 204, "prompt": "a village in Haryana north India, green paddy fields, small brick houses, a tube well shed and neem trees, morning mist and warm sunlight, wide establishing shot, no people"},
+    {"id": "hole", "seed": 205, "prompt": "an open uncovered borewell hole in a dry dusty patch of a farm field, a broken plastic cover lying beside it, a small football nearby in the grass, bright midday sun, no people"},
+    {"id": "scope", "seed": 206, "prompt": "inside a narrow vertical borewell shaft, view from a small camera looking down, rough wet brown soil walls, the bottom of the shaft dimly visible far below, cold camera light, grainy"},
+    {"id": "rope", "seed": 207, "prompt": "close-up of a rope with a small tied cloth bag and a glass milk bottle hanging from it, being lowered into a narrow borewell opening in the soil, warm evening light, no people"},
+    {"id": "site", "seed": 208, "prompt": "Indian Army rescue site at night in a farm field, bright white floodlights on tall stands, a yellow excavator digging a deep pit, piles of soil, green army trucks, dust in the light beams, open flat ground in the foreground, no people"},
+    {"id": "well", "seed": 209, "prompt": "an old dry village well with a round brick and stone rim beside a farm field, overgrown grass, a few bricks fallen, evening golden light, no people"},
+    {"id": "vigil", "seed": 210, "prompt": "night at a village rescue site, many small clay oil lamps and candles glowing on the ground behind a rope barrier, TV news vans with satellite dishes and bright lights in the background, flat open ground in the foreground, no people"},
+    {"id": "tunnel", "seed": 211, "prompt": "inside a small hand-dug horizontal tunnel under the ground, rough brown soil walls held up by wooden planks, lit by a single warm torch, very narrow and claustrophobic, the far end opening into a narrow vertical shaft"},
+    {"id": "dawn", "seed": 212, "prompt": "dawn breaking over a rescue site in a farm field, floodlights still glowing, army trucks and an ambulance with open rear doors, golden mist, flat open ground in the foreground, no people"},
+    {"id": "celebrate", "seed": 213, "prompt": "an Indian village lane celebrating in the morning, marigold garlands strung across, colourful gulal powder clouds in the air, a dhol drum on the ground, small Indian flags, flat open ground in the foreground, no people"},
+    {"id": "end", "seed": 214, "prompt": "a green Indian Army helmet and a small pair of child's sandals placed side by side on a wooden bench at sunrise, an Indian tricolour flag waving softly in the background, warm hopeful light, shallow depth of field"}
+  ]
+}

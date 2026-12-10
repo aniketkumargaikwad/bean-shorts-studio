@@ -90,7 +90,7 @@ export const Model: React.FC<{name: string; p: V3; rotY?: number; rot?: V3; s?: 
 
 /** Quaternius animated person. `anim` is a clip name (Idle, Walk, Run, Wave, Interact, Punch_Right...),
  *  played deterministically at time `t`. Normalised to `h` metres tall, feet on y=0. */
-export const Person: React.FC<{who?: string; p: V3; rotY?: number; anim?: string; t: number; h?: number; speed?: number; vest?: string; helmet?: string}> = ({who = 'worker', p, rotY = 0, anim = 'Idle', t, h = 1.72, speed = 1, vest, helmet}) => {
+export const Person: React.FC<{who?: string; p: V3; rotY?: number; anim?: string; t: number; h?: number; speed?: number; vest?: string; helmet?: string; tints?: Record<string, string>}> = ({who = 'worker', p, rotY = 0, anim = 'Idle', t, h = 1.72, speed = 1, vest, helmet, tints}) => {
   const g = useLoader(GLTFLoader, staticFile(`${BASE}/people/${who}.glb`));
   const {obj, mixer, clips} = useMemo(() => {
     const c = SkeletonUtils.clone(g.scene) as THREE.Object3D;
@@ -102,6 +102,7 @@ export const Person: React.FC<{who?: string; p: V3; rotY?: number; anim?: string
           const n = m.clone();
           if (vest && /Vest/i.test(m.name)) n.color = new THREE.Color(vest);
           if (helmet && /Yellow/i.test(m.name)) n.color = new THREE.Color(helmet);
+          if (tints) for (const [k, v] of Object.entries(tints)) if (new RegExp(k, 'i').test(m.name)) n.color = new THREE.Color(v);
           n.roughness = Math.max(0.55, n.roughness ?? 0.7);
           return n;
         });
@@ -116,8 +117,11 @@ export const Person: React.FC<{who?: string; p: V3; rotY?: number; anim?: string
     const map: Record<string, THREE.AnimationClip> = {};
     g.animations.forEach((a) => { map[a.name.replace(/^.*\|/, '')] = a; });
     return {obj: wrap, mixer: mx, clips: map};
-  }, [g, h, vest, helmet]);
-  const clip = clips[anim] ?? clips.Idle;
+  }, [g, h, vest, helmet, JSON.stringify(tints ?? {})]);
+  const lc = anim.toLowerCase();
+  const clip = clips[anim] ?? Object.entries(clips).find(([k]) => k.toLowerCase().endsWith(lc))?.[1]
+    ?? Object.entries(clips).find(([k]) => k.toLowerCase().includes(lc))?.[1]
+    ?? Object.entries(clips).find(([k]) => /idle|standing/i.test(k))?.[1] ?? Object.values(clips)[0];
   mixer.stopAllAction();
   const act = mixer.clipAction(clip); act.reset(); act.play();
   mixer.setTime((t * speed) % clip.duration);
