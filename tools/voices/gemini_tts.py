@@ -50,7 +50,14 @@ def synth(text, out, voice="Charon", style="", model=None):
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     if style: body["systemInstruction"] = {"parts": [{"text": style}]}
     for attempt in range(4):
-        d = req(f"models/{model.replace('models/', '')}:generateContent", body)
+        try:
+            d = req(f"models/{model.replace('models/', '')}:generateContent", body)
+        except SystemExit as e:
+            if "Developer instruction is not enabled" in str(e) and "systemInstruction" in body:
+                # this model takes no system instruction: give the direction inside the prompt instead
+                body.pop("systemInstruction"); body["contents"][0]["parts"][0]["text"] = f"{style}\n\n{text}"
+                continue
+            raise
         parts = d.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         audio = next((p["inlineData"]["data"] for p in parts if "inlineData" in p), None)
         if audio:

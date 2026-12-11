@@ -1,18 +1,19 @@
 """Narration with word-level timings via Edge neural TTS (free).
 Usage: python tools/tts.py <episode_dir>   (reads script.json, writes vo.mp3 + words.json)
 
-Both languages are synthesized sentence by sentence and re-joined with a natural breath (EN 0.4 s, HI 0.3 s),
-like the reference narrators. Set "breath" in script.json to override.
+Hindi (and any script with "breath": <seconds>) is synthesized sentence by sentence and re-joined with that breath.
+English without "breath" keeps one natural pass (the Bean channels' tested pacing).
 """
 import asyncio, json, sys, os, re, subprocess, tempfile, time
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np
 import edge_tts
 
-VOICES = {"en": ("en-US-AndrewMultilingualNeural", "+15%"), "hi": ("hi-IN-MadhurNeural", "+22%")}
+VOICES = {"en": ("en-US-AndrewMultilingualNeural", "+20%"), "hi": ("hi-IN-MadhurNeural", "+22%")}
 SR = 24000
-# pause between sentences: the reference narrators breathe 0.3-0.45 s after every sentence (user feedback 2026-12-11)
-BREATH = {"hi": 0.3, "en": 0.4}
+# Pause between sentences. Bean channels keep their tested pacing (EN: one pass, HI: 0.3 s).
+# The new channels opt in to reference-style breaths with "breath": 0.4 in script.json (2026-12-11).
+BREATH = {"hi": 0.3}
 
 
 async def synth(text, voice, rate, mp3):

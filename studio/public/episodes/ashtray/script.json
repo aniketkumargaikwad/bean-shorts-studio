@@ -1,0 +1,123 @@
+{
+  "id": "ashtray",
+  "channel": "someone-ruined-it",
+  "lang": "en",
+  "rate": "+15%",
+  "breath": 0.4,
+  "format": "toon-3d",
+  "caption_mode": "word",
+  "title": "Why airplane toilets still have ashtrays",
+  "lines": [
+    "Smoking on planes has been banned for decades. And yet, a plane can't leave the gate if one of its toilets is missing an ashtray.",
+    "Look at any airplane toilet door.",
+    "There's a no smoking sign. And right next to it, an ashtray.",
+    "It sounds like a joke. It's actually the law.",
+    "Because someone ruined it.",
+    "July, nineteen seventy three. A Boeing seven oh seven from Rio is starting its descent into Paris.",
+    "Investigators believed someone in the back had flicked a lit cigarette into the toilet's waste bin.",
+    "A bin full of paper towels.",
+    "Within minutes, thick smoke was pouring into the cabin.",
+    "The pilots put the plane down in an onion field, five kilometres short of the runway.",
+    "Of the hundred and thirty four people on board, only eleven survived.",
+    "So the regulators did something that sounds backwards.",
+    "They banned smoking in the toilet, of course. But they also required an ashtray on every toilet door.",
+    "Because they knew someone would smoke anyway.",
+    "And if they do, the safest thing you can give them is a place to put it out.",
+    "So that tiny ashtray isn't for you. It's for the one person who ignores every sign on the plane."
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "Smoking on planes"
+    },
+    {
+      "id": "gate",
+      "at": "And yet,"
+    },
+    {
+      "id": "door",
+      "at": "Look at any"
+    },
+    {
+      "id": "sign",
+      "at": "There's a no"
+    },
+    {
+      "id": "joke",
+      "at": "It sounds like"
+    },
+    {
+      "id": "ruined",
+      "at": "Because someone ruined"
+    },
+    {
+      "id": "descent",
+      "at": "July, nineteen"
+    },
+    {
+      "id": "bin",
+      "at": "Investigators believed"
+    },
+    {
+      "id": "paper",
+      "at": "A bin full"
+    },
+    {
+      "id": "smoke",
+      "at": "Within minutes,"
+    },
+    {
+      "id": "field",
+      "at": "The pilots"
+    },
+    {
+      "id": "toll",
+      "at": "Of the hundred"
+    },
+    {
+      "id": "regs",
+      "at": "So the regulators"
+    },
+    {
+      "id": "law",
+      "at": "They banned"
+    },
+    {
+      "id": "anyway",
+      "at": "Because they knew"
+    },
+    {
+      "id": "safe",
+      "at": "And if they"
+    },
+    {
+      "id": "end",
+      "at": "So that tiny"
+    }
+  ],
+  "caption_replace": {
+    "nineteen seventy three": "1973",
+    "seven oh seven": "707",
+    "hundred and thirty four": "134",
+    "five kilometres": "5 km"
+  },
+  "keywords": [],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Varig_Flight_820",
+    "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFR4a0c5ac1d4e2d8b/section-25.853",
+    "https://simpleflying.com/why-new-planes-still-have-ashtrays/",
+    "https://ad.easa.europa.eu/blob/740809_R3_not_adopted.pdf/AD_US-74-08-09R3_2"
+  ],
+  "post": {
+    "hook_text": "Smoking is banned on planes. So why is there an ashtray on every toilet door?",
+    "caption": "Smoking has been banned on flights for decades, yet every airplane toilet door still has an ashtray, and a plane can be held at the gate without one. In July 1973 a fire believed to have started with a cigarette in a toilet bin brought down Varig Flight 820 near Paris. Regulators then required ashtrays on every lavatory door: not for you, for the one person who smokes anyway.",
+    "hashtags": [
+      "#shorts",
+      "#aviation",
+      "#airplane",
+      "#history",
+      "#didyouknow",
+      "#someoneruinedit"
+    ]
+  }
+}

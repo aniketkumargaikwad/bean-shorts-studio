@@ -146,5 +146,6 @@
       "#louvre"
     ]
   },
-  "variant_of": "monalisa"
+  "variant_of": "monalisa",
+  "breath": 0.4
 }
