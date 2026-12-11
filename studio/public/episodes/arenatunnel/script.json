@@ -1,0 +1,31 @@
+{
+  "id": "arenatunnel", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "How do you dig a tunnel under the sea without flooding it?",
+  "ambience": "shaft",
+  "lines": [
+    "How do you dig a tunnel under the sea, without flooding it?",
+    "If you start with a giant spinning wheel of steel teeth, you have a cutter head.",
+    "It grinds the rock, and the broken pieces are carried out behind it.",
+    "But a fresh hole wants to collapse, and in wet ground, water wants to pour in.",
+    "So the machine pushes back. Soil is packed against the wall in front, under pressure. This is a pressurised face.",
+    "Now the tunnel needs walls. Robotic arms lift curved concrete pieces, and bolt them into a ring.",
+    "This is a segment ring.",
+    "The machine pushes off the ring, creeps forward, and builds the next one.",
+    "Ring after ring, the tunnel seals itself, right behind the cutter head.",
+    "For the Channel Tunnel, eleven machines dug from England and France, through chalk marl under the sea floor.",
+    "In nineteen ninety, the two crews met in the middle, and shook hands.",
+    "The tunnel is fifty kilometres long, and thirty eight of them are under the sea.",
+    "The sea never gets in, because the hole is never left open. Congratulations. You have built the Channel Tunnel."
+  ],
+  "shots": [
+    {"id": "hook", "at": "How do you"}, {"id": "wheel", "at": "If you start"}, {"id": "cut", "at": "It grinds"},
+    {"id": "hole", "at": "But a fresh"}, {"id": "press", "at": "So the machine"}, {"id": "term1", "at": "This is a pressurised"},
+    {"id": "arms", "at": "Now the tunnel"}, {"id": "ring", "at": "This is a segment"}, {"id": "push", "at": "The machine pushes"},
+    {"id": "seal", "at": "Ring after ring"}, {"id": "eleven", "at": "For the Channel"}, {"id": "meet", "at": "In nineteen ninety"},
+    {"id": "length", "at": "The tunnel is"}, {"id": "end", "at": "The sea never"}
+  ],
+  "keywords": ["tunnel", "sea", "flooding", "cutter", "head", "pressure", "pressurised", "face", "segment", "ring", "Channel", "Tunnel", "eleven", "chalk", "marl", "met", "fifty", "kilometres", "under", "built", "Congratulations"],
+  "caption_replace": {"nineteen ninety": "1990", "fifty kilometres": "50 km", "thirty eight": "38", "eleven": "11"},
+  "sources": ["https://en.wikipedia.org/wiki/Channel_Tunnel", "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel", "https://www.history.co.uk/this-day-in-history/01-december/chunnel-makes-breakthrough", "https://www.robbinstbm.com/products/tunnel-boring-machines/earth-pressure-balance/", "https://en.wikipedia.org/wiki/Tunnel_boring_machine"],
+  "post": {"hook_text": "How do you dig a tunnel under the SEA without flooding it?", "caption": "Two crews dug toward each other from England and France and met in the middle in 1990 🤯 Send this to someone who loves engineering.", "hashtags": ["#engineering", "#channeltunnel", "#howitworks", "#3danimation", "#science", "#didyouknow", "#shorts"]}
+}

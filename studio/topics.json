@@ -121,10 +121,14 @@
     {
       "id": "arenatunnel",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "authored",
       "score": 21,
       "hook": "How do you dig a tunnel under the sea without flooding it?",
-      "angle": "Tunnel boring machine: cutter head, pressurised face, segment rings, the Channel Tunnel."
+      "angle": "Tunnel boring machine: cutter head, pressurised face, segment rings, the Channel Tunnel.",
+      "started": "2026-12-11T02:41:59",
+      "reason": "arenatunnel_hi: render hit the time limit",
+      "render_tries": 1,
+      "fix": null
     },
     {
       "id": "molassesflood",
