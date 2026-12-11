@@ -145,3 +145,25 @@ Sources:
   3. Shorts outliers in our niches, EN and HI.
   4. Keyword and title checks for the next 10 topics.
   5. A competitor watchlist.
+
+## Update 11 Dec: the "Viraj" voice, the ElevenLabs-Clone repo, and what we can legally do
+
+**The voice.** `iWNf11sz1GrUE4ppxTOL` is **"Viraj – Helpful Customer Care Agent"**, a *professional* voice in the ElevenLabs library: a clone of a real person who shares it through ElevenLabs. Free-tier test made with your account: `channels/_shared/voice_samples/hindi_compare/8_elevenlabs_viraj_silkyara_FREE_TEST.mp3` (998 free credits, $0; free-tier audio is not licensed for monetized uploads).
+
+**Cloning it ourselves: no.** Copying Viraj with open-source voice conversion (Seed-VC, IndicF5, XTTS...) would reproduce a real person's voice without his consent and break ElevenLabs' terms. Monetized channels also risk copyright/impersonation strikes. I won't build that.
+
+**The repo `BernieTv/ElevenLabs-Clone`** (205 stars, MIT, active):
+- **What it is:** a Next.js + FastAPI web app around three open models:
+  - **StyleTTS2:** English only, no Hindi.
+  - **Seed-VC:** voice conversion, i.e. cloning from a sample.
+  - **Make-An-Audio:** sound effects.
+- **What it needs:** a GPU, AWS S3 storage, a login system and a queue.
+- **Verdict:** it is not ElevenLabs' technology, it can't do Hindi TTS, and the only "clone" part is Seed-VC, the cloning-without-consent route above. Not useful for us.
+
+**Legal ways to get that sound:**
+
+| Way | Cost | Notes |
+|---|---|---|
+| Use Viraj through the ElevenLabs API (paid plan) | Starter **$5/mo** (30K credits, commercial licence). Flash v2.5 bills 0.5 credit/char, so ~60 Hindi episodes a month; Multilingual v2 bills 1 credit/char, so ~30. Creator $22/mo = 100K credits | Exactly the voice you liked. Hindi episode ≈ 1,000 characters. Fully cloud-automatable with an `ELEVENLABS_API_KEY` secret |
+| Gemini TTS (free tier) | $0, 10 requests/day per model | Warm and natural; one request = one whole episode. Samples `6_gemini_*`, `7_gemini_silkyara_full_Charon.mp3` |
+| Your own voice (or a consenting voice actor), cloned | Free with IndicF5 (open, MIT; slow on CPU), or ElevenLabs instant clone on the Starter plan | You record ~1 minute of clean speech; the channel gets a unique voice nobody else can use |
