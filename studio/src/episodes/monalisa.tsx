@@ -239,7 +239,7 @@ export const stage = (tl: Timeline, id: string, t: number) => {
   return {actors, g};
 };
 
-const sceneFor = (tl: Timeline, id: string, t: number, g: Record<string, number>) => {
+export const sceneFor = (tl: Timeline, id: string, t: number, g: Record<string, number>) => {
   switch (SET[id]) {
     case 'street': return <Street door={g.door ?? 0} />;
     case 'stairs': return <Backstairs frame={g.frame ?? 0} door={g.door ?? 0} />;

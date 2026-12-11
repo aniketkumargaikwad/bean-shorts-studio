@@ -1,17 +1,18 @@
 """Narration with word-level timings via Edge neural TTS (free).
 Usage: python tools/tts.py <episode_dir>   (reads script.json, writes vo.mp3 + words.json)
 
-Hindi is synthesized sentence by sentence and re-joined with a short natural breath, because the
-Hindi voice inserts ~0.9 s pauses at every sentence end (too slow for Shorts). English keeps its native pacing.
+Both languages are synthesized sentence by sentence and re-joined with a natural breath (EN 0.4 s, HI 0.3 s),
+like the reference narrators. Set "breath" in script.json to override.
 """
 import asyncio, json, sys, os, re, subprocess, tempfile, time
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np
 import edge_tts
 
-VOICES = {"en": ("en-US-AndrewMultilingualNeural", "+20%"), "hi": ("hi-IN-MadhurNeural", "+22%")}
+VOICES = {"en": ("en-US-AndrewMultilingualNeural", "+15%"), "hi": ("hi-IN-MadhurNeural", "+22%")}
 SR = 24000
-BREATH = {"hi": 0.3}
+# pause between sentences: the reference narrators breathe 0.3-0.45 s after every sentence (user feedback 2026-12-11)
+BREATH = {"hi": 0.3, "en": 0.4}
 
 
 async def synth(text, voice, rate, mp3):
@@ -54,10 +55,12 @@ def main(ep):
     voice, rate = VOICES[lang]
     voice = spec.get("voice", voice); rate = spec.get("rate", rate)
     out_mp3 = os.path.join(ep, "vo.mp3")
+    if spec.get("breath") is not None: BREATH[lang] = float(spec["breath"])
     if lang not in BREATH:
         words = synth_retry(" ".join(spec["lines"]), voice, rate, out_mp3)
     else:
-        text = " ".join(spec["lines"]).replace(",", " ")
+        text = " ".join(spec["lines"])
+        if lang == "hi": text = text.replace(",", " ")  # Madhur over-pauses at commas
         sents = [s.strip() for s in re.split(r"(?<=[।.?!])\s+", text) if s.strip()]
         pieces, words, cursor = [], [], 0.0
         gap = np.zeros(int(SR * BREATH[lang]), dtype=np.float32)

@@ -1,4 +1,5 @@
-import React, {useMemo} from 'react';
+import React, {useContext, useMemo} from 'react';
+import {CelCtx, inkMat, toonGrad} from './CelCore';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {V3, noise, rng} from './kit';
@@ -42,6 +43,15 @@ export const bevelBox = (s: V3) => {
 
 export const Box: React.FC<{p: V3; s: V3; c: string; r?: number; m?: number; e?: string; ei?: number; o?: number; shadow?: boolean; rot?: V3; tex?: TexKind; tile?: number}> = ({p, s, c, r = 0.8, m = 0, e, ei = 0, o = 1, shadow = true, rot, tex, tile = 2}) => {
   const map = tex ? procTex(tex, Math.max(s[0], s[2]) / tile, s[1] / tile) : undefined;
+  const cel = useContext(CelCtx);
+  if (cel) return (
+    <group position={p} rotation={rot}>
+      <mesh castShadow={shadow && o > 0.5} receiveShadow geometry={bevelBox(s)}>
+        <meshToonMaterial color={c} map={map} gradientMap={toonGrad()} emissive={e || '#000'} emissiveIntensity={ei} transparent={o < 1} opacity={o} depthWrite={o > 0.5} />
+      </mesh>
+      {o > 0.6 && Math.min(...s) >= 0.06 && Math.max(...s) < 30 && <mesh geometry={bevelBox(s)} material={inkMat(0.0035)} />}
+    </group>
+  );
   return (
     <mesh position={p} rotation={rot} castShadow={shadow && o > 0.5} receiveShadow geometry={bevelBox(s)}>
       <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e || '#000'} emissiveIntensity={ei} transparent={o < 1} opacity={o} depthWrite={o > 0.5}

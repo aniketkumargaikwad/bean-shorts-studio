@@ -17,8 +17,9 @@ export const YELLOW = '#FFC83D';
 /** Caption looks:
  *  bean  - 1-3 word chunks, Montserrat 900, keywords yellow (Bean Explains / Samjhaye)
  *  word  - one word at a time, white with a dark outline (Someone Ruined It)
- *  clean - 2-3 words, Poppins bold, white with a soft shadow, no outline (Bach Nikle) */
-export type CaptionStyle = 'bean' | 'word' | 'clean';
+ *  clean - 2-3 words, Poppins bold, white with a soft shadow, no outline (Bach Nikle)
+ *  quiet - 1-2 words, small white bold with a soft shadow, lets the picture lead (reference video 3) */
+export type CaptionStyle = 'bean' | 'word' | 'clean' | 'quiet';
 
 export const Captions: React.FC<{tl: Timeline; y?: number; style?: CaptionStyle}> = ({tl, y = 0.7, style = 'bean'}) => {
   const frame = useCurrentFrame();
@@ -31,6 +32,17 @@ export const Captions: React.FC<{tl: Timeline; y?: number; style?: CaptionStyle}
       <div style={{position: 'absolute', left: 0, right: 0, top: `${y * 100}%`, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${sc})`}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 86, color: 'white', textAlign: 'center', maxWidth: 900, letterSpacing: -0.5,
           WebkitTextStroke: '10px #141414', paintOrder: 'stroke fill', textShadow: '0 5px 0 rgba(0,0,0,0.35)'}}>
+          {c.words.map((w) => w.t).join(' ')}
+        </div>
+      </div>
+    );
+  }
+  if (style === 'quiet') {
+    const sc = 0.97 + 0.03 * pop(frame, c.s, 200);
+    return (
+      <div style={{position: 'absolute', left: 0, right: 0, top: `${y * 100}%`, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${sc})`}}>
+        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 50, color: 'white', textAlign: 'center', maxWidth: 820, letterSpacing: 0.2,
+          textShadow: '0 2px 4px rgba(0,0,0,0.85), 0 0 14px rgba(0,0,0,0.5)'}}>
           {c.words.map((w) => w.t).join(' ')}
         </div>
       </div>

@@ -1,6 +1,7 @@
 /* Stylized 3D set kit for doodle-cast episodes (bright, saturated, soft shadows): rooms, doors, frames,
    furniture and procedurally painted canvases. Pair with <Look /> and doodle Actors (engine/Doodle.tsx). */
-import React, {useMemo} from 'react';
+import React, {useContext, useMemo} from 'react';
+import {CelCtx, toonGrad} from './CelCore';
 import * as THREE from 'three';
 import {V3} from './kit';
 import {Box} from './World';
@@ -58,7 +59,8 @@ export const paperTex = (head: string) => canvasTex('paper:' + head, 300, 400, (
 /** Flat floor plane with a properly tiled texture (Box textures stretch on thin slabs). */
 export const Floor: React.FC<{w: number; d: number; c: string; kind?: 'wood' | 'stone' | 'concrete' | 'grass' | 'soil'; tile?: number; p?: V3; r?: number}> = ({w, d, c, kind = 'wood', tile = 1.5, p = [0, 0, 0], r = 0.6}) => {
   const map = procTex(kind, w / tile, d / tile);
-  return <mesh position={p} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[w, d]} /><meshStandardMaterial color={c} map={map} roughness={r} bumpMap={map} bumpScale={0.6} /></mesh>;
+  const cel = useContext(CelCtx);
+  return <mesh position={p} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[w, d]} />{cel ? <meshToonMaterial color={c} map={map} gradientMap={toonGrad()} /> : <meshStandardMaterial color={c} map={map} roughness={r} bumpMap={map} bumpScale={0.6} />}</mesh>;
 };
 
 /** Gold picture frame with a painted canvas. Centre p, facing +z, canvas size w x h (metres). */
