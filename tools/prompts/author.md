@@ -8,6 +8,8 @@ Read first (in this order): `.claude/skills/make-short/SKILL.md`, `STYLE_GUIDE.m
 - build-up-3d: `studio/src/episodes/elevator.tsx` + `studio/public/episodes/elevator/script.json`, and `studio/public/episodes/elevator_hi/script.json`
 Skim the kits you will use: `studio/src/engine/Toon.tsx` (2D), `studio/src/engine/World.tsx` + `Look.tsx` (3D), `Overlays.tsx`, `Motion.tsx`, `kit.ts`, `words.ts`.
 
+If this prompt ends with "How our published Shorts did", read it before writing. It is real YouTube Analytics for our own Shorts: write the first line and first image the way the Shorts with the highest **stayed** share do (viewers who didn't swipe away), and keep the length near the ones viewers watched through. Never copy their wording.
+
 Steps:
 1. FACT-CHECK with WebSearch: confirm every number, date and claim in at least 2 reliable sources. If the topic turns out false or too disputed, write `studio/public/episodes/{id}/autopilot.json` as {"ok": false, "reason": "..."} and stop.
 2. Write `studio/public/episodes/{id}/script.json` (English) exactly like the example: 150-190 words, hook in the first line (<3 s), the "If you… / But… / So you… / This is a TERM" chain or a story with a twist, payoff at the end. Keys: id, lang "en", rate ("+22%" for story-2d, "+18%" for build-up-3d), format, title, lines, shots (a visual beat every 1.5-3 s; "at" = exact narration words, unique in order), keywords, caption_replace (numbers written as words in lines -> digits), ambience (one of: outback, cabin, medieval, station, somber, shaft, sky, workshop, port, railway, highrise; pick the closest to the topic), sources (urls), post {hook_text <= 70 chars, caption, hashtags (5-7 incl. #shorts)}.

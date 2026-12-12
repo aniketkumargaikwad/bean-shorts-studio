@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autopilot as ap  # noqa: E402  (shares topic handling, Claude calls and the render/QA gate)
 import chanlib  # noqa: E402
+import perf_brief  # noqa: E402
 
 REMOTE = os.environ.get("DRIVE_REMOTE", "gdrive")
 DRIVE_ROOT = os.environ.get("STUDIO_DRIVE_ROOT", "YoutubeAutomation/StudioShorts")
@@ -33,6 +34,7 @@ RUN_BUDGET = float(os.environ.get("RUN_BUDGET_MIN", "320")) * 60  # stop startin
 REPAIR_MIN = 25 * 60  # time a repair by the writer may take
 T0 = time.monotonic()
 RUNS_FILE = f"{REMOTE}:{DRIVE_ROOT}/_studio_runs.json"
+PERF_FILE = f"{REMOTE}:{DRIVE_ROOT}/_performance.json"  # YouTube Analytics per Short, written by the YTAutomation tick
 
 _claude = ap.claude
 
@@ -72,6 +74,19 @@ def queued_days():
         names = rclone("lsf", "--files-only", f"{folder(slug)}/queue", check=False).split()
         out[slug] = sum(1 for n in names if n.endswith(".mp4")) / PER_DAY
     return out
+
+
+def load_performance():
+    """Give the researcher and writer the retention brief (tools/perf_brief.py). Never fatal."""
+    try:
+        perf = json.loads(rclone("cat", PERF_FILE, check=False) or "{}")
+        ap.PERF_BRIEF = perf_brief.brief(perf)
+        ap.WINNER_FORMAT = perf_brief.format_winner(perf)
+        n = len(perf_brief.topics(perf))
+        ap.log(f"performance brief: {n} topics with analytics (through {perf.get('through')})"
+               + (f", {ap.WINNER_FORMAT} keeps viewers best" if ap.WINNER_FORMAT else ""))
+    except Exception as exc:  # noqa: BLE001
+        ap.log(f"no performance brief: {exc}")
 
 
 def report(status, msg):
@@ -139,6 +154,7 @@ def main():
     if opts.dry_run or not todo:
         ap.log(f"{'DRY: ' if opts.dry_run else ''}nothing to make" if not todo else f"DRY: would make {todo}")
         return
+    load_performance()
     made, render_took = [], 0.0
     while len(made) < todo:
         if made and not opts.force and min(queued_days().values()) >= TARGET_DAYS:

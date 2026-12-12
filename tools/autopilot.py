@@ -139,6 +139,16 @@ def claude(prompt, timeout=CLAUDE_TIMEOUT):
     return p.returncode, out
 
 
+# Set by tools/cloud_produce.py from StudioShorts/_performance.json (tools/perf_brief.py): how our published
+# Shorts did on YouTube Analytics. Appended to the research and writing prompts; empty = nothing to learn from.
+PERF_BRIEF = ""
+WINNER_FORMAT = None  # a format that clearly keeps more viewers may run twice in a row
+
+
+def with_perf(prompt):
+    return prompt + ("\n\n" + PERF_BRIEF if PERF_BRIEF else "")
+
+
 def ensure_backlog():
     t = load_topics()
     new = [x for x in t["topics"] if x["status"] == "new"]
@@ -146,7 +156,7 @@ def ensure_backlog():
         return
     log(f"backlog low ({len(new)} new topics): researching 10 more")
     prompt = (ROOT / "tools" / "prompts" / "research.md").read_text(encoding="utf-8").replace("{n}", "10")
-    claude(prompt, timeout=40 * 60)
+    claude(with_perf(prompt), timeout=40 * 60)
 
 
 def next_topic():
@@ -156,7 +166,8 @@ def next_topic():
     new = [x for x in t["topics"] if x["status"] == "new" and not (ROOT / "studio" / "public" / "episodes" / x["id"]).exists()]
     if not new:
         return None
-    new.sort(key=lambda x: (x["format"] == last_fmt, -x.get("score", 0)))  # alternate formats, best first
+    # alternate formats, best first; a format that clearly keeps more viewers (WINNER_FORMAT) may repeat
+    new.sort(key=lambda x: (x["format"] == last_fmt and x["format"] != WINNER_FORMAT, -x.get("score", 0)))
     return new[0]
 
 
@@ -187,7 +198,7 @@ def author(topic):
     set_status(tid, "in_progress", started=dt.datetime.now().isoformat(timespec="seconds"))
     prompt = (ROOT / "tools" / "prompts" / "author.md").read_text(encoding="utf-8")
     prompt = prompt.replace("{id}", tid).replace("{format}", topic["format"]).replace("{topic}", json.dumps(topic, ensure_ascii=False))
-    claude(prompt)
+    claude(with_perf(prompt))
     authored_ok(tid)
     set_status(tid, "authored")
 
