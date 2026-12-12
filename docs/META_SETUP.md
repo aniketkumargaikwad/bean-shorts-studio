@@ -202,14 +202,22 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    ```powershell
    python tools/ig_auth.py --push
    ```
-2. It asks for **App ID** and **App secret** (from Part 6, step 9). The secret stays hidden while you type,
-   and both are saved in `secrets\`, which is never committed.
-3. A browser tab opens the **Graph API Explorer**. On its right side:
-   1. **Meta App**: choose **Bean Shorts Publisher**.
-   2. **User or Page**: choose **Get User Access Token**.
-   3. **Permissions**: click **Add a Permission** and add the same six as in Part 6, step 7. Remove any
-      other permission listed there except `public_profile`.
-   4. Click **Generate Access Token**.
+2. It asks for two values from Part 6, step 9 (**App settings** → **Basic**):
+   - **App ID**: only digits, e.g. `1172073832350122`.
+   - **App secret**: click **Show** next to it, then copy it. It is exactly **32 characters** (digits and
+     letters a–f). It is **not** the long Access Token from the Explorer; that comes later, in step 5.
+   - The secret stays invisible while you paste: paste once and press Enter. The script checks both with
+     Meta and asks again if they're wrong. Both are saved in `secrets\`, which is never committed.
+3. A browser tab opens the **Graph API Explorer**. Everything is in the **right-hand panel**:
+   1. **Meta App**: **Bean Shorts Publisher**.
+   2. **User or Page**: **User Token**.
+   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these six:
+      `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_basic` ·
+      `instagram_content_publish` · `instagram_manage_insights`
+      - Remove anything else with the **×** in front of it. Careful: `instagram_manage_messages` is **not**
+        `instagram_manage_insights`. Remove it if it's there.
+      - Add a missing one: click **Add a Permission**, type its name, click it.
+   4. Click the blue **Generate Access Token** button.
 4. Facebook opens pop-ups. This is where having several Pages matters:
    1. Continue as **your own name**.
    2. **Pages**: choose **Opt in to current Pages only**, then tick **only Bean Explains and Bean Samjhaye**.
@@ -217,8 +225,11 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    3. **Instagram accounts**: tick **only @beanexplains and @beansamjhaye**.
    4. **Businesses** (if shown): tick none.
    5. Leave every permission switch on → **Save** → **OK** / **Got it**.
-5. Back in the Explorer, the long text in the **Access Token** box at the top is new. Click the **copy**
-   icon next to it, paste it into PowerShell and press Enter (it stays hidden).
+   - No pop-up at all? You allowed this app before. Click **Generate Access Token** again; if still nothing,
+     see "The pop-ups never showed the Page list" in the table at the end.
+5. The **Access Token** box at the top of the right-hand panel now holds a new long text that starts
+   with `EAA`. Click the **copy** icon to its right, go back to PowerShell where it says
+   **Paste the User token (hidden)**, paste once and press Enter. Nothing shows while you paste; that's normal.
 6. The script prints one line per account, for example
    `beanexplains_ig: @beanexplains -> IG user … via Page 'Bean Explains', token never expires`.
    It then switches both accounts on and pushes the settings.
@@ -243,6 +254,7 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
 
 | What you see | What to do |
 |---|---|
+| `Error validating client secret` | The App secret was wrong (often the Access Token pasted in its place). Run `python tools/ig_auth.py --push` again: it now asks for the App ID and App secret again (Part 7, step 2). |
 | `@beanexplains not found` from the script | The account isn't Business (Part 3C) or isn't linked to its Page (Part 4), or it wasn't ticked in the pop-ups (Part 7, step 4). Fix that and run `python tools/ig_auth.py --push` again. |
 | The script finds an account via the wrong Page | Part 4: disconnect it and connect the right Page, then run the script again. |
 | The pop-ups never showed the Page list | Your profile once allowed this app for "all Pages". Go to https://www.facebook.com/settings?tab=business_tools, remove **Bean Shorts Publisher**, then repeat Part 7. |
