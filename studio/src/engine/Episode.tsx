@@ -41,7 +41,10 @@ export const EpisodeView: React.FC<{mod: EpisodeModule; tl: Timeline}> = ({mod, 
   // ambience: known episodes from the table, new ones from script.json "ambience" (a bed in public/amb/)
   const tAmb = (tl as any).ambience as string | undefined;
   const amb = AMBIENCE[baseId(tl.id)] ?? (tAmb ? {amb: tAmb, vol: tAmb === 'medieval' || tAmb === 'somber' ? 0.18 : 0.15, music: tAmb === 'medieval' || tAmb === 'somber' ? 0 : 0.07} : undefined);
-  const music = mod.music?.vol === 0 ? mod.music : {...(mod.music ?? {file: 'music/curious_100bpm.wav', vol: 0.13}), ...(amb ? {vol: amb.music} : {})}; // vol 0 = no music, whatever the ambience
+  // Light background music on every video, every channel (owner's request 2026-12-12, the bed heard in 'ashtray').
+  // With a topic ambience the music sits a touch lower and the ambience is trimmed so the two don't crowd the voice.
+  const music = {file: mod.music?.file ?? 'music/curious_100bpm.wav', vol: mod.music?.vol ? mod.music.vol : amb ? 0.11 : 0.13};
+  const ambVol = amb ? amb.vol * 0.75 : 0;
   const env = (f: number) => interpolate(f, [0, 10, total - 25, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <TextCtx.Provider value={(tl as any).text ?? {}}>
@@ -51,7 +54,7 @@ export const EpisodeView: React.FC<{mod: EpisodeModule; tl: Timeline}> = ({mod, 
         {mod.EndCard && <mod.EndCard tl={tl} />}
         <Audio src={staticFile(`episodes/${tl.id}/vo.mp3`)} />
         {music.vol > 0 && <Audio src={staticFile(music.file)} volume={(f) => music.vol * env(f)} />}
-        {amb && <Audio src={staticFile(`amb/${amb.amb}.wav`)} volume={(f) => amb.vol * env(f)} />}
+        {amb && <Audio src={staticFile(`amb/${amb.amb}.wav`)} volume={(f) => ambVol * env(f)} />}
         {mod.sfx(tl).map((s, i) => (
           <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS))} durationInFrames={Math.round(2 * FPS)}>
             <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={s.vol ?? 0.5} />
