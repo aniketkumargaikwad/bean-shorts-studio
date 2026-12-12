@@ -6,6 +6,7 @@
 - ✅ 12 Dec: own Google client ID for rclone (Drive). Cloud runs and the dashboard use it; checked.
 - ✅ 12 Dec: YouTube Analytics permission on all 6 channel tokens. `python tools/yt_auth.py --check` says OK.
 - ✅ 12 Dec: dashboard behind one password; ▶ Preview now plays on any device (no Google login).
+- ✅ 12 Dec: retention loop (section 2, lever 1): dashboard shows stayed / watched / subs; the autopilot learns from them.
 - ✅ 12 Dec: ElevenLabs Starter plan; Bean Samjhaye narrates with Viraj (falls back to Madhur by itself).
 - ✅ 10–12 Dec: Hinglish narration; 3 Shorts a day per channel; light background music on every video.
 
@@ -76,10 +77,13 @@ content was fine: the brand-new channel and the 02:51 IST slot weren't.
 
 ## 2. Free levers, in the order I'd do them
 
-1. **Use retention data (permission done 12 Dec; the rest is Claude's code work, nothing for you).**
-   - ✅ Tokens have `yt-analytics.readonly`; `tools/yt_analytics.py` reads it (section 1).
-   - Next: the tick stores engaged-view % and subscribers gained per Short, the dashboard shows them,
-     and the autopilot ranks topics, hooks and formats by them instead of raw views.
+1. **Use retention data (✅ live since 12 Dec).**
+   - Every 6 hours the tick stores each Short's **stayed** share (engaged views ÷ views), average %
+     watched and subscribers gained. The dashboard shows them per Short, per channel (28 days) and as a
+     "Stayed to watch" KPI.
+   - Slot learning scores Shorts by engaged views + subscribers, from live channels only.
+   - The cloud studio reads `StudioShorts/_performance.json`: the topic researcher and episode writer
+     get a brief of our best and worst Shorts (first lines, length, format) and write toward the best.
 2. **Rebuild the first 2 seconds (biggest likely win).** The reference channels open on the most extreme image plus an impossible number ("2,000 FEET upar!"). Bean openings are softer.
    - New rules for the author prompt:
      - The hook line comes in under 1.5 s.
