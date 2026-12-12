@@ -6,7 +6,7 @@ renames things now and then. If a label doesn't match, use the **search box** at
 screen and type the label shown here. On Facebook that's "Search settings"; on Instagram it's the search
 bar at the top of "Settings and activity".
 
-**When you're done:** each Short also goes out as an Instagram Reel from @beanexplains / @beansamjhaye,
+**When you're done:** each Short also goes out as an Instagram Reel from @beanexplains07 / @beansamjhaye,
 Instagram shares each Reel to the brand's Facebook Page, and the dashboard's Instagram tab shows the numbers.
 
 ---
@@ -42,7 +42,7 @@ Page. Each part below says which profile must be active. Check the small photo a
 | Facebook **Bio** (optional field, fill it) | `Weird true stories and how things really work, explained in 60 seconds. New Short every day.` | `अजीब लेकिन सच, आसान हिंदी में। रोज़ एक नया Short, 60 सेकंड में समझिए।` |
 | Facebook **Website** | `https://www.youtube.com/@BeanExplains` | `https://www.youtube.com/@BeanSamjhaye` |
 | Facebook Page **username** | `beanexplains` | `beansamjhaye` |
-| Instagram **Username** | `beanexplains` (if taken: `beanexplains.shorts`) | `beansamjhaye` (if taken: `beansamjhaye.hindi`) |
+| Instagram **Username** (as created) | `beanexplains07` | `beansamjhaye` |
 | Instagram **Name** (max 30 characters) | `Bean Explains · True Facts` | `Bean Samjhaye · Hindi Facts` |
 | Instagram **Category** | `Education` | `Education` |
 | Instagram **Links → URL** | `https://www.youtube.com/@BeanExplains` | `https://www.youtube.com/@BeanSamjhaye` |
@@ -130,7 +130,7 @@ Do this for Bean Explains, then again for Bean Samjhaye.
 6. **Contact details**: tap **Don't use my contact info**.
 7. **Connect to Facebook**: tap **Login to Facebook** (or **Connect**). If Facebook asks which profile,
    choose **your personal profile**. Then **pick the Page for THIS brand**: `Bean Explains` for
-   @beanexplains, `Bean Samjhaye` for @beansamjhaye. Don't pick any of your other Pages, and don't choose
+   @beanexplains07, `Bean Samjhaye` for @beansamjhaye. Don't pick any of your other Pages, and don't choose
    "Create a new Page".
    - If you don't get this screen, or tap **Skip** by mistake, Part 4 does the same from the laptop.
 8. Close any remaining tips with **X**.
@@ -141,7 +141,7 @@ Active: **the Bean Explains Page** (then **the Bean Samjhaye Page**).
 
 1. Top-right photo → **Settings and privacy** → **Settings**.
 2. Left menu, under **Permissions**: **Linked accounts** → **Instagram**.
-3. You should see **@beanexplains** (or @beansamjhaye) as the connected account.
+3. You should see **@beanexplains07** (or @beansamjhaye) as the connected account.
    - **Not connected**: click **Connect account**, log in as this brand's Instagram account, allow
      everything it lists → **Confirm**.
    - **The wrong account is connected** (for example one of your other businesses): click
@@ -151,10 +151,10 @@ Active: **the Bean Explains Page** (then **the Bean Samjhaye Page**).
 
 This makes one Reel show on both apps, with no second upload.
 
-1. Switch Instagram to **@beanexplains** (tap your username at the top of the profile → pick it).
+1. Switch Instagram to **@beanexplains07** (tap your username at the top of the profile → pick it).
 2. **☰** → **Accounts Centre** (newer phones may say **Meta Account settings**) → **Connected experiences** →
    **Sharing across profiles**.
-3. **Share from**: tap **@beanexplains**. **Share to**: tap the **Bean Explains Page**.
+3. **Share from**: tap **@beanexplains07**. **Share to**: tap the **Bean Explains Page**.
    - ⚠️ Never your personal Facebook profile and never another Page. A personal-profile share would put
      your own name under every Reel.
    - The Page isn't in the list? Do Part 4 first, then come back.
@@ -183,7 +183,8 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
 7. In the app's left menu: **Use cases** → **Customize** next to **Manage messaging & content on Instagram**.
    - Choose **API setup with Facebook login** (not "with Instagram login").
    - Open its **Permissions** list. These six must each show **Ready for testing**; for any that
-     doesn't, click **Add**:
+     doesn't, click **Add**. Check `instagram_manage_insights` especially: without it Reels post, but the
+     dashboard can't read their views.
      `instagram_basic` · `instagram_content_publish` · `instagram_manage_insights` ·
      `pages_show_list` · `pages_read_engagement` · `business_management`
 8. **Leave the app in Development mode.** The switch at the top of the dashboard must say **Development**.
@@ -227,19 +228,21 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
       step 6 tells you which Pages the token reached, and the fix if a Bean account is missing.
    2. **Pages**: choose **Opt in to current Pages only**, then tick **only Bean Explains and Bean Samjhaye**.
       Untick every other Page.
-   3. **Instagram accounts**: tick **only @beanexplains and @beansamjhaye**.
-   4. **Businesses** (if shown): tick none.
+   3. **Instagram accounts**: tick **only @beanexplains07 and @beansamjhaye**.
+   4. **Businesses**: Facebook won't let you continue with none ticked. Choose **Opt in to current
+      Businesses only** and tick **only beanexplains07 and beansamjhaye**. Untick Doreva Studio, wedeal_india,
+      avenuekart and any other business.
    5. Leave every permission switch on → **Save** → **OK** / **Got it**.
    - No pop-up at all? You allowed this app before. Click **Generate Access Token** again; if still nothing,
      see "The pop-ups never showed the Page list" in the table at the end.
 5. The **Access Token** box at the top of the right-hand panel now holds a new long text that starts
    with `EAA`. Click the **copy** icon to its right, go back to PowerShell where it says
    **Paste the User token (hidden)**, paste once and press Enter. Nothing shows while you paste; that's normal.
-6. The script first prints **Instagram accounts reachable: …**. It must list **@beanexplains (Page 'Bean
+6. The script first prints **Instagram accounts reachable: …**. It must list **@beanexplains07 (Page 'Bean
    Explains')** and **@beansamjhaye (Page 'Bean Samjhaye')**. Other accounts in that list are ignored.
    If a Bean account is missing, see "The pop-ups never showed the Page list" in the table at the end.
    Then it prints one line per account, for example
-   `beanexplains_ig: @beanexplains -> IG user … via Page 'Bean Explains', token never expires`.
+   `beanexplains_ig: @beanexplains07 -> IG user … via Page 'Bean Explains', token never expires`.
    It then switches both accounts on and pushes the settings.
 
 ## Part 8. Check, then tell Claude
@@ -248,7 +251,9 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    ```powershell
    python tools/ig_auth.py --check
    ```
-   Both lines must say **OK @beanexplains** / **OK @beansamjhaye**.
+   Both lines must say **OK @beanexplains07** / **OK @beansamjhaye**. If the connect step printed
+   **WARNING … lacks instagram_manage_insights**, fix Part 6 step 7, generate a new token in the Explorer and
+   run `python tools/ig_auth.py --push` again.
 2. Open the dashboard (https://ytautomation-tick-cron.iambrianjohnson68.workers.dev) → **Instagram** tab.
    Both accounts should show **● live** with their next slot:
    - Bean Explains: 20:00 and 23:00 IST.
@@ -263,7 +268,7 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
 | What you see | What to do |
 |---|---|
 | `Error validating client secret` | The App secret was wrong (often the Access Token pasted in its place). Run `python tools/ig_auth.py --push` again: it now asks for the App ID and App secret again (Part 7, step 2). |
-| `@beanexplains not found` from the script | The account isn't Business (Part 3C) or isn't linked to its Page (Part 4), or it wasn't ticked in the pop-ups (Part 7, step 4). Fix that and run `python tools/ig_auth.py --push` again. |
+| `@beanexplains07 not found` from the script | The account isn't Business (Part 3C) or isn't linked to its Page (Part 4), or it wasn't ticked in the pop-ups (Part 7, step 4). Fix that and run `python tools/ig_auth.py --push` again. |
 | The script finds an account via the wrong Page | Part 4: disconnect it and connect the right Page, then run the script again. |
 | The pop-ups never showed the Page list | Your profile once allowed this app for "all Pages". Go to https://www.facebook.com/settings?tab=business_tools, remove **Bean Shorts Publisher**, then repeat Part 7. |
 | A permission is missing in the Explorer list | It isn't on the use case yet: Part 6, step 7. |
