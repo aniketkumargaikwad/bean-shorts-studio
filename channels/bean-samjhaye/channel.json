@@ -86,7 +86,6 @@
     "voice_id": "iWNf11sz1GrUE4ppxTOL",
     "voice_name": "Viraj",
     "model": "eleven_multilingual_v2",
-    "note": "Owner's choice 2026-12-12 (free credits now, Starter plan soon). Falls back to the Edge voice (Madhur) when the key is missing or credits run out.",
-    "credit_line": "Voice: ElevenLabs (elevenlabs.io)"
+    "note": "Owner's choice 2026-12-12 (free credits now, Starter plan soon). Falls back to the Edge voice (Madhur) when the key is missing or credits run out."
   }
 }

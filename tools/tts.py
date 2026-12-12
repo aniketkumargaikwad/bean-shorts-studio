@@ -74,11 +74,7 @@ def eleven(ep, spec, out_mp3):
         print(f"tts: ElevenLabs unavailable ({exc}): using the Edge voice")
         return False
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    # remember the voice; free-plan audio must credit ElevenLabs (their free-plan terms)
     spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier}
-    credit = cfg.get("credit_line", "Voice: ElevenLabs (elevenlabs.io)")
-    if tier == "free" and spec.get("post") and credit not in spec["post"].get("caption", ""):
-        spec["post"]["caption"] = (spec["post"].get("caption", "").rstrip() + "\n\n" + credit).strip()
     json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     dur = words[-1]["e"]
     print(f"{len(words)} words, {dur:.1f}s, {len(words) / dur * 60:.0f} wpm (ElevenLabs {spec['voice_used']['voice']}, {tier}; about {left - len(text)} characters left)")
