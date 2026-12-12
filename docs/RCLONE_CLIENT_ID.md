@@ -12,6 +12,12 @@ the video through its own password-protected Worker, on any phone or laptop, wit
 You do Part 1 in the browser (Claude can't sign in to your Google account) and run one command in Part 2.
 The script handles every secret value: you never copy or paste a client secret or token.
 
+**Drive and Google Cloud on two different Google accounts?** That's fine. Do Part 1 signed in as the
+**Cloud** account (it owns the client). In Part 2 the browser sign-in is with the **Drive** account (it
+owns the files). The only condition is step 5: the app must be **In production** (or, if it stays in
+Testing, the Drive account must be added under Audience → Test users), and its user type must be
+**External**, not Internal.
+
 ## Part 1: Google Cloud Console (browser, ~6 min)
 
 We reuse the Google Cloud project YTAutomation already uploads with (it's already **In production**).
