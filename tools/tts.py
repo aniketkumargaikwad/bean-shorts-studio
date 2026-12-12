@@ -55,6 +55,24 @@ def channel_tts(ep, spec):
         return {}
 
 
+def script_spelling(words, text):
+    """ElevenLabs' timing data sometimes respells a letter (ऑस्ट्रिया came back as oNस्ट्रिया), which breaks
+    shot anchors and captions. Keep its timings but put the script's own words back wherever they line up."""
+    import difflib
+    strip = lambda x: x.strip(",.!?;:\"'()[]…—–-।॥“”‘’")  # \w would also drop Devanagari vowel signs
+    key = lambda x: strip(x).lower()
+    sw = text.split()
+    sm = difflib.SequenceMatcher(None, [key(x) for x in sw], [key(w["w"]) for w in words], autojunk=False)
+    fixed = 0
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        if op == "replace" and a1 - a0 == b1 - b0:
+            for k in range(a1 - a0):
+                words[b0 + k]["w"] = strip(sw[a0 + k]) or words[b0 + k]["w"]
+                fixed += 1
+    if fixed: print(f"tts: {fixed} word(s) respelled from the script")
+    return words
+
+
 def eleven(ep, spec, out_mp3):
     """ElevenLabs narration when the channel asks for it and the account has characters left.
     Returns True when vo.mp3 + words.json were written; False = use the Edge voice instead."""
@@ -73,6 +91,7 @@ def eleven(ep, spec, out_mp3):
     except Exception as exc:  # noqa: BLE001
         print(f"tts: ElevenLabs unavailable ({exc}): using the Edge voice")
         return False
+    words = script_spelling(words, text)
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier}
     json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)

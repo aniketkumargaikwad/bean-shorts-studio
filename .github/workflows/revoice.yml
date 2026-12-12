@@ -73,14 +73,22 @@ jobs:
           RCLONE_CONFIG="$RUNNER_TEMP/rc/rclone.conf" rclone lsf --max-depth 1 gdrive:YoutubeAutomation/StudioShorts >/dev/null
       - name: New narration, render, replace in the queue
         run: |
+          failed=""
           for ep in $(python -c "import json,sys; print(' '.join(json.loads(sys.argv[1])))" '${{ inputs.episodes }}'); do
             echo "== $ep"
-            python tools/tts.py "studio/public/episodes/$ep"
-            python tools/timeline.py "studio/public/episodes/$ep"
-            bash tools/render_all.sh "$ep"
-            python -c "import sys; sys.path.insert(0, 'tools'); import cloud_produce as c; c.upload(sys.argv[1])" "$ep"
+            d="studio/public/episodes/$ep"
+            # already narrated by the channel's ElevenLabs voice (an earlier run): reuse it, don't pay twice
+            if python -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1], encoding='utf-8')).get('voice_used', {}).get('provider') == 'elevenlabs' else 1)" "$d/script.json"; then
+              echo "reusing the ElevenLabs narration already made"
+            else
+              python tools/tts.py "$d" || { failed="$failed $ep"; continue; }
+            fi
+            python tools/timeline.py "$d" || { failed="$failed $ep"; continue; }
+            bash tools/render_all.sh "$ep" || { failed="$failed $ep"; continue; }
+            python -c "import sys; sys.path.insert(0, 'tools'); import cloud_produce as c; c.upload(sys.argv[1])" "$ep" || failed="$failed $ep"
           done
           cat channels/_shared/render_log.txt
+          if [ -n "$failed" ]; then echo "::error::not re-voiced:$failed (their old queue files are untouched)"; exit 1; fi
       - name: Save the new narration
         if: always()
         env:
