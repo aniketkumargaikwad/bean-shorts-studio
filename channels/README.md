@@ -8,7 +8,7 @@ channels/
   README.md                  ← this file
   _shared/voice_samples/     ← free_voices.html gallery + Hindi voice comparison
   _shared/render_log.txt     ← render + QA + flash-check results
-  INSTAGRAM_SETUP.md         ← one-time Instagram setup for both channels (Reels post automatically)
+  INSTAGRAM_SETUP.md         ← moved: see docs/META_SETUP.md (Facebook Page + Instagram, field by field)
   bean-explains/             ← English · @BeanExplains
     channel.json             identity, language, voice, YouTube settings, brand colours, About copy, posting priority
     SETUP.md                 one-time YouTube Studio settings + scheduler hook-up (step by step, with links)
