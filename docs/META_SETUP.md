@@ -210,7 +210,9 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
      Meta and asks again if they're wrong. Both are saved in `secrets\`, which is never committed.
 3. A browser tab opens the **Graph API Explorer**. Everything is in the **right-hand panel**:
    1. **Meta App**: **Bean Shorts Publisher**.
-   2. **User or Page**: **User Token**.
+   2. **User or Page**: it shows **User Token**. That's right: it names the kind of token you have.
+      Choosing **Get User Access Token** from that list starts the pop-ups, and afterwards it shows
+      **User Token** again. That's normal: it doesn't "stay selected".
    3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these six:
       `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_basic` ·
       `instagram_content_publish` · `instagram_manage_insights`
@@ -219,7 +221,10 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
       - Add a missing one: click **Add a Permission**, type its name, click it.
    4. Click the blue **Generate Access Token** button.
 4. Facebook opens pop-ups. This is where having several Pages matters:
-   1. Continue as **your own name**.
+   1. **Continue as <your name>**. If you've done this before, Facebook shows only this one button.
+      Click the small link under or next to it, **Edit previous settings** (some screens say **Edit access**),
+      to reach the Page and Instagram choices below. Don't see such a link? Click **Continue as <your name>**:
+      step 6 tells you which Pages the token reached, and the fix if a Bean account is missing.
    2. **Pages**: choose **Opt in to current Pages only**, then tick **only Bean Explains and Bean Samjhaye**.
       Untick every other Page.
    3. **Instagram accounts**: tick **only @beanexplains and @beansamjhaye**.
@@ -230,7 +235,10 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
 5. The **Access Token** box at the top of the right-hand panel now holds a new long text that starts
    with `EAA`. Click the **copy** icon to its right, go back to PowerShell where it says
    **Paste the User token (hidden)**, paste once and press Enter. Nothing shows while you paste; that's normal.
-6. The script prints one line per account, for example
+6. The script first prints **Instagram accounts reachable: …**. It must list **@beanexplains (Page 'Bean
+   Explains')** and **@beansamjhaye (Page 'Bean Samjhaye')**. Other accounts in that list are ignored.
+   If a Bean account is missing, see "The pop-ups never showed the Page list" in the table at the end.
+   Then it prints one line per account, for example
    `beanexplains_ig: @beanexplains -> IG user … via Page 'Bean Explains', token never expires`.
    It then switches both accounts on and pushes the settings.
 
