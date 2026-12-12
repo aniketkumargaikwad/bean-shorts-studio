@@ -202,5 +202,10 @@
       "#hindifacts",
       "#shorts"
     ]
+  },
+  "voice_used": {
+    "provider": "elevenlabs",
+    "voice": "Viraj",
+    "tier": "starter"
   }
 }
