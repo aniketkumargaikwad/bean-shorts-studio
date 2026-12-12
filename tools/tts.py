@@ -44,6 +44,47 @@ def decode(mp3):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32)
 
 
+def channel_tts(ep, spec):
+    """The channel's "tts" block from channels/<slug>/channel.json ({} if none)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import chanlib
+        return chanlib.all_channels()[chanlib.channel_of(os.path.basename(os.path.normpath(ep)))].get("tts") or {}
+    except Exception as exc:  # noqa: BLE001
+        print("tts: no channel voice settings:", exc)
+        return {}
+
+
+def eleven(ep, spec, out_mp3):
+    """ElevenLabs narration when the channel asks for it and the account has characters left.
+    Returns True when vo.mp3 + words.json were written; False = use the Edge voice instead."""
+    cfg = channel_tts(ep, spec)
+    if cfg.get("provider") != "elevenlabs" or spec.get("voice_provider") == "edge":
+        return False
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "voices"))
+    import elevenlabs_tts as el
+    text = " ".join(spec["lines"])
+    try:
+        left, tier = el.credits()
+        if left < len(text) + 50:
+            print(f"tts: ElevenLabs has {left} characters left, this script needs {len(text)}: using the Edge voice")
+            return False
+        words = el.synth(text, out_mp3, cfg["voice_id"], cfg.get("model", "eleven_multilingual_v2"), cfg.get("voice_name", ""))
+    except Exception as exc:  # noqa: BLE001
+        print(f"tts: ElevenLabs unavailable ({exc}): using the Edge voice")
+        return False
+    json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    # remember the voice; free-plan audio must credit ElevenLabs (their free-plan terms)
+    spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier}
+    credit = cfg.get("credit_line", "Voice: ElevenLabs (elevenlabs.io)")
+    if tier == "free" and spec.get("post") and credit not in spec["post"].get("caption", ""):
+        spec["post"]["caption"] = (spec["post"].get("caption", "").rstrip() + "\n\n" + credit).strip()
+    json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    dur = words[-1]["e"]
+    print(f"{len(words)} words, {dur:.1f}s, {len(words) / dur * 60:.0f} wpm (ElevenLabs {spec['voice_used']['voice']}, {tier}; about {left - len(text)} characters left)")
+    return True
+
+
 def main(ep):
     spec = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
     lang = spec.get("lang", "en")
@@ -56,6 +97,8 @@ def main(ep):
     voice, rate = VOICES[lang]
     voice = spec.get("voice", voice); rate = spec.get("rate", rate)
     out_mp3 = os.path.join(ep, "vo.mp3")
+    if eleven(ep, spec, out_mp3):
+        return
     if spec.get("breath") is not None: BREATH[lang] = float(spec["breath"])
     if lang not in BREATH:
         words = synth_retry(" ".join(spec["lines"]), voice, rate, out_mp3)

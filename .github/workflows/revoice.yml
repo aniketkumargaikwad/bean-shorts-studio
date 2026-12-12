@@ -1,0 +1,97 @@
+name: revoice (new narration for queued episodes)
+
+# Re-voices episodes already waiting in the Drive queue with the channel's current voice
+# (channels/<slug>/channel.json "tts"), re-renders them and replaces the queued files in place.
+# The YTAutomation tick downloads the Drive file when the slot comes, so the new version is what posts.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Episode ids as a JSON list, e.g. ["deadtown_hi","hachiko_hi"]'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: produce
+  cancel-in-progress: false
+
+env:
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+  REMOTION_GL: swangle
+  REMOTION_CONCURRENCY: "4"
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  RENDER_TIMEOUT: "8400"
+  RENDER_ATTEMPTS: "1"
+
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the push token is only handed to the save step
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: System packages (ffmpeg, fonts, headless Chrome libraries)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-dejavu >/dev/null
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxrandr2 libxfixes3 \
+                   libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libasound2t64; do
+            sudo apt-get install -y -qq "$p" >/dev/null 2>&1 || true
+          done
+      - name: Python packages
+        run: pip install -q -r requirements.txt
+      - name: Studio packages + headless browser
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+      - name: rclone (Google Drive)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+          mkdir -p "$RUNNER_TEMP/rc"
+          printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rc/rclone.conf"
+          if ! grep -q '"access_token"' "$RUNNER_TEMP/rc/rclone.conf"; then
+            echo "::error::The RCLONE_CONF secret lost its quote marks. Set it again by piping the file in PowerShell: Get-Content (Join-Path \$env:APPDATA 'rclone\rclone.conf') -Raw | gh secret set RCLONE_CONF --repo ${{ github.repository }}"
+            exit 1
+          fi
+          echo "RCLONE_CONFIG=$RUNNER_TEMP/rc/rclone.conf" >> "$GITHUB_ENV"
+          RCLONE_CONFIG="$RUNNER_TEMP/rc/rclone.conf" rclone lsf --max-depth 1 gdrive:YoutubeAutomation/StudioShorts >/dev/null
+      - name: New narration, render, replace in the queue
+        run: |
+          for ep in $(python -c "import json,sys; print(' '.join(json.loads(sys.argv[1])))" '${{ inputs.episodes }}'); do
+            echo "== $ep"
+            python tools/tts.py "studio/public/episodes/$ep"
+            python tools/timeline.py "studio/public/episodes/$ep"
+            bash tools/render_all.sh "$ep"
+            python -c "import sys; sys.path.insert(0, 'tools'); import cloud_produce as c; c.upload(sys.argv[1])" "$ep"
+          done
+          cat channels/_shared/render_log.txt
+      - name: Save the new narration
+        if: always()
+        env:
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config user.name "bean-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git add studio/public/episodes
+            git diff --cached --quiet && break
+            git commit -qm "revoice: $(date -u +%FT%H:%MZ)"
+            git push -q "$PUSH_URL" HEAD:main && break
+            git pull -q --rebase -X ours "$PUSH_URL" main || git rebase --abort
+          done

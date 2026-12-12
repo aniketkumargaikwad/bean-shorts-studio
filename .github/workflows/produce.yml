@@ -22,11 +22,12 @@ concurrency:
 
 env:
   CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # Hindi voice (Viraj); empty = Edge voice
   REMOTION_GL: swangle
   REMOTION_CONCURRENCY: "4"
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
-  PER_DAY: "2"
+  PER_DAY: "3"          # 3 Shorts a day per Bean channel since 2026-12-12
   TARGET_DAYS: "5"
   MAX_TOPICS: "1"            # a topic takes ~3 h here (software 3D render, ~2 s a frame)
   RENDER_TIMEOUT: "8400"     # 140 min per video
