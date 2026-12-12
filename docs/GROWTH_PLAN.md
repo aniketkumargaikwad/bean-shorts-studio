@@ -1,42 +1,85 @@
-# Growth plan for Bean Explains and Bean Samjhaye (10 Dec 2026, Meta setup added 10 Dec)
+# Growth plan for Bean Explains and Bean Samjhaye (updated 12 Dec 2026)
 
-## 1. What the data says (YTAutomation stats, 10 Dec 2026 02:55 UTC)
+## 0. Your to-do list (latest first; Claude does everything not listed here)
 
-| Channel | Shorts | Views | Subscribers | Subs per 1,000 views | Likes per view | Comments |
-|---|---|---|---|---|---|---|
-| Bean Explains (EN) | 12 | 8,632 | 6 | 0.7 | 2–3.5% | 2 in total |
-| Bean Samjhaye (HI) | 13 | 15,297 | 9 | 0.6 | 1–2% | 1 in total |
+**Done**
+- ✅ 12 Dec: own Google client ID for rclone (Drive). Cloud runs and the dashboard use it; checked.
+- ✅ 12 Dec: YouTube Analytics permission on all 6 channel tokens. `python tools/yt_auth.py --check` says OK.
+- ✅ 12 Dec: dashboard behind one password; ▶ Preview now plays on any device (no Google login).
+- ✅ 12 Dec: ElevenLabs Starter plan; Bean Samjhaye narrates with Viraj (falls back to Madhur by itself).
+- ✅ 10–12 Dec: Hinglish narration; 3 Shorts a day per channel; light background music on every video.
 
-**Pattern 1: the "1,000-view wall".**
-- Since 6 Dec, every Short gets 900–2,100 views within about 6 hours, then stops almost completely.
-- Pin Lock, for example, reached 1,196 views in 2 hours, then stayed at 1,259–1,272 for the next day.
-- That is YouTube's first test audience. None of our Shorts has been pushed to the second, much larger audience.
-- Creator guides agree that the deciding number is the share of viewers who **stay to watch instead of swiping away** (Studio: "Viewed vs. swiped away" / "stayed to watch"). YouTube publishes no threshold. Blogs quote about 70%, which is a rule of thumb, not policy.
+**Open, in the order to do them**
 
-**Pattern 2: views do not turn into subscribers.**
-- We convert 0.6–0.7 subscribers per 1,000 views.
-- Guides call 5–15 per 1,000 healthy. These figures come from blogs and are not verified.
-- Nothing gives a viewer a reason to see the *next* one: no series, no recurring character arc, no "Part 2".
+1. **Facebook Page + Instagram for Bean Explains and Bean Samjhaye** (about 45 min, once).
+   Follow section 7, Parts A to G, for the two Bean brands only. Then tell Claude **"Meta done"**.
+   Until then both Instagram accounts stay switched off in the scheduler, and every Short is YouTube-only.
+2. **Decide on the two new channels** (Bach Nikle, Someone Ruined It), with the toon look you chose on
+   11 Dec. Tell Claude "go new channels" or "not yet". If go:
+   1. **Create the two YouTube channels** (brand accounts): youtube.com → profile picture → **Settings** →
+      **Add or manage your channel(s)** → **Create a channel**. Names and handles: section 7's table.
+      Upload the avatar and banner Claude makes for them.
+   2. **Second Google Cloud project for uploads.** Bean now uses all 6 daily API uploads of the current
+      project (3 + 3), so new channels need their own. Same clicks as your first project:
+      1. https://console.cloud.google.com → project picker → **New project** → name `shorts-uploads-2` → **Create**.
+      2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
+      3. **Google Auth Platform → Get started**: app name `Shorts Uploader 2`, your email, **External**, **Create**.
+      4. **Data Access → Add or remove scopes → Manually add scopes**: paste these, **Add to table → Update → Save**:
+         ```
+         https://www.googleapis.com/auth/youtube.upload
+         https://www.googleapis.com/auth/youtube.readonly
+         https://www.googleapis.com/auth/yt-analytics.readonly
+         https://www.googleapis.com/auth/yt-analytics-monetary.readonly
+         ```
+      5. **Audience → Publish app** (must say **In production**).
+      6. **Clients → + Create client → Desktop app** → name `uploader-2` → **Create → Download JSON**.
+         Save it as `YTAutomation\secrets\yt_client_uploads2.json` (that folder is never committed).
+   3. Tell Claude **"channels made"** with the two channel URLs. Claude adds them to the scheduler and
+      gives you one sign-in command per channel (the same kind you just ran for analytics).
+3. **Each month: ElevenLabs credits.** The Starter plan covers about 30 Hindi videos a month; Bean
+   Samjhaye makes about 90. When credits run out the voice switches to Madhur by itself, so nothing
+   breaks. Check https://elevenlabs.io/app/subscription and decide whether to move up a plan.
+4. **Optional: collaborations** (section 2, lever 9). Ask Claude for a shortlist and drafts; you send them.
+5. **Only if something breaks:** the dashboard says *token expired* → re-run the matching sign-in
+   (`python tools/yt_auth.py <channel> --push`, or `tools\rclone_own_client.ps1` for Drive, or Part G
+   for Meta). Never needed otherwise.
 
-**Pattern 3: the first English Shorts never got tested.**
-- Emu War, Elevator, Pilot Meals, Plane Windows and Japan Train got 0–6 views each.
-- They were posted while the channel was brand new, and the first at 02:51 IST.
-- The Hindi versions of the same topics got 674–2,092 views. The topics are fine; the timing and the new channel were not.
+## 1. What the data says (YouTube Analytics, 14 Nov – 11 Dec 2026, read 12 Dec)
 
-**Best performers.**
-- **HI:** Plane Windows (2,092), Elevator (1,422), Pilot Meals (1,399 views, 38 likes). Everyday objects with a "you never noticed" twist.
-- **EN:** Ballast (1,360), Yamaguchi (1,338), Pin Lock (1,272).
-- Hindi gets about twice the views per Short. India is the bigger audience for this format.
+| Channel | Shorts with views | Views | Engaged views* | Avg % viewed | Subs gained / lost | Subs per 1,000 views | Traffic from Shorts feed |
+|---|---|---|---|---|---|---|---|
+| Bean Explains (EN) | 11 | 8,679 | 53% | 56% | +6 / −0 | 0.7 | 97% |
+| Bean Samjhaye (HI) | 13 | 15,537 | 55% | 49% | +10 / −1 | 0.6 | 97% |
 
-**The data we don't collect yet.** Our OAuth token only has `youtube.upload` and `youtube.readonly`. YouTube Analytics (stayed-to-watch %, average % viewed, subscribers gained per video, traffic source) needs the `yt-analytics.readonly` scope. Without it, the autopilot learns only from raw views, which is the wrong signal.
+\*Engaged views = YouTube's count of views that weren't swiped away straight away, as a share of all
+views. It's the closest public number to Studio's "stayed to watch".
+
+**Pattern 1: the "1,000-view wall" is a retention problem, now measured.**
+- Every tested Short reaches 650–2,100 views, then stops. That is YouTube's first test audience.
+- About **half of viewers swipe away** in the first seconds (engaged 42–70% per Short). Blogs quote ~70% as the
+  level that gets pushed further. That's a rule of thumb, not policy, but we are clearly below it.
+- The best "stay" rates: Ballast HI 70%, Dutch scouts EN 62%, Elevator HI 62%, Ballast EN 61%.
+- Average % viewed swings from 32% (Emu War HI, Key HI) to 90% (Panama HI). Short, single-twist stories
+  are watched through; long build-ups lose people halfway.
+
+**Pattern 2: views do not turn into subscribers.** 0–2 subscribers per Short; 0.6–0.7 per 1,000 views.
+Guides call 5–15 per 1,000 healthy (unverified). Nothing gives a viewer a reason to see the next one.
+
+**Pattern 3: the first English Shorts never got tested.** Emu War, Japan Train, Pilot Meals and Elevator
+EN got 1–6 views; the Hindi versions got 650–1,422. Their few viewers watched over 100% (replays), so the
+content was fine: the brand-new channel and the 02:51 IST slot weren't.
+
+**Where views come from:** 97% Shorts feed, 2% search. Titles barely matter for discovery yet; the first
+2 seconds and the swipe rate decide everything.
+
+**Data from now on:** `python tools/yt_analytics.py` (YTAutomation) pulls all of this for every channel.
 
 ## 2. Free levers, in the order I'd do them
 
-1. **Collect retention data (free, about 1 hour of work plus one re-login).**
-   - Add `yt-analytics.readonly` to `tools/yt_auth.py`. You re-run `python tools/yt_auth.py <key> --push` once per channel.
-   - The tick then stores stayed-to-watch % and subscribers gained per Short, and the dashboard shows them.
-   - The autopilot uses them, not views, to pick topics, hooks and formats.
-   - Everything else on this list is a guess until we have this.
+1. **Use retention data (permission done 12 Dec; the rest is Claude's code work, nothing for you).**
+   - ✅ Tokens have `yt-analytics.readonly`; `tools/yt_analytics.py` reads it (section 1).
+   - Next: the tick stores engaged-view % and subscribers gained per Short, the dashboard shows them,
+     and the autopilot ranks topics, hooks and formats by them instead of raw views.
 2. **Rebuild the first 2 seconds (biggest likely win).** The reference channels open on the most extreme image plus an impossible number ("2,000 FEET upar!"). Bean openings are softer.
    - New rules for the author prompt:
      - The hook line comes in under 1.5 s.
@@ -47,14 +90,14 @@
    - Close each Short with a 1-second loop hook into the next part, not a "subscribe" plea.
    - Use one playlist per series and set the Short's "related video" link to that playlist.
    - Guides claim series convert better. The claim is unverified, but it is free to test.
-4. **Hinglish (done today, see section 5).**
+4. **Hinglish (done 10 Dec, see section 5).**
 5. **Hindi titles in Roman Hinglish.** Most Indian users search in Roman script ("plane ki khidki gol kyu hoti hai"), but all our HI titles are in Devanagari.
    - Test: alternate Roman-Hinglish and Devanagari titles for two weeks, then compare impressions from search.
    - Shorts have no native title A/B test (YouTube's A/B testing is long-form only), so alternating uploads is the workaround.
 6. **Lean into what works.**
-   - Hindi gets twice the views, so if the upload quota allows, move to 3 HI + 2 EN a day. Not more: see the risks below.
+   - ✅ Since 12 Dec: 3 a day on each channel (EN 19/21/23 IST, HI 18/20/22 IST). Not more: see the risks below.
    - Weight the topic backlog toward "everyday object + hidden reason" (Plane Windows, Elevator, Pilot Meals).
-7. **Instagram Reels (already built, waiting for your account setup).**
+7. **Instagram Reels (built; waiting for your setup: to-do 1).**
    - The same files post as Reels: a free second audience.
    - Instagram's **Trial Reels** show a Reel to non-followers only. That is a free hook test bed: post 2 hook variants as trials and keep the winner.
    - Check eligibility in your account. Guides disagree on whether 200 followers are needed.
@@ -75,8 +118,9 @@
 | Startup cloud credits (Google for Startups, Microsoft Founders Hub) | Free, but need a startup entity and an application. | Possible later. They pay for compute, not reach. |
 | **Cloudflare Workers AI free tier** | **Free**: 10,000 neurons/day, roughly 260–520 FLUX-schnell images a day (my estimate from Cloudflare's per-tile and per-step rates). | **Real and useful for visual quality (section 4).** |
 | GitHub Actions (public repo) | Free, unlimited minutes. | Already in use. |
+| ElevenLabs Starter | Paid (bought 12 Dec): about 30 Hindi videos a month with the Viraj voice. | In use for Bean Samjhaye; Madhur takes over when credits run out (to-do 3). |
 
-Paid views warm up the algorithm only if the viewers then stay to watch. With retention unknown, I'd spend nothing until lever 1 is in place.
+Paid views warm up the algorithm only if the viewers then stay to watch. About half swipe away today (section 1), so I'd spend nothing on promotion until the engaged-view rate is up.
 
 ## 4. Why the new channels' videos look worse than the references
 
@@ -99,7 +143,7 @@ No amount of code tuning closes that gap. It needs real assets. Three ways to ge
 | **B. AI-generated background plates** (Cloudflare Workers AI FLUX, free tier) animated with 2.5D parallax, with our doodle characters on top | Very close to reference B, since its characters are 2D doodles over 3D backgrounds. Plates contain no people, so no fake people. | Free within the daily quota | Yes |
 | **C. AI video clips** (Higgsfield / vidIQ / Veo) | Closest to reference A | Paid credits on every Short (2 a day): expensive | Yes, but it conflicts with the "no fake footage" rule for real events, so it's your call |
 
-My recommendation: **B for Someone Ruined It, A for Bach Nikle.** Both are free.
+**Decided 11 Dec:** neither. You chose the **toon look** (cel shading, ink outlines, 3D bean dolls with drawn faces, motivated camera moves) for both new channels; options A and B were dropped. Test episodes: `monalisa_toon`, `ashtray`.
 
 **Disclosure rule for Bach Nikle.** Realistic reconstructions of real events must be uploaded with YouTube's "altered or synthetic content" disclosure, the API field `status.containsSyntheticMedia`. Our uploader (`engine/yt_upload.py`) doesn't set it yet. Cartoons don't need it.
 
@@ -120,7 +164,8 @@ My recommendation: **B for Someone Ruined It, A for Bach Nikle.** Both are free.
 | परंतु | लेकिन |
 | … about 70 words in all | |
 
-- The English words are spelled in Devanagari, so the Madhur voice says them naturally and the captions stay clean.
+- The English words are spelled in Devanagari, so the voice says them naturally and the captions stay clean.
+- Since 12 Dec the Hindi voice is ElevenLabs **Viraj** (Madhur is the automatic fallback).
 - It runs automatically inside `tools/tts.py` for every Hindi script, and updates anchors, cues and labels together.
 - Words with a second meaning (जल = "burn"), and swaps that would break gender agreement, are left out on purpose.
 
@@ -137,7 +182,7 @@ My recommendation: **B for Someone Ruined It, A for Bach Nikle.** Both are free.
   - Third-party guides mention 10+ similar Shorts a day as a red flag (unverified).
 - **Made for kids:** the uploader sets `selfDeclaredMadeForKids: false`. Good, because a cartoon flagged as "for kids" loses comments and the subscribe flow. Keep it that way.
 - **Re-posting the 5 untested English Shorts:** don't upload the same file again (duplicate-content signal). Re-cut them with a new hook and new title as new videos.
-- **Upload quota:** 6 API uploads a day per Google project, and 4 already go to Bean. Bach Nikle and Someone Ruined It need the second Google Cloud project before they can post.
+- **Upload quota:** 6 API uploads a day per Google project, and all 6 now go to Bean (3 + 3; GTAClipper is stopped). Bach Nikle and Someone Ruined It need the second Google Cloud project (to-do 2) before they can post.
 - **Engagement bait and bots:** sub4sub, bought views and engagement pods risk termination. Never.
 - **Pinned comments and replies:** these count as posting for you, so they stay off unless you say otherwise.
 - **YPP math:** Shorts monetization needs 1,000 subscribers plus 10M Shorts views in 90 days. At about 1,000 views per Short that is out of reach. The wall in section 1 is the real blocker, not volume.
@@ -293,7 +338,7 @@ When you're done, tell Claude **"Meta done"**. Claude then does the code part:
 - **Facebook Reels length.** Meta's Reels Publishing API is documented as **3–90 s**; Bach Nikle episodes run 64–79 s.
   - Longer ones would fail on the Page upload (fallback path) but still post on Instagram (up to 3 min).
   - The scheduler will skip the Page upload for videos over 90 s.
-- **Posting limits:** Instagram allows about 50 API posts per account in 24 h, and Facebook Reels 30 per Page in 24 h. We post 2 a day.
+- **Posting limits:** Instagram allows about 50 API posts per account in 24 h, and Facebook Reels 30 per Page in 24 h. We post 2–3 a day.
 - **Same Reel on several Pages at once** can look like spam to Meta. Each brand posts only its own videos, never another brand's.
 - **Tokens stop working** if you change your Facebook password, remove the app, or hit a security checkpoint. The dashboard then shows *token expired*, and you re-run Part G (3 min).
 - **New Pages** start with low reach for the first 2–3 weeks. Don't buy likes or join "like for like" groups. It's the fastest way to get a Page restricted.
