@@ -49,10 +49,13 @@ def channel_tts(ep, spec):
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import chanlib
-        return chanlib.all_channels()[chanlib.channel_of(os.path.basename(os.path.normpath(ep)))].get("tts") or {}
+        cfg = dict(chanlib.all_channels()[chanlib.channel_of(os.path.basename(os.path.normpath(ep)))].get("tts") or {})
     except Exception as exc:  # noqa: BLE001
         print("tts: no channel voice settings:", exc)
-        return {}
+        cfg = {}
+    if (spec or {}).get("tts_override"):  # one episode voiced differently (voice comparisons)
+        cfg = dict(spec["tts_override"])
+    return cfg
 
 
 def script_spelling(words, text):
@@ -73,6 +76,62 @@ def script_spelling(words, text):
     return words
 
 
+TAG = r"\[[^\]]*\]"
+
+
+def tagged_text(spec, tag_map=None):
+    """The voice-only copy of the lines with audio tags ([laughs], [sighs]...): captions and anchors keep `lines`.
+    Per line: the tagged copy if it still matches; otherwise (hinglish.py swapped words) the current line
+    with that copy's leading and trailing tags. tag_map renames tags for another provider ({"sighs": "sighing"}).
+    Returns (spoken text, set of tag words)."""
+    text = " ".join(spec["lines"])
+    if len(spec.get("tts_lines") or []) != len(spec["lines"]):
+        return text, set()
+    norm = lambda x: re.sub(r"\s+", " ", re.sub(TAG, " ", x)).strip()
+    out = []
+    for line, tl in zip(spec["lines"], spec["tts_lines"]):
+        if norm(tl) == norm(line):
+            out.append(tl)
+        else:
+            lead = " ".join(re.findall(rf"^(?:\s*{TAG})+", tl))
+            trail = " ".join(re.findall(rf"(?:{TAG}\s*)+$", tl))
+            out.append(" ".join(x for x in (lead.strip(), line, trail.strip()) if x))
+    spoken = " ".join(out)
+    if tag_map:
+        spoken = re.sub(TAG, lambda m: "[" + tag_map.get(m.group(0)[1:-1].strip().lower(), m.group(0)[1:-1]) + "]", spoken)
+    tags = {w.strip("[]").lower() for t in re.findall(TAG, spoken) for w in t.strip("[]").split()}
+    return spoken, tags
+
+
+def aiawaaz(ep, spec, out_mp3):
+    """AI Awaaz narration: vo_source.mp3 made in AI Awaaz Studio, else the API. Word timings from ElevenLabs'
+    forced alignment. Returns True when vo.mp3 + words.json were written."""
+    cfg = channel_tts(ep, spec)
+    if cfg.get("provider") != "aiawaaz":
+        return False
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "voices"))
+    import aiawaaz_tts as aia
+    text = " ".join(spec["lines"])
+    spoken, tags = tagged_text(spec, cfg.get("tag_map"))
+    src = os.path.join(ep, "vo_source.mp3")
+    if os.path.exists(src):
+        how = "made in AI Awaaz Studio"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-b:a", "192k", out_mp3], check=True)
+    else:
+        how = "AI Awaaz API"
+        hdr = aia.synth(spoken, out_mp3, cfg["voice_id"], cfg.get("model", "v2"), cfg.get("language_code", "auto"),
+                        float(cfg.get("speed", 1.0)))
+        print(f"tts: AI Awaaz cost {hdr.get('Character-Cost', '?')} characters, {hdr.get('Characters-Remaining', '?')} left")
+    words = script_spelling(aia.align(out_mp3, text), text)
+    json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    spec["voice_used"] = {"provider": "aiawaaz", "voice": cfg.get("voice_name") or cfg["voice_id"], "how": how,
+                          "model": cfg.get("model", "v2"), "tags": sorted(tags)}
+    json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    dur = words[-1]["e"]
+    print(f"{len(words)} words, {dur:.1f}s, {len(words) / dur * 60:.0f} wpm (AI Awaaz {spec['voice_used']['voice']}, {how})")
+    return True
+
+
 def eleven(ep, spec, out_mp3):
     """ElevenLabs narration when the channel asks for it and the account has characters left.
     Returns True when vo.mp3 + words.json were written; False = use the Edge voice instead."""
@@ -84,22 +143,8 @@ def eleven(ep, spec, out_mp3):
     text = " ".join(spec["lines"])
     model = cfg.get("model", "eleven_multilingual_v2")
     spoken, tags = text, set()
-    if model.startswith("eleven_v3") and len(spec.get("tts_lines") or []) == len(spec["lines"]):
-        # the voice-only copy of the lines with audio tags ([laughs], [sighs]...): captions and anchors keep `lines`.
-        # Per line: the tagged copy if it still matches; otherwise (hinglish.py swapped words) the current line
-        # with that copy's leading and trailing tags.
-        TAG = r"\[[^\]]*\]"
-        norm = lambda x: re.sub(r"\s+", " ", re.sub(TAG, " ", x)).strip()
-        out = []
-        for line, tl in zip(spec["lines"], spec["tts_lines"]):
-            if norm(tl) == norm(line):
-                out.append(tl)
-            else:
-                lead = " ".join(re.findall(rf"^(?:\s*{TAG})+", tl))
-                trail = " ".join(re.findall(rf"(?:{TAG}\s*)+$", tl))
-                out.append(" ".join(x for x in (lead.strip(), line, trail.strip()) if x))
-        spoken = " ".join(out)
-        tags = {w.strip("[]").lower() for t in re.findall(TAG, spoken) for w in t.strip("[]").split()}
+    if model.startswith("eleven_v3"):
+        spoken, tags = tagged_text(spec)
     try:
         left, tier = el.credits()
         if left < len(spoken) + 50:
@@ -142,7 +187,7 @@ def main(ep):
     voice, rate = VOICES[lang]
     voice = spec.get("voice", voice); rate = spec.get("rate", rate)
     out_mp3 = os.path.join(ep, "vo.mp3")
-    if eleven(ep, spec, out_mp3):
+    if aiawaaz(ep, spec, out_mp3) or eleven(ep, spec, out_mp3):
         return
     if spec.get("breath") is not None: BREATH[lang] = float(spec["breath"])
     if lang not in BREATH:

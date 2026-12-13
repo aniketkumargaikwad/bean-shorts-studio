@@ -1,0 +1,36 @@
+{
+  "note": "Blind voice comparison (owner's request 2026-12-13): the same script, the same emotional cues, rendered once per provider. tts_lines use ElevenLabs v3 tag names; each provider's tag_map renames them. Lines must stay exactly as in the source episode.",
+  "providers": {
+    "elevenlabs": {
+      "hi": {"provider": "elevenlabs", "voice_id": "iWNf11sz1GrUE4ppxTOL", "voice_name": "Viraj", "model": "eleven_v3"},
+      "en": {"provider": "elevenlabs", "voice_id": "VWoZS7XxvCTNUPpiPuUJ", "voice_name": "Liam | Friendly US Storyteller", "model": "eleven_v3"}
+    },
+    "aiawaaz": {
+      "hi": {"provider": "aiawaaz", "voice_id": "AIA-58TP-ZDZK-V752", "voice_name": "Bunty", "model": "v2", "language_code": "hi-IN", "speed": 1.0},
+      "en": {"provider": "aiawaaz", "voice_id": "AIA-58TP-ZDZK-V752", "voice_name": "Bunty", "model": "v2", "language_code": "en-IN", "speed": 1.0},
+      "tag_map": {"sighs": "sighing", "whispers": "whispering", "laughs": "laughing", "chuckles": "laughing softly",
+                  "gasps": "gasping", "curious": "curious", "excited": "excited", "sarcastic": "sarcastic"}
+    }
+  },
+  "scripts": {
+    "hachiko_hi": {
+      "tts_lines": {
+        "0": "[curious] एक कुत्ता लगभग दस साल तक, एक ही रेलवे स्टेशन पर इंतज़ार करता रहा।",
+        "5": "[sighs] लेकिन इक्कीस मई, उन्नीस सौ पच्चीस को, प्रोफेसर की दफ़्तर में मौत हो गई, और वो कभी घर नहीं लौटे।",
+        "6": "[whispers] हाचिको को ये पता नहीं था। तो उस शाम, वो स्टेशन गया, और इंतज़ार करने लगा।",
+        "12": "[sighs] लगभग दस साल का इंतज़ार।",
+        "14": "[whispers] इसे कहते हैं वफ़ादारी।"
+      }
+    },
+    "emuwar": {
+      "tts_lines": {
+        "0": "[excited] In nineteen thirty two, Australia declared war on birds.",
+        "1": "[sarcastic] And lost.",
+        "6": "Easy, right? [chuckles]",
+        "7": "[whispers] But here's the weird part.",
+        "10": "So they bolted a gun onto a truck, but the emus outran the truck. [laughs]",
+        "15": "Australia lost a war, to birds. [laughs]"
+      }
+    }
+  }
+}
