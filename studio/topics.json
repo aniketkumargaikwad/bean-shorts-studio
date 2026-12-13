@@ -202,6 +202,129 @@
       "started": "2026-12-13T13:08:09",
       "finished": "2026-12-13T13:25:39",
       "title": "Delhi's 1,600-year-old iron pillar that barely rusts"
+    },
+    {
+      "id": "gimliglider",
+      "format": "story-2d",
+      "status": "done",
+      "score": 22,
+      "hook": "A passenger jet ran out of fuel at forty-one thousand feet.",
+      "angle": "1983 Air Canada 767: fuel loaded in pounds instead of kilograms, about half needed. Engines quit, pilots glided to a disused airbase in Gimli that was now a race track with a crowd. Everyone survived; payoff: one unit mix-up.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gimli_Glider",
+        "https://www.cbc.ca/archives/when-a-metric-mix-up-led-to-the-gimli-glider-emergency-1.4754039"
+      ],
+      "started": "2026-12-13T22:51:45",
+      "finished": "2026-12-13T23:15:06",
+      "title": "The jet that ran out of fuel and glided to a race track"
+    },
+    {
+      "id": "vasa",
+      "format": "story-2d",
+      "status": "new",
+      "score": 20,
+      "hook": "Sweden's mightiest warship sank before leaving the harbour.",
+      "angle": "1628 Vasa sank about 1,300 m into maiden voyage in Stockholm harbour, top-heavy, gust, water through gun ports. Raised 1961, ~95% intact, wood sprayed with wax for 15 years. Payoff: the best-preserved ship is the one that failed.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vasa_(ship)",
+        "https://www.smithsonianmag.com/smart-news/bizarre-story-vasa-ship-keeps-giving-180964328/"
+      ]
+    },
+    {
+      "id": "howrahbridge",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "Kolkata's giant bridge has not one nut or bolt.",
+      "angle": "Howrah Bridge opened 1943, ~26,000 tonnes steel (Tata), all riveted, cantilever with no pier in the river. Survived WWII bombing scare. Payoff: rivets hold ~100k vehicles/day. Check figures before voicing.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Howrah_Bridge",
+        "https://www.thequint.com/news/india/kolkata-news-howrah-bridge-turns-75-here-is-how-it-was-made"
+      ]
+    },
+    {
+      "id": "pitchdrop",
+      "format": "story-2d",
+      "status": "new",
+      "score": 19,
+      "hook": "Scientists have watched this drip for ninety-nine years and never seen it fall.",
+      "angle": "Pitch drop experiment, Univ. of Queensland, started 1927; pitch is ~100 billion times more viscous than water; drops every ~8-13 years; none ever observed live, cameras missed 2000 and 2014. Payoff: a solid-looking liquid.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pitch_drop_experiment",
+        "https://www.guinnessworldrecords.com/world-records/longest-continuously-running-laboratory-experiment"
+      ]
+    },
+    {
+      "id": "airplanetoilet",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 23,
+      "hook": "An airplane toilet doesn't flush with water. It sucks.",
+      "angle": "Flush opens a valve to a low-pressure waste tank; pressure difference at cruise pulls waste in, pump on ground. Little blue rinse fluid. Payoff: why the flush is so loud. HI breakout topic.",
+      "sources": [
+        "https://www.popsci.com/science/how-do-airplane-toilets-work/",
+        "https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane"
+      ]
+    },
+    {
+      "id": "bulletvest",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 23,
+      "hook": "A bulletproof vest stops a bullet with cloth.",
+      "angle": "Build-up from cotton shirt to Kevlar: layered woven aramid fibres catch the bullet like a net, spread force, bullet mushrooms. Payoff: it still hurts, bruising/blunt force. Keep non-graphic.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bulletproof_vest",
+        "https://science.howstuffworks.com/body-armor.htm"
+      ]
+    },
+    {
+      "id": "damgate",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 23,
+      "hook": "This steel door holds back two thousand tonnes of water.",
+      "angle": "Radial/spillway gates (e.g. Indian dams like Bhakra, Hirakud): curved gate pivots on trunnions, water force passes through the pivot so little force lifts it; counterweight/hoist opens it. Payoff: a small motor lifts a giant door. India angle.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Radial_gate",
+        "https://en.wikipedia.org/wiki/Hirakud_Dam"
+      ]
+    },
+    {
+      "id": "vendingcoin",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 22,
+      "hook": "A vending machine knows your coin is fake in one second.",
+      "angle": "Coin mechanism: size slot, weight/rolling through magnetic field slowing metals by eddy currents, optical sensors; fake rejected by falling off path. Payoff: a magnet tests your coin.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Coin_acceptor",
+        "https://science.howstuffworks.com/vending-machine.htm"
+      ]
+    },
+    {
+      "id": "seatbeltlock",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 22,
+      "hook": "Your seatbelt locks in a crash, and no computer decides.",
+      "angle": "Pull slowly it unspools; sudden jerk or tilt swings a pendulum/ball sensor that engages a ratchet lock; pretensioner fires too. Payoff: pure mechanics, a tiny ball saves you.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Seat_belt",
+        "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt.htm"
+      ]
+    },
+    {
+      "id": "railgap",
+      "format": "build-up-3d",
+      "status": "new",
+      "score": 21,
+      "hook": "Train tracks are built with gaps, because steel grows in the sun.",
+      "angle": "Rails expand with heat (about 1 cm per ~10 m over big swings); fishplate joints with gaps, now welded rail pre-stressed to neutral temperature; sun kinks in heatwaves. Payoff: the clickety-clack sound. Indian Railways relevance.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Track_(rail_transport)",
+        "https://en.wikipedia.org/wiki/Continuous_welded_rail"
+      ]
     }
   ]
 }
