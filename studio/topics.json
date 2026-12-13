@@ -190,7 +190,7 @@
     {
       "id": "ironpillar",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 21,
       "hook": "Delhi has a 1,600-year-old iron pillar that barely rusts.",
       "angle": "Wrought iron with ~1% phosphorus and low sulfur, forge-welded; a thin protective layer of misawite forms on the surface. Only the air-exposed part resists; buried iron would rust. Payoff: the ancient smiths' recipe is the reason. No magic claims.",
@@ -198,7 +198,10 @@
         "https://www.nature.com/articles/172499c0.pdf",
         "https://atlasobscura.com/places/iron-pillar-delhi"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "started": "2026-12-13T13:08:09",
+      "finished": "2026-12-13T13:25:39",
+      "title": "Delhi's 1,600-year-old iron pillar that barely rusts"
     }
   ]
 }
