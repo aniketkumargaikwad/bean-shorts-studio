@@ -44,6 +44,40 @@
    (`python tools/yt_auth.py <channel> --push`, or `tools\rclone_own_client.ps1` for Drive, or Part 7 of
    [META_SETUP.md](META_SETUP.md) for Meta). Never needed otherwise.
 
+## 0.5 The 30-day push (13 Dec 2026 – 11 Jan 2027)
+
+**Targets the owner set:** 10,000 YouTube subscribers, 10,000 Instagram followers, 50 million views across
+platforms, 40,000 watch hours, first revenue.
+
+**Where we start (13 Dec):** 19 YouTube subscribers, 0 Instagram followers, about 34,000 views in total,
+about 1,200 views per YouTube Short and 400–1,600 per Instagram Reel.
+
+**Honest maths.** 50 million views in 30 days is about 1.7 million a day; today we get about 1,500. Getting there
+needs several Shorts to break out to millions of views each. That happens to small channels, but nobody can
+promise when. What the system can do is make every Short a better bet and learn faster than a person could.
+Two details matter for revenue:
+- YouTube's ad-revenue tier for Shorts needs 1,000 subscribers **and** 10 million Shorts views in 90 days.
+  A lower tier (memberships, Super Thanks) opens at 500 subscribers and 3 million Shorts views in 90 days.
+- Shorts views don't count as watch hours for YouTube's 4,000-hour rule; that rule only counts long videos.
+  So "40,000 hours" only becomes reachable if we add long videos (an option for the growth brain later).
+
+**What runs every day, with nobody involved:**
+1. **Production** (3 times a day): each new episode is written with one **hook experiment** (arm) from
+   `studio/growth/plan.json`, chosen so that winners get more episodes and new ideas still get tried. The
+   writer also reads `studio/growth/LEARNINGS.md` and the per-Short numbers before writing.
+2. **Posting**: 3 Shorts per channel on YouTube, 3 Reels per account on Instagram (designed covers), and the
+   same Reels on both Facebook Pages.
+3. **Measurement** (every 6 hours): YouTube Analytics (who stayed, % watched, subscribers per Short),
+   Instagram (views, reach, shares, saves) and Facebook plays, in one file for the brain.
+4. **Growth brain** (09:10 IST daily, `.github/workflows/growth.yml`): Claude reviews everything, keeps or
+   retires experiments, adds new ones, re-ranks and adds topics, rewrites the lessons and writes a report in
+   `studio/growth/reports/`. Its one-line summary appears on the dashboard's Pipeline page.
+
+**The numbers that predict growth** (watch these, not total views):
+- **Stayed to watch** per Short: today 42–70%; aim for 70%+ (that's when YouTube pushes a Short further).
+- **Subscribers per 1,000 views**: today 0.6; healthy is 5+.
+- **Instagram shares + saves per Reel**: today 0; these decide Instagram reach.
+
 ## 1. What the data says (YouTube Analytics, 14 Nov – 11 Dec 2026, read 12 Dec)
 
 | Channel | Shorts with views | Views | Engaged views* | Avg % viewed | Subs gained / lost | Subs per 1,000 views | Traffic from Shorts feed |
