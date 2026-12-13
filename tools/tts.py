@@ -115,6 +115,8 @@ def aiawaaz(ep, spec, out_mp3):
     import aiawaaz_tts as aia
     text = " ".join(spec["lines"])
     spoken, tags = tagged_text(spec, cfg.get("tag_map"))
+    if cfg.get("model", "v2") == "v1":  # V1 has no emotion tags (Studio disables them): send the plain lines
+        spoken, tags = text, set()
     src = os.path.join(ep, "vo_source.mp3")
     try:
         if os.path.exists(src):

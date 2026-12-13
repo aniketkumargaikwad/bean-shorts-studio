@@ -38,8 +38,15 @@ jobs:
           sys.path.insert(0, "tools/voices")
           import aiawaaz_tts as a
           out = os.path.join(os.environ["RUNNER_TEMP"], "out", "bunty_mcp.mp3")
-          text = "[curious] एक कुत्ता दस साल तक, एक ही स्टेशन पर इंतज़ार करता रहा।"
-          print(a.synth_mcp(text, out, "AIA-58TP-ZDZK-V752", "v2", "hi-IN", 1.0))
+          from aiawaaz_mcp import Client
+          c = Client()
+          for tool in ("get_account", "list_models"):
+              r = c.call(tool, {})
+              print(tool, ":", " ".join(x.get("text", "") for x in r.get("content", []))[:1500])
+          v = c.call("list_voices", {"search": "Bunty"})
+          print("voices:", " ".join(x.get("text", "") for x in v.get("content", []))[:1500])
+          text = "एक कुत्ता दस साल तक, एक ही स्टेशन पर इंतज़ार करता रहा।"
+          print(a.synth_mcp(text, out, "AIA-58TP-ZDZK-V752", "v1", "hi-IN", 1.0))
           print(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
           print(a.align(out, "एक कुत्ता दस साल तक, एक ही स्टेशन पर इंतज़ार करता रहा।", "hi")[:4])
           PY
