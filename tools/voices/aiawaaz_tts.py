@@ -118,20 +118,43 @@ def lcs_pairs(a, b):
 
 
 def align_whisper(mp3, text, lang="hi"):
-    """Whisper word timestamps (prompted with the script so it spells like it), then a letter-by-letter match of
-    its transcript to the script: each script word starts at the time of its first matched letter; words with no
-    match share the gap between their neighbours by length."""
+    """Whisper word timestamps, then a letter-by-letter match of its transcript to the script: each script word
+    starts at the time of its first matched letter; words with no match share the gap between their neighbours by
+    length. Whisper sometimes skips a stretch (13 Dec: the first 26 s of a Hindi clip when the prompt was long),
+    so it tries a few settings and keeps the best match."""
     from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, initial_prompt=text[:600],
-                               vad_filter=False, beam_size=5, condition_on_previous_text=True)
-    segs = list(segs)
-    if os.environ.get("WHISPER_DEBUG"):
-        for sg in segs:
-            print(f"  whisper {sg.start:5.1f}-{sg.end:5.1f} {sg.text}")
-    hw = [w for s in segs for w in (s.words or [])]
-    if not hw:
+    best = None
+    tries = [dict(initial_prompt=text[:120]), dict(), dict(vad_filter=True, initial_prompt=text[:120]),
+             dict(condition_on_previous_text=False)]
+    for k, opts in enumerate(tries):
+        segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, beam_size=5, **opts)
+        segs = list(segs)
+        if os.environ.get("WHISPER_DEBUG"):
+            for sg in segs:
+                print(f"  whisper[{k}] {sg.start:5.1f}-{sg.end:5.1f} {sg.text}")
+        hw = [w for sg in segs for w in (sg.words or [])]
+        if not hw:
+            continue
+        try:
+            out, matched = _match(hw, text)
+        except AIAError:
+            continue
+        print(f"aiawaaz: Whisper try {k + 1}: {matched:.0%} of the script's letters matched")
+        if best is None or matched > best[1]:
+            best = (out, matched)
+        if matched >= 0.8:
+            break
+    if best is None:
         raise AIAError("whisper heard no words")
+    out, matched = best
+    print(f"aiawaaz: Whisper alignment, {matched:.0%} of the script's letters matched, {len(out)} words")
+    if matched < 0.6:
+        raise AIAError(f"Whisper alignment too weak ({matched:.0%} matched)")
+    return out
+
+
+def _match(hw, text):
     # letters of the transcript, each with a time (interpolated inside its word)
     hc, ht = [], []
     for w in hw:
@@ -170,11 +193,8 @@ def align_whisper(mp3, text, lang="hi"):
     out = []
     for i, x in enumerate(sw):
         e = starts[i + 1] - 0.02 if i + 1 < len(sw) else end_all
-        out.append({"w": x.strip(PUNCT), "s": round(starts[i], 3), "e": round(max(e, starts[i] + 0.05), 3)})
-    print(f"aiawaaz: Whisper alignment, {matched:.0%} of the script's letters matched, {len(out)} words")
-    if matched < 0.6:
-        raise AIAError(f"Whisper alignment too weak ({matched:.0%} matched)")
-    return out
+        out.append({"w": x.strip(PUNCT), "s": round(float(starts[i]), 3), "e": round(float(max(e, starts[i] + 0.05)), 3)})
+    return out, matched
 
 
 def align_eleven(mp3, text):
