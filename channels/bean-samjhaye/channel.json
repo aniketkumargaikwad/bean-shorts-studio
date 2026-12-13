@@ -82,10 +82,29 @@
     "taipei101"
   ],
   "tts": {
-    "provider": "elevenlabs",
-    "voice_id": "iWNf11sz1GrUE4ppxTOL",
-    "voice_name": "Viraj",
-    "model": "eleven_v3",
-    "note": "Owner's choice 2026-12-12 (free credits now, Starter plan soon). Falls back to the Edge voice (Madhur) when the key is missing or credits run out. Since 2026-12-13: eleven_v3 with audio tags from tts_lines ([laughs], [sighs]...), owner's request; falls back to eleven_multilingual_v2, then Edge."
+    "provider": "aiawaaz",
+    "voice_id": "AIA-58TP-ZDZK-V752",
+    "voice_name": "Bunty",
+    "model": "v2",
+    "language_code": "hi-IN",
+    "speed": 1.0,
+    "tag_map": {
+      "sighs": "sighing",
+      "whispers": "whispering",
+      "laughs": "laughing",
+      "chuckles": "laughing softly",
+      "gasps": "gasping",
+      "curious": "curious",
+      "excited": "excited",
+      "sarcastic": "sarcastic",
+      "amazed": "amazed"
+    },
+    "fallback": {
+      "provider": "elevenlabs",
+      "voice_id": "iWNf11sz1GrUE4ppxTOL",
+      "voice_name": "Viraj",
+      "model": "eleven_v3"
+    },
+    "note": "Owner's pick in a blind test 2026-12-13 (AI Awaaz Bunty beat ElevenLabs Viraj v3 on the same script). Made through AI Awaaz's MCP server (lifetime plans include it; secret AIAWAAZ_MCP_KEY), word timings by Whisper. If AI Awaaz fails or the key is missing: ElevenLabs Viraj (fallback), then the Edge voice."
   }
 }

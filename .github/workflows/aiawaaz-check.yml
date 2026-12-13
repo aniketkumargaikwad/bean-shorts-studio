@@ -29,6 +29,27 @@ jobs:
         run: |
           if [ -z "$AIAWAAZ_MCP_KEY" ]; then echo "AIAWAAZ_MCP_KEY not set yet"; exit 0; fi
           python tools/voices/aiawaaz_mcp.py --tools
+      - name: One-sentence Bunty test through MCP (about 60 characters)
+        run: |
+          if [ -z "$AIAWAAZ_MCP_KEY" ]; then exit 0; fi
+          mkdir -p "$RUNNER_TEMP/out"
+          python - <<'PY'
+          import os, sys, subprocess
+          sys.path.insert(0, "tools/voices")
+          import aiawaaz_tts as a
+          out = os.path.join(os.environ["RUNNER_TEMP"], "out", "bunty_mcp.mp3")
+          text = "[curious] एक कुत्ता दस साल तक, एक ही स्टेशन पर इंतज़ार करता रहा।"
+          print(a.synth_mcp(text, out, "AIA-58TP-ZDZK-V752", "v2", "hi-IN", 1.0))
+          print(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
+          print(a.align(out, "एक कुत्ता दस साल तक, एक ही स्टेशन पर इंतज़ार करता रहा।", "hi")[:4])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aiawaaz-check
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Whisper timing test (Hachiko, AI Awaaz audio)
         env:
           WHISPER_DEBUG: "1"

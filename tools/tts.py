@@ -55,6 +55,8 @@ def channel_tts(ep, spec):
         cfg = {}
     if (spec or {}).get("tts_override"):  # one episode voiced differently (voice comparisons)
         cfg = dict(spec["tts_override"])
+    if (spec or {}).get("_tts_fallback"):  # the AI Awaaz voice failed this run
+        cfg = dict(spec["_tts_fallback"])
     return cfg
 
 
@@ -114,15 +116,26 @@ def aiawaaz(ep, spec, out_mp3):
     text = " ".join(spec["lines"])
     spoken, tags = tagged_text(spec, cfg.get("tag_map"))
     src = os.path.join(ep, "vo_source.mp3")
-    if os.path.exists(src):
-        how = "made in AI Awaaz Studio"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-b:a", "192k", out_mp3], check=True)
-    else:
-        how = "AI Awaaz API"
-        hdr = aia.synth(spoken, out_mp3, cfg["voice_id"], cfg.get("model", "v2"), cfg.get("language_code", "auto"),
-                        float(cfg.get("speed", 1.0)))
-        print(f"tts: AI Awaaz cost {hdr.get('Character-Cost', '?')} characters, {hdr.get('Characters-Remaining', '?')} left")
-    words = script_spelling(aia.align(out_mp3, text, spec.get("lang", "en")), text)
+    try:
+        if os.path.exists(src):
+            how = "made in AI Awaaz Studio"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-b:a", "192k", out_mp3], check=True)
+        elif aia.key():
+            how = "AI Awaaz API"
+            hdr = aia.synth(spoken, out_mp3, cfg["voice_id"], cfg.get("model", "v2"), cfg.get("language_code", "auto"),
+                            float(cfg.get("speed", 1.0)))
+            print(f"tts: AI Awaaz cost {hdr.get('Character-Cost', '?')} characters, {hdr.get('Characters-Remaining', '?')} left")
+        else:
+            how = "AI Awaaz MCP"
+            aia.synth_mcp(spoken, out_mp3, cfg["voice_id"], cfg.get("model", "v2"), cfg.get("language_code", "auto"),
+                          float(cfg.get("speed", 1.0)))
+        words = script_spelling(aia.align(out_mp3, text, spec.get("lang", "en")), text)
+    except Exception as exc:  # noqa: BLE001
+        print(f"tts: AI Awaaz unavailable ({exc})")
+        if cfg.get("fallback"):  # e.g. the ElevenLabs voice; then Edge
+            print("tts: using the fallback voice")
+            spec["_tts_fallback"] = cfg["fallback"]  # this run only; popped before script.json is written
+        return False
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     spec["voice_used"] = {"provider": "aiawaaz", "voice": cfg.get("voice_name") or cfg["voice_id"], "how": how,
                           "model": cfg.get("model", "v2"), "tags": sorted(tags)}
@@ -167,6 +180,7 @@ def eleven(ep, spec, out_mp3):
         print(f"tts: {n - len(words)} audio-tag word(s) dropped from the timings ({', '.join(sorted(tags))})")
     words = script_spelling(words, text)
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    spec.pop("_tts_fallback", None)
     spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier,
                           "model": model, "tags": sorted(tags)}
     json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)

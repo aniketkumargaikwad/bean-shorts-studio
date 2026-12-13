@@ -69,6 +69,56 @@ def synth(text, out_mp3, voice_id, model="v2", language_code="auto", speed=1.0):
     raise last
 
 
+def synth_mcp(text, out_mp3, voice_id, model="v2", language_code="auto", speed=1.0):
+    """Make the audio through the MCP server (lifetime plans include it; key AIAWAAZ_MCP_KEY).
+    The text-to-speech tool and its argument names are found from the server's tool list."""
+    import base64, re
+    from aiawaaz_mcp import Client
+    c = Client()
+    tools = c.tools()
+    tts = next((t for t in tools if re.search(r"text.?to.?speech|tts|speech|voice.?over", t["name"], re.I)
+                and not re.search(r"stream|dialog|list|history|clone|design", t["name"], re.I)), None)
+    if not tts:
+        raise AIAError("no text-to-speech tool on the MCP server: " + ", ".join(t["name"] for t in tools))
+    props = (tts.get("inputSchema") or {}).get("properties", {})
+    want = {"text": text, "voice_id": voice_id, "model_id": model, "model": model, "language_code": language_code,
+            "language": language_code, "speed": speed, "output_format": "mp3_44100_192"}
+    args = {k: v for k, v in want.items() if k in props}
+    for k in props:  # voice / script under other names
+        if k not in args and re.search(r"voice", k, re.I): args[k] = voice_id
+        if k not in args and re.search(r"script|input|prompt", k, re.I): args[k] = text
+    r = c.call(tts["name"], args)
+    blobs, urls = [], []
+    for item in r.get("content", []) + [r.get("structuredContent") or {}]:
+        if item.get("type") == "audio" and item.get("data"):
+            blobs.append(base64.b64decode(item["data"]))
+        res = item.get("resource") or {}
+        if res.get("blob"):
+            blobs.append(base64.b64decode(res["blob"]))
+        for v in [item.get("text", ""), item.get("uri", ""), res.get("uri", ""), json.dumps(item)]:
+            urls += re.findall(r"https://[^\s\"')\]]+", v or "")
+    if not blobs:
+        for u in dict.fromkeys(urls):
+            if re.search(r"\.(mp3|wav)|audio|download", u, re.I):
+                req = urllib.request.Request(u, headers={"User-Agent": "bean-studio/1.0", "Authorization": "Bearer " + c.key})
+                try:
+                    with urllib.request.urlopen(req, timeout=300) as resp:
+                        data = resp.read()
+                except urllib.error.HTTPError:
+                    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "bean-studio/1.0"}), timeout=300) as resp:
+                        data = resp.read()
+                if len(data) > 2000:
+                    blobs.append(data); break
+    if not blobs:
+        raise AIAError(f"{tts['name']} returned no audio: " + json.dumps(r)[:400])
+    tmp = out_mp3 + ".src"
+    open(tmp, "wb").write(blobs[0])
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-ac", "1", "-b:a", "192k", out_mp3], check=True)
+    os.remove(tmp)
+    return {"tool": tts["name"]}
+
+
 def align(mp3, text, lang="hi"):
     """Word timings for `text` in `mp3`: ElevenLabs forced alignment, else Whisper (free, local)."""
     try:
@@ -125,8 +175,9 @@ def align_whisper(mp3, text, lang="hi"):
     from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
     best = None
-    tries = [dict(initial_prompt=text[:120]), dict(), dict(vad_filter=True, initial_prompt=text[:120]),
-             dict(condition_on_previous_text=False)]
+    # cloud test 13 Dec (Hachiko, Hindi): no carry-over 92%, short prompt 75%, plain 68%
+    tries = [dict(condition_on_previous_text=False), dict(initial_prompt=text[:120]),
+             dict(vad_filter=True, condition_on_previous_text=False), dict()]
     for k, opts in enumerate(tries):
         segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, beam_size=5, **opts)
         segs = list(segs)
