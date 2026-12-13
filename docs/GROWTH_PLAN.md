@@ -6,17 +6,15 @@
 - ✅ 12 Dec: own Google client ID for rclone (Drive). Cloud runs and the dashboard use it; checked.
 - ✅ 12 Dec: YouTube Analytics permission on all 6 channel tokens. `python tools/yt_auth.py --check` says OK.
 - ✅ 12 Dec: dashboard behind one password; ▶ Preview now plays on any device (no Google login).
+- ✅ 13 Dec: Instagram (@beanexplains07, @beansamjhaye) and Facebook Pages: every Short also goes out as an
+  Instagram Reel and a Facebook Reel, posted and counted automatically ([META_SETUP.md](META_SETUP.md)).
 - ✅ 12 Dec: retention loop (section 2, lever 1): dashboard shows stayed / watched / subs; the autopilot learns from them.
 - ✅ 12 Dec: ElevenLabs Starter plan; Bean Samjhaye narrates with Viraj (falls back to Madhur by itself).
 - ✅ 10–12 Dec: Hinglish narration; 3 Shorts a day per channel; light background music on every video.
 
 **Open, in the order to do them**
 
-1. **Facebook Page + Instagram for Bean Explains and Bean Samjhaye** (about 60 min, once).
-   Follow **[docs/META_SETUP.md](META_SETUP.md)** from Part 0 to Part 8: every field, value and click,
-   written for someone who manages several Pages. Then tell Claude **"Meta done"**.
-   Until then both Instagram accounts stay switched off in the scheduler, and every Short is YouTube-only.
-2. **Decide on the two new channels** (Bach Nikle, Someone Ruined It), with the toon look you chose on
+1. **Decide on the two new channels** (Bach Nikle, Someone Ruined It), with the toon look you chose on
    11 Dec. Tell Claude "go new channels" or "not yet". If go:
    1. **Create the two YouTube channels** (brand accounts): youtube.com → profile picture → **Settings** →
       **Add or manage your channel(s)** → **Create a channel**. Names and handles: `Bach Nikle` / `@BachNikle` and `Someone Ruined It` / `@SomeoneRuinedIt`.
@@ -38,11 +36,11 @@
          Save it as `YTAutomation\secrets\yt_client_uploads2.json` (that folder is never committed).
    3. Tell Claude **"channels made"** with the two channel URLs. Claude adds them to the scheduler and
       gives you one sign-in command per channel (the same kind you just ran for analytics).
-3. **Each month: ElevenLabs credits.** The Starter plan covers about 30 Hindi videos a month; Bean
+2. **Each month: ElevenLabs credits.** The Starter plan covers about 30 Hindi videos a month; Bean
    Samjhaye makes about 90. When credits run out the voice switches to Madhur by itself, so nothing
    breaks. Check https://elevenlabs.io/app/subscription and decide whether to move up a plan.
-4. **Optional: collaborations** (section 2, lever 9). Ask Claude for a shortlist and drafts; you send them.
-5. **Only if something breaks:** the dashboard says *token expired* → re-run the matching sign-in
+3. **Optional: collaborations** (section 2, lever 9). Ask Claude for a shortlist and drafts; you send them.
+4. **Only if something breaks:** the dashboard says *token expired* → re-run the matching sign-in
    (`python tools/yt_auth.py <channel> --push`, or `tools\rclone_own_client.ps1` for Drive, or Part 7 of
    [META_SETUP.md](META_SETUP.md) for Meta). Never needed otherwise.
 
