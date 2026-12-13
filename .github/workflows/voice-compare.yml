@@ -68,7 +68,11 @@ jobs:
           for ep in $ids; do
             echo "== $ep"
             d="studio/public/episodes/$ep"
-            python tools/tts.py "$d" || { failed="$failed $ep"; continue; }
+            if [ -f "tools/voices/compare_audio/voiced/$ep/words.json" ]; then
+              cp tools/voices/compare_audio/voiced/$ep/{script.json,vo.mp3,words.json} "$d/"; echo "reusing the narration already made"
+            else
+              python tools/tts.py "$d" || { failed="$failed $ep"; continue; }
+            fi
             python -c "import json,sys; print('voice_used:', json.load(open(sys.argv[1], encoding='utf-8')).get('voice_used'))" "$d/script.json"
             python tools/timeline.py "$d" || { failed="$failed $ep"; continue; }
             bash tools/render_all.sh "$ep" || failed="$failed $ep"
@@ -77,7 +81,12 @@ jobs:
           python tools/voices/elevenlabs_tts.py --credits || true
           mkdir -p "$RUNNER_TEMP/out"
           python tools/voices/compare.py collect "$RUNNER_TEMP/out"
-          for ep in $ids; do cp "studio/public/episodes/$ep/script.json" "$RUNNER_TEMP/out/$ep.script.json" || true; done
+          for ep in $ids; do
+            mkdir -p "$RUNNER_TEMP/out/voice/$ep"
+            cp studio/public/episodes/$ep/{script.json,vo.mp3,words.json} "$RUNNER_TEMP/out/voice/$ep/" 2>/dev/null || true
+            [ -f "$RUNNER_TEMP/out/$ep.mp4" ] || failed="$failed $ep"
+            [ -f "channels/_shared/.render_$ep.log" ] && tail -40 "channels/_shared/.render_$ep.log"
+          done
           if [ -n "$failed" ]; then echo "::error::not rendered:$failed"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()

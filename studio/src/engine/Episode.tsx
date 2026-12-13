@@ -32,7 +32,8 @@ const AMBIENCE: Record<string, {amb: string; vol: number; music: number}> = {
   taipei101: {amb: 'highrise', vol: 0.15, music: 0.07},
 };
 
-export const baseId = (id: string) => id.replace(/_(hi|en)$/, '');
+// vc_<episode>_<provider> = a voice-comparison copy (tools/voices/compare.py): same visuals as <episode>
+export const baseId = (id: string) => id.replace(/^vc_(.+)_[a-z0-9]+$/, '$1').replace(/_(hi|en)$/, '');
 
 /** Shared wrapper: visual track + word captions + VO + music bed + topic ambience + SFX. */
 export const EpisodeView: React.FC<{mod: EpisodeModule; tl: Timeline}> = ({mod, tl}) => {
