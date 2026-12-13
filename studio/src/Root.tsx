@@ -35,9 +35,10 @@ import {prince} from './episodes/prince';
 import {monalisa_toon} from './episodes/monalisa_toon';
 import {ashtray} from './episodes/ashtray';
 import {hachiko} from './episodes/hachiko';
+import {microwave} from './episodes/microwave';
 
 /** Register every episode module here (id must match public/episodes/<id>). */
-export const EPISODES: Record<string, EpisodeModule> = {arenatunnel, dutchdropping, taipei101, emuwar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct};
+export const EPISODES: Record<string, EpisodeModule> = {arenatunnel, dutchdropping, taipei101, emuwar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave};
 
 const Ep: React.FC<EpisodeProps> = ({id, tl}) => <EpisodeView mod={EPISODES[baseId(id)]} tl={tl as Timeline} />;
 

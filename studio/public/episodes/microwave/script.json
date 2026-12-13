@@ -1,0 +1,38 @@
+{
+  "id": "microwave", "lang": "en", "rate": "+18%", "format": "build-up-3d",
+  "title": "How a microwave really heats your food",
+  "ambience": "workshop",
+  "lines": [
+    "A chocolate bar just melted in his pocket.",
+    "Rewind to nineteen forty five. Percy Spencer was testing a magnetron, a radar tube.",
+    "Nothing in the room was hot. But the chocolate was goo.",
+    "So he tried popcorn. It popped. Then an egg. It burst.",
+    "The magnetron was blasting invisible waves, that wiggle two point four five billion times a second. That's a microwave.",
+    "Your microwave doesn't heat food. It shakes it.",
+    "Food is full of water, and a water molecule has a plus end and a minus end.",
+    "The waves flip back and forth, and the molecules flip with them, billions of times a second.",
+    "All that flipping rubs against the neighbours, and rubbing makes heat.",
+    "No flame. No hot coil. Just shaking.",
+    "But the waves bounce around the metal box, and make hot spots and cold spots, about six centimetres apart.",
+    "So you add a spinning plate, to carry the food through every spot. This is a turntable.",
+    "Raytheon patented it that October. Two years later, you could buy one.",
+    "And that's why a chocolate bar once melted in his pocket."
+  ],
+  "shots": [
+    {"id": "hook", "at": "A chocolate"}, {"id": "rewind", "at": "Rewind to"}, {"id": "nothot", "at": "Nothing in"},
+    {"id": "pop", "at": "So he tried"}, {"id": "waves", "at": "The magnetron was"}, {"id": "shake", "at": "Your microwave"},
+    {"id": "molecule", "at": "Food is full"}, {"id": "flip", "at": "The waves flip"}, {"id": "heat", "at": "All that"},
+    {"id": "flame", "at": "No flame"}, {"id": "spots", "at": "But the waves bounce"}, {"id": "plate", "at": "So you add"},
+    {"id": "patent", "at": "Raytheon patented"}, {"id": "end", "at": "And that's why"}
+  ],
+  "keywords": ["chocolate", "melted", "magnetron", "radar", "hot", "goo", "popcorn", "egg", "burst", "microwave", "shakes", "water", "molecule", "plus", "minus", "flip", "heat", "shaking", "spots","cold", "spinning", "turntable", "patented"],
+  "caption_replace": {"nineteen forty five": "1945", "two point four five": "2.45", "six centimetres": "6 cm"},
+  "sources": [
+    "https://www.technologyreview.com/1999/01/01/236818/melted-chocolate-to-microwave/",
+    "https://www.history.com/this-day-in-history/october-8/microwave-oven-first-patent",
+    "https://en.wikipedia.org/wiki/Microwave_oven",
+    "https://www.scienceabc.com/innovation/why-do-we-need-a-turntable-in-microwaves",
+    "https://www.schoolphysics.co.uk/age16-19/Wave%20properties/Wave%20properties/text/Microwave_ovens/index.html"
+  ],
+  "post": {"hook_text": "Your microwave doesn't heat food. It SHAKES it.", "caption": "A melted chocolate bar in 1945 gave us the microwave 🍫⚡ Your food is just billions of water molecules flipping every second. Tag someone who stands and stares at the plate.", "hashtags": ["#microwave", "#howitworks", "#science", "#engineering", "#didyouknow", "#3danimation", "#shorts"]}
+}
