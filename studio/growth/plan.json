@@ -71,5 +71,45 @@
   "length": "Test 60-90 s build-ups when every 2-3 s adds a step (Hindi breakouts run 75-166 s); keep stories that can't fill it at 40-55 s.",
   "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
   "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
+ },
+ "format_test": {
+  "status": "experiment",
+  "share": {
+   "story-2d": 0.5,
+   "build-up-3d": 0.5
+  },
+  "started": "2026-12-13",
+  "why": "Owner: Bean channels are 2D; build-up 3D stays only as a measured experiment (2026-12-13). The other channels' 3D styles (toon, doodle, realistic) never run here.",
+  "baseline_2026_12_13": {
+   "bean-samjhaye": {
+    "build-up-3d": {
+     "shorts": 7,
+     "median_views": 1242,
+     "median_stayed": 0.594,
+     "subs": 8
+    },
+    "story-2d": {
+     "shorts": 9,
+     "median_views": 989,
+     "median_stayed": 0.532,
+     "subs": 2
+    }
+   },
+   "bean-explains": {
+    "build-up-3d": {
+     "shorts": 8,
+     "median_views": 1123,
+     "median_stayed": 0.514,
+     "subs": 2
+    },
+    "story-2d": {
+     "shorts": 8,
+     "median_views": 1019,
+     "median_stayed": 0.5,
+     "subs": 4
+    }
+   }
+  },
+  "rule": "Daily, per channel, from format_compare. Decide only when both formats have >= 10 Shorts with a stayed rate. 3D loses (median stayed >= 3 points lower AND median views lower) on both channels: share build-up-3d 0, status 'dropped: 2D only'. 3D wins (stayed >= 3 points higher OR views >= 25% higher, and not worse on the other) on both: build-up-3d up to 0.6, status 'kept'. Mixed or close: stay 50/50. story-2d never below 0.4. Say the comparison and the decision in the daily report."
  }
 }

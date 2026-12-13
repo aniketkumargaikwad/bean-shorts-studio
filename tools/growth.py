@@ -125,6 +125,11 @@ def context():
         parts.append("## Lessons from our own numbers (growth brain, updated daily)\n\n" + LEARN.read_text(encoding="utf-8").strip())
     if (G / "MARKET.md").exists():
         parts.append((G / "MARKET.md").read_text(encoding="utf-8").strip())
+    ft = plan().get("format_test") or {}
+    if ft.get("share"):
+        mix = ", ".join(f"{k} {round(v * 100)}%" for k, v in ft["share"].items())
+        parts.append(f"## Format mix (experiment, decided by the growth brain)\n\nPick topics so the formats come out about: {mix}. "
+                     "Only story-2d and build-up-3d exist on these channels.")
     d = plan().get("directions") or {}
     if d:
         parts.append("## Topic directions (growth brain)\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in d.items()))
@@ -170,6 +175,7 @@ def data_pack(perf):
     rows = []
     for r in perf.get("shorts", []):
         tid = r["episode"][:-3] if r["episode"].endswith("_hi") else r["episode"]
+        r = {**r, "format": episode_format(r["episode"])}
         rows.append({**{k: r.get(k) for k in ("episode", "channel", "format", "seconds", "published_at", "slot_hour",
                                               "views", "engaged_rate", "avg_pct_viewed", "subs_gained", "shares",
                                               "ig_views", "ig_reach", "ig_shares", "ig_saves", "ig_likes", "fb_views")},
@@ -177,7 +183,44 @@ def data_pack(perf):
     return {"today": dt.date.today().isoformat(), "day_of_30": day, "targets": TARGETS,
             "progress": {"youtube_subscribers": subs, "instagram_followers": fol, "views_all_platforms": views},
             "totals": tot, "channels_28d": perf.get("channels"), "analytics_through": perf.get("through"),
-            "arms": arm_stats(perf), "plan": plan(), "shorts": rows}
+            "arms": arm_stats(perf), "plan": plan(), "format_compare": format_compare(rows), "shorts": rows}
+
+
+def episode_format(ep):
+    """story-2d / build-up-3d from the episode's script.json (the performance file only says "studio")."""
+    base = ep[:-3] if ep.endswith("_hi") else ep
+    for e in (ep, base):
+        f = ROOT / "studio" / "public" / "episodes" / e / "script.json"
+        if f.exists():
+            fmt = _read(f, {}).get("format")
+            if fmt:
+                return fmt
+    for x in _read(TOPICS, {}).get("topics", []):
+        if x.get("id") == base:
+            return x.get("format")
+    return None
+
+
+def format_compare(rows):
+    """Per channel and format: Shorts, median views, median stayed rate, median % viewed, subs gained."""
+    import statistics as st
+    out = {}
+    for r in rows:
+        if r.get("format") not in ("story-2d", "build-up-3d"):
+            continue
+        out.setdefault(r["channel"], {}).setdefault(r["format"], []).append(r)
+    res = {}
+    for ch, fm in out.items():
+        res[ch] = {}
+        for f, g in fm.items():
+            er = [x["engaged_rate"] for x in g if x.get("engaged_rate") is not None]
+            av = [x["avg_pct_viewed"] for x in g if x.get("avg_pct_viewed") is not None]
+            res[ch][f] = {"shorts": len(g), "median_views": st.median([x.get("views") or 0 for x in g]),
+                          "median_stayed": round(st.median(er), 3) if er else None,
+                          "median_pct_viewed": round(st.median(av), 1) if av else None,
+                          "subs": sum(x.get("subs_gained") or 0 for x in g),
+                          "median_ig_views": st.median([x.get("ig_views") or 0 for x in g])}
+    return res
 
 
 def validate():
@@ -192,6 +235,11 @@ def validate():
                 errs.append(f"plan.json: arm without id/instruction: {a}")
         if not any(a.get("status", "active") == "active" for a in p["arms"]):
             errs.append("plan.json: no active arm")
+        ft = p.get("format_test")
+        if ft is not None:
+            sh = (ft or {}).get("share") or {}
+            if set(sh) - {"story-2d", "build-up-3d"} or abs(sum(sh.values()) - 1) > 0.01 or sh.get("story-2d", 0) < 0.4:
+                errs.append(f"plan.json: format_test.share must be story-2d/build-up-3d, sum to 1, 2D >= 40%: {sh}")
     for f, typ in ((EXPS, dict), (SCORES, dict), (NEW_TOPICS, list)):
         if f.exists() and not isinstance(_read(f, None), typ):
             errs.append(f"{f.name}: not valid JSON {typ.__name__}")

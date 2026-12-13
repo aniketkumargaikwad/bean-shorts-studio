@@ -27,6 +27,9 @@ what you test, but decide from evidence, not hope.
      a character with attitude reacting). Each `instruction` must say exactly what the first line and first frame do,
      in at most 4 sentences, for both languages.
    - Lower `explore` as winners become clear; raise it if everything is flat.
+   - **`format_test`** (the 2D vs build-up 3D experiment): read `format_compare` in the data pack and apply its
+     `rule` exactly; change only `share` and `status`, and keep `story-2d` at 0.4 or more. The owner's channels are
+     2D; build-up 3D stays only while the numbers back it. Put the comparison and the decision in the report.
 2. **`studio/growth/LEARNINGS.md`**: rewrite it as at most 12 numbered rules, each with the evidence behind it
    (numbers, topic ids). Drop rules the data no longer supports. The writer reads this before every episode.
 3. **`studio/growth/topic_scores.json`**: `{ "<topic id>": {"score": <1-25>, "why": "..."} }` for "new" topics you
@@ -42,7 +45,8 @@ what you test, but decide from evidence, not hope.
 6. **Beyond hooks, you own these levers through `plan.json` `directions` (the writer and researcher read them):**
    titles and descriptions (formulas per language), length, series (a recurring named series with numbered
    parts when a topic family wins), endings (loop, cliffhanger into the next part), voice emotion (Hindi uses
-   ElevenLabs v3 audio tags in `tts_lines`), character expressions and pacing. Set a direction only with evidence
+   the AI Awaaz "Bunty" voice on model V1, which takes no tags, so write the emotion into the words and
+   punctuation; `tts_lines` tags are used only by the ElevenLabs fallback voice), character expressions and pacing. Set a direction only with evidence
    or a clearly labelled test.
 7. **`studio/growth/last_summary.txt`**: one line, under 200 characters, for the owner's dashboard.
 

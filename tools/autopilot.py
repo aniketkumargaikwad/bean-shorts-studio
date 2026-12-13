@@ -167,7 +167,22 @@ def next_topic():
     new = [x for x in t["topics"] if x["status"] == "new" and not (ROOT / "studio" / "public" / "episodes" / x["id"]).exists()]
     if not new:
         return None
-    # alternate formats, best first; a format that clearly keeps more viewers (WINNER_FORMAT) may repeat
+    # Bean channels make only story-2d and build-up-3d (the other channels' 3D styles never come here).
+    # The mix is the growth plan's format_test share (an experiment the growth brain decides on); without one,
+    # alternate formats, best first, and a format that clearly keeps more viewers (WINNER_FORMAT) may repeat.
+    new = [x for x in new if x.get("format") in ("story-2d", "build-up-3d")]
+    if not new:
+        return None
+    try:
+        share = json.loads((ROOT / "studio" / "growth" / "plan.json").read_text(encoding="utf-8")).get("format_test", {}).get("share")
+    except Exception:  # noqa: BLE001
+        share = None
+    if share:
+        allowed = [x for x in new if share.get(x["format"], 0) > 0] or new
+        recent = [x["format"] for x in done[-8:]]
+        gap = lambda f: share.get(f, 0) - (recent.count(f) / len(recent) if recent else 0)  # how far below its share
+        allowed.sort(key=lambda x: (-round(gap(x["format"]), 2), -x.get("score", 0)))
+        return allowed[0]
     new.sort(key=lambda x: (x["format"] == last_fmt and x["format"] != WINNER_FORMAT, -x.get("score", 0)))
     return new[0]
 
