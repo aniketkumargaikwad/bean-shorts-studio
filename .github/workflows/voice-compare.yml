@@ -54,7 +54,9 @@ jobs:
             sudo apt-get install -y -qq "$p" >/dev/null 2>&1 || true
           done
       - name: Python packages
-        run: pip install -q -r requirements.txt
+        run: |
+          pip install -q -r requirements.txt
+          [ "${{ inputs.provider }}" = "aiawaaz" ] && pip install -q faster-whisper || true
       - name: Studio packages + headless browser
         working-directory: studio
         run: |
@@ -84,7 +86,7 @@ jobs:
           for ep in $ids; do
             mkdir -p "$RUNNER_TEMP/out/voice/$ep"
             cp studio/public/episodes/$ep/{script.json,vo.mp3,words.json} "$RUNNER_TEMP/out/voice/$ep/" 2>/dev/null || true
-            [ -f "$RUNNER_TEMP/out/$ep.mp4" ] || failed="$failed $ep"
+            [ -f "$RUNNER_TEMP/out/$ep.mp4" ] || case " $failed " in *" $ep "*) ;; *) failed="$failed $ep";; esac
             [ -f "channels/_shared/.render_$ep.log" ] && tail -40 "channels/_shared/.render_$ep.log"
           done
           if [ -n "$failed" ]; then echo "::error::not rendered:$failed"; exit 1; fi

@@ -69,7 +69,80 @@ def synth(text, out_mp3, voice_id, model="v2", language_code="auto", speed=1.0):
     raise last
 
 
-def align(mp3, text):
+def align(mp3, text, lang="hi"):
+    """Word timings for `text` in `mp3`: ElevenLabs forced alignment, else Whisper (free, local)."""
+    try:
+        return align_eleven(mp3, text)
+    except AIAError as e:
+        print(f"aiawaaz: {e}; using Whisper alignment instead")
+        return align_whisper(mp3, text, lang)
+
+
+def _clean(ch):
+    return ch.isalnum() or (0x0900 <= ord(ch) <= 0x097F and ch not in "।॥")
+
+
+def align_whisper(mp3, text, lang="hi"):
+    """Whisper word timestamps (prompted with the script so it spells like it), then a letter-by-letter match of
+    its transcript to the script: each script word starts at the time of its first matched letter; words with no
+    match share the gap between their neighbours by length."""
+    import difflib
+    from faster_whisper import WhisperModel
+    model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, initial_prompt=text[:600],
+                               vad_filter=False, beam_size=5, condition_on_previous_text=True)
+    hw = [w for s in segs for w in (s.words or [])]
+    if not hw:
+        raise AIAError("whisper heard no words")
+    # letters of the transcript, each with a time (interpolated inside its word)
+    hc, ht = [], []
+    for w in hw:
+        letters = [c for c in w.word.lower() if _clean(c)]
+        for k, c in enumerate(letters):
+            hc.append(c); ht.append(w.start + (w.end - w.start) * k / max(1, len(letters)))
+    sw = [x for x in text.split() if x.strip(PUNCT)]
+    sc, owner = [], []
+    for i, x in enumerate(sw):
+        for c in x.lower():
+            if _clean(c):
+                sc.append(c); owner.append(i)
+    sm = difflib.SequenceMatcher(None, sc, hc, autojunk=False)
+    t = [None] * len(sc)
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            t[a + k] = ht[b + k]
+    matched = sum(v is not None for v in t) / max(1, len(t))
+    starts = [None] * len(sw)
+    for j, i in enumerate(owner):
+        if starts[i] is None and t[j] is not None:
+            starts[i] = t[j]
+    end_all = hw[-1].end
+    # fill gaps: share the time between known neighbours by word length; keep starts increasing
+    known = [i for i, v in enumerate(starts) if v is not None]
+    if not known:
+        raise AIAError("could not line up the transcript with the script")
+    first = known[0]
+    for i in range(first):
+        starts[i] = starts[first] * i / max(1, first)
+    for a, b in zip(known, known[1:] + [len(sw)]):
+        t0 = starts[a]; t1 = starts[b] if b < len(sw) else end_all
+        span = sw[a:b]; L = sum(len(x) for x in span) or 1; acc = 0
+        for k, x in enumerate(span):
+            if k: starts[a + k] = t0 + (t1 - t0) * acc / L
+            acc += len(x)
+    for i in range(1, len(starts)):
+        starts[i] = max(starts[i], starts[i - 1] + 0.05)
+    out = []
+    for i, x in enumerate(sw):
+        e = starts[i + 1] - 0.02 if i + 1 < len(sw) else end_all
+        out.append({"w": x.strip(PUNCT), "s": round(starts[i], 3), "e": round(max(e, starts[i] + 0.05), 3)})
+    print(f"aiawaaz: Whisper alignment, {matched:.0%} of the script's letters matched, {len(out)} words")
+    if matched < 0.6:
+        raise AIAError(f"Whisper alignment too weak ({matched:.0%} matched)")
+    return out
+
+
+def align_eleven(mp3, text):
     """ElevenLabs forced alignment: [{"w", "s", "e"}] for the words of `text` (no tags) in `mp3`."""
     k = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not k:

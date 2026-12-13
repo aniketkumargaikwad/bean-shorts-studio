@@ -122,7 +122,7 @@ def aiawaaz(ep, spec, out_mp3):
         hdr = aia.synth(spoken, out_mp3, cfg["voice_id"], cfg.get("model", "v2"), cfg.get("language_code", "auto"),
                         float(cfg.get("speed", 1.0)))
         print(f"tts: AI Awaaz cost {hdr.get('Character-Cost', '?')} characters, {hdr.get('Characters-Remaining', '?')} left")
-    words = script_spelling(aia.align(out_mp3, text), text)
+    words = script_spelling(aia.align(out_mp3, text, spec.get("lang", "en")), text)
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     spec["voice_used"] = {"provider": "aiawaaz", "voice": cfg.get("voice_name") or cfg["voice_id"], "how": how,
                           "model": cfg.get("model", "v2"), "tags": sorted(tags)}
