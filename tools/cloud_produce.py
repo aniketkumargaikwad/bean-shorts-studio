@@ -35,6 +35,7 @@ RUN_BUDGET = float(os.environ.get("RUN_BUDGET_MIN", "320")) * 60  # stop startin
 REPAIR_MIN = 25 * 60  # time a repair by the writer may take
 T0 = time.monotonic()
 RUNS_FILE = f"{REMOTE}:{DRIVE_ROOT}/_studio_runs.json"
+ROOT_SHARED = Path(__file__).resolve().parent.parent / "channels" / "_shared"
 PERF_FILE = f"{REMOTE}:{DRIVE_ROOT}/_performance.json"  # YouTube Analytics per Short, written by the YTAutomation tick
 
 _claude = ap.claude
@@ -226,6 +227,21 @@ def main():
             report("error", f"cloud studio {tid}: {str(exc)[:250]}")
             break
     ap.log(f"done: made {made or 'nothing'}")
+    again_if_low(made)
+
+
+def again_if_low(made):
+    """GitHub drops most scheduled runs (one a day ran, of three, for a week in Dec 2026), so a run that made
+    something (or left a written episode to render) asks for the next run itself while a live channel is below
+    TARGET_DAYS. The workflow's last step starts it; a run that made nothing never re-triggers (no loops)."""
+    live = [s for s in os.environ.get("LIVE_CHANNELS", "").split(",") if s]
+    if not live or not (made or waiting_render()):
+        return
+    days = queued_days()
+    low = {s: round(days.get(s, 0), 1) for s in live if days.get(s, 0) < TARGET_DAYS}
+    if low:
+        Path(ROOT_SHARED, ".produce_again").write_text(json.dumps(low), encoding="utf-8")
+        ap.log(f"queue still low {low}: asking for another run now")
 
 
 if __name__ == "__main__":
