@@ -192,10 +192,11 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
      dashboard can't read their views.
      `instagram_basic` · `instagram_content_publish` · `instagram_manage_insights` ·
      `pages_show_list` · `pages_read_engagement` · `business_management`
-8. **Leave the app in Development mode.** The switch at the top of the dashboard must say **Development**.
+8. **Leave the app unpublished.** In the left menu, **Publish** shows **Unpublished**. That is what Meta
+   used to call Development mode; there's no separate switch any more. Don't click Publish.
    - You are the app's admin and only your own Pages use it, so no App Review or business verification is needed.
-   - Claude checks after the first Reel that the public can see it (Part 8). Only if they can't will you
-     switch it to Live (2 minutes; Claude will send the steps).
+   - Instagram Reels posted by the unpublished app are public (checked 12 Dec 2026). Facebook Page Reels
+     are checked after the first one (Part 9).
 9. Left menu **App settings** → **Basic**. Leave this tab open. Part 7 needs the **App ID** and the
    **App secret** (click **Show**; Facebook asks for your password).
 
@@ -219,9 +220,10 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    2. **User or Page**: it shows **User Token**. That's right: it names the kind of token you have.
       Choosing **Get User Access Token** from that list starts the pop-ups, and afterwards it shows
       **User Token** again. That's normal: it doesn't "stay selected".
-   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these six:
+   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these seven
+      (the seventh, `pages_manage_posts`, needs Part 9 first):
       `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_basic` ·
-      `instagram_content_publish` · `instagram_manage_insights`
+      `instagram_content_publish` · `instagram_manage_insights` · `pages_manage_posts`
       - Remove anything else with the **×** in front of it. Careful: `instagram_manage_messages` is **not**
         `instagram_manage_insights`. Remove it if it's there.
       - Add a missing one: click **Add a Permission**, type its name, click it.
@@ -267,6 +269,39 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    - checks from a logged-out browser that the first Reel is public and that it shows on the Facebook Page;
    - sends you the 2-minute "switch to Live" steps if either check fails;
    - adds the combined Instagram + Facebook view counts to the dashboard.
+
+## Part 9. Facebook Page Reels (laptop, 5 min, once for both brands)
+
+Each Instagram Reel then also goes to the brand's Facebook Page as **its own Facebook Reel**: the same
+video file, posted at the same time, with its own views, likes and comments. Instagram's share setting
+(Part 5) can't do this for Reels the scheduler posts. The dashboard's Instagram tab shows the Facebook
+views next to the Instagram ones.
+
+**A. Add the Page use case to the app**
+1. https://developers.facebook.com/apps → **Bean Shorts Publisher** → **Dashboard**.
+2. Top right: **Add use cases**.
+3. Select **Manage everything on your Page** ("Publish content and videos, moderate posts…") → click
+   **Add** / **Next** / **Save**, whichever the dialog shows. If it's greyed out, stop and send Claude a screenshot.
+4. Left menu **Use cases** → **Customize** next to **Manage everything on your Page** → **Permissions**.
+   Find **`pages_manage_posts`** and click **Add**. It must then show **Ready for testing**.
+   (`pages_show_list`, `pages_read_engagement` and `business_management` may already be there; leave them.)
+
+**B. New token with the extra permission**
+1. Open the Graph API Explorer: https://developers.facebook.com/tools/explorer/
+2. Right-hand panel: **Meta App** = **Bean Shorts Publisher**, **User or Page** = **User Token**.
+3. **Permissions** tab → **Add a Permission** → `pages_manage_posts`. The list is now the seven from Part 7, step 3.
+4. **Generate Access Token** → **Edit previous settings** → same choices as before: Pages only
+   **Bean Explains + Bean Samjhaye**, Instagram only **@beanexplains07 + @beansamjhaye**, Businesses only
+   the two Bean ones → **Save**.
+5. PowerShell (in `YTAutomation`):
+   ```powershell
+   python tools/ig_auth.py --push
+   ```
+   Paste the new Access Token. Both lines must list `pages_manage_posts` in their scopes and show **no WARNING**.
+   If GitHub times out at the end: `python tools/ig_auth.py --push-saved`.
+6. Tell Claude **"Facebook done"**. Claude then sends the next Reel to Facebook and checks from a
+   logged-out browser that the public can see it. Only if they can't, the app needs publishing (Claude
+   sends those steps).
 
 ## If something goes wrong
 
