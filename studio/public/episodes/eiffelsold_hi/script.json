@@ -204,8 +204,10 @@
     ]
   },
   "voice_used": {
-    "provider": "elevenlabs",
-    "voice": "Viraj",
-    "tier": "starter"
+    "provider": "aiawaaz",
+    "voice": "Bunty",
+    "how": "AI Awaaz MCP",
+    "model": "v1",
+    "tags": []
   }
 }

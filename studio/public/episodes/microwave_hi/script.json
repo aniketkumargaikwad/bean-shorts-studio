@@ -194,15 +194,10 @@
     ]
   },
   "voice_used": {
-    "provider": "elevenlabs",
-    "voice": "Viraj",
-    "tier": "starter",
-    "model": "eleven_v3",
-    "tags": [
-      "amazed",
-      "chuckles",
-      "excited",
-      "gasps"
-    ]
+    "provider": "aiawaaz",
+    "voice": "Bunty",
+    "how": "AI Awaaz MCP",
+    "model": "v1",
+    "tags": []
   }
 }
