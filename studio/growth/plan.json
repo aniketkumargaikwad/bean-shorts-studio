@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-13",
- "note": "Seeded by Claude on day 1; the growth brain rewrites this daily.",
- "explore": 0.3,
+ "note": "Day 1: no arm-tagged Shorts have data yet, so all 5 arms stay active and 2 are added. Views are flat at ~1,000-1,400 per Short, so keep testing.",
+ "explore": 0.4,
  "arms": [
   {
    "id": "shock_number",
@@ -32,11 +32,24 @@
    "name": "Myth bust",
    "status": "active",
    "instruction": "Line 1 (max 10 words) states something most viewers believe, then line 2 says it's wrong ('Everyone thinks trains need the stones for drainage. Wrong.'). The rest proves the real reason step by step; end on the one-line truth."
+  },
+  {
+   "id": "contrast_flip",
+   "name": "Before/after contrast",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) sets two things side by side that should not go together ('A 700-ton ship floats. A 5 gram coin sinks.'). The first frame is a split screen of both with one-word labels. Line 2 promises the explanation ('Same rule. Here's why.'); the last line resolves the contrast in one sentence. Same structure in Hindi and English."
+  },
+  {
+   "id": "list_of_three",
+   "name": "List of 3 escalation",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) announces three things that get stranger each time ('Three reasons this bridge lifts. The third is wild.'). The first frame shows a big '1' with the first image; each item gets its own number on screen and is more surprising than the last. The third item is the payoff and the last line returns to line 1. Same in both languages."
   }
  ],
  "directions": {
-  "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (rail ballast, lift brakes, submarine tanks): our best stayed rates (60-70%).",
-  "careful": "Distant-history stories need a modern, personal first line; Emu War (42% stayed) and Taipei 101 (46%, a 30-word first line) lost viewers fastest.",
-  "india": "Bean Samjhaye gets 2x the views of Bean Explains on YouTube: keep at least one India-relevant topic in every three."
+  "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (ballast 70% stayed, elevator 62%, submarine 62%). Indian infrastructure and heritage too.",
+  "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
+  "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
+  "length": "Aim for 40-55 s: our longest Hindi Shorts (65-74 s) kept 35-45% of length viewed."
  }
 }

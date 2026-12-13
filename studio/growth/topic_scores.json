@@ -1,1 +1,26 @@
-{}
+{
+ "microwave": {
+  "score": 23,
+  "why": "Everyday object with a hidden mechanism; matches our best stayed rates (ballast, elevator)."
+ },
+ "burjkhalifa": {
+  "score": 21,
+  "why": "Tall-structure build-up; Taipei 101 was weak, so use a short concrete first line."
+ },
+ "greatwallrice": {
+  "score": 21,
+  "why": "Absurd-but-true short first line; good for sharing."
+ },
+ "phineasgage": {
+  "skip": true,
+  "why": "Skull injury is gore-adjacent and touches medical claims; poor fit."
+ },
+ "zanzibarwar": {
+  "score": 15,
+  "why": "Distant history; Emu War lost viewers. Only with a modern first line."
+ },
+ "londonbeer": {
+  "score": 14,
+  "why": "Same flood-disaster pattern as molasses flood (flat ~1.1-1.2k views); low novelty."
+ }
+}
