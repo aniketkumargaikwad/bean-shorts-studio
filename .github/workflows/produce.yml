@@ -93,13 +93,18 @@ jobs:
         run: |
           git config user.name "bean-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3 4; do
-            git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine studio/growth/experiments.json
-            git diff --cached --quiet && break
-            git commit -qm "produce: $(date -u +%FT%H:%MZ)"
-            git push -q "$PUSH_URL" HEAD:main && break
-            git pull -q --rebase -X ours "$PUSH_URL" main || git rebase --abort
+          # commit once, then push; on a race, replay our commit on top of the newer main (our side wins a
+          # conflict: this run's results are the newest). Until 13 Dec 2026 the loop re-checked for staged changes
+          # after the rebase, found none and stopped WITHOUT pushing, so results since 11 Dec were lost.
+          git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine studio/growth/experiments.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "produce: $(date -u +%FT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git push -q "$PUSH_URL" HEAD:main && exit 0
+            git pull -q --rebase -X theirs "$PUSH_URL" main || { git rebase --abort; sleep 5; git pull -q --no-rebase -X ours "$PUSH_URL" main; }
+            sleep $((attempt * 3))
           done
+          echo "::error::could not push the produce results"; exit 1
       - name: Keep logs and QA sheets
         if: always()
         uses: actions/upload-artifact@v4
