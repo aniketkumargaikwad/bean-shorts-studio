@@ -78,15 +78,49 @@ def align(mp3, text, lang="hi"):
         return align_whisper(mp3, text, lang)
 
 
+# Whisper's Hindi spelling drifts (प्रफेसर / प्रोफेसर, वफ़दारी / वफ़ादारी): compare letters loosely
+_DROP = set("़ंँः्।॥")
+_FOLD = str.maketrans({"ी": "ि", "ू": "ु", "ई": "इ", "ऊ": "उ", "ौ": "ो", "ै": "े", "ऐ": "ए", "औ": "ओ", "ा": "",
+                       "ढ": "ड", "ठ": "ट", "थ": "त", "ध": "द", "भ": "ब", "फ": "प", "छ": "च",
+                       "झ": "ज", "घ": "ग", "ख": "क", "ष": "स", "श": "स", "ण": "न"})
+
+
 def _clean(ch):
-    return ch.isalnum() or (0x0900 <= ord(ch) <= 0x097F and ch not in "।॥")
+    return (ch.isalnum() or 0x0900 <= ord(ch) <= 0x097F) and ch not in _DROP
+
+
+def _letters(word):
+    return [c for c in word.lower().translate(_FOLD) if _clean(c)]
+
+
+def lcs_pairs(a, b):
+    """Index pairs of an optimal longest common subsequence of two letter lists (dynamic programming)."""
+    n, m = len(a), len(b)
+    prev = [0] * (m + 1)
+    rows = []
+    for i in range(n):
+        cur = [0] * (m + 1)
+        ai = a[i]
+        for j in range(m):
+            cur[j + 1] = prev[j] + 1 if ai == b[j] else (prev[j + 1] if prev[j + 1] >= cur[j] else cur[j])
+        rows.append(cur)
+        prev = cur
+    pairs, i, j = [], n, m
+    L = lambda r, c: rows[r - 1][c] if r > 0 else 0   # LCS length of a[:r], b[:c]
+    while i > 0 and j > 0:
+        if a[i - 1] == b[j - 1]:
+            pairs.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif L(i - 1, j) >= L(i, j - 1):
+            i -= 1
+        else:
+            j -= 1
+    return pairs[::-1]
 
 
 def align_whisper(mp3, text, lang="hi"):
     """Whisper word timestamps (prompted with the script so it spells like it), then a letter-by-letter match of
     its transcript to the script: each script word starts at the time of its first matched letter; words with no
     match share the gap between their neighbours by length."""
-    import difflib
     from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
     segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, initial_prompt=text[:600],
@@ -97,20 +131,17 @@ def align_whisper(mp3, text, lang="hi"):
     # letters of the transcript, each with a time (interpolated inside its word)
     hc, ht = [], []
     for w in hw:
-        letters = [c for c in w.word.lower() if _clean(c)]
+        letters = _letters(w.word)
         for k, c in enumerate(letters):
             hc.append(c); ht.append(w.start + (w.end - w.start) * k / max(1, len(letters)))
     sw = [x for x in text.split() if x.strip(PUNCT)]
     sc, owner = [], []
     for i, x in enumerate(sw):
-        for c in x.lower():
-            if _clean(c):
-                sc.append(c); owner.append(i)
-    sm = difflib.SequenceMatcher(None, sc, hc, autojunk=False)
+        for c in _letters(x):
+            sc.append(c); owner.append(i)
     t = [None] * len(sc)
-    for a, b, n in sm.get_matching_blocks():
-        for k in range(n):
-            t[a + k] = ht[b + k]
+    for a, b in lcs_pairs(sc, hc):
+        t[a] = ht[b]
     matched = sum(v is not None for v in t) / max(1, len(t))
     starts = [None] * len(sw)
     for j, i in enumerate(owner):
