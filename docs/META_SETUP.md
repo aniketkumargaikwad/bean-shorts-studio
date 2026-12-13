@@ -220,10 +220,10 @@ Log in at https://developers.facebook.com with the **same Facebook profile**. If
    2. **User or Page**: it shows **User Token**. That's right: it names the kind of token you have.
       Choosing **Get User Access Token** from that list starts the pop-ups, and afterwards it shows
       **User Token** again. That's normal: it doesn't "stay selected".
-   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these seven
-      (the seventh, `pages_manage_posts`, needs Part 9 first):
+   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these eight
+      (`pages_manage_posts` needs Part 9 and `read_insights` Part 10 first):
       `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_basic` ·
-      `instagram_content_publish` · `instagram_manage_insights` · `pages_manage_posts`
+      `instagram_content_publish` · `instagram_manage_insights` · `pages_manage_posts` · `read_insights`
       - Remove anything else with the **×** in front of it. Careful: `instagram_manage_messages` is **not**
         `instagram_manage_insights`. Remove it if it's there.
       - Add a missing one: click **Add a Permission**, type its name, click it.
@@ -302,6 +302,49 @@ views next to the Instagram ones.
 6. Tell Claude **"Facebook done"**. Claude then sends the next Reel to Facebook and checks from a
    logged-out browser that the public can see it. Only if they can't, the app needs publishing (Claude
    sends those steps).
+
+## Part 10. Publish the app, so Facebook Reels are public (laptop, 10 min, once)
+
+**Why (checked 13 Dec 2026):** the first four Facebook Reels posted fine, but logged out each one says
+*"This content isn't available at the moment"*, while the Pages themselves are public. Meta's rule:
+whatever an **unpublished** app posts on Facebook is visible only to the app's admins. Instagram Reels
+aren't affected. Once the app is published, those four Facebook Reels become public too (Meta's docs).
+
+**A. One more permission (Facebook view counts)**
+1. https://developers.facebook.com/apps → **Bean Shorts Publisher** → left menu **Use cases** →
+   **Customize** next to **Manage everything on your Page** → **Permissions**.
+2. Find **`read_insights`** → **Add**. It must show **Ready for testing**.
+
+**B. App details Meta needs before publishing.** Left menu **App settings** → **Basic**. Fill exactly:
+
+| Field | Value |
+|---|---|
+| **App icon (1024 x 1024)** | upload `3DShortClips\channels\_shared\meta_app_icon_1024.png` |
+| **Privacy Policy URL** | `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/privacy.html` |
+| **Terms of Service URL** | `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/terms.html` |
+| **User data deletion** | choose **Data deletion instructions URL** → `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/privacy.html#data-deletion` |
+| **Category** | **Business and pages** |
+| **App domains**, **Display name**, **Contact email** | leave as they are |
+
+Click **Save changes** at the bottom.
+
+**C. Publish**
+1. Left menu **Publish** (it says **Unpublished**). Meta lists what's still missing; each item has a
+   link that opens the right field. Fix anything listed, using the table above.
+2. When nothing is missing, click **Publish**.
+3. **Stop and send Claude a screenshot** if it asks for **App Review**, **Business verification**,
+   **Data Use Checkup** or to **become a Tech Provider**. Don't start any of those: as the app's admin,
+   posting to your own Pages shouldn't need them.
+
+**D. New token with the extra permission** (same as Part 9 B):
+1. Graph API Explorer → **Permissions** tab → **Add a Permission** → `read_insights` (now eight in total).
+2. **Generate Access Token** → **Edit previous settings** → same Pages, Instagram accounts and Businesses → **Save**.
+3. In `YTAutomation`:
+   ```powershell
+   python tools/ig_auth.py --push
+   ```
+   Paste the token. No WARNING lines.
+4. Tell Claude **"published"**. Claude checks, logged out, that the Facebook Reels are now public.
 
 ## If something goes wrong
 
