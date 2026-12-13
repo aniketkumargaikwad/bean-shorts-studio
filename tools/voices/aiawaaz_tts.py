@@ -125,6 +125,10 @@ def align_whisper(mp3, text, lang="hi"):
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
     segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, initial_prompt=text[:600],
                                vad_filter=False, beam_size=5, condition_on_previous_text=True)
+    segs = list(segs)
+    if os.environ.get("WHISPER_DEBUG"):
+        for sg in segs:
+            print(f"  whisper {sg.start:5.1f}-{sg.end:5.1f} {sg.text}")
     hw = [w for s in segs for w in (s.words or [])]
     if not hw:
         raise AIAError("whisper heard no words")
@@ -202,6 +206,10 @@ def align_eleven(mp3, text):
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+    if "--align" in sys.argv:  # python aiawaaz_tts.py --align audio.mp3 script.json
+        i = sys.argv.index("--align")
+        spec = json.load(open(sys.argv[i + 2], encoding="utf-8"))
+        align_whisper(sys.argv[i + 1], " ".join(spec["lines"]), spec.get("lang", "hi"))
     if "--user" in sys.argv:
         u = user()
         print(json.dumps({k: v for k, v in u.items() if "key" not in k.lower() or isinstance(v, dict)}, indent=1)[:2000])

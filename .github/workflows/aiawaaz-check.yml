@@ -1,0 +1,38 @@
+name: AI Awaaz check (MCP tools + Whisper timing test; free, no audio made)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AIAWAAZ_MCP_KEY: ${{ secrets.AIAWAAZ_MCP_KEY }}
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q -r requirements.txt faster-whisper
+      - name: MCP tools
+        run: |
+          if [ -z "$AIAWAAZ_MCP_KEY" ]; then echo "AIAWAAZ_MCP_KEY not set yet"; exit 0; fi
+          python tools/voices/aiawaaz_mcp.py --tools
+      - name: Whisper timing test (Hachiko, AI Awaaz audio)
+        env:
+          WHISPER_DEBUG: "1"
+        run: |
+          pip list 2>/dev/null | grep -iE "faster-whisper|ctranslate2|^av " || true
+          nproc
+          python tools/voices/aiawaaz_tts.py --align tools/voices/compare_audio/hachiko_hi.mp3 studio/public/episodes/hachiko_hi/script.json
