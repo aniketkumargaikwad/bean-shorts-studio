@@ -147,20 +147,25 @@ Active: **the Bean Explains Page** (then **the Bean Samjhaye Page**).
    - **The wrong account is connected** (for example one of your other businesses): click
      **Disconnect account** → **Yes, disconnect**, then **Connect account** with the right one.
 
-## Part 5. Instagram shares each Reel to its Page (phone, 2 min per account)
+## Part 5. Instagram shares Reels to its Page (phone, 2 min per account)
 
-This makes one Reel show on both apps, with no second upload.
+**What this does, and doesn't do (checked 13 Dec 2026).** This setting shares Reels **you post by hand
+in the Instagram app** to the Page. Reels the scheduler posts through the API are **not** shared by it:
+after this was switched on, none of the four scheduled Reels appeared on the Pages, and Meta's API has no
+way to link an app-posted Reel to a Page. Set it anyway: it costs nothing and covers anything you post
+yourself. Scheduled Reels reach Facebook only through the separate Page upload (ask Claude).
 
 1. Switch Instagram to **@beanexplains07** (tap your username at the top of the profile → pick it).
 2. **☰** → **Accounts Centre** (newer phones may say **Meta Account settings**) → **Connected experiences** →
-   **Sharing across profiles**.
-3. **Share from**: tap **@beanexplains07**. **Share to**: tap the **Bean Explains Page**.
-   - ⚠️ Never your personal Facebook profile and never another Page. A personal-profile share would put
-     your own name under every Reel.
-   - The Page isn't in the list? Do Part 4 first, then come back.
-4. Turn **on** the toggle for **Reels** (**Your Instagram reels**). If there's only **Your Instagram
-   posts**, turn that on. Leave **stories** off.
-5. Repeat for **@beansamjhaye** → **Bean Samjhaye Page**.
+   **Sharing across profiles** → **Share from**: **beanexplains07**.
+3. Under **Share to** you'll see only your **personal Facebook profile** and WhatsApp, **not the Page**.
+   Leave all of those switches **off** (a personal-profile share would put your own name under every Reel).
+4. Scroll to the bottom and tap the blue link **Manage Page sharing on Instagram settings**. This opens
+   **Sharing across apps**.
+5. **Share to** must show **Bean Explains · Facebook Page**. If it shows another Page, tap **Change** and
+   pick **Bean Explains**. Never tap **Share to Facebook profile instead**.
+6. Switches: **Your story** off, **Posts** on, **Reels** on.
+7. Repeat for **@beansamjhaye** → **Bean Samjhaye** Page.
 
 **Instagram settings that bring free reach** (same account, **☰** → **Settings and activity**):
 - **Sharing and reuse**: **Allow remixing** of Reels **on**, **Allow downloads** **on** (downloads get
