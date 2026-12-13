@@ -98,12 +98,16 @@ def brief(perf):
     for f, items in sorted(by.items()):
         out.append(f"- format {f}: {len(items)} topics, average stayed {_pct(statistics.mean(t['stayed'] for t in items))}, "
                    f"watched {_pct(statistics.mean(t['watched'] for t in items))}")
-    out += ["", "| topic | format | stayed | watched | views | subs | length | first line (EN) |", "|---|---|---|---|---|---|---|---|"]
+    try:
+        exps = json.loads((ROOT / "studio" / "growth" / "experiments.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        exps = {}
+    out += ["", "| topic | format | arm | stayed | watched | views | subs | length | first line (EN) |", "|---|---|---|---|---|---|---|---|---|"]
     for t in ts:
         secs = next((x.get("seconds") for x in t["langs"].values() if x.get("seconds")), None)
         langs = " ".join(f"{k} {_pct(v['engaged_rate'])}" for k, v in sorted(t["langs"].items()))
         hook = _hook(t["id"]).replace("|", "/")
-        out.append(f"| {t['id']} | {t['format']} | {_pct(t['stayed'])} ({langs}) | {_pct(t['watched'])} | {t['views']:,} | "
+        out.append(f"| {t['id']} | {t['format']} | {(exps.get(t['id']) or {}).get('arm', '–')} | {_pct(t['stayed'])} ({langs}) | {_pct(t['watched'])} | {t['views']:,} | "
                    f"{t['subs']} | {f'{secs:.0f}s' if secs else '–'} | {hook} |")
     n = max(1, min(3, len(ts) // 3))
     out += ["", "Best at keeping viewers: " + ", ".join(t["id"] for t in ts[:n]) +

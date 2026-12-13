@@ -142,6 +142,7 @@ def claude(prompt, timeout=CLAUDE_TIMEOUT):
 # Set by tools/cloud_produce.py from StudioShorts/_performance.json (tools/perf_brief.py): how our published
 # Shorts did on YouTube Analytics. Appended to the research and writing prompts; empty = nothing to learn from.
 PERF_BRIEF = ""
+EXPERIMENT = ""   # set per topic by tools/cloud_produce.py (tools/growth.py writer_block): the hook arm to test
 WINNER_FORMAT = None  # a format that clearly keeps more viewers may run twice in a row
 
 
@@ -198,7 +199,7 @@ def author(topic):
     set_status(tid, "in_progress", started=dt.datetime.now().isoformat(timespec="seconds"))
     prompt = (ROOT / "tools" / "prompts" / "author.md").read_text(encoding="utf-8")
     prompt = prompt.replace("{id}", tid).replace("{format}", topic["format"]).replace("{topic}", json.dumps(topic, ensure_ascii=False))
-    claude(with_perf(prompt))
+    claude(with_perf(prompt) + ("\n\n" + EXPERIMENT if EXPERIMENT else ""))
     authored_ok(tid)
     set_status(tid, "authored")
 

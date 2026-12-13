@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-13",
+ "note": "Seeded by Claude on day 1; the growth brain rewrites this daily.",
+ "explore": 0.3,
+ "arms": [
+  {
+   "id": "shock_number",
+   "name": "Shock number first",
+   "status": "active",
+   "instruction": "Line 1 (max 9 words) states the single most extreme concrete number or fact of the story, flatly, no setup (e.g. 'This ball weighs 660 tons. It hangs in a skyscraper.'). The first frame shows that thing big, with the number as on-screen text. The explanation starts only in line 2."
+  },
+  {
+   "id": "open_loop",
+   "name": "Open loop, answer at the end",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) opens a question the viewer has to stay for (e.g. 'Why do pilots never eat the same meal?'). Withhold the answer until the last 5 seconds. Halfway, re-open it once in a fresh way ('but that still isn't the real reason'). The final line answers it in one punchy sentence."
+  },
+  {
+   "id": "you_pov",
+   "name": "You are in it",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) puts the viewer inside the moment in second person ('You're in a lift. The cable just snapped.'). Keep 'you' through the build-up; the bean character reacts as the viewer would (shock, then relief or a smug grin at the payoff)."
+  },
+  {
+   "id": "cold_open",
+   "name": "Cold open in the action",
+   "status": "active",
+   "instruction": "Start in the most dramatic second of the story (mid-action, a sound effect, a character's shocked face), with line 1 describing it in max 8 words. Then rewind with a quick on-screen time jump ('3 hours earlier') and tell it in order, landing back on the opening moment near the end."
+  },
+  {
+   "id": "myth_bust",
+   "name": "Myth bust",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) states something most viewers believe, then line 2 says it's wrong ('Everyone thinks trains need the stones for drainage. Wrong.'). The rest proves the real reason step by step; end on the one-line truth."
+  }
+ ],
+ "directions": {
+  "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (rail ballast, lift brakes, submarine tanks): our best stayed rates (60-70%).",
+  "careful": "Distant-history stories need a modern, personal first line; Emu War (42% stayed) and Taipei 101 (46%, a 30-word first line) lost viewers fastest.",
+  "india": "Bean Samjhaye gets 2x the views of Bean Explains on YouTube: keep at least one India-relevant topic in every three."
+ }
+}

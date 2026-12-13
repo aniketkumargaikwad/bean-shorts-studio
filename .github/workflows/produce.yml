@@ -92,7 +92,7 @@ jobs:
           git config user.name "bean-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4; do
-            git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine
+            git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine studio/growth/experiments.json
             git diff --cached --quiet && break
             git commit -qm "produce: $(date -u +%FT%H:%MZ)"
             git push -q "$PUSH_URL" HEAD:main && break

@@ -29,3 +29,4 @@ rclone.conf
 .claude/skills/remotion-best-practices/
 channels/_shared/*.out
 .claude/settings.local.json
+studio/growth/data_pack.json

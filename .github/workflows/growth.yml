@@ -1,0 +1,67 @@
+name: growth (daily review of the numbers, changes how the next Shorts are made)
+
+# The growth brain (tools/growth.py + tools/prompts/growth.md): Claude reads every Short's numbers on YouTube,
+# Instagram and Facebook (StudioShorts/_performance.json, written by the YTAutomation tick), keeps the hook
+# experiments that work, retires the ones that don't, re-ranks the topic backlog, finds new topics and writes a
+# daily report (studio/growth/reports/). It only writes files in studio/growth/; tools/cloud_produce.py applies them.
+on:
+  schedule:
+    - cron: "40 3 * * *"   # 09:10 IST, after the morning analytics refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growth
+  cancel-in-progress: false
+
+env:
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Python packages
+        run: pip install -q -r requirements.txt
+      - name: Claude Code
+        run: npm install -g --silent @anthropic-ai/claude-code
+      - name: rclone (Google Drive)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+          mkdir -p "$RUNNER_TEMP/rc"
+          printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rc/rclone.conf"
+          echo "RCLONE_CONFIG=$RUNNER_TEMP/rc/rclone.conf" >> "$GITHUB_ENV"
+      - name: Review and decide
+        run: python tools/growth.py brain
+      - name: Save the decisions
+        if: always()
+        env:
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config user.name "bean-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git add studio/growth/plan.json studio/growth/LEARNINGS.md studio/growth/topic_scores.json \
+                    studio/growth/new_topics.json studio/growth/reports studio/growth/last_summary.txt 2>/dev/null || true
+            git diff --cached --quiet && break
+            git commit -qm "growth: $(date -u +%F)"
+            git push -q "$PUSH_URL" HEAD:main && break
+            git pull -q --rebase "$PUSH_URL" main || git rebase --abort
+          done

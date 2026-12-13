@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autopilot as ap  # noqa: E402  (shares topic handling, Claude calls and the render/QA gate)
 import chanlib  # noqa: E402
 import perf_brief  # noqa: E402
+import growth  # noqa: E402
 
 REMOTE = os.environ.get("DRIVE_REMOTE", "gdrive")
 DRIVE_ROOT = os.environ.get("STUDIO_DRIVE_ROOT", "YoutubeAutomation/StudioShorts")
@@ -76,11 +77,15 @@ def queued_days():
     return out
 
 
+PERF = [{}]
+
+
 def load_performance():
     """Give the researcher and writer the retention brief (tools/perf_brief.py). Never fatal."""
     try:
         perf = json.loads(rclone("cat", PERF_FILE, check=False) or "{}")
-        ap.PERF_BRIEF = perf_brief.brief(perf)
+        PERF[0] = perf
+        ap.PERF_BRIEF = "\n\n".join(x for x in (perf_brief.brief(perf), growth.context()) if x)
         ap.WINNER_FORMAT = perf_brief.format_winner(perf)
         n = len(perf_brief.topics(perf))
         ap.log(f"performance brief: {n} topics with analytics (through {perf.get('through')})"
@@ -154,6 +159,10 @@ def main():
     if opts.dry_run or not todo:
         ap.log(f"{'DRY: ' if opts.dry_run else ''}nothing to make" if not todo else f"DRY: would make {todo}")
         return
+    try:
+        ap.log(growth.merge_brain())  # the growth brain's new topics and re-scores
+    except Exception as exc:  # noqa: BLE001
+        ap.log(f"growth merge skipped: {exc}")
     load_performance()
     made, render_took = [], 0.0
     while len(made) < todo:
@@ -179,6 +188,9 @@ def main():
                 if not topic:
                     report("warn", "cloud studio: no topic available")
                     break
+                arm = growth.assign(topic["id"], PERF[0])
+                ap.EXPERIMENT = growth.writer_block(arm)
+                ap.log(f"experiment for '{topic['id']}': {arm['id'] if arm else 'none'}")
                 ap.author(topic)
             t = time.monotonic()
             try:
