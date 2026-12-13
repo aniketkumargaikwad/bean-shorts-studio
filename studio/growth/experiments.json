@@ -2,5 +2,9 @@
  "microwave": {
   "arm": "cold_open",
   "at": "2026-12-13T05:41Z"
+ },
+ "pambanbridge": {
+  "arm": "simple_to_giant",
+  "at": "2026-12-13T08:41Z"
  }
 }

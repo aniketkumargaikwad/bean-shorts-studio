@@ -171,7 +171,7 @@
     {
       "id": "pambanbridge",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "This Indian railway bridge lifts straight up for ships.",
       "angle": "New Pamban bridge (opened Apr 2025): ~72.5 m lift span rises ~17 m on counterweights and cables, level like a lift, in about 5.5 min; replaces the 110-year-old bridge. Payoff: a train bridge that gets out of the ship's way.",
@@ -179,7 +179,10 @@
         "https://pib.gov.in/PressReleasePage.aspx?PRID=2119836",
         "https://www.tribuneindia.com/news/india/explainer-why-is-new-pamban-bridge-special"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "started": "2026-12-13T08:41:45",
+      "finished": "2026-12-13T10:22:46",
+      "title": "How a Sash Window Becomes a Railway Bridge"
     },
     {
       "id": "ironpillar",

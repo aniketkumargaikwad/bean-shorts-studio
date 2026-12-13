@@ -1,0 +1,32 @@
+{
+  "id": "pambanbridge", "lang": "en", "rate": "+18%", "format": "build-up-3d", "ambience": "port",
+  "title": "How a Sash Window Becomes a Railway Bridge",
+  "lines": [
+    "Lift a railway bridge by hand? Good luck.",
+    "This is the Pamban bridge in India. Trains must cross it, and ships must sail under it.",
+    "In nineteen fourteen, the old bridge split in the middle, and workers cranked it open by hand.",
+    "It was slow, and the salty sea air kept rusting it.",
+    "So in twenty twenty five, India opened a new one, where the middle piece lifts straight up.",
+    "That piece is seventy two and a half metres long, and far too heavy to lift.",
+    "So you hang huge concrete weights on the towers, like the weights inside an old sash window.",
+    "The weights balance the span, so motors only push a small extra load.",
+    "Cables run over wheels at the top, and the span rises level, like an elevator.",
+    "It climbs seventeen metres, in about five and a half minutes.",
+    "That's tall enough for ships to sail straight through.",
+    "Then it comes back down, and the train rolls across.",
+    "This is a vertical lift bridge.",
+    "It's India's first one like this, and it replaces a bridge that served for a hundred and ten years.",
+    "So lifting a railway bridge by hand? No. Let the weights do it."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Lift a"}, {"id": "need", "at": "This is the"}, {"id": "old", "at": "In nineteen"},
+    {"id": "slow", "at": "It was slow"}, {"id": "new", "at": "So in"}, {"id": "heavy", "at": "That piece"},
+    {"id": "weights", "at": "So you hang"}, {"id": "balance", "at": "The weights balance"}, {"id": "cables", "at": "Cables run"},
+    {"id": "rise", "at": "It climbs"}, {"id": "ship", "at": "That's tall"}, {"id": "down", "at": "Then it"},
+    {"id": "term", "at": "This is a"}, {"id": "first", "at": "It's India's"}, {"id": "end", "at": "So lifting"}
+  ],
+  "keywords": ["Lift", "railway", "bridge", "Pamban", "India", "nineteen", "fourteen", "hand", "rusting", "twenty", "straight", "up", "seventy", "heavy", "concrete", "weights", "sash", "window", "balance", "Cables", "wheels", "level", "seventeen", "metres", "five", "half", "minutes", "ships", "vertical", "first", "hundred", "ten"],
+  "caption_replace": {"nineteen fourteen": "1914", "twenty twenty five": "2025", "seventy two and a half": "72.5", "seventeen": "17", "five and a half": "5.5", "a hundred and ten": "110"},
+  "sources": ["https://pib.gov.in/PressReleasePage.aspx?PRID=2119836", "https://www.tribuneindia.com/news/india/explainer-why-is-new-pamban-bridge-special", "https://www.dtnext.in/amp/story/news/tamilnadu/indias-first-vertical-lift-sea-bridge-opens-in-tamil-nadu-here-are-15-facts-to-know-829105", "https://www.typsa.com/en/new-vertical-lift-bridge-at-pamban-island-in-india/"],
+  "post": {"hook_text": "How a sash window becomes a railway bridge", "caption": "India's new Pamban bridge lifts straight up for ships, using counterweights, the same trick as an old sash window. Send this to someone who loves trains 🚆", "hashtags": ["#shorts", "#engineering", "#pambanbridge", "#india", "#howitworks", "#3danimation", "#trains"]}
+}
