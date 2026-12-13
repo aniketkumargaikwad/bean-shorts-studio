@@ -82,18 +82,48 @@ def eleven(ep, spec, out_mp3):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "voices"))
     import elevenlabs_tts as el
     text = " ".join(spec["lines"])
+    model = cfg.get("model", "eleven_multilingual_v2")
+    spoken, tags = text, set()
+    if model.startswith("eleven_v3") and len(spec.get("tts_lines") or []) == len(spec["lines"]):
+        # the voice-only copy of the lines with audio tags ([laughs], [sighs]...): captions and anchors keep `lines`.
+        # Per line: the tagged copy if it still matches; otherwise (hinglish.py swapped words) the current line
+        # with that copy's leading and trailing tags.
+        TAG = r"\[[^\]]*\]"
+        norm = lambda x: re.sub(r"\s+", " ", re.sub(TAG, " ", x)).strip()
+        out = []
+        for line, tl in zip(spec["lines"], spec["tts_lines"]):
+            if norm(tl) == norm(line):
+                out.append(tl)
+            else:
+                lead = " ".join(re.findall(rf"^(?:\s*{TAG})+", tl))
+                trail = " ".join(re.findall(rf"(?:{TAG}\s*)+$", tl))
+                out.append(" ".join(x for x in (lead.strip(), line, trail.strip()) if x))
+        spoken = " ".join(out)
+        tags = {w.strip("[]").lower() for t in re.findall(TAG, spoken) for w in t.strip("[]").split()}
     try:
         left, tier = el.credits()
-        if left < len(text) + 50:
-            print(f"tts: ElevenLabs has {left} characters left, this script needs {len(text)}: using the Edge voice")
+        if left < len(spoken) + 50:
+            print(f"tts: ElevenLabs has {left} characters left, this script needs {len(spoken)}: using the Edge voice")
             return False
-        words = el.synth(text, out_mp3, cfg["voice_id"], cfg.get("model", "eleven_multilingual_v2"), cfg.get("voice_name", ""))
+        try:
+            words = el.synth(spoken, out_mp3, cfg["voice_id"], model, cfg.get("voice_name", ""))
+        except Exception as exc:  # noqa: BLE001
+            if not model.startswith("eleven_v3"):
+                raise
+            print(f"tts: {model} failed ({exc}): retrying with eleven_multilingual_v2 without tags")
+            spoken, tags, model = text, set(), "eleven_multilingual_v2"
+            words = el.synth(spoken, out_mp3, cfg["voice_id"], model, cfg.get("voice_name", ""))
     except Exception as exc:  # noqa: BLE001
         print(f"tts: ElevenLabs unavailable ({exc}): using the Edge voice")
         return False
+    if tags:  # tag words come back in the timings like spoken words: drop them, they're never shown
+        n = len(words)
+        words = [w for w in words if w["w"].strip("[]").lower() not in tags]
+        print(f"tts: {n - len(words)} audio-tag word(s) dropped from the timings ({', '.join(sorted(tags))})")
     words = script_spelling(words, text)
     json.dump(words, open(os.path.join(ep, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier}
+    spec["voice_used"] = {"provider": "elevenlabs", "voice": cfg.get("voice_name") or cfg["voice_id"], "tier": tier,
+                          "model": model, "tags": sorted(tags)}
     json.dump(spec, open(os.path.join(ep, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     dur = words[-1]["e"]
     print(f"{len(words)} words, {dur:.1f}s, {len(words) / dur * 60:.0f} wpm (ElevenLabs {spec['voice_used']['voice']}, {tier}; about {left - len(text)} characters left)")

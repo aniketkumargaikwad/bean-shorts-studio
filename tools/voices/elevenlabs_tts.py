@@ -77,8 +77,13 @@ def synth(text, out_mp3, voice_id, model="eleven_multilingual_v2", voice_name=""
     if not key():
         raise ELError("ELEVENLABS_API_KEY not set")
     ensure_voice(voice_id, voice_name)
-    body = {"text": text, "model_id": model,
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
+    if model.startswith("eleven_v3"):
+        # v3 reads audio tags ([laughs], [sighs], [whispers]...) for real emotion; stability 0.5 = "Natural"
+        # (0.0 "Creative" is more expressive but can drift; 1.0 "Robust" ignores most tags)
+        body = {"text": text, "model_id": model, "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}
+    else:
+        body = {"text": text, "model_id": model,
+                "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
     last = None
     for attempt in range(3):
         try:
