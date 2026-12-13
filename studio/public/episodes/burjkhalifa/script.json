@@ -1,0 +1,36 @@
+{
+  "id": "burjkhalifa", "lang": "en", "rate": "+18%", "format": "build-up-3d", "ambience": "highrise",
+  "title": "Why the Burj Khalifa is shaped to confuse the wind",
+  "lines": [
+    "Why does wind shove you around between tall buildings?",
+    "Because wind can't slide past a tower. It peels off the corners in swirls, and each swirl gives the tower a push.",
+    "This is vortex shedding. If the pushes line up, a tall tower starts to sway.",
+    "If you build a plain square tower, the swirls match all the way up.",
+    "So you change the shape. The Burj Khalifa is a Y, with three wings.",
+    "The wings lean on each other, around a six sided core. This is a buttressed core.",
+    "But the wind can still find a rhythm. So the wings step back, in a spiral, as the tower climbs.",
+    "Now at every height, the wind meets a different shape, and its swirls never line up.",
+    "Engineers tested models in wind tunnels, until the tower stayed calm.",
+    "Eight hundred and twenty eight metres, one hundred and sixty three floors.",
+    "But that weight stands on sandy ground. So you pour a thick slab, on nearly two hundred concrete piles.",
+    "Each pile grips the sand by friction, along its sides. This is a friction pile.",
+    "So next time the wind shoves you, look up. A stepped tower was built to confuse the wind."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Why does"}, {"id": "swirl", "at": "Because wind"}, {"id": "vortex", "at": "This is vortex"},
+    {"id": "square", "at": "If you build"}, {"id": "ytower", "at": "So you change"}, {"id": "core", "at": "The wings lean"},
+    {"id": "spiral", "at": "But the wind"}, {"id": "confuse", "at": "Now at"}, {"id": "tunnel", "at": "Engineers tested"},
+    {"id": "tall", "at": "Eight hundred"}, {"id": "piles", "at": "But that"}, {"id": "friction", "at": "Each pile"},
+    {"id": "end", "at": "So next"}
+  ],
+  "keywords": ["wind", "shove", "swirls", "push", "vortex", "shedding", "sway", "square", "Y", "three", "wings", "buttressed", "core", "rhythm", "spiral", "different", "wind tunnels", "calm", "metres", "floors", "sandy", "slab", "piles", "friction", "confuse"],
+  "caption_replace": {"eight hundred and twenty eight": "828", "one hundred and sixty three": "163", "two hundred": "200"},
+  "sources": [
+    "https://www.som.com/projects/burj-khalifa/",
+    "https://www.iccsafe.org/building-safety-journal/bsj-technical/a-tall-adventure-the-burj-khalifa-the-worlds-tallest-structure/",
+    "https://www.burjkhalifa.ae/en/the-tower/structures/",
+    "https://www.skyscrapercenter.com/dubai/burj-khalifa/3/",
+    "https://trace.tennessee.edu/pursuit/vol4/iss2/9"
+  ],
+  "post": {"hook_text": "Why does wind shove YOU around between towers?", "caption": "The Burj Khalifa is shaped to confuse the wind. Next time a tower throws a gust at you, look up 👀", "hashtags": ["#shorts", "#burjkhalifa", "#engineering", "#howitworks", "#3danimation", "#didyouknow"]}
+}

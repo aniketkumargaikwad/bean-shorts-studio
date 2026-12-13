@@ -163,10 +163,13 @@
     {
       "id": "burjkhalifa",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "done",
       "score": 21,
       "hook": "The tallest building on Earth is shaped to confuse the wind.",
-      "angle": "Burj Khalifa Y-shaped buttressed core, setbacks that break up vortex shedding, piles in sand."
+      "angle": "Burj Khalifa Y-shaped buttressed core, setbacks that break up vortex shedding, piles in sand.",
+      "started": "2026-12-13T10:25:14",
+      "finished": "2026-12-13T13:05:46",
+      "title": "Why the Burj Khalifa is shaped to confuse the wind"
     },
     {
       "id": "pambanbridge",
