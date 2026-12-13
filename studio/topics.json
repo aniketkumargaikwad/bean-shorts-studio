@@ -233,14 +233,17 @@
     {
       "id": "howrahbridge",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 21,
       "hook": "Kolkata's giant bridge has not one nut or bolt.",
       "angle": "Howrah Bridge opened 1943, ~26,000 tonnes steel (Tata), all riveted, cantilever with no pier in the river. Survived WWII bombing scare. Payoff: rivets hold ~100k vehicles/day. Check figures before voicing.",
       "sources": [
         "https://en.wikipedia.org/wiki/Howrah_Bridge",
         "https://www.thequint.com/news/india/kolkata-news-howrah-bridge-turns-75-here-is-how-it-was-made"
-      ]
+      ],
+      "started": "2026-12-13T23:17:20",
+      "finished": "2026-12-13T23:33:17",
+      "title": "Kolkata's giant bridge has not one bolt"
     },
     {
       "id": "pitchdrop",
