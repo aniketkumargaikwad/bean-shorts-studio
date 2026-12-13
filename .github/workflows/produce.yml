@@ -28,7 +28,7 @@ env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
   PER_DAY: "3"          # 3 Shorts a day per Bean channel since 2026-12-12
-  TARGET_DAYS: "5"
+  TARGET_DAYS: "2"           # a short buffer: new hook experiments reach viewers within ~2-3 days (was 5)
   MAX_TOPICS: "1"            # a topic takes ~3 h here (software 3D render, ~2 s a frame)
   RENDER_TIMEOUT: "8400"     # 140 min per video
   RENDER_ATTEMPTS: "1"

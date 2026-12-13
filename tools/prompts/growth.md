@@ -12,7 +12,9 @@ what you test, but decide from evidence, not hope.
    engaged_rate = share who didn't swipe away, avg_pct_viewed, subs_gained, shares; Instagram views, reach, shares,
    saves, likes; Facebook views), the arm (experiment) each Short was written with, its first line, length, hour,
    and per-arm averages. Analytics lag 1-2 days, so the newest Shorts show little: don't judge them yet.
-2. `studio/growth/plan.json` (current arms and directions), `studio/growth/LEARNINGS.md`, and the last 3 files in
+2. `studio/growth/MARKET.md` (what's breaking out in our niche on YouTube and Instagram; you may refresh it with
+   WebSearch findings, keeping it under 60 lines), `studio/growth/plan.json` (current arms and directions),
+   `studio/growth/LEARNINGS.md`, and the last 3 files in
    `studio/growth/reports/` (what you decided before and why).
 3. `studio/topics.json` (the backlog: status "new" topics are waiting) and `RESEARCH.md` (hook and format rules).
 
@@ -37,7 +39,12 @@ what you test, but decide from evidence, not hope.
 5. **`studio/growth/reports/{today}.md`**: the daily report, under 40 lines: progress vs each target (numbers),
    what the data shows (best and worst Shorts and why, per platform), what you changed today and why, what to
    watch tomorrow. Plain English.
-6. **`studio/growth/last_summary.txt`**: one line, under 200 characters, for the owner's dashboard.
+6. **Beyond hooks, you own these levers through `plan.json` `directions` (the writer and researcher read them):**
+   titles and descriptions (formulas per language), length, series (a recurring named series with numbered
+   parts when a topic family wins), endings (loop, cliffhanger into the next part), voice emotion (Hindi uses
+   ElevenLabs v3 audio tags in `tts_lines`), character expressions and pacing. Set a direction only with evidence
+   or a clearly labelled test.
+7. **`studio/growth/last_summary.txt`**: one line, under 200 characters, for the owner's dashboard.
 
 ## Rules
 - Never edit any other file (not `topics.json`, not `experiments.json`, not code). The producer applies your files.

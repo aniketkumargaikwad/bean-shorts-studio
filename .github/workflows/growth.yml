@@ -58,7 +58,7 @@ jobs:
           git config user.name "bean-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4; do
-            git add studio/growth/plan.json studio/growth/LEARNINGS.md studio/growth/topic_scores.json \
+            git add studio/growth/plan.json studio/growth/MARKET.md studio/growth/LEARNINGS.md studio/growth/topic_scores.json \
                     studio/growth/new_topics.json studio/growth/reports studio/growth/last_summary.txt 2>/dev/null || true
             git diff --cached --quiet && break
             git commit -qm "growth: $(date -u +%F)"

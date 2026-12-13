@@ -123,6 +123,8 @@ def context():
     parts = []
     if LEARN.exists():
         parts.append("## Lessons from our own numbers (growth brain, updated daily)\n\n" + LEARN.read_text(encoding="utf-8").strip())
+    if (G / "MARKET.md").exists():
+        parts.append((G / "MARKET.md").read_text(encoding="utf-8").strip())
     d = plan().get("directions") or {}
     if d:
         parts.append("## Topic directions (growth brain)\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in d.items()))

@@ -44,12 +44,32 @@
    "name": "List of 3 escalation",
    "status": "active",
    "instruction": "Line 1 (max 10 words) announces three things that get stranger each time ('Three reasons this bridge lifts. The third is wild.'). The first frame shows a big '1' with the first image; each item gets its own number on screen and is more surprising than the last. The third item is the payoff and the last line returns to line 1. Same in both languages."
+  },
+  {
+   "id": "simple_to_giant",
+   "name": "How a simple thing becomes a giant machine",
+   "status": "active",
+   "instruction": "Frame the episode as 'How a [household object] becomes a [giant machine]': line 1 (max 10 words) shows the absurd first try with the everyday object ('If you scrape a road with a cheese grater…'). Each step fixes the last failure until the real machine appears. Title: EN 'How a X Becomes a Y'; HI '<X> से <Y> कैसे बनता है?'. First frame: the bean character trying the household object."
+  },
+  {
+   "id": "why_you",
+   "name": "Relatable why about YOU",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) is a 'why does this happen to YOU' question from daily life ('Why do mosquitoes bite you and not your friend?'). Show the viewer's own situation first, then the hidden mechanism; end on one practical takeaway they can use or check today."
+  },
+  {
+   "id": "hidden_detail",
+   "name": "Hidden detail you never noticed",
+   "status": "active",
+   "instruction": "Line 1 (max 10 words) points at a detail on an object the viewer owns or sees daily ('You've never looked closely at your 100 rupee note.'). Zoom in on it in the first frame, reveal what it does, and end by inviting them to check their own (never 'comment below')."
   }
  ],
  "directions": {
   "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (ballast 70% stayed, elevator 62%, submarine 62%). Indian infrastructure and heritage too.",
   "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
   "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
-  "length": "Aim for 40-55 s: our longest Hindi Shorts (65-74 s) kept 35-45% of length viewed."
+  "length": "Test 60-90 s build-ups when every 2-3 s adds a step (Hindi breakouts run 75-166 s); keep stories that can't fill it at 40-55 s.",
+  "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
+  "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
  }
 }
