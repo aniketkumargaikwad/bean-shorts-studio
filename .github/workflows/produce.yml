@@ -1,11 +1,11 @@
 name: produce (research, write, render, queue)
 
-# Fully in the cloud: no laptop involved. Three times a day; exits in ~2 minutes when both channels
+# Fully in the cloud: no laptop involved. Four times a day; exits in ~2 minutes when both channels
 # already have TARGET_DAYS of Shorts waiting on Drive. Finished videos go to
 # Drive YoutubeAutomation/StudioShorts/<channel>/queue/, where the YTAutomation hourly tick picks them up.
+# Started by the Cloudflare Worker (YTAutomation cron/, STUDIO_JOBS) at 06:45, 12:45, 18:45 and 00:45 IST, and
+# by itself while the queue is low. GitHub's own cron dropped most runs, so it was removed (14 Dec 2026).
 on:
-  schedule:
-    - cron: "17 1,7,13,19 * * *"   # 06:47, 12:47, 18:47, 00:47 IST: up to 4 topics a day (one a run, ~3 h each)
   workflow_dispatch:
     inputs:
       force:

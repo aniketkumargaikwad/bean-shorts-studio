@@ -4,9 +4,9 @@ name: growth (daily review of the numbers, changes how the next Shorts are made)
 # Instagram and Facebook (StudioShorts/_performance.json, written by the YTAutomation tick), keeps the hook
 # experiments that work, retires the ones that don't, re-ranks the topic backlog, finds new topics and writes a
 # daily report (studio/growth/reports/). It only writes files in studio/growth/; tools/cloud_produce.py applies them.
+# Started by the Cloudflare Worker (YTAutomation cron/, STUDIO_JOBS) at 08:45 IST, after the morning analytics
+# refresh; produce.yml starts it as a backup if it hasn't run by 09:30 IST. GitHub's own cron never once fired.
 on:
-  schedule:
-    - cron: "40 3 * * *"   # 09:10 IST, after the morning analytics refresh
   workflow_dispatch:
 
 permissions:
