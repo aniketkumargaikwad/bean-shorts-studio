@@ -133,3 +133,14 @@ jobs:
             echo "queue low: $(cat channels/_shared/.produce_again)"
             gh workflow run produce.yml --repo "${{ github.repository }}" --ref main
           fi
+      - name: Start today's growth brain if it hasn't run (GitHub drops scheduled runs)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          today=$(date -u +%F)
+          if [ "$(date -u +%H)" -ge 4 ] && [ ! -f "studio/growth/reports/$today.md" ] \
+             && ! gh run list --workflow growth.yml --repo "${{ github.repository }}" --created ">=$today" --json status -q '.[].status' | grep -q .; then
+            echo "no growth brain run today yet: starting it"
+            gh workflow run growth.yml --repo "${{ github.repository }}" --ref main
+          fi
