@@ -65,15 +65,16 @@
     }
   ],
   "directions": {
-    "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger, told in 2D. Indian infrastructure and heritage too.",
-    "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
+    "prefer": "WHAT IF? hypotheticals about everyday forces, machines and systems, and HIDDEN DANGER mechanisms of everyday objects; Indian railways, machines and infrastructure for Hindi. Told in 2D.",
+    "careful": "Off-series topics (history oddities, wars, disasters, animals, people stories) are out. Keep every consequence physically correct: no pop-science myths (e.g. 'concrete turns to dust without oxygen').",
     "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
     "length": "Hard cap 50 s English, 55 s Hindi (owner push 14 Dec). burjkhalifa_hi ran 78.5 s and pambanbridge_hi 74.5 s and had 217 and 341 views on day 1, vs 1,000+ for English at 50-60 s. Our 3-12 Dec Shorts kept 61% viewed at 45-55 s vs 41% at 65 s+. One mechanism + payoff, no side facts.",
-    "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
+    "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md. 14 Dec: 'What if X disappeared for 5 seconds' is the strongest repeatable breakout format found (see identity).",
     "hindi": "Bunty voice, V1 takes no tags: write emotion through short sentences, '!' and '?' and a repeated key word. Big Indian machines and infrastructure with a huge number in the title; animated Indian mysteries (no religion or politics).",
-    "titles": "Title = the hook's concrete number or danger, under 60 chars, no clickbait the video does not pay off. EN: '<Everyday thing> can <danger>. Here's why'. HI: Hindi title with the number first. Description line 1 repeats the payoff question; max 3 hashtags.",
-    "series": "TEST (unproven): run 'Hidden Danger #N' as a numbered series for everyday-object-plus-danger topics (ballast, elevator, expansion joints). Put 'Part N' in the title and end with a one-line tease of the next object, never an ask to follow.",
-    "endings": "Loop the last line back to line 1 (EN pilotmeals 153% and emuwar 107% average viewed). Hindi: end on a short punchy line that echoes line 1."
+    "titles": "Title is ALWAYS a question under 60 chars that the video answers, the series' wording first. EN: 'What If <thing> Vanished for 5 Seconds?', 'Why Don't <thing> <danger>?', 'What Happens If <everyday moment>?'. HI: 'अगर <thing> 5 सेकंड के लिए गायब हो जाए तो?', '<thing> … क्यों नहीं <danger>?', English nouns as people say them, one emoji. Line 1 = the same question, spoken in under 3 s.",
+    "series": "WHAT IF? and HIDDEN DANGER are the channel's two series: alternate them. End every Short with one short line teasing the next question in the same series (e.g. 'Next: what if the Moon vanished?'), never an ask to subscribe or comment.",
+    "endings": "Loop the last line back to line 1 (EN pilotmeals 153% and emuwar 107% average viewed). Hindi: end on a short punchy line that echoes line 1.",
+    "identity": "Two recurring series, nothing else (owner push 14 Dec 2026). (1) WHAT IF?: a hypothetical about an everyday force, machine or system ('What if friction vanished for 5 seconds?', 'What if every GPS satellite switched off?'), told as 3-4 escalating, physically correct consequences with Bean reacting, ending on the real reason it never happens (or the day it nearly did). vidIQ 14 Dec: 'What If Friction Disappeared 5 Seconds' 3.3M on a 4.9K channel, 'Skeleton' 2.8M, 'Oxygen' 1.5M, 15-40K on sub-300 channels (our ceiling is ~1.2K). (2) HIDDEN DANGER: the hidden mechanism in an everyday object or machine that keeps you alive (ballast 70% stayed, elevator 62%, submarine 62%); Hindi leans to Indian railways and big machines. Fast-growing peer Deep Cut Explained (14.8K subs, +460%/30 d) posts one tight theme with question titles. No more random history oddities, wars or disasters (emu war 42%, Hiroshima 46%): they give a viewer no reason to subscribe."
   },
   "format_test": {
     "status": "ended: 2D only (owner decision 2026-12-14)",

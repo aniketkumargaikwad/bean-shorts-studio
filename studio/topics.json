@@ -1,5 +1,5 @@
 {
-  "note": "Autopilot topic backlog. status: new -> in_progress -> done | failed. The autopilot researches 10 more (fact-checked, scored) whenever fewer than 4 are 'new'. Formats alternate between story-2d and build-up-3d.",
+  "note": "Autopilot topic backlog. status: new -> in_progress -> done | failed. The autopilot researches 10 more (fact-checked, scored) whenever fewer than 4 are 'new'. Bean is 2D only (story-2d) and runs two series: what-if and hidden-danger (owner, 14 Dec 2026).",
   "topics": [
     {
       "id": "eiffelsold",
@@ -94,10 +94,11 @@
     {
       "id": "zanzibarwar",
       "format": "story-2d",
-      "status": "new",
+      "status": "dropped",
       "score": 15,
       "hook": "The shortest war in history lasted 38 minutes.",
-      "angle": "Anglo-Zanzibar War 1896: the succession, the ultimatum, the bombardment, the flag."
+      "angle": "Anglo-Zanzibar War 1896: the succession, the ultimatum, the bombardment, the flag.",
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
     },
     {
       "id": "romanaqueduct",
@@ -158,10 +159,11 @@
     {
       "id": "londonbeer",
       "format": "story-2d",
-      "status": "new",
+      "status": "dropped",
       "score": 14,
       "hook": "In 1814, a beer flood swept through London.",
-      "angle": "London Beer Flood: a brewery vat burst, over a million litres, the St Giles slum."
+      "angle": "London Beer Flood: a brewery vat burst, over a million litres, the St Giles slum.",
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
     },
     {
       "id": "burjkhalifa",
@@ -254,14 +256,15 @@
     {
       "id": "pitchdrop",
       "format": "story-2d",
-      "status": "new",
+      "status": "dropped",
       "score": 19,
       "hook": "Scientists have watched this drip for ninety-nine years and never seen it fall.",
       "angle": "Pitch drop experiment, Univ. of Queensland, started 1927; pitch is ~100 billion times more viscous than water; drops every ~8-13 years; none ever observed live, cameras missed 2000 and 2014. Payoff: a solid-looking liquid.",
       "sources": [
         "https://en.wikipedia.org/wiki/Pitch_drop_experiment",
         "https://www.guinnessworldrecords.com/world-records/longest-continuously-running-laboratory-experiment"
-      ]
+      ],
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
     },
     {
       "id": "airplanetoilet",
@@ -345,13 +348,14 @@
       "id": "railfirst1853",
       "format": "story-2d",
       "status": "new",
-      "score": 23,
+      "score": 21,
       "hook": "In 1853, India's first train carried four hundred people, thirty-four kilometres.",
       "angle": "16 Apr 1853 Bori Bunder to Thane, ~400 passengers, steam; birth of Indian Railways. Payoff: from one 34 km line to a national network. Skip disputed engine names.",
       "sources": [
         "https://en.wikipedia.org/wiki/Bori_Bunder_railway_station",
         "https://www.tribuneindia.com/news/anniversary/first-train-in-india-mumbai-to-thane/"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "chenab",
@@ -363,7 +367,8 @@
       "sources": [
         "https://pib.gov.in/PressReleasePage.aspx?PRID=1910926",
         "https://artsandculture.google.com/story/5gXRZsEF0R_-JQ"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "gasodor",
@@ -390,79 +395,177 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Percy_Shaw",
         "https://www.mylearning.org/stories/inventors-and-inventions-from-yorkshire/percy-shaw-and-the-catseyes"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "wheelcone",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 24,
       "hook": "Train wheels are cone-shaped. That's why trains don't slide off the rails.",
       "angle": "Wheels taper ~1:20; on curve outer wheel rides larger radius so axle self-steers with no differential; flanges are only backup. Payoff: geometry, not steering, keeps a train on track.",
       "sources": [
         "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)",
         "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "plimsoll",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 20,
       "hook": "That line painted on every ship's side was fought for with lives.",
       "angle": "Overloaded insured 'coffin ships' sank in 1800s; MP Samuel Plimsoll campaigned; Merchant Shipping Act 1876 required load lines. Payoff: one painted line says when water makes ship safe to sail.",
       "sources": [
         "https://www.rmg.co.uk/stories/maritime-history/samuel-plimsoll-ship-safety",
         "https://en.wikipedia.org/wiki/Samuel_Plimsoll"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "pressurecooker",
       "format": "story-2d",
       "status": "new",
-      "score": 23,
+      "score": 25,
       "hook": "Your kitchen has a small bomb that cooks dal in minutes.",
       "angle": "Sealed lid raises pressure so water boils above 100C (about 120C at 15 psi); whistle/weight valve releases extra steam as safety. Invented by Denis Papin 1679 as steam digester. Payoff: the whistle you hear is the safety valve.",
       "sources": [
         "https://en.wikipedia.org/wiki/Steam_digester",
         "https://en.wikipedia.org/wiki/Denis_Papin"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "dabbawala",
       "format": "story-2d",
       "status": "new",
-      "score": 23,
+      "score": 19,
       "hook": "In Mumbai, workers who can barely read deliver 200,000 lunches daily.",
       "angle": "~5,000 dabbawalas move ~200,000 home lunches by train and bike using colour/number/letter codes on lids, each handler reads only one part; very low error rate (cite cautiously, figures vary). Payoff: a code beats technology.",
       "sources": [
         "https://www.atlasobscura.com/articles/how-mumbais-dabbawalas-deliver-200000-meals",
         "https://en.wikipedia.org/wiki/Dabbawala"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "manholeround",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 23,
       "hook": "Manhole covers are round so they can't kill you.",
       "angle": "A round cover is wider than its hole at every angle, so can't fall through; square or oval can drop in diagonally. Also rolls easily and fits round pipe. Payoff: one shape means no cover falls on workers below.",
       "sources": [
         "https://www.livescience.com/32441-why-are-manhole-covers-round.html",
         "https://en.wikipedia.org/wiki/Manhole_cover"
-      ]
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "breakstep",
       "format": "story-2d",
       "status": "new",
-      "score": 23,
+      "score": 21,
       "hook": "In 1831, sixty soldiers marched onto a bridge. It collapsed.",
       "angle": "Broughton Suspension Bridge, 12 Apr 1831, soldiers marching in step; rhythmic vibration, bridge fell, injuries no deaths; British Army order to break step on bridges. Payoff: the rhythm, not the weight, broke it.",
       "sources": [
         "https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge",
         "https://www.livescience.com/34608-break-stride-frequency-of-vibration."
-      ]
+      ],
+      "series": "hidden-danger"
+    },
+    {
+      "id": "whatiffriction",
+      "format": "story-2d",
+      "status": "new",
+      "score": 25,
+      "hook": "What if friction vanished for five seconds?",
+      "angle": "Friction holds knots, nails, screws, shoes on floors and car tyres on roads; without it, everything on a slope slides, knots untie, walking is impossible. Payoff: friction is why anything stays put.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Friction",
+        "https://en.wikipedia.org/wiki/Nail_(fastener)"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifgps",
+      "format": "story-2d",
+      "status": "new",
+      "score": 24,
+      "hook": "What if every GPS satellite switched off for one minute?",
+      "angle": "GPS is really a set of atomic clocks; phone networks, stock exchanges, ATMs and power grids sync their time to it. Planes and ships fall back to inertial navigation. Payoff: you use GPS for time far more than for maps.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "https://www.gps.gov/applications/timing/"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifindiagrid",
+      "format": "story-2d",
+      "status": "new",
+      "score": 24,
+      "hook": "What if India's power grid shut off at once?",
+      "angle": "30-31 July 2012: northern and eastern grids failed, about 620 million people lost power, trains stopped, metro halted. The grid must hold 50 Hz: demand above supply drags the frequency down until protection trips. Payoff: grid operators balance it every second.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2012_India_blackouts",
+        "https://en.wikipedia.org/wiki/Utility_frequency"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifearthstops",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "What if Earth stopped spinning for one second?",
+      "angle": "The ground at the equator moves about 1,670 km/h; stop it and everything not bolted down keeps moving east, the air and oceans too. Payoff: you are already moving that fast and feel nothing because everything moves with you.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+        "https://en.wikipedia.org/wiki/Inertia"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifcables",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "What if the internet cables under the ocean were cut?",
+      "angle": "About 99% of intercontinental data travels through undersea fibre cables, not satellites. In 2008 cable cuts near Egypt slowed the internet across India and the Middle East. Payoff: repair ships fish the cable up with a grapnel hook.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+        "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifmoon",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "What if the Moon disappeared tonight?",
+      "angle": "The Moon causes most of the tides; without it tides shrink to the smaller solar tide, nights get far darker, and over a long time Earth's tilt would wobble more. Payoff: the Moon steadies our seasons.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tide",
+        "https://en.wikipedia.org/wiki/Moon"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "sunkink",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "Why do railway tracks bend in summer heat?",
+      "angle": "Steel expands in heat; long welded rails are laid pre-stretched so they don't buckle, and a buckle is called a sun kink, which can derail a train. Payoff: tracks are installed at a chosen 'neutral' temperature.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Continuous_welded_rail",
+        "https://en.wikipedia.org/wiki/Thermal_expansion"
+      ],
+      "series": "hidden-danger"
     }
   ]
 }

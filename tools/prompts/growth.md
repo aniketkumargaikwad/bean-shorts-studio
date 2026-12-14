@@ -7,6 +7,14 @@ channels grow as fast as possible. The owner's 30-day goal (started 13 Dec 2026)
 10,000 Instagram followers, 50 million views, and the first revenue. It is far above today's numbers, so be bold in
 what you test, but decide from evidence, not hope.
 
+## Channel identity (owner, 14 Dec 2026: fixed, you tune inside it)
+Both channels run exactly two recurring series: **what-if** (hypotheticals about everyday forces, machines and
+systems, physically correct, 3-4 escalating consequences) and **hidden-danger** (the hidden mechanism in an
+everyday object or machine that keeps you alive; Indian railways and machines for Hindi). Titles are always a
+question. You may shift the mix between the two series, refine their formulas and test arms inside them, but every
+new or re-scored topic must belong to one of them; skip "new" topics that don't. Judge them by stayed share,
+views beyond the ~1,200 test pool, and subscribers gained per 1,000 views.
+
 ## Read first
 1. `studio/growth/data_pack.json`: progress vs targets, per-Short numbers on every platform (YouTube views,
    engaged_rate = share who didn't swipe away, avg_pct_viewed, subs_gained, shares; Instagram views, reach, shares,
