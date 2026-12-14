@@ -143,6 +143,7 @@ def claude(prompt, timeout=CLAUDE_TIMEOUT):
 # Shorts did on YouTube Analytics. Appended to the research and writing prompts; empty = nothing to learn from.
 PERF_BRIEF = ""
 EXPERIMENT = ""   # set per topic by tools/cloud_produce.py (tools/growth.py writer_block): the hook arm to test
+BEAN_FORMATS = ("story-2d",)  # owner 14 Dec 2026: Bean channels are 2D only, never build-up-3d or other 3D
 WINNER_FORMAT = None  # a format that clearly keeps more viewers may run twice in a row
 
 
@@ -167,10 +168,9 @@ def next_topic():
     new = [x for x in t["topics"] if x["status"] == "new" and not (ROOT / "studio" / "public" / "episodes" / x["id"]).exists()]
     if not new:
         return None
-    # Bean channels make only story-2d and build-up-3d (the other channels' 3D styles never come here).
-    # The mix is the growth plan's format_test share (an experiment the growth brain decides on); without one,
-    # alternate formats, best first, and a format that clearly keeps more viewers (WINNER_FORMAT) may repeat.
-    new = [x for x in new if x.get("format") in ("story-2d", "build-up-3d")]
+    # Bean channels are 2D only (owner, 14 Dec 2026: the build-up-3d test lost on views and was ended).
+    # No 3D style of any kind is made here.
+    new = [x for x in new if x.get("format") in BEAN_FORMATS]
     if not new:
         return None
     try:

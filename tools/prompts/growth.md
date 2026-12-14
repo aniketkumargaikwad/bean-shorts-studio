@@ -27,9 +27,8 @@ what you test, but decide from evidence, not hope.
      a character with attitude reacting). Each `instruction` must say exactly what the first line and first frame do,
      in at most 4 sentences, for both languages.
    - Lower `explore` as winners become clear; raise it if everything is flat.
-   - **`format_test`** (the 2D vs build-up 3D experiment): read `format_compare` in the data pack and apply its
-     `rule` exactly; change only `share` and `status`, and keep `story-2d` at 0.4 or more. The owner's channels are
-     2D; build-up 3D stays only while the numbers back it. Put the comparison and the decision in the report.
+   - **`format_test`** is closed: the owner ended the 2D vs 3D test on 14 Dec 2026 (3D lost on views). Never change
+     it; `share` stays `{"story-2d": 1.0}`. Bean channels are 2D only; never propose any 3D format or style.
 2. **`studio/growth/LEARNINGS.md`**: rewrite it as at most 12 numbered rules, each with the evidence behind it
    (numbers, topic ids). Drop rules the data no longer supports. The writer reads this before every episode.
 3. **`studio/growth/topic_scores.json`**: `{ "<topic id>": {"score": <1-25>, "why": "..."} }` for "new" topics you
@@ -37,7 +36,7 @@ what you test, but decide from evidence, not hope.
    that exist in `studio/topics.json` with status "new".
 4. **`studio/growth/new_topics.json`**: up to 5 new topics (a JSON list) when the backlog lacks what's winning or a
    timely, evergreen-safe angle is worth taking. Use WebSearch. Same rules and fields as `tools/prompts/research.md`
-   (`id`, `format` story-2d|build-up-3d, `score`, `hook` ≤ 12 words, `angle`, at least 2 reliable `sources`; true,
+   (`id`, `format` story-2d (only), `score`, `hook` ≤ 12 words, `angle`, at least 2 reliable `sources`; true,
    checkable, no gore, politics, living private people or medical advice). Keep earlier entries; ids must be new.
 5. **`studio/growth/reports/{today}.md`**: the daily report, under 40 lines: progress vs each target (numbers),
    what the data shows (best and worst Shorts and why, per platform), what you changed today and why, what to

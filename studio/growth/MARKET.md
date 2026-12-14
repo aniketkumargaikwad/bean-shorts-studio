@@ -5,8 +5,8 @@ format works on its own, not because of an audience. Refresh this when the brain
 
 ## Formats that break out (both languages)
 1. **"How a [simple thing] becomes a [giant machine]"**: start with a household object as a failed first try,
-   fix one failure at a time until the real machine appears. Our build-up-3d chain ("If you… But… So you…") IS
-   this format; package it that way.
+   fix one failure at a time until the real machine appears. Tell it with the "If you… But… So you…" chain in
+   2D (Bean is 2D only since 14 Dec 2026); package it that way.
    - "From a Barrel to a Nuclear Submarine" 3.9M (192x the channel's normal) · "How a Stop Sign Becomes a Traffic
      Light" 562K · "Kettle on a Skateboard → Steam Train" 119K · IG "How a Cheese Grater Becomes a Road Milling
      Machine" 256K (546 followers) · IG "How a Driveway Becomes a Ship Lift" 536K.

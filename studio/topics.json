@@ -15,12 +15,13 @@
     {
       "id": "pisatower",
       "format": "build-up-3d",
-      "status": "failed",
+      "status": "dropped",
       "score": 23,
       "hook": "The Leaning Tower of Pisa should have fallen 600 years ago. Here's why it didn't.",
       "angle": "Soft clay, construction pauses that let soil settle, 1990s soil extraction that straightened it 45 cm.",
       "started": "2026-12-05T10:00:10",
-      "reason": "pisatower: render failed (see channels/_shared/render_log.txt)"
+      "reason": "pisatower: render failed (see channels/_shared/render_log.txt)",
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "deadtown",
@@ -38,11 +39,12 @@
     {
       "id": "greatwallrice",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 21,
       "hook": "Parts of the Great Wall of China are held together with rice.",
       "angle": "Sticky rice-lime mortar (amylopectin), Ming dynasty, why it outlasted plain lime.",
-      "started": "2026-12-05T19:03:13"
+      "started": "2026-12-05T19:03:13",
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "hachiko",
@@ -58,11 +60,12 @@
     {
       "id": "eiffelgrows",
       "format": "build-up-3d",
-      "status": "in_progress",
+      "status": "dropped",
       "score": 21,
       "hook": "The Eiffel Tower grows about 15 cm every summer.",
       "angle": "Thermal expansion of iron, why it also leans away from the sun, how engineers design for it.",
-      "started": "2026-12-06T06:47:51"
+      "started": "2026-12-06T06:47:51",
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "dutchdropping",
@@ -260,74 +263,80 @@
     {
       "id": "airplanetoilet",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 23,
       "hook": "An airplane toilet doesn't flush with water. It sucks.",
       "angle": "Flush opens a valve to a low-pressure waste tank; pressure difference at cruise pulls waste in, pump on ground. Little blue rinse fluid. Payoff: why the flush is so loud. HI breakout topic.",
       "sources": [
         "https://www.popsci.com/science/how-do-airplane-toilets-work/",
         "https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "bulletvest",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 23,
       "hook": "A bulletproof vest stops a bullet with cloth.",
       "angle": "Build-up from cotton shirt to Kevlar: layered woven aramid fibres catch the bullet like a net, spread force, bullet mushrooms. Payoff: it still hurts, bruising/blunt force. Keep non-graphic.",
       "sources": [
         "https://en.wikipedia.org/wiki/Bulletproof_vest",
         "https://science.howstuffworks.com/body-armor.htm"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "damgate",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 23,
       "hook": "This steel door holds back two thousand tonnes of water.",
       "angle": "Radial/spillway gates (e.g. Indian dams like Bhakra, Hirakud): curved gate pivots on trunnions, water force passes through the pivot so little force lifts it; counterweight/hoist opens it. Payoff: a small motor lifts a giant door. India angle.",
       "sources": [
         "https://en.wikipedia.org/wiki/Radial_gate",
         "https://en.wikipedia.org/wiki/Hirakud_Dam"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "vendingcoin",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 22,
       "hook": "A vending machine knows your coin is fake in one second.",
       "angle": "Coin mechanism: size slot, weight/rolling through magnetic field slowing metals by eddy currents, optical sensors; fake rejected by falling off path. Payoff: a magnet tests your coin.",
       "sources": [
         "https://en.wikipedia.org/wiki/Coin_acceptor",
         "https://science.howstuffworks.com/vending-machine.htm"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "seatbeltlock",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 22,
       "hook": "Your seatbelt locks in a crash, and no computer decides.",
       "angle": "Pull slowly it unspools; sudden jerk or tilt swings a pendulum/ball sensor that engages a ratchet lock; pretensioner fires too. Payoff: pure mechanics, a tiny ball saves you.",
       "sources": [
         "https://en.wikipedia.org/wiki/Seat_belt",
         "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt.htm"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     },
     {
       "id": "railgap",
       "format": "build-up-3d",
-      "status": "new",
+      "status": "dropped",
       "score": 21,
       "hook": "Train tracks are built with gaps, because steel grows in the sun.",
       "angle": "Rails expand with heat (about 1 cm per ~10 m over big swings); fishplate joints with gaps, now welded rail pre-stressed to neutral temperature; sun kinks in heatwaves. Payoff: the clickety-clack sound. Indian Railways relevance.",
       "sources": [
         "https://en.wikipedia.org/wiki/Track_(rail_transport)",
         "https://en.wikipedia.org/wiki/Continuous_welded_rail"
-      ]
+      ],
+      "dropped_why": "owner 2026-12-14: Bean is 2D only"
     }
   ]
 }

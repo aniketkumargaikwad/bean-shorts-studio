@@ -1,26 +1,14 @@
 [
- {
-  "id": "pambanbridge",
-  "format": "build-up-3d",
-  "status": "new",
-  "score": 22,
-  "hook": "This Indian railway bridge lifts straight up for ships.",
-  "angle": "New Pamban bridge (opened Apr 2025): ~72.5 m lift span rises ~17 m on counterweights and cables, level like a lift, in about 5.5 min; replaces the 110-year-old bridge. Payoff: a train bridge that gets out of the ship's way.",
-  "sources": [
-   "https://pib.gov.in/PressReleasePage.aspx?PRID=2119836",
-   "https://www.tribuneindia.com/news/india/explainer-why-is-new-pamban-bridge-special"
-  ]
- },
- {
-  "id": "ironpillar",
-  "format": "story-2d",
-  "status": "new",
-  "score": 21,
-  "hook": "Delhi has a 1,600-year-old iron pillar that barely rusts.",
-  "angle": "Wrought iron with ~1% phosphorus and low sulfur, forge-welded; a thin protective layer of misawite forms on the surface. Only the air-exposed part resists; buried iron would rust. Payoff: the ancient smiths' recipe is the reason. No magic claims.",
-  "sources": [
-   "https://www.nature.com/articles/172499c0.pdf",
-   "https://atlasobscura.com/places/iron-pillar-delhi"
-  ]
- }
+  {
+    "id": "ironpillar",
+    "format": "story-2d",
+    "status": "new",
+    "score": 21,
+    "hook": "Delhi has a 1,600-year-old iron pillar that barely rusts.",
+    "angle": "Wrought iron with ~1% phosphorus and low sulfur, forge-welded; a thin protective layer of misawite forms on the surface. Only the air-exposed part resists; buried iron would rust. Payoff: the ancient smiths' recipe is the reason. No magic claims.",
+    "sources": [
+      "https://www.nature.com/articles/172499c0.pdf",
+      "https://atlasobscura.com/places/iron-pillar-delhi"
+    ]
+  }
 ]

@@ -26,6 +26,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+BEAN_FORMATS = ("story-2d",)  # owner 14 Dec 2026: Bean channels are 2D only, never build-up-3d or other 3D
 ROOT = Path(__file__).resolve().parent.parent
 G = ROOT / "studio" / "growth"
 PLAN, EXPS, LEARN = G / "plan.json", G / "experiments.json", G / "LEARNINGS.md"
@@ -128,8 +129,8 @@ def context():
     ft = plan().get("format_test") or {}
     if ft.get("share"):
         mix = ", ".join(f"{k} {round(v * 100)}%" for k, v in ft["share"].items())
-        parts.append(f"## Format mix (experiment, decided by the growth brain)\n\nPick topics so the formats come out about: {mix}. "
-                     "Only story-2d and build-up-3d exist on these channels.")
+        parts.append(f"## Format\n\nBean channels are 2D only ({mix}). Owner's decision on 14 Dec 2026: never propose "
+                     "build-up-3d or any other 3D style.")
     d = plan().get("directions") or {}
     if d:
         parts.append("## Topic directions (growth brain)\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in d.items()))
@@ -144,7 +145,7 @@ def merge_brain(topics_path=TOPICS):
     have = {x["id"] for x in t["topics"]}
     added = 0
     for x in _read(NEW_TOPICS, []):
-        if x.get("id") and x["id"] not in have and x.get("format") in ("story-2d", "build-up-3d") and x.get("hook"):
+        if x.get("id") and x["id"] not in have and x.get("format") in BEAN_FORMATS and x.get("hook"):
             t["topics"].append({**x, "status": "new", "source": "growth-brain"})
             have.add(x["id"])
             added += 1
@@ -238,13 +239,13 @@ def validate():
         ft = p.get("format_test")
         if ft is not None:
             sh = (ft or {}).get("share") or {}
-            if set(sh) - {"story-2d", "build-up-3d"} or abs(sum(sh.values()) - 1) > 0.01 or sh.get("story-2d", 0) < 0.4:
-                errs.append(f"plan.json: format_test.share must be story-2d/build-up-3d, sum to 1, 2D >= 40%: {sh}")
+            if sh != {"story-2d": 1.0}:
+                errs.append(f"plan.json: format_test.share must stay {{'story-2d': 1.0}} (owner: Bean is 2D only): {sh}")
     for f, typ in ((EXPS, dict), (SCORES, dict), (NEW_TOPICS, list)):
         if f.exists() and not isinstance(_read(f, None), typ):
             errs.append(f"{f.name}: not valid JSON {typ.__name__}")
     for x in _read(NEW_TOPICS, []):
-        if not (x.get("id") and x.get("hook") and x.get("format") in ("story-2d", "build-up-3d") and len(x.get("sources") or []) >= 2):
+        if not (x.get("id") and x.get("hook") and x.get("format") in BEAN_FORMATS and len(x.get("sources") or []) >= 2):
             errs.append(f"new_topics.json: incomplete topic {x.get('id')}")
     return errs
 

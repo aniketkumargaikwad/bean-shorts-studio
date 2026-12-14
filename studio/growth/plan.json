@@ -1,115 +1,114 @@
 {
- "updated": "2026-12-13",
- "note": "Day 1: no arm-tagged Shorts have data yet, so all 5 arms stay active and 2 are added. Views are flat at ~1,000-1,400 per Short, so keep testing.",
- "explore": 0.4,
- "arms": [
-  {
-   "id": "shock_number",
-   "name": "Shock number first",
-   "status": "active",
-   "instruction": "Line 1 (max 9 words) states the single most extreme concrete number or fact of the story, flatly, no setup (e.g. 'This ball weighs 660 tons. It hangs in a skyscraper.'). The first frame shows that thing big, with the number as on-screen text. The explanation starts only in line 2."
+  "updated": "2026-12-13",
+  "note": "Day 1: no arm-tagged Shorts have data yet, so all 5 arms stay active and 2 are added. Views are flat at ~1,000-1,400 per Short, so keep testing.",
+  "explore": 0.4,
+  "arms": [
+    {
+      "id": "shock_number",
+      "name": "Shock number first",
+      "status": "active",
+      "instruction": "Line 1 (max 9 words) states the single most extreme concrete number or fact of the story, flatly, no setup (e.g. 'This ball weighs 660 tons. It hangs in a skyscraper.'). The first frame shows that thing big, with the number as on-screen text. The explanation starts only in line 2."
+    },
+    {
+      "id": "open_loop",
+      "name": "Open loop, answer at the end",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) opens a question the viewer has to stay for (e.g. 'Why do pilots never eat the same meal?'). Withhold the answer until the last 5 seconds. Halfway, re-open it once in a fresh way ('but that still isn't the real reason'). The final line answers it in one punchy sentence."
+    },
+    {
+      "id": "you_pov",
+      "name": "You are in it",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) puts the viewer inside the moment in second person ('You're in a lift. The cable just snapped.'). Keep 'you' through the build-up; the bean character reacts as the viewer would (shock, then relief or a smug grin at the payoff)."
+    },
+    {
+      "id": "cold_open",
+      "name": "Cold open in the action",
+      "status": "active",
+      "instruction": "Start in the most dramatic second of the story (mid-action, a sound effect, a character's shocked face), with line 1 describing it in max 8 words. Then rewind with a quick on-screen time jump ('3 hours earlier') and tell it in order, landing back on the opening moment near the end."
+    },
+    {
+      "id": "myth_bust",
+      "name": "Myth bust",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) states something most viewers believe, then line 2 says it's wrong ('Everyone thinks trains need the stones for drainage. Wrong.'). The rest proves the real reason step by step; end on the one-line truth."
+    },
+    {
+      "id": "contrast_flip",
+      "name": "Before/after contrast",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) sets two things side by side that should not go together ('A 700-ton ship floats. A 5 gram coin sinks.'). The first frame is a split screen of both with one-word labels. Line 2 promises the explanation ('Same rule. Here's why.'); the last line resolves the contrast in one sentence. Same structure in Hindi and English."
+    },
+    {
+      "id": "list_of_three",
+      "name": "List of 3 escalation",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) announces three things that get stranger each time ('Three reasons this bridge lifts. The third is wild.'). The first frame shows a big '1' with the first image; each item gets its own number on screen and is more surprising than the last. The third item is the payoff and the last line returns to line 1. Same in both languages."
+    },
+    {
+      "id": "simple_to_giant",
+      "name": "How a simple thing becomes a giant machine",
+      "status": "active",
+      "instruction": "Frame the episode as 'How a [household object] becomes a [giant machine]': line 1 (max 10 words) shows the absurd first try with the everyday object ('If you scrape a road with a cheese grater…'). Each step fixes the last failure until the real machine appears. Title: EN 'How a X Becomes a Y'; HI '<X> से <Y> कैसे बनता है?'. First frame: the bean character trying the household object."
+    },
+    {
+      "id": "why_you",
+      "name": "Relatable why about YOU",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) is a 'why does this happen to YOU' question from daily life ('Why do mosquitoes bite you and not your friend?'). Show the viewer's own situation first, then the hidden mechanism; end on one practical takeaway they can use or check today."
+    },
+    {
+      "id": "hidden_detail",
+      "name": "Hidden detail you never noticed",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) points at a detail on an object the viewer owns or sees daily ('You've never looked closely at your 100 rupee note.'). Zoom in on it in the first frame, reveal what it does, and end by inviting them to check their own (never 'comment below')."
+    }
+  ],
+  "directions": {
+    "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (ballast 70% stayed, elevator 62%, submarine 62%). Indian infrastructure and heritage too.",
+    "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
+    "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
+    "length": "Test 60-90 s build-ups when every 2-3 s adds a step (Hindi breakouts run 75-166 s); keep stories that can't fill it at 40-55 s.",
+    "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
+    "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
   },
-  {
-   "id": "open_loop",
-   "name": "Open loop, answer at the end",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) opens a question the viewer has to stay for (e.g. 'Why do pilots never eat the same meal?'). Withhold the answer until the last 5 seconds. Halfway, re-open it once in a fresh way ('but that still isn't the real reason'). The final line answers it in one punchy sentence."
-  },
-  {
-   "id": "you_pov",
-   "name": "You are in it",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) puts the viewer inside the moment in second person ('You're in a lift. The cable just snapped.'). Keep 'you' through the build-up; the bean character reacts as the viewer would (shock, then relief or a smug grin at the payoff)."
-  },
-  {
-   "id": "cold_open",
-   "name": "Cold open in the action",
-   "status": "active",
-   "instruction": "Start in the most dramatic second of the story (mid-action, a sound effect, a character's shocked face), with line 1 describing it in max 8 words. Then rewind with a quick on-screen time jump ('3 hours earlier') and tell it in order, landing back on the opening moment near the end."
-  },
-  {
-   "id": "myth_bust",
-   "name": "Myth bust",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) states something most viewers believe, then line 2 says it's wrong ('Everyone thinks trains need the stones for drainage. Wrong.'). The rest proves the real reason step by step; end on the one-line truth."
-  },
-  {
-   "id": "contrast_flip",
-   "name": "Before/after contrast",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) sets two things side by side that should not go together ('A 700-ton ship floats. A 5 gram coin sinks.'). The first frame is a split screen of both with one-word labels. Line 2 promises the explanation ('Same rule. Here's why.'); the last line resolves the contrast in one sentence. Same structure in Hindi and English."
-  },
-  {
-   "id": "list_of_three",
-   "name": "List of 3 escalation",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) announces three things that get stranger each time ('Three reasons this bridge lifts. The third is wild.'). The first frame shows a big '1' with the first image; each item gets its own number on screen and is more surprising than the last. The third item is the payoff and the last line returns to line 1. Same in both languages."
-  },
-  {
-   "id": "simple_to_giant",
-   "name": "How a simple thing becomes a giant machine",
-   "status": "active",
-   "instruction": "Frame the episode as 'How a [household object] becomes a [giant machine]': line 1 (max 10 words) shows the absurd first try with the everyday object ('If you scrape a road with a cheese grater…'). Each step fixes the last failure until the real machine appears. Title: EN 'How a X Becomes a Y'; HI '<X> से <Y> कैसे बनता है?'. First frame: the bean character trying the household object."
-  },
-  {
-   "id": "why_you",
-   "name": "Relatable why about YOU",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) is a 'why does this happen to YOU' question from daily life ('Why do mosquitoes bite you and not your friend?'). Show the viewer's own situation first, then the hidden mechanism; end on one practical takeaway they can use or check today."
-  },
-  {
-   "id": "hidden_detail",
-   "name": "Hidden detail you never noticed",
-   "status": "active",
-   "instruction": "Line 1 (max 10 words) points at a detail on an object the viewer owns or sees daily ('You've never looked closely at your 100 rupee note.'). Zoom in on it in the first frame, reveal what it does, and end by inviting them to check their own (never 'comment below')."
+  "format_test": {
+    "status": "ended: 2D only (owner decision 2026-12-14)",
+    "share": {
+      "story-2d": 1.0
+    },
+    "started": "2026-12-13",
+    "why": "Owner 2026-12-14: 3D build-ups are losing on views; Bean channels are 2D only. All queued 3D Shorts were removed. Never bring build-up-3d (or any 3D style) back on Bean.",
+    "baseline_2026_12_13": {
+      "bean-samjhaye": {
+        "build-up-3d": {
+          "shorts": 7,
+          "median_views": 1242,
+          "median_stayed": 0.594,
+          "subs": 8
+        },
+        "story-2d": {
+          "shorts": 9,
+          "median_views": 989,
+          "median_stayed": 0.532,
+          "subs": 2
+        }
+      },
+      "bean-explains": {
+        "build-up-3d": {
+          "shorts": 8,
+          "median_views": 1123,
+          "median_stayed": 0.514,
+          "subs": 2
+        },
+        "story-2d": {
+          "shorts": 8,
+          "median_views": 1019,
+          "median_stayed": 0.5,
+          "subs": 4
+        }
+      }
+    },
+    "ended": "2026-12-14"
   }
- ],
- "directions": {
-  "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (ballast 70% stayed, elevator 62%, submarine 62%). Indian infrastructure and heritage too.",
-  "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
-  "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
-  "length": "Test 60-90 s build-ups when every 2-3 s adds a step (Hindi breakouts run 75-166 s); keep stories that can't fill it at 40-55 s.",
-  "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
-  "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
- },
- "format_test": {
-  "status": "experiment",
-  "share": {
-   "story-2d": 0.5,
-   "build-up-3d": 0.5
-  },
-  "started": "2026-12-13",
-  "why": "Owner: Bean channels are 2D; build-up 3D stays only as a measured experiment (2026-12-13). The other channels' 3D styles (toon, doodle, realistic) never run here.",
-  "baseline_2026_12_13": {
-   "bean-samjhaye": {
-    "build-up-3d": {
-     "shorts": 7,
-     "median_views": 1242,
-     "median_stayed": 0.594,
-     "subs": 8
-    },
-    "story-2d": {
-     "shorts": 9,
-     "median_views": 989,
-     "median_stayed": 0.532,
-     "subs": 2
-    }
-   },
-   "bean-explains": {
-    "build-up-3d": {
-     "shorts": 8,
-     "median_views": 1123,
-     "median_stayed": 0.514,
-     "subs": 2
-    },
-    "story-2d": {
-     "shorts": 8,
-     "median_views": 1019,
-     "median_stayed": 0.5,
-     "subs": 4
-    }
-   }
-  },
-  "rule": "Daily, per channel, from format_compare. Decide only when both formats have >= 10 Shorts with a stayed rate. 3D loses (median stayed >= 3 points lower AND median views lower) on both channels: share build-up-3d 0, status 'dropped: 2D only'. 3D wins (stayed >= 3 points higher OR views >= 25% higher, and not worse on the other) on both: build-up-3d up to 0.6, status 'kept'. Mixed or close: stay 50/50. story-2d never below 0.4. Say the comparison and the decision in the daily report."
- }
 }
