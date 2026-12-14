@@ -1,0 +1,46 @@
+{
+  "id": "pressurecooker",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why doesn't a pressure cooker explode?",
+  "ambience": "workshop",
+  "lines": [
+    "Why doesn't your pressure cooker explode?",
+    "Ten minutes earlier, you shut the lid on a pot of dal.",
+    "If you seal water in a pot and heat it, the steam has nowhere to go.",
+    "So the pressure climbs, and water boils at about one hundred and twenty degrees, not one hundred.",
+    "Hotter water cooks dal in minutes.",
+    "But that pressure wants out.",
+    "In sixteen seventy nine, Denis Papin built the first one, and his pots kept exploding.",
+    "So he added a valve that lets extra steam escape.",
+    "This is a safety valve.",
+    "Today, a weight on top lifts, and steam hisses out.",
+    "That's your whistle.",
+    "The scream isn't a warning. It's the cooker saving you.",
+    "Next: why doesn't a tyre burst?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Why"},
+    {"id": "jump", "at": "Ten minutes"},
+    {"id": "seal", "at": "If you"},
+    {"id": "climb", "at": "So the pressure"},
+    {"id": "dal", "at": "Hotter water"},
+    {"id": "wants", "at": "But that"},
+    {"id": "papin", "at": "In sixteen"},
+    {"id": "valve", "at": "So he added"},
+    {"id": "safety", "at": "This is"},
+    {"id": "weight", "at": "Today"},
+    {"id": "whistle", "at": "That's your"},
+    {"id": "scream", "at": "The scream"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["pressure", "cooker", "explode", "steam", "hundred", "twenty", "minutes", "valve", "safety", "whistle", "scream", "Papin", "exploding"],
+  "caption_replace": {"one hundred and twenty": "120", "sixteen seventy nine": "1679", "one hundred": "100", "Ten minutes": "10 minutes", "ten minutes": "10 minutes"},
+  "sources": ["https://en.wikipedia.org/wiki/Steam_digester", "https://en.wikipedia.org/wiki/Denis_Papin", "https://en.wikipedia.org/wiki/Pressure_cooker"],
+  "post": {
+    "hook_text": "Why doesn't a pressure cooker explode?",
+    "caption": "That whistle isn't a warning, it's the safety valve saving you. Denis Papin's 1679 steam digester kept bursting until he added one. Next: why doesn't a tyre burst? 🍲",
+    "hashtags": ["#shorts", "#pressurecooker", "#science", "#howitworks", "#didyouknow", "#animation", "#facts"]
+  }
+}
