@@ -1,0 +1,44 @@
+{
+  "id": "whatifgps",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if every GPS satellite switched off?",
+  "ambience": "sky",
+  "lines": [
+    "What if GPS switched off? Maps die. Banks too.",
+    "Same satellites. Here's why.",
+    "GPS isn't really a map. It's atomic clocks, in orbit.",
+    "One. Your map app gets lost. Smallest problem.",
+    "Two. Phone towers use that shared time to stay in step. Without it, their backup clocks slowly drift.",
+    "Three. Stock trades lose their timestamps, and power grids lose their sync.",
+    "Planes and ships just switch to inertial navigation. They're fine.",
+    "Relax. One minute is survivable, because backup clocks keep decent time.",
+    "But in twenty sixteen, one satellite sent a timing error of thirteen millionths of a second, and digital radio went silent across Britain.",
+    "So you use GPS for time, far more than for maps.",
+    "Next: what if the Moon vanished?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if"},
+    {"id": "same", "at": "Same satellites"},
+    {"id": "clocks", "at": "GPS isn't"},
+    {"id": "one", "at": "One"},
+    {"id": "two", "at": "Two"},
+    {"id": "drift", "at": "Without it"},
+    {"id": "three", "at": "Three"},
+    {"id": "planes", "at": "Planes and"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "radio", "at": "But in"},
+    {"id": "silent", "at": "and digital"},
+    {"id": "end", "at": "So you"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["GPS", "maps", "banks", "atomic", "clocks", "time", "towers", "drift", "stock", "grids", "inertial", "minute", "twenty sixteen", "thirteen", "radio", "silent"],
+  "caption_replace": {"twenty sixteen": "2016", "thirteen millionths": "13 millionths"},
+  "sources": ["https://www.gps.gov/applications/timing/", "https://en.wikipedia.org/wiki/Global_Positioning_System", "https://insidegnss.com/bbc-chronos-report-on-lengthy-disruptions-caused-by-gps-timing-problem/"],
+  "post": {
+    "hook_text": "What if every GPS satellite switched off?",
+    "caption": "GPS is really a set of atomic clocks. Phone towers, stock trades and power grids lean on its time far more than on its maps. Next: what if the Moon vanished?",
+    "hashtags": ["#shorts", "#whatif", "#gps", "#science", "#technology", "#didyouknow"]
+  }
+}

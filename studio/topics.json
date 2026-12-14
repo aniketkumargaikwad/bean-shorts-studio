@@ -500,7 +500,7 @@
     {
       "id": "whatifgps",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 24,
       "hook": "What if every GPS satellite switched off for one minute?",
       "angle": "GPS is really a set of atomic clocks; phone networks, stock exchanges, ATMs and power grids sync their time to it. Planes and ships fall back to inertial navigation. Payoff: you use GPS for time far more than for maps.",
@@ -508,7 +508,10 @@
         "https://en.wikipedia.org/wiki/Global_Positioning_System",
         "https://www.gps.gov/applications/timing/"
       ],
-      "series": "what-if"
+      "series": "what-if",
+      "started": "2026-12-14T13:17:05",
+      "finished": "2026-12-14T13:33:13",
+      "title": "What if every GPS satellite switched off?"
     },
     {
       "id": "whatifindiagrid",

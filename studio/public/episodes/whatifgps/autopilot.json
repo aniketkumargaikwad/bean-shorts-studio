@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "title": "What if every GPS satellite switched off?",
+  "summary": "GPS is atomic clocks in orbit: maps are the smallest loss, phone towers, trades and grids lean on its time, planes fall back to inertial navigation, and a 2016 13-microsecond error silenced UK digital radio.",
+  "sources": [
+    "https://www.gps.gov/applications/timing/",
+    "https://en.wikipedia.org/wiki/Global_Positioning_System",
+    "https://insidegnss.com/bbc-chronos-report-on-lengthy-disruptions-caused-by-gps-timing-problem/"
+  ],
+  "allow_flash": false
+}
