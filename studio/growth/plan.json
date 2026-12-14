@@ -65,10 +65,10 @@
     }
   ],
   "directions": {
-    "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger (ballast 70% stayed, elevator 62%, submarine 62%). Indian infrastructure and heritage too.",
+    "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger, told in 2D. Indian infrastructure and heritage too.",
     "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
     "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
-    "length": "Test 60-90 s build-ups when every 2-3 s adds a step (Hindi breakouts run 75-166 s); keep stories that can't fill it at 40-55 s.",
+    "length": "38-50 s (owner push, 14 Dec): our own Shorts 3-12 Dec kept 61% watched at 45-55 s vs 46% at 55-65 s and 41% at 65 s+; Hindi ran 62-73 s. One surprising mechanism + payoff, no side facts.",
     "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
     "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
   },
