@@ -1,0 +1,46 @@
+{
+  "id": "gasodor",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Natural gas has no smell. Someone added it.",
+  "lines": [
+    "One switch. A whole school explodes.",
+    "Minutes earlier, nobody smelled a thing.",
+    "Texas, nineteen thirty seven. The school heated itself with cheap, leftover natural gas.",
+    "But natural gas has no smell at all.",
+    "So when a pipe leaked, the gas quietly filled the space under the building.",
+    "Then a spark from a sander lit it. Almost three hundred students and teachers were lost.",
+    "Soon after, Texas passed a law: gas must be made to smell.",
+    "So companies add mercaptan, a chemical that smells like rotten eggs.",
+    "It's not a flaw. It's an alarm.",
+    "Same trick in your kitchen. Indian gas cylinders are scented on purpose too.",
+    "So if you smell rotten eggs, open a window and get out. Don't touch a switch.",
+    "Your nose is the safety device."
+  ],
+  "shots": [
+    {"id": "hook", "at": "One switch"},
+    {"id": "earlier", "at": "Minutes earlier"},
+    {"id": "texas", "at": "Texas"},
+    {"id": "heat", "at": "The school heated"},
+    {"id": "nosmell", "at": "But natural gas"},
+    {"id": "leak", "at": "So when a"},
+    {"id": "spark", "at": "Then a spark"},
+    {"id": "toll", "at": "Almost three"},
+    {"id": "law", "at": "Soon after"},
+    {"id": "merc", "at": "So companies"},
+    {"id": "alarm", "at": "It's not a"},
+    {"id": "lpg", "at": "Same trick"},
+    {"id": "action", "at": "So if you"},
+    {"id": "end", "at": "Your nose"}
+  ],
+  "keywords": ["switch", "explodes", "smell", "natural", "gas", "mercaptan", "rotten", "eggs", "alarm", "three", "hundred", "law", "nose", "Texas"],
+  "caption_replace": {"nineteen thirty seven": "1937", "three hundred": "300"},
+  "ambience": "somber",
+  "sources": ["https://en.wikipedia.org/wiki/New_London_School_explosion", "https://en.wikipedia.org/wiki/Odorizer", "https://response.restoration.noaa.gov/node/1319", "https://www.history.com/this-day-in-history/march-18/natural-gas-explosion-kills-schoolchildren-in-texas"],
+  "post": {
+    "hook_text": "Natural gas has no smell. Someone added it.",
+    "caption": "Raw natural gas is odorless. After the 1937 New London school disaster, Texas required a rotten-egg smell (mercaptan) as an alarm. Your nose is the safety device 👃",
+    "hashtags": ["#shorts", "#history", "#science", "#safety", "#didyouknow", "#funfacts", "#animation"]
+  }
+}
