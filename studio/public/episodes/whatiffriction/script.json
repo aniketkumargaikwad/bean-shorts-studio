@@ -1,0 +1,42 @@
+{
+  "id": "whatiffriction",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if friction vanished for 5 seconds?",
+  "ambience": "workshop",
+  "lines": [
+    "What if friction vanished for five seconds?",
+    "Three things happen. The third is wild.",
+    "One. Your shoelaces untie. Every knot, in every rope, just slips loose.",
+    "Two. Nails slide out of walls, and screws spin free. Friction was the only thing gripping them.",
+    "Three. You try to walk, and your feet slide. Cars can't brake. Cars can't turn.",
+    "And on any slope, everything just slides downhill, you included.",
+    "Relax. This can't really happen, because friction isn't a switch.",
+    "It comes from rough surfaces catching on each other, and atoms sticking together.",
+    "Even the smoothest glass is bumpy up close.",
+    "So friction is why anything stays put.",
+    "Next: what if every GPS satellite switched off?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if"},
+    {"id": "three", "at": "Three things"},
+    {"id": "knots", "at": "One"},
+    {"id": "nails", "at": "Two"},
+    {"id": "walk", "at": "Three. You"},
+    {"id": "slope", "at": "And on any"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "rough", "at": "It comes"},
+    {"id": "glass", "at": "Even the"},
+    {"id": "end", "at": "So friction"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["friction", "five", "seconds", "shoelaces", "knot", "nails", "screws", "slide", "slope", "atoms", "rough", "stays", "put", "GPS"],
+  "caption_replace": {"five seconds": "5 seconds"},
+  "sources": ["https://en.wikipedia.org/wiki/Friction", "https://en.wikipedia.org/wiki/Nail_(fastener)", "https://scienceinsights.org/what-would-happen-without-friction-on-earth/"],
+  "post": {
+    "hook_text": "What if friction vanished for 5 seconds?",
+    "caption": "Knots untie, nails slide out, nobody can walk. Friction is why anything stays put. Next: what if every GPS satellite switched off?",
+    "hashtags": ["#shorts", "#whatif", "#physics", "#science", "#friction", "#didyouknow"]
+  }
+}

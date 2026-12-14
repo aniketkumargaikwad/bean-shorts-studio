@@ -31,8 +31,12 @@
   "arm": "cold_open",
   "at": "2026-12-14T01:57Z"
  },
+ "whatiffriction": {
+  "arm": "list_of_three",
+  "at": "2026-12-14T05:35Z"
+ },
  "railfirst1853": {
-  "arm": "myth_bust",
-  "at": "2026-12-14T05:17Z"
+  "arm": "why_you",
+  "at": "2026-12-14T05:49Z"
  }
 }

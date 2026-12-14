@@ -355,9 +355,10 @@
         "https://en.wikipedia.org/wiki/Bori_Bunder_railway_station",
         "https://www.tribuneindia.com/news/anniversary/first-train-in-india-mumbai-to-thane/"
       ],
-      "started": "2026-12-14T05:17:00",
-      "finished": "2026-12-14T05:33:35",
-      "title": "India's first train ran just 34 km"
+      "series": "hidden-danger",
+      "started": "2026-12-14T05:49:58",
+      "finished": "2026-12-14T05:59:34",
+      "title": "Why can you take a train anywhere in India?"
     },
     {
       "id": "chenab",
@@ -404,7 +405,7 @@
       "id": "wheelcone",
       "format": "story-2d",
       "status": "new",
-      "score": 24,
+      "score": 22,
       "hook": "Train wheels are cone-shaped. That's why trains don't slide off the rails.",
       "angle": "Wheels taper ~1:20; on curve outer wheel rides larger radius so axle self-steers with no differential; flanges are only backup. Payoff: geometry, not steering, keeps a train on track.",
       "sources": [
@@ -476,6 +477,87 @@
         "https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge",
         "https://www.livescience.com/34608-break-stride-frequency-of-vibration."
       ]
+    },
+    {
+      "id": "whatiffriction",
+      "format": "story-2d",
+      "status": "done",
+      "score": 25,
+      "hook": "What if friction vanished for five seconds?",
+      "angle": "Friction holds knots, nails, screws, shoes on floors and car tyres on roads; without it, everything on a slope slides, knots untie, walking is impossible. Payoff: friction is why anything stays put.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Friction",
+        "https://en.wikipedia.org/wiki/Nail_(fastener)"
+      ],
+      "series": "what-if",
+      "started": "2026-12-14T05:35:36",
+      "finished": "2026-12-14T05:49:32",
+      "title": "What if friction vanished for 5 seconds?"
+    },
+    {
+      "id": "whatifgps",
+      "format": "story-2d",
+      "status": "new",
+      "score": 24,
+      "hook": "What if every GPS satellite switched off for one minute?",
+      "angle": "GPS is really a set of atomic clocks; phone networks, stock exchanges, ATMs and power grids sync their time to it. Planes and ships fall back to inertial navigation. Payoff: you use GPS for time far more than for maps.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "https://www.gps.gov/applications/timing/"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifindiagrid",
+      "format": "story-2d",
+      "status": "new",
+      "score": 24,
+      "hook": "What if India's power grid shut off at once?",
+      "angle": "30-31 July 2012: northern and eastern grids failed, about 620 million people lost power, trains stopped, metro halted. The grid must hold 50 Hz: demand above supply drags the frequency down until protection trips. Payoff: grid operators balance it every second.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2012_India_blackouts",
+        "https://en.wikipedia.org/wiki/Utility_frequency"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifearthstops",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "What if Earth stopped spinning for one second?",
+      "angle": "The ground at the equator moves about 1,670 km/h; stop it and everything not bolted down keeps moving east, the air and oceans too. Payoff: you are already moving that fast and feel nothing because everything moves with you.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+        "https://en.wikipedia.org/wiki/Inertia"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifcables",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "What if the internet cables under the ocean were cut?",
+      "angle": "About 99% of intercontinental data travels through undersea fibre cables, not satellites. In 2008 cable cuts near Egypt slowed the internet across India and the Middle East. Payoff: repair ships fish the cable up with a grapnel hook.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+        "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
+      ],
+      "series": "what-if"
+    },
+    {
+      "id": "whatifmoon",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "Every bridge has a gap, or it would tear itself apart.",
+      "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Expansion_joint",
+        "https://en.wikipedia.org/wiki/Thermal_expansion"
+      ],
+      "series": "hidden-danger"
     },
     {
       "id": "expansionjoint",
