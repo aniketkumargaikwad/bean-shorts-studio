@@ -87,10 +87,9 @@ def load_performance():
         perf = json.loads(rclone("cat", PERF_FILE, check=False) or "{}")
         PERF[0] = perf
         ap.PERF_BRIEF = "\n\n".join(x for x in (perf_brief.brief(perf), growth.context()) if x)
-        ap.WINNER_FORMAT = perf_brief.format_winner(perf)
+        ap.WINNER_FORMAT = None  # Bean is 2D only (owner, 14 Dec 2026): there is no format to pick between
         n = len(perf_brief.topics(perf))
-        ap.log(f"performance brief: {n} topics with analytics (through {perf.get('through')})"
-               + (f", {ap.WINNER_FORMAT} keeps viewers best" if ap.WINNER_FORMAT else ""))
+        ap.log(f"performance brief: {n} topics with analytics (through {perf.get('through')})")
     except Exception as exc:  # noqa: BLE001
         ap.log(f"no performance brief: {exc}")
 

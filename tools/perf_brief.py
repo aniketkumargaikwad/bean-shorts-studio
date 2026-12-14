@@ -98,6 +98,9 @@ def brief(perf):
     for f, items in sorted(by.items()):
         out.append(f"- format {f}: {len(items)} topics, average stayed {_pct(statistics.mean(t['stayed'] for t in items))}, "
                    f"watched {_pct(statistics.mean(t['watched'] for t in items))}")
+    if "build-up-3d" in by:
+        out.append("- The Bean channels are 2D only since 14 Dec 2026 (owner decision): the build-up-3d rows are "
+                   "history, not an option. Learn from their first lines and length, never from their format.")
     try:
         exps = json.loads((ROOT / "studio" / "growth" / "experiments.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
