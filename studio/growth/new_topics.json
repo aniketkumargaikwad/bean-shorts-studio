@@ -10,5 +10,17 @@
       "https://www.nature.com/articles/172499c0.pdf",
       "https://atlasobscura.com/places/iron-pillar-delhi"
     ]
+  },
+  {
+    "id": "expansionjoint",
+    "format": "story-2d",
+    "status": "new",
+    "score": 22,
+    "hook": "Every bridge has a gap, or it would tear itself apart.",
+    "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Expansion_joint",
+      "https://en.wikipedia.org/wiki/Thermal_expansion"
+    ]
   }
 ]

@@ -22,5 +22,33 @@
  "londonbeer": {
   "score": 14,
   "why": "Same flood-disaster pattern as molasses flood (flat ~1.1-1.2k views); low novelty."
+ },
+ "railfirst1853": {
+  "score": 24,
+  "why": "India-first number hook, fits Hindi lead (1.7x views); keep under 55 s."
+ },
+ "chenab": {
+  "score": 23,
+  "why": "Huge-number Indian infrastructure; Hindi priority."
+ },
+ "pressurecooker": {
+  "score": 24,
+  "why": "Everyday object plus danger, relatable in India; matches best stayed pattern."
+ },
+ "manholeround": {
+  "score": 23,
+  "why": "Everyday object, short mechanism, danger line."
+ },
+ "wheelcone": {
+  "score": 22,
+  "why": "Train mechanism; ballast scored best stayed (70%/61%)."
+ },
+ "breakstep": {
+  "score": 15,
+  "why": "Distant history story; those held 42-46% stayed (emuwar_hi, yamaguchi_hi)."
+ },
+ "pitchdrop": {
+  "score": 16,
+  "why": "Slow, nothing-happens visual; low swipe-stop potential."
  }
 }

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13",
-  "note": "Day 1: no arm-tagged Shorts have data yet, so all 5 arms stay active and 2 are added. Views are flat at ~1,000-1,400 per Short, so keep testing.",
+  "updated": "2026-12-14",
+  "note": "Day 2: only 5 arm-tagged Shorts, all <2 days old; nothing retired, no new arms. 3D ended by owner, so 2D only. Hindi 3D Shorts ran 74-78 s and got 217-341 views on day 1: enforce length.",
   "explore": 0.4,
   "arms": [
     {
@@ -68,9 +68,12 @@
     "prefer": "Everyday objects or systems with a hidden mechanism and a concrete danger, told in 2D. Indian infrastructure and heritage too.",
     "careful": "Distant-history stories and long openings lose viewers (Emu War 42%, Taipei 101 46%). Skip gore or medical-sounding stories.",
     "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
-    "length": "38-50 s (owner push, 14 Dec): our own Shorts 3-12 Dec kept 61% watched at 45-55 s vs 46% at 55-65 s and 41% at 65 s+; Hindi ran 62-73 s. One surprising mechanism + payoff, no side facts.",
+    "length": "Hard cap 50 s English, 55 s Hindi (owner push 14 Dec). burjkhalifa_hi ran 78.5 s and pambanbridge_hi 74.5 s and had 217 and 341 views on day 1, vs 1,000+ for English at 50-60 s. Our 3-12 Dec Shorts kept 61% viewed at 45-55 s vs 41% at 65 s+. One mechanism + payoff, no side facts.",
     "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md.",
-    "hindi": "Big Indian machines and infrastructure with a huge number in the title (dam gates, harvesters, first train 1853) and animated Indian mysteries (no religion or politics)."
+    "hindi": "Bunty voice, V1 takes no tags: write emotion through short sentences, '!' and '?' and a repeated key word. Big Indian machines and infrastructure with a huge number in the title; animated Indian mysteries (no religion or politics).",
+    "titles": "Title = the hook's concrete number or danger, under 60 chars, no clickbait the video does not pay off. EN: '<Everyday thing> can <danger>. Here's why'. HI: Hindi title with the number first. Description line 1 repeats the payoff question; max 3 hashtags.",
+    "series": "TEST (unproven): run 'Hidden Danger #N' as a numbered series for everyday-object-plus-danger topics (ballast, elevator, expansion joints). Put 'Part N' in the title and end with a one-line tease of the next object, never an ask to follow.",
+    "endings": "Loop the last line back to line 1 (EN pilotmeals 153% and emuwar 107% average viewed). Hindi: end on a short punchy line that echoes line 1."
   },
   "format_test": {
     "status": "ended: 2D only (owner decision 2026-12-14)",
