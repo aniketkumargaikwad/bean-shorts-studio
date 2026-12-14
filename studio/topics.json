@@ -516,7 +516,7 @@
     {
       "id": "whatifindiagrid",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 24,
       "hook": "What if India's power grid shut off at once?",
       "angle": "30-31 July 2012: northern and eastern grids failed, about 620 million people lost power, trains stopped, metro halted. The grid must hold 50 Hz: demand above supply drags the frequency down until protection trips. Payoff: grid operators balance it every second.",
@@ -524,7 +524,10 @@
         "https://en.wikipedia.org/wiki/2012_India_blackouts",
         "https://en.wikipedia.org/wiki/Utility_frequency"
       ],
-      "series": "what-if"
+      "series": "what-if",
+      "started": "2026-12-14T19:17:02",
+      "finished": "2026-12-14T19:34:13",
+      "title": "What if India's power grid shut off?"
     },
     {
       "id": "whatifearthstops",

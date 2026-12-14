@@ -46,5 +46,9 @@
  "whatifgps": {
   "arm": "contrast_flip",
   "at": "2026-12-14T13:17Z"
+ },
+ "whatifindiagrid": {
+  "arm": "you_pov",
+  "at": "2026-12-14T19:17Z"
  }
 }

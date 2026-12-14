@@ -1,0 +1,48 @@
+{
+  "id": "whatifindiagrid",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if India's power grid shut off?",
+  "ambience": "station",
+  "lines": [
+    "You're in Delhi. What if the whole grid shut off?",
+    "First, your fan stops. Then every light. Then the traffic signals.",
+    "Roads jam solid. Hundreds of trains stall on the tracks.",
+    "Sounds made up? It really happened, in July twenty twelve.",
+    "Six hundred and twenty million people lost power. That's half of India, in the dark.",
+    "Here's why. A grid must hold fifty hertz, always.",
+    "If people use more power than plants make, the frequency drops.",
+    "Machines can't take that, so safety switches trip them off, one by one.",
+    "And the whole grid falls like dominoes.",
+    "That's why operators balance supply and demand, every single second.",
+    "So if the grid shut off? Half of India goes dark.",
+    "Next: what if the internet cables were cut?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "You're in"},
+    {"id": "fan", "at": "First"},
+    {"id": "lights", "at": "Then every"},
+    {"id": "signals", "at": "Then the traffic"},
+    {"id": "jam", "at": "Roads jam"},
+    {"id": "trains", "at": "Hundreds of"},
+    {"id": "real", "at": "Sounds made"},
+    {"id": "mil", "at": "Six hundred"},
+    {"id": "half", "at": "That's half"},
+    {"id": "hz", "at": "Here's why"},
+    {"id": "demand", "at": "If people"},
+    {"id": "trip", "at": "Machines can't"},
+    {"id": "domino", "at": "And the whole"},
+    {"id": "balance", "at": "That's why"},
+    {"id": "answer", "at": "So if"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["grid", "Delhi", "trains", "twenty twelve", "million", "half", "fifty", "hertz", "frequency", "drops", "dominoes", "second", "dark"],
+  "caption_replace": {"twenty twelve": "2012", "Six hundred and twenty": "620", "fifty hertz": "50 Hz", "fifty": "50"},
+  "sources": ["https://en.wikipedia.org/wiki/2012_India_blackouts", "https://en.wikipedia.org/wiki/Utility_frequency", "https://www.mprnews.org/story/2012/07/31/electricity-grids-fail-across-half-of-india"],
+  "post": {
+    "hook_text": "What if India's power grid shut off?",
+    "caption": "In July 2012, India's grids collapsed and about 620 million people lost power. A grid must hold 50 Hz: when demand beats supply, frequency drops and protection trips. Next: what if the internet cables were cut?",
+    "hashtags": ["#shorts", "#whatif", "#india", "#powergrid", "#science", "#didyouknow"]
+  }
+}
