@@ -22,5 +22,9 @@
  "howrahbridge": {
   "arm": "shock_number",
   "at": "2026-12-13T23:17Z"
+ },
+ "vasa": {
+  "arm": "list_of_three",
+  "at": "2026-12-14T01:38Z"
  }
 }

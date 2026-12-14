@@ -224,14 +224,17 @@
     {
       "id": "vasa",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 20,
       "hook": "Sweden's mightiest warship sank before leaving the harbour.",
       "angle": "1628 Vasa sank about 1,300 m into maiden voyage in Stockholm harbour, top-heavy, gust, water through gun ports. Raised 1961, ~95% intact, wood sprayed with wax for 15 years. Payoff: the best-preserved ship is the one that failed.",
       "sources": [
         "https://en.wikipedia.org/wiki/Vasa_(ship)",
         "https://www.smithsonianmag.com/smart-news/bizarre-story-vasa-ship-keeps-giving-180964328/"
-      ]
+      ],
+      "started": "2026-12-14T01:38:46",
+      "finished": "2026-12-14T01:54:10",
+      "title": "Three reasons Sweden's mightiest warship sank"
     },
     {
       "id": "howrahbridge",
