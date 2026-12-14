@@ -1,0 +1,48 @@
+{
+  "id": "railfirst1853",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "India's first train ran just 34 km",
+  "ambience": "railway",
+  "lines": [
+    "Everyone thinks India's first train crossed the whole country.",
+    "Wrong.",
+    "On sixteenth April, eighteen fifty three, it ran just thirty four kilometres.",
+    "From Bori Bunder in Bombay, to Thane.",
+    "Four hundred people squeezed into fourteen carriages.",
+    "Thirty four kilometres. About one long commute today.",
+    "But here's the weird part.",
+    "Nothing pulled it but steam. Three engines, no horses, no bullocks.",
+    "The goal was cotton. Carry it from inland farms to Bombay's port.",
+    "But one short line was only the start.",
+    "By eighteen seventy, over two thousand kilometres.",
+    "Today, more than sixty eight thousand.",
+    "That's how the Indian Railways was born.",
+    "India's first train didn't cross the country. It started the line that does."
+  ],
+  "shots": [
+    {"id": "hook", "at": "Everyone"},
+    {"id": "wrong", "at": "Wrong"},
+    {"id": "date", "at": "On sixteenth"},
+    {"id": "route", "at": "From Bori"},
+    {"id": "crowd", "at": "Four hundred"},
+    {"id": "short", "at": "About one"},
+    {"id": "weird", "at": "But here's"},
+    {"id": "steam", "at": "Nothing pulled"},
+    {"id": "cotton", "at": "The goal"},
+    {"id": "start", "at": "But one"},
+    {"id": "y1870", "at": "By eighteen"},
+    {"id": "today", "at": "Today"},
+    {"id": "born", "at": "That's how"},
+    {"id": "end", "at": "India's first train didn't"}
+  ],
+  "keywords": ["Everyone", "Wrong", "thirty", "four", "kilometres", "Bori", "Bunder", "Thane", "Four", "hundred", "fourteen", "steam", "cotton", "two", "thousand", "sixty", "eight", "Indian", "Railways", "India's"],
+  "caption_replace": {"sixteenth April, eighteen fifty three": "16 April 1853", "eighteen fifty three": "1853", "thirty four": "34", "Four hundred": "400", "fourteen": "14", "eighteen seventy": "1870", "two thousand": "2,000", "sixty eight thousand": "68,000", "Three": "3"},
+  "sources": ["https://en.wikipedia.org/wiki/Bori_Bunder_railway_station", "https://www.tribuneindia.com/news/anniversary/first-train-in-india-mumbai-to-thane/", "https://en.wikipedia.org/wiki/Great_Indian_Peninsula_Railway", "https://en.wikipedia.org/wiki/Rail_transport_in_India"],
+  "post": {
+    "hook_text": "India's first train ran just 34 km. Here's the twist",
+    "caption": "16 April 1853: about 400 people, 34 km, Bori Bunder to Thane. Today the network is 68,000+ km 🚂 Which station is your home town on?",
+    "hashtags": ["#shorts", "#indianrailways", "#history", "#india", "#didyouknow", "#animation", "#facts"]
+  }
+}
