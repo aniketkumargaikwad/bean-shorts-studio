@@ -1,0 +1,50 @@
+{
+  "id": "whatifcables",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if undersea internet cables were cut?",
+  "ambience": "port",
+  "lines": [
+    "Ninety nine percent of intercontinental internet runs underwater.",
+    "What if those cables were cut?",
+    "Not satellites. Thin glass fibres, lying on the seabed.",
+    "One. Videos from abroad buffer. Smallest problem.",
+    "Two. Overseas websites crawl, and video calls freeze.",
+    "Three. Banks can't reach their servers. Panic.",
+    "But the web has spare routes, so traffic takes the long way round.",
+    "Still, in two thousand eight, cables near Egypt were cut, and the internet slowed across India and the Middle East.",
+    "Then a repair ship sails out, and drags a giant hook along the seabed.",
+    "It snags the cable, hauls it up, and splices it back.",
+    "So the internet isn't in the cloud. It's under the sea.",
+    "Next: what if the Sun switched off?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Ninety"},
+    {"id": "q", "at": "What if"},
+    {"id": "fibre", "at": "Not satellites"},
+    {"id": "one", "at": "One"},
+    {"id": "two", "at": "Two"},
+    {"id": "three", "at": "Three"},
+    {"id": "routes", "at": "But the"},
+    {"id": "egypt", "at": "Still in"},
+    {"id": "slow", "at": "and the internet"},
+    {"id": "ship", "at": "Then a"},
+    {"id": "grapnel", "at": "and drags"},
+    {"id": "snag", "at": "It snags"},
+    {"id": "end", "at": "So the"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["Ninety", "nine", "percent", "underwater", "cables", "cut", "glass", "fibres", "seabed", "buffer", "crawl", "freeze", "Panic", "routes", "Egypt", "India", "hook", "snags", "splices", "cloud", "sea", "Sun"],
+  "caption_replace": {"Ninety nine": "99", "two thousand eight": "2008"},
+  "sources": [
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+    "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption",
+    "https://www.ripe.net/analyse/archived-projects/mediterranean-fibre-cable-cut/"
+  ],
+  "post": {
+    "hook_text": "What if undersea internet cables were cut?",
+    "caption": "What if undersea internet cables were cut? About 99% of intercontinental data runs through them, not satellites. In 2008 cuts near Egypt slowed the net across India and the Middle East. Repair ships fish the cable up with a grapnel hook.\n\nWHAT IF? #4",
+    "hashtags": ["#shorts", "#whatif", "#internet", "#science", "#engineering", "#didyouknow"]
+  }
+}

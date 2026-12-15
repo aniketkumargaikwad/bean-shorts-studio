@@ -12,6 +12,7 @@ import {whatifindiagrid} from './episodes/whatifindiagrid';
 import {pressurecooker} from './episodes/pressurecooker';
 import {whatiffriction} from './episodes/whatiffriction';
 import {whatifgps} from './episodes/whatifgps';
+import {whatifcables} from './episodes/whatifcables';
 import {railfirst1853} from './episodes/railfirst1853';
 import {gasodor} from './episodes/gasodor';
 import {vasa} from './episodes/vasa';
@@ -52,7 +53,7 @@ import {microwave} from './episodes/microwave';
 import {pambanbridge} from './episodes/pambanbridge';
 
 /** Register every episode module here (id must match public/episodes/<id>). */
-export const EPISODES: Record<string, EpisodeModule> = {whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge};
+export const EPISODES: Record<string, EpisodeModule> = {whatifcables, whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge};
 
 const Ep: React.FC<EpisodeProps> = ({id, tl}) => <EpisodeView mod={EPISODES[baseId(id)]} tl={tl as Timeline} />;
 

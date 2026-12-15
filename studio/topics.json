@@ -552,7 +552,7 @@
     {
       "id": "whatifcables",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 24,
       "hook": "What if the internet cables under the ocean were cut?",
       "angle": "About 99% of intercontinental data travels through undersea fibre cables, not satellites. In 2008 cable cuts near Egypt slowed the internet across India and the Middle East. Payoff: repair ships fish the cable up with a grapnel hook.",
@@ -560,7 +560,10 @@
         "https://en.wikipedia.org/wiki/Submarine_communications_cable",
         "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
       ],
-      "series": "what-if"
+      "series": "what-if",
+      "started": "2026-12-15T13:16:49",
+      "finished": "2026-12-15T13:33:40",
+      "title": "What if undersea internet cables were cut?"
     },
     {
       "id": "whatifmoon",
