@@ -30,6 +30,7 @@ const AMBIENCE: Record<string, {amb: string; vol: number; music: number}> = {
   panama: {amb: 'port', vol: 0.16, music: 0.06},
   ballast: {amb: 'railway', vol: 0.15, music: 0.06},
   taipei101: {amb: 'highrise', vol: 0.15, music: 0.07},
+  chenab: {amb: 'highrise', vol: 0.15, music: 0.07},
 };
 
 // vc_<episode>_<provider> = a voice-comparison copy (tools/voices/compare.py): same visuals as <episode>

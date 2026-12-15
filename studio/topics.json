@@ -363,7 +363,7 @@
     {
       "id": "chenab",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 23,
       "hook": "India built a railway bridge taller than the Eiffel Tower.",
       "angle": "Chenab Bridge, J&K: 359 m above river (about 30-35 m above Eiffel), 467 m steel arch, world's highest rail arch bridge, built in a remote gorge; opened 2025. Payoff: trains now cross where mules carried material.",
@@ -371,7 +371,10 @@
         "https://pib.gov.in/PressReleasePage.aspx?PRID=1910926",
         "https://artsandculture.google.com/story/5gXRZsEF0R_-JQ"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "started": "2026-12-15T01:16:48",
+      "finished": "2026-12-15T01:35:55",
+      "title": "Why doesn't India's highest bridge fall?"
     },
     {
       "id": "gasodor",

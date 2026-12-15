@@ -1,0 +1,45 @@
+{
+  "id": "chenab",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why doesn't India's highest bridge fall?",
+  "lines": [
+    "Why doesn't this bridge, taller than the Eiffel Tower, fall?",
+    "It's the Chenab Bridge in Kashmir, three hundred fifty nine metres above the river.",
+    "The gorge was too deep for pillars.",
+    "So engineers built one giant arch.",
+    "Here's the hidden detail.",
+    "A train's weight doesn't push straight down.",
+    "The curve squeezes it along the steel, into the mountains.",
+    "That squeeze is called compression, and steel loves it.",
+    "The heavier the train, the tighter the arch locks into the rock.",
+    "The arch is steel boxes filled with concrete, four hundred sixty seven metres wide.",
+    "So the mountains hold the bridge, not the river.",
+    "In twenty twenty five, trains started crossing, where there were once no roads.",
+    "Check any arch you pass. Next: why don't dams burst?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Why"},
+    {"id": "name", "at": "It's the"},
+    {"id": "gorge", "at": "The gorge"},
+    {"id": "arch", "at": "So engineers"},
+    {"id": "detail", "at": "Here's the"},
+    {"id": "weight", "at": "A train's"},
+    {"id": "squeeze", "at": "The curve"},
+    {"id": "compress", "at": "That squeeze"},
+    {"id": "boxes", "at": "The arch"},
+    {"id": "mount", "at": "So the"},
+    {"id": "train", "at": "In twenty"},
+    {"id": "check", "at": "Check any"}
+  ],
+  "keywords": ["Eiffel", "Chenab", "Kashmir", "arch", "pillars", "hidden", "compression", "steel", "concrete", "mountains", "roads", "bridge"],
+  "caption_replace": {"three hundred fifty nine": "359", "four hundred sixty seven": "467", "twenty twenty five": "2025"},
+  "ambience": "highrise",
+  "sources": ["https://pib.gov.in/PressReleasePage.aspx?PRID=1910926", "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652", "https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/", "https://www.businesstoday.in/india/story/higher-than-the-eiffel-tower-built-at-rs-1486-crore-cost-worlds-highest-railway-bridge-over-chenab-inaugurated-479310-2025-06-06"],
+  "post": {
+    "hook_text": "Why doesn't India's highest bridge fall?",
+    "caption": "The Chenab Bridge stands 359 m above the river, taller than the Eiffel Tower. The secret is in its curve. Next time you see an arch, look closely. 🌉",
+    "hashtags": ["#shorts", "#chenabbridge", "#engineering", "#india", "#bridge", "#didyouknow", "#howitworks"]
+  }
+}
