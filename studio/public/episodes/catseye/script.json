@@ -1,0 +1,44 @@
+{
+  "id": "catseye",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "How do road cat's eyes glow with no power?",
+  "lines": [
+    "How do road cat's eyes glow with no power?",
+    "Night. Fog. A curvy road. You can't see the edge.",
+    "In nineteen thirty four, Percy Shaw patented a fix.",
+    "The story goes, he spotted a cat's eyes shining back at his headlights.",
+    "So he set two glass beads in a rubber block. Headlights hit the glass, and it throws the light straight back at you.",
+    "But glass gets dirty. Mud, dust, grime.",
+    "So the rubber is soft. When a tyre rolls over it, it sinks.",
+    "A fixed rubber wiper scrubs the glass, and trapped rainwater splashes over it.",
+    "Then the block springs back up, clean and bright.",
+    "Every car that passes washes the light that guides the next one.",
+    "No battery. No wire.",
+    "Next: why don't train wheels slip off the tracks?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "How"},
+    {"id": "dark", "at": "Night"},
+    {"id": "patent", "at": "In nineteen"},
+    {"id": "cat", "at": "The story"},
+    {"id": "glass", "at": "So he"},
+    {"id": "dirty", "at": "But glass"},
+    {"id": "sink", "at": "So the rubber"},
+    {"id": "wash", "at": "A fixed"},
+    {"id": "spring", "at": "Then the block"},
+    {"id": "car", "at": "Every car"},
+    {"id": "nobat", "at": "No battery"},
+    {"id": "next", "at": "Next:"}
+  ],
+  "keywords": ["glow", "power", "Percy", "Shaw", "glass", "rubber", "sinks", "rainwater", "wiper", "clean", "battery", "wire", "1934"],
+  "caption_replace": {"nineteen thirty four": "1934"},
+  "ambience": "railway",
+  "sources": ["https://en.wikipedia.org/wiki/Percy_Shaw", "https://www.mylearning.org/stories/inventors-and-inventions-from-yorkshire/percy-shaw-and-the-catseyes", "https://en.wikipedia.org/wiki/Cat%27s_eye_(road)"],
+  "post": {
+    "hook_text": "How do road cat's eyes glow with no power?",
+    "caption": "How do road cat's eyes glow with no power? Glass beads throw your headlights back, and every tyre that sinks the rubber block washes them clean with rainwater. HIDDEN DANGER 🐈",
+    "hashtags": ["#shorts", "#catseyes", "#engineering", "#howitworks", "#didyouknow", "#animation"]
+  }
+}

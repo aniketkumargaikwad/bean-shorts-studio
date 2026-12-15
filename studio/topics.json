@@ -394,7 +394,7 @@
     {
       "id": "catseye",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 23,
       "hook": "The road's safest light has no battery and no wire.",
       "angle": "Percy Shaw patented road studs 1934 (cat eyeshine in fog story); glass reflectors in rubber that sinks when a car presses, wiped clean by rainwater. Payoff: wheels wash the light that guides them.",
@@ -402,7 +402,10 @@
         "https://en.wikipedia.org/wiki/Percy_Shaw",
         "https://www.mylearning.org/stories/inventors-and-inventions-from-yorkshire/percy-shaw-and-the-catseyes"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "started": "2026-12-15T19:16:39",
+      "finished": "2026-12-15T19:29:10",
+      "title": "How do road cat's eyes glow with no power?"
     },
     {
       "id": "wheelcone",

@@ -62,5 +62,9 @@
  "whatifcables": {
   "arm": "shock_number",
   "at": "2026-12-15T13:16Z"
+ },
+ "catseye": {
+  "arm": "simple_to_giant",
+  "at": "2026-12-15T19:16Z"
  }
 }
