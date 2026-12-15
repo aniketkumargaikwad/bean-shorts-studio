@@ -1,0 +1,50 @@
+{
+  "id": "whatifearthstops",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if Earth stopped for one second?",
+  "ambience": "sky",
+  "lines": [
+    "What if Earth stopped spinning for one second?",
+    "Relax. Right now, the ground at the equator is racing east at one thousand six hundred and seventy kilometres an hour.",
+    "Now hit the brakes.",
+    "The ground stops. You don't.",
+    "Everything not bolted down keeps flying east.",
+    "Then the air, which doesn't stop either. That's a supersonic wind, scraping the planet.",
+    "And the oceans? They keep sliding, and crash onto the land.",
+    "Good news. It can't happen.",
+    "Earth is so heavy, tides slow it by only two milliseconds a century.",
+    "But here's the twist. You're already moving that fast.",
+    "You feel nothing, because the ground, the air, and you, all move together.",
+    "Stop the Earth, and you fly. Don't, and you feel nothing.",
+    "Next: what if the Moon vanished?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if Earth"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "speed", "at": "one thousand"},
+    {"id": "brakes", "at": "Now hit"},
+    {"id": "stops", "at": "The ground stops"},
+    {"id": "fly", "at": "Everything not"},
+    {"id": "air", "at": "Then the"},
+    {"id": "wind", "at": "That's a"},
+    {"id": "sea", "at": "And the oceans"},
+    {"id": "good", "at": "Good news"},
+    {"id": "heavy", "at": "Earth is so"},
+    {"id": "twist", "at": "But here's"},
+    {"id": "calm", "at": "You feel"},
+    {"id": "all", "at": "because the"},
+    {"id": "end", "at": "Stop the"},
+    {"id": "dont", "at": "Don't, and"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["Earth", "spinning", "one", "second", "equator", "1,670", "kilometres", "stops", "bolted", "east", "supersonic", "wind", "oceans", "milliseconds", "twist", "nothing", "Moon"],
+  "caption_replace": {"one thousand six hundred and seventy": "1,670", "two milliseconds": "2 milliseconds", "one second": "1 second"},
+  "sources": ["https://en.wikipedia.org/wiki/Earth%27s_rotation", "https://en.wikipedia.org/wiki/Inertia", "https://www.worldatlas.com/space/how-fast-is-the-earth-moving.html", "https://www.spacecentre.nz/resources/faq/solar-system/earth/rotation-speed.html"],
+  "post": {
+    "hook_text": "What if Earth stopped spinning for 1 second?",
+    "caption": "The ground at the equator moves about 1,670 km/h. Stop it and everything not bolted down keeps flying east. Next: what if the Moon vanished?",
+    "hashtags": ["#shorts", "#whatif", "#earth", "#physics", "#science", "#didyouknow"]
+  }
+}

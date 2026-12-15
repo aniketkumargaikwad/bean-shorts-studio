@@ -395,7 +395,7 @@
       "id": "catseye",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 23,
       "hook": "The road's safest light has no battery and no wire.",
       "angle": "Percy Shaw patented road studs 1934 (cat eyeshine in fog story); glass reflectors in rubber that sinks when a car presses, wiped clean by rainwater. Payoff: wheels wash the light that guides them.",
       "sources": [
@@ -421,7 +421,7 @@
       "id": "plimsoll",
       "format": "story-2d",
       "status": "new",
-      "score": 20,
+      "score": 21,
       "hook": "That line painted on every ship's side was fought for with lives.",
       "angle": "Overloaded insured 'coffin ships' sank in 1800s; MP Samuel Plimsoll campaigned; Merchant Shipping Act 1876 required load lines. Payoff: one painted line says when water makes ship safe to sail.",
       "sources": [
@@ -449,7 +449,7 @@
     {
       "id": "dabbawala",
       "format": "story-2d",
-      "status": "new",
+      "status": "skipped",
       "score": 19,
       "hook": "In Mumbai, workers who can barely read deliver 200,000 lunches daily.",
       "angle": "~5,000 dabbawalas move ~200,000 home lunches by train and bike using colour/number/letter codes on lids, each handler reads only one part; very low error rate (cite cautiously, figures vary). Payoff: a code beats technology.",
@@ -457,7 +457,8 @@
         "https://www.atlasobscura.com/articles/how-mumbais-dabbawalas-deliver-200000-meals",
         "https://en.wikipedia.org/wiki/Dabbawala"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "reason": "Off-series (people/business story); not a what-if or hidden danger."
     },
     {
       "id": "manholeround",
@@ -535,21 +536,24 @@
     {
       "id": "whatifearthstops",
       "format": "story-2d",
-      "status": "new",
-      "score": 23,
+      "status": "done",
+      "score": 24,
       "hook": "What if Earth stopped spinning for one second?",
       "angle": "The ground at the equator moves about 1,670 km/h; stop it and everything not bolted down keeps moving east, the air and oceans too. Payoff: you are already moving that fast and feel nothing because everything moves with you.",
       "sources": [
         "https://en.wikipedia.org/wiki/Earth%27s_rotation",
         "https://en.wikipedia.org/wiki/Inertia"
       ],
-      "series": "what-if"
+      "series": "what-if",
+      "started": "2026-12-15T07:16:50",
+      "finished": "2026-12-15T07:34:28",
+      "title": "What if Earth stopped for one second?"
     },
     {
       "id": "whatifcables",
       "format": "story-2d",
       "status": "new",
-      "score": 23,
+      "score": 24,
       "hook": "What if the internet cables under the ocean were cut?",
       "angle": "About 99% of intercontinental data travels through undersea fibre cables, not satellites. In 2008 cable cuts near Egypt slowed the internet across India and the Middle East. Payoff: repair ships fish the cable up with a grapnel hook.",
       "sources": [
@@ -562,7 +566,7 @@
       "id": "whatifmoon",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 20,
       "hook": "Every bridge has a gap, or it would tear itself apart.",
       "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
       "sources": [
@@ -581,6 +585,58 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Expansion_joint",
         "https://en.wikipedia.org/wiki/Thermal_expansion"
+      ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "whatifgravityhalf",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "What if gravity halved for five seconds?",
+      "angle": "Everyday-force what-if: objects and bodies lighter, vehicle grip and building loads change, atmosphere not instantly lost. Keep to buildings, vehicles, tyre grip, jumping; end on why gravity is constant.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gravity",
+        "https://www.nasa.gov/audience/forstudents/5-8/features/what-is-gravity-58.html"
+      ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "whatifrailsignals",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "What if every railway signal failed at once?",
+      "angle": "What-if for Indian Railways: fail-safe signals default to red, interlocking prevents conflicting routes; mention Kavach. Failure means stopping, not crashing. Hindi priority.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Railway_signalling",
+        "https://en.wikipedia.org/wiki/Kavach_(train_protection_system)"
+      ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "deadmanswitch",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "Why does a train stop if the driver faints?",
+      "angle": "Hidden danger: the vigilance control device (dead man's switch) forces the brakes if the driver does not respond; Indian locomotives have it. Payoff: it checks the driver at regular intervals.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dead_man%27s_switch",
+        "https://en.wikipedia.org/wiki/Vigilance_control"
+      ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "whatifozone",
+      "format": "story-2d",
+      "status": "new",
+      "score": 20,
+      "hook": "What if the ozone layer vanished for a day?",
+      "angle": "What-if about an atmospheric system: UV rises sharply but no overnight collapse; frame as UV and shade, not medical advice; end on the Montreal Protocol recovery.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ozone_layer",
+        "https://en.wikipedia.org/wiki/Montreal_Protocol"
       ],
       "source": "growth-brain"
     }
