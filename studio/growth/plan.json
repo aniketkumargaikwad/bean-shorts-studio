@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14",
-  "note": "Day 2: only 5 arm-tagged Shorts, all <2 days old; nothing retired, no new arms. 3D ended by owner, so 2D only. Hindi 3D Shorts ran 74-78 s and got 217-341 views on day 1: enforce length.",
+  "updated": "2026-12-15",
+  "note": "Day 3: arm-tagged Shorts all under 2 days old (1 to 4 per arm), so no arm retired. Added 2 arms for the two series. 2D only. Explore held at 0.4 while flat.",
   "explore": 0.4,
   "arms": [
     {
@@ -62,19 +62,32 @@
       "name": "Hidden detail you never noticed",
       "status": "active",
       "instruction": "Line 1 (max 10 words) points at a detail on an object the viewer owns or sees daily ('You've never looked closely at your 100 rupee note.'). Zoom in on it in the first frame, reveal what it does, and end by inviting them to check their own (never 'comment below')."
+    },
+    {
+      "id": "countdown_whatif",
+      "name": "Countdown what-if",
+      "status": "active",
+      "instruction": "Line 1 (max 9 words) is the what-if with its time limit ('What if friction vanished for five seconds?'). The first frame is a big on-screen countdown '5' over the everyday scene, and the countdown ticks down as the consequences land, one per second. The last line says the real reason it never happens, then echoes line 1. Same in Hindi with the same numbers."
+    },
+    {
+      "id": "bean_attitude",
+      "name": "Bean with attitude",
+      "status": "active",
+      "instruction": "Line 1 (max 9 words) is spoken by Bean as a smug or panicked reaction to the hidden danger ('Relax. This stone saves your life every day.'). The first frame is Bean's exaggerated face next to the object, big. Each beat gets one visible emotion change and one dry joke; the last line is Bean's verdict in 6 words or fewer. Hindi uses the same attitude through short sentences and '!' or '?'."
     }
   ],
   "directions": {
     "prefer": "WHAT IF? hypotheticals about everyday forces, machines and systems, and HIDDEN DANGER mechanisms of everyday objects; Indian railways, machines and infrastructure for Hindi. Told in 2D.",
     "careful": "Off-series topics (history oddities, wars, disasters, animals, people stories) are out. Keep every consequence physically correct: no pop-science myths (e.g. 'concrete turns to dust without oxygen').",
-    "india": "Bean Samjhaye gets ~1.7x the YouTube views of Bean Explains (16.7k vs 9.6k in 28 days): keep at least one India-relevant topic in every three.",
-    "length": "Hard cap 50 s English, 55 s Hindi (owner push 14 Dec). burjkhalifa_hi ran 78.5 s and pambanbridge_hi 74.5 s and had 217 and 341 views on day 1, vs 1,000+ for English at 50-60 s. Our 3-12 Dec Shorts kept 61% viewed at 45-55 s vs 41% at 65 s+. One mechanism + payoff, no side facts.",
+    "india": "Bean Samjhaye got 17,865 YouTube views in 28 days vs 13,025 for Bean Explains (about 1.4x); keep at least one India-relevant topic in every three.",
+    "length": "Hard cap 50 s English, 55 s Hindi. Newest 2D Shorts at 38-55 s got 690-1,170 views on day 1 (ironpillar 55 s 1,173, whatiffriction 40.6 s 1,048, railfirst1853 38.8 s 690). Old 65 s+ Shorts kept 41% viewed vs 61% at 45-55 s. One mechanism + payoff.",
     "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md. 14 Dec: 'What if X disappeared for 5 seconds' is the strongest repeatable breakout format found (see identity).",
     "hindi": "Bunty voice, V1 takes no tags: write emotion through short sentences, '!' and '?' and a repeated key word. Big Indian machines and infrastructure with a huge number in the title; animated Indian mysteries (no religion or politics).",
     "titles": "Title is ALWAYS a question under 60 chars that the video answers, the series' wording first. EN: 'What If <thing> Vanished for 5 Seconds?', 'Why Don't <thing> <danger>?', 'What Happens If <everyday moment>?'. HI: 'अगर <thing> 5 सेकंड के लिए गायब हो जाए तो?', '<thing> … क्यों नहीं <danger>?', English nouns as people say them, one emoji. Line 1 = the same question, spoken in under 3 s.",
-    "series": "WHAT IF? and HIDDEN DANGER are the channel's two series: alternate them. End every Short with one short line teasing the next question in the same series (e.g. 'Next: what if the Moon vanished?'), never an ask to subscribe or comment.",
+    "series": "WHAT IF? and HIDDEN DANGER are the channel's two series: alternate them, 50/50 for now (what-if has 3 Shorts at 231-1,048 views, too young to judge). End every Short with one short line teasing the next question in the same series, never an ask to subscribe or comment. Number the series in the description only ('WHAT IF? #3').",
     "endings": "Loop the last line back to line 1 (EN pilotmeals 153% and emuwar 107% average viewed). Hindi: end on a short punchy line that echoes line 1.",
-    "identity": "Two recurring series, nothing else (owner push 14 Dec 2026). (1) WHAT IF?: a hypothetical about an everyday force, machine or system ('What if friction vanished for 5 seconds?', 'What if every GPS satellite switched off?'), told as 3-4 escalating, physically correct consequences with Bean reacting, ending on the real reason it never happens (or the day it nearly did). vidIQ 14 Dec: 'What If Friction Disappeared 5 Seconds' 3.3M on a 4.9K channel, 'Skeleton' 2.8M, 'Oxygen' 1.5M, 15-40K on sub-300 channels (our ceiling is ~1.2K). (2) HIDDEN DANGER: the hidden mechanism in an everyday object or machine that keeps you alive (ballast 70% stayed, elevator 62%, submarine 62%); Hindi leans to Indian railways and big machines. Fast-growing peer Deep Cut Explained (14.8K subs, +460%/30 d) posts one tight theme with question titles. No more random history oddities, wars or disasters (emu war 42%, Hiroshima 46%): they give a viewer no reason to subscribe."
+    "identity": "Two recurring series, nothing else (owner push 14 Dec 2026). (1) WHAT IF?: a hypothetical about an everyday force, machine or system ('What if friction vanished for 5 seconds?', 'What if every GPS satellite switched off?'), told as 3-4 escalating, physically correct consequences with Bean reacting, ending on the real reason it never happens (or the day it nearly did). vidIQ 14 Dec: 'What If Friction Disappeared 5 Seconds' 3.3M on a 4.9K channel, 'Skeleton' 2.8M, 'Oxygen' 1.5M, 15-40K on sub-300 channels (our ceiling is ~1.2K). (2) HIDDEN DANGER: the hidden mechanism in an everyday object or machine that keeps you alive (ballast 70% stayed, elevator 62%, submarine 62%); Hindi leans to Indian railways and big machines. Fast-growing peer Deep Cut Explained (14.8K subs, +460%/30 d) posts one tight theme with question titles. No more random history oddities, wars or disasters (emu war 42%, Hiroshima 46%): they give a viewer no reason to subscribe.",
+    "descriptions": "Description: line 1 repeats the title question, line 2 gives the one-sentence answer without the payoff twist, then series name + number and 3 hashtags (#Shorts plus topic and series). EN and HI written separately, no link or sub request."
   },
   "format_test": {
     "status": "ended: 2D only (owner decision 2026-12-14)",

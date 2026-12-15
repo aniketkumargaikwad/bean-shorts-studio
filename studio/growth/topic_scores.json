@@ -50,5 +50,29 @@
  "pitchdrop": {
   "score": 16,
   "why": "Slow, nothing-happens visual; low swipe-stop potential."
+ },
+ "whatifearthstops": {
+  "score": 24,
+  "why": "What-if series; friction what-if is our best day-1 2D (1,048 EN)."
+ },
+ "whatifcables": {
+  "score": 24,
+  "why": "What-if on a real system; India relevance."
+ },
+ "whatifmoon": {
+  "score": 20,
+  "why": "Hook duplicates expansionjoint; rewrite as a physically correct what-if (tides, gravity)."
+ },
+ "dabbawala": {
+  "skip": true,
+  "why": "Off-series (people/business story); not a what-if or hidden danger."
+ },
+ "plimsoll": {
+  "score": 21,
+  "why": "Hidden danger line on every ship; keep the safety mechanism, drop history."
+ },
+ "catseye": {
+  "score": 23,
+  "why": "Everyday road object with a hidden mechanism; Indian highways angle."
  }
 }

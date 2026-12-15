@@ -1,26 +1,86 @@
 [
-  {
-    "id": "ironpillar",
-    "format": "story-2d",
-    "status": "new",
-    "score": 21,
-    "hook": "Delhi has a 1,600-year-old iron pillar that barely rusts.",
-    "angle": "Wrought iron with ~1% phosphorus and low sulfur, forge-welded; a thin protective layer of misawite forms on the surface. Only the air-exposed part resists; buried iron would rust. Payoff: the ancient smiths' recipe is the reason. No magic claims.",
-    "sources": [
-      "https://www.nature.com/articles/172499c0.pdf",
-      "https://atlasobscura.com/places/iron-pillar-delhi"
-    ]
-  },
-  {
-    "id": "expansionjoint",
-    "format": "story-2d",
-    "status": "new",
-    "score": 22,
-    "hook": "Every bridge has a gap, or it would tear itself apart.",
-    "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
-    "sources": [
-      "https://en.wikipedia.org/wiki/Expansion_joint",
-      "https://en.wikipedia.org/wiki/Thermal_expansion"
-    ]
-  }
+ {
+  "id": "ironpillar",
+  "format": "story-2d",
+  "status": "new",
+  "score": 21,
+  "hook": "Delhi has a 1,600-year-old iron pillar that barely rusts.",
+  "angle": "Wrought iron with ~1% phosphorus and low sulfur, forge-welded; a thin protective layer of misawite forms on the surface. Only the air-exposed part resists; buried iron would rust. Payoff: the ancient smiths' recipe is the reason. No magic claims.",
+  "sources": [
+   "https://www.nature.com/articles/172499c0.pdf",
+   "https://atlasobscura.com/places/iron-pillar-delhi"
+  ]
+ },
+ {
+  "id": "expansionjoint",
+  "format": "story-2d",
+  "status": "new",
+  "score": 22,
+  "hook": "Every bridge has a gap, or it would tear itself apart.",
+  "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Expansion_joint",
+   "https://en.wikipedia.org/wiki/Thermal_expansion"
+  ]
+ },
+ {
+  "id": "whatifgravityhalf",
+  "format": "story-2d",
+  "status": "new",
+  "score": 22,
+  "hook": "What if gravity halved for five seconds?",
+  "angle": "Everyday-force what-if: objects and bodies lighter, vehicle grip and building loads change, atmosphere not instantly lost. Keep to buildings, vehicles, tyre grip, jumping; end on why gravity is constant.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gravity",
+   "https://www.nasa.gov/audience/forstudents/5-8/features/what-is-gravity-58.html"
+  ]
+ },
+ {
+  "id": "whatifrailsignals",
+  "format": "story-2d",
+  "status": "new",
+  "score": 23,
+  "hook": "What if every railway signal failed at once?",
+  "angle": "What-if for Indian Railways: fail-safe signals default to red, interlocking prevents conflicting routes; mention Kavach. Failure means stopping, not crashing. Hindi priority.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Railway_signalling",
+   "https://en.wikipedia.org/wiki/Kavach_(train_protection_system)"
+  ]
+ },
+ {
+  "id": "deadmanswitch",
+  "format": "story-2d",
+  "status": "new",
+  "score": 23,
+  "hook": "Why does a train stop if the driver faints?",
+  "angle": "Hidden danger: the vigilance control device (dead man's switch) forces the brakes if the driver does not respond; Indian locomotives have it. Payoff: it checks the driver at regular intervals.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dead_man%27s_switch",
+   "https://en.wikipedia.org/wiki/Vigilance_control"
+  ]
+ },
+ {
+  "id": "seatbeltlock",
+  "format": "story-2d",
+  "status": "new",
+  "score": 21,
+  "hook": "Why do seatbelts lock only when you yank them?",
+  "angle": "Hidden danger: an inertial catch engages ratchet teeth on sudden pull or braking; slow pulls stay free. Everyday object, relatable.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Seat_belt",
+   "https://en.wikipedia.org/wiki/Inertial_reel"
+  ]
+ },
+ {
+  "id": "whatifozone",
+  "format": "story-2d",
+  "status": "new",
+  "score": 20,
+  "hook": "What if the ozone layer vanished for a day?",
+  "angle": "What-if about an atmospheric system: UV rises sharply but no overnight collapse; frame as UV and shade, not medical advice; end on the Montreal Protocol recovery.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ozone_layer",
+   "https://en.wikipedia.org/wiki/Montreal_Protocol"
+  ]
+ }
 ]
