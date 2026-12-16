@@ -1,0 +1,40 @@
+{
+  "id": "whatifrailsignals",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if every railway signal failed for 5 seconds?",
+  "ambience": "railway",
+  "lines": [
+    "What if every railway signal failed for five seconds?",
+    "Four. Every light goes red. Your train is late. Smallest problem.",
+    "Three. Drivers see red, and brake.",
+    "Two. Interlocking never clears two crossing routes, so no train gets pointed at another.",
+    "One. Even a dead signal counts as red. Everything just waits.",
+    "Here's the twist. Signals are built to fail safe. Failure means stop, not crash.",
+    "And if a driver misses a red, Kavach brakes the train automatically.",
+    "In a twenty twenty two test, two trains ran at each other, and stopped three hundred and eighty metres apart.",
+    "So if every signal fails for five seconds, India's trains just stop.",
+    "Next: what if every phone tower went dark?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if"},
+    {"id": "red", "at": "Four"},
+    {"id": "brake", "at": "Three"},
+    {"id": "lock", "at": "Two"},
+    {"id": "dead", "at": "One"},
+    {"id": "twist", "at": "Here's the"},
+    {"id": "kavach", "at": "And if"},
+    {"id": "test", "at": "In a"},
+    {"id": "end", "at": "So if"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["railway", "signal", "five", "red", "late", "brake", "Interlocking", "dead", "wait", "fail", "safe", "stop", "crash", "Kavach", "automatically", "metres", "trains"],
+  "caption_replace": {"twenty twenty two": "2022", "three hundred and eighty": "380", "five": "5", "Four": "4", "Three": "3", "Two": "2", "One": "1"},
+  "sources": ["https://en.wikipedia.org/wiki/Railway_signalling", "https://en.wikipedia.org/wiki/Kavach_(train_protection_system)", "https://pib.gov.in/PressReleasePage.aspx?PRID=1802968", "https://www.orr.gov.uk/sites/default/files/2025-07/safety-strategy-chapter-11-signalling.pdf"],
+  "post": {
+    "hook_text": "What if every railway signal failed for 5 seconds?",
+    "caption": "Railway signals are built to fail safe: dead means red, and interlocking never clears two crossing routes. Add Kavach, which brakes a train by itself. WHAT IF? #4 Next: what if every phone tower went dark?",
+    "hashtags": ["#shorts", "#whatif", "#railway", "#indianrailways", "#kavach", "#science"]
+  }
+}

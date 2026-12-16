@@ -256,7 +256,7 @@
     {
       "id": "pitchdrop",
       "format": "story-2d",
-      "status": "new",
+      "status": "skipped",
       "score": 16,
       "hook": "Scientists have watched this drip for ninety-nine years and never seen it fall.",
       "angle": "Pitch drop experiment, Univ. of Queensland, started 1927; pitch is ~100 billion times more viscous than water; drops every ~8-13 years; none ever observed live, cameras missed 2000 and 2014. Payoff: a solid-looking liquid.",
@@ -264,7 +264,8 @@
         "https://en.wikipedia.org/wiki/Pitch_drop_experiment",
         "https://www.guinnessworldrecords.com/world-records/longest-continuously-running-laboratory-experiment"
       ],
-      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity",
+      "reason": "Not in either series."
     },
     {
       "id": "airplanetoilet",
@@ -482,14 +483,15 @@
     {
       "id": "breakstep",
       "format": "story-2d",
-      "status": "new",
+      "status": "skipped",
       "score": 15,
       "hook": "In 1831, sixty soldiers marched onto a bridge. It collapsed.",
       "angle": "Broughton Suspension Bridge, 12 Apr 1831, soldiers marching in step; rhythmic vibration, bridge fell, injuries no deaths; British Army order to break step on bridges. Payoff: the rhythm, not the weight, broke it.",
       "sources": [
         "https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge",
         "https://www.livescience.com/34608-break-stride-frequency-of-vibration."
-      ]
+      ],
+      "reason": "Weak fit, no clear mechanism payoff."
     },
     {
       "id": "whatiffriction",
@@ -613,15 +615,18 @@
     {
       "id": "whatifrailsignals",
       "format": "story-2d",
-      "status": "new",
-      "score": 23,
+      "status": "done",
+      "score": 24,
       "hook": "What if every railway signal failed at once?",
       "angle": "What-if for Indian Railways: fail-safe signals default to red, interlocking prevents conflicting routes; mention Kavach. Failure means stopping, not crashing. Hindi priority.",
       "sources": [
         "https://en.wikipedia.org/wiki/Railway_signalling",
         "https://en.wikipedia.org/wiki/Kavach_(train_protection_system)"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "started": "2026-12-16T07:16:37",
+      "finished": "2026-12-16T07:30:35",
+      "title": "What if every railway signal failed for 5 seconds?"
     },
     {
       "id": "deadmanswitch",
@@ -647,6 +652,32 @@
         "https://en.wikipedia.org/wiki/Ozone_layer",
         "https://en.wikipedia.org/wiki/Montreal_Protocol"
       ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "whatiflightning",
+      "format": "story-2d",
+      "score": 22,
+      "hook": "What if lightning never touched the ground?",
+      "angle": "Everyday-force what-if: lightning rods and earthing give charge a safe path; without them buildings and wiring take the strike. Physically correct; end on why a rod saves a building.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lightning_rod",
+        "https://www.weather.gov/safety/lightning-science-overview"
+      ],
+      "status": "new",
+      "source": "growth-brain"
+    },
+    {
+      "id": "fuseswitch",
+      "format": "story-2d",
+      "score": 22,
+      "hook": "Why does a tiny wire in your plug save your house?",
+      "angle": "Hidden danger: a fuse or MCB melts or trips when current exceeds its rating, cutting power before wires overheat. Indian MCB boards for Hindi.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuse_(electrical)",
+        "https://en.wikipedia.org/wiki/Circuit_breaker"
+      ],
+      "status": "new",
       "source": "growth-brain"
     }
   ]

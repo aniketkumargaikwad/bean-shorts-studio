@@ -14,6 +14,7 @@ import {whatifindiagrid} from './episodes/whatifindiagrid';
 import {pressurecooker} from './episodes/pressurecooker';
 import {whatiffriction} from './episodes/whatiffriction';
 import {whatifgps} from './episodes/whatifgps';
+import {whatifrailsignals} from './episodes/whatifrailsignals';
 import {whatifcables} from './episodes/whatifcables';
 import {railfirst1853} from './episodes/railfirst1853';
 import {gasodor} from './episodes/gasodor';
@@ -55,7 +56,7 @@ import {microwave} from './episodes/microwave';
 import {pambanbridge} from './episodes/pambanbridge';
 
 /** Register every episode module here (id must match public/episodes/<id>). */
-export const EPISODES: Record<string, EpisodeModule> = {catseye, whatifcables, whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge, manholeround};
+export const EPISODES: Record<string, EpisodeModule> = {whatifrailsignals, catseye, whatifcables, whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge, manholeround};
 
 const Ep: React.FC<EpisodeProps> = ({id, tl}) => <EpisodeView mod={EPISODES[baseId(id)]} tl={tl as Timeline} />;
 

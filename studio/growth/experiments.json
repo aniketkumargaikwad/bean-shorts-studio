@@ -70,5 +70,9 @@
  "manholeround": {
   "arm": "shock_number",
   "at": "2026-12-16T01:16Z"
+ },
+ "whatifrailsignals": {
+  "arm": "countdown_whatif",
+  "at": "2026-12-16T07:16Z"
  }
 }
