@@ -411,7 +411,7 @@
     {
       "id": "wheelcone",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "Train wheels are cone-shaped. That's why trains don't slide off the rails.",
       "angle": "Wheels taper ~1:20; on curve outer wheel rides larger radius so axle self-steers with no differential; flanges are only backup. Payoff: geometry, not steering, keeps a train on track.",
@@ -419,7 +419,10 @@
         "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)",
         "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "started": "2026-12-16T19:17:13",
+      "finished": "2026-12-16T19:33:55",
+      "title": "Why don't trains slide off their rails?"
     },
     {
       "id": "plimsoll",

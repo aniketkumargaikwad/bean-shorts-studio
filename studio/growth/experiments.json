@@ -78,5 +78,9 @@
  "deadmanswitch": {
   "arm": "contrast_flip",
   "at": "2026-12-16T13:17Z"
+ },
+ "wheelcone": {
+  "arm": "countdown_whatif",
+  "at": "2026-12-16T19:17Z"
  }
 }

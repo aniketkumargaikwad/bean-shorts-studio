@@ -1,0 +1,44 @@
+{
+  "id": "wheelcone",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why don't trains slide off their rails?",
+  "ambience": "railway",
+  "lines": [
+    "Why don't trains slide off their rails?",
+    "Those flanges on the wheels? Only a backup.",
+    "The real trick is hidden. Every train wheel is a cone.",
+    "The slope is tiny, about one in twenty.",
+    "If the train drifts left, the left wheel rides on the fatter part of the cone.",
+    "Fatter rolls farther, so the axle turns itself back to the middle.",
+    "On a curve, the outer wheel climbs onto the fat part, and travels farther than the inner one.",
+    "Both wheels are fixed on one axle, with no differential. So the cone does that job.",
+    "The axle steers itself around the bend.",
+    "The flange only touches in emergencies.",
+    "So geometry, not steering, keeps a train on track.",
+    "Next: why do railway tracks have gaps?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Why don't"},
+    {"id": "flange", "at": "Those flanges"},
+    {"id": "cone", "at": "The real"},
+    {"id": "taper", "at": "The slope"},
+    {"id": "drift", "at": "If the"},
+    {"id": "back", "at": "Fatter rolls"},
+    {"id": "curve", "at": "On a"},
+    {"id": "nodiff", "at": "Both wheels"},
+    {"id": "steer", "at": "The axle"},
+    {"id": "backup", "at": "The flange"},
+    {"id": "end", "at": "So geometry"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["rails", "flanges", "backup", "cone", "one", "twenty", "fatter", "farther", "outer", "differential", "steers", "geometry", "gaps"],
+  "caption_replace": {"one in twenty": "1 in 20"},
+  "sources": ["https://en.wikipedia.org/wiki/Wheelset_(rail_transport)", "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that", "https://en.wikipedia.org/wiki/Train_wheel"],
+  "post": {
+    "hook_text": "Why don't trains slide off their rails?",
+    "caption": "Why don't trains slide off their rails? Because every wheel is a cone: the axle steers itself, no driver needed. Next: why do railway tracks have gaps?",
+    "hashtags": ["#shorts", "#trains", "#engineering", "#science", "#howitworks", "#didyouknow"]
+  }
+}
