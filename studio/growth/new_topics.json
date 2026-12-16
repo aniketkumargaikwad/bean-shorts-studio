@@ -82,5 +82,27 @@
    "https://en.wikipedia.org/wiki/Ozone_layer",
    "https://en.wikipedia.org/wiki/Montreal_Protocol"
   ]
+ },
+ {
+  "id": "whatiflightning",
+  "format": "story-2d",
+  "score": 22,
+  "hook": "What if lightning never touched the ground?",
+  "angle": "Everyday-force what-if: lightning rods and earthing give charge a safe path; without them buildings and wiring take the strike. Physically correct; end on why a rod saves a building.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lightning_rod",
+   "https://www.weather.gov/safety/lightning-science-overview"
+  ]
+ },
+ {
+  "id": "fuseswitch",
+  "format": "story-2d",
+  "score": 22,
+  "hook": "Why does a tiny wire in your plug save your house?",
+  "angle": "Hidden danger: a fuse or MCB melts or trips when current exceeds its rating, cutting power before wires overheat. Indian MCB boards for Hindi.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fuse_(electrical)",
+   "https://en.wikipedia.org/wiki/Circuit_breaker"
+  ]
  }
 ]

@@ -44,12 +44,12 @@
   "why": "Train mechanism; ballast scored best stayed (70%/61%)."
  },
  "breakstep": {
-  "score": 15,
-  "why": "Distant history story; those held 42-46% stayed (emuwar_hi, yamaguchi_hi)."
+  "skip": true,
+  "why": "Weak fit, no clear mechanism payoff."
  },
  "pitchdrop": {
-  "score": 16,
-  "why": "Slow, nothing-happens visual; low swipe-stop potential."
+  "skip": true,
+  "why": "Not in either series."
  },
  "whatifearthstops": {
   "score": 24,
@@ -74,5 +74,13 @@
  "catseye": {
   "score": 23,
   "why": "Everyday road object with a hidden mechanism; Indian highways angle."
+ },
+ "whatifrailsignals": {
+  "score": 24,
+  "why": "What-if on Indian rail; Hindi priority; railfirst1853 got 938 day-1 views."
+ },
+ "deadmanswitch": {
+  "score": 23,
+  "why": "Hidden danger on Indian locomotives; matches high stayed rates."
  }
 }
