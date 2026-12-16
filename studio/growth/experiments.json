@@ -74,5 +74,9 @@
  "whatifrailsignals": {
   "arm": "countdown_whatif",
   "at": "2026-12-16T07:16Z"
+ },
+ "deadmanswitch": {
+  "arm": "contrast_flip",
+  "at": "2026-12-16T13:17Z"
  }
 }

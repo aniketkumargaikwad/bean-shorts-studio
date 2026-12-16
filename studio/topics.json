@@ -631,7 +631,7 @@
     {
       "id": "deadmanswitch",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 23,
       "hook": "Why does a train stop if the driver faints?",
       "angle": "Hidden danger: the vigilance control device (dead man's switch) forces the brakes if the driver does not respond; Indian locomotives have it. Payoff: it checks the driver at regular intervals.",
@@ -639,7 +639,10 @@
         "https://en.wikipedia.org/wiki/Dead_man%27s_switch",
         "https://en.wikipedia.org/wiki/Vigilance_control"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "started": "2026-12-16T13:17:03",
+      "finished": "2026-12-16T13:31:50",
+      "title": "Why does a train stop if the driver faints?"
     },
     {
       "id": "whatifozone",

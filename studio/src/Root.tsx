@@ -6,6 +6,7 @@ import {EpisodeProps, EpisodeView, EpisodeModule, baseId} from './engine/Episode
 import {FPS, Timeline} from './engine/kit';
 import {taipei101} from './episodes/taipei101';
 import {emuwar} from './episodes/emuwar';
+import {deadmanswitch} from './episodes/deadmanswitch';
 import {manholeround} from './episodes/manholeround';
 import {catseye} from './episodes/catseye';
 import {whatifearthstops} from './episodes/whatifearthstops';
@@ -56,7 +57,7 @@ import {microwave} from './episodes/microwave';
 import {pambanbridge} from './episodes/pambanbridge';
 
 /** Register every episode module here (id must match public/episodes/<id>). */
-export const EPISODES: Record<string, EpisodeModule> = {whatifrailsignals, catseye, whatifcables, whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge, manholeround};
+export const EPISODES: Record<string, EpisodeModule> = {deadmanswitch, whatifrailsignals, catseye, whatifcables, whatifearthstops, chenab,pressurecooker, railfirst1853, whatiffriction, whatifgps, vasa, howrahbridge, gimliglider, arenatunnel, dutchdropping, taipei101, emuwar, whatifindiagrid, gasodor, ironpillar, molassesflood, pilotmeals, dancingplague, japantrain, yamaguchi, elevator, burjkhalifa,planewindows, pinlock, panama, ballast, eiffelsold, pisatower, greatwallrice, eiffelgrows, submarinedive, deadtown, monalisa, silkyara, monalisa_a, monalisa_b, silkyara_a, silkyara_b, prince, monalisa_toon, ashtray, hachiko, romanaqueduct, microwave, pambanbridge, manholeround};
 
 const Ep: React.FC<EpisodeProps> = ({id, tl}) => <EpisodeView mod={EPISODES[baseId(id)]} tl={tl as Timeline} />;
 

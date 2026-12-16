@@ -1,0 +1,48 @@
+{
+  "id": "deadmanswitch",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why does a train stop if the driver faints?",
+  "ambience": "railway",
+  "lines": [
+    "A driver faints, and the train stops by itself. Why?",
+    "Same train, same track. One hidden switch.",
+    "Picture a loco pilot, alone in the cab, for hours.",
+    "If he gets sleepy, or collapses, nobody notices.",
+    "But the train keeps rolling, with hundreds of tons of steel.",
+    "So Indian locomotives have a vigilance device.",
+    "Every minute or so, a light flashes, and a buzzer sounds.",
+    "The pilot must press a button, to say, I'm awake.",
+    "This is a dead man's switch.",
+    "If nobody answers, the buzzer gets louder. Still nothing?",
+    "The brakes slam on, and the train stops itself.",
+    "It never gets tired, and it checks the driver again and again.",
+    "So a train can't keep running for long without someone awake.",
+    "Next: what if every brake failed?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "A driver"},
+    {"id": "same", "at": "Same train"},
+    {"id": "cab", "at": "Picture a"},
+    {"id": "sleepy", "at": "If he"},
+    {"id": "rolling", "at": "But the"},
+    {"id": "device", "at": "So Indian"},
+    {"id": "flash", "at": "Every minute"},
+    {"id": "press", "at": "The pilot"},
+    {"id": "term", "at": "This is"},
+    {"id": "louder", "at": "If nobody"},
+    {"id": "brakes", "at": "The brakes"},
+    {"id": "check", "at": "It never"},
+    {"id": "safe", "at": "So a"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["faints", "stops", "vigilance", "buzzer", "button", "awake", "dead", "switch", "brakes", "Indian"],
+  "caption_replace": {},
+  "sources": ["https://en.wikipedia.org/wiki/Dead_man%27s_switch", "https://en.wikipedia.org/wiki/Vigilance_control", "https://archive.pib.gov.in/release02/lyr2003/rsep2003/01092003/r010920031.html"],
+  "post": {
+    "hook_text": "Why does a train stop if the driver faints?",
+    "caption": "Why does a train stop if the driver faints?\nA hidden vigilance device keeps asking the driver: are you awake? No answer, and the brakes slam on.\nHIDDEN DANGER #4",
+    "hashtags": ["#shorts", "#trains", "#indianrailways", "#howitworks", "#engineering", "#hiddendanger"]
+  }
+}
