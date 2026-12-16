@@ -66,5 +66,9 @@
  "catseye": {
   "arm": "simple_to_giant",
   "at": "2026-12-15T19:16Z"
+ },
+ "manholeround": {
+  "arm": "shock_number",
+  "at": "2026-12-16T01:16Z"
  }
 }

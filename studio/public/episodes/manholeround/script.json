@@ -1,0 +1,52 @@
+{
+  "id": "manholeround",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why are manhole covers round?",
+  "ambience": "workshop",
+  "lines": [
+    "Some manhole covers weigh a hundred kilos. Why round?",
+    "Because the wrong shape could drop on a worker.",
+    "Take a square cover on a square hole.",
+    "A square's diagonal is longer than its side.",
+    "So turn it on its edge, and it slips straight through.",
+    "Square, oval, rectangle, they can all do it.",
+    "Now picture someone working below.",
+    "A hundred kilos of iron, falling on their head.",
+    "Now try a circle.",
+    "Measure it any way you like, and the width is the same.",
+    "So however you tilt it, it's wider than the hole. It can't fall in.",
+    "This is a constant width shape.",
+    "And bonus, it rolls, so one person can move it.",
+    "One shape, and no cover falls on a worker.",
+    "That's why manhole covers are round.",
+    "Next: why do bridges have gaps in them?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Some manhole"},
+    {"id": "danger", "at": "Because the wrong"},
+    {"id": "square", "at": "Take a square"},
+    {"id": "diag", "at": "A square's diagonal"},
+    {"id": "tilt", "at": "So turn it"},
+    {"id": "others", "at": "Square, oval"},
+    {"id": "worker", "at": "Now picture"},
+    {"id": "hit", "at": "A hundred kilos of"},
+    {"id": "circle", "at": "Now try"},
+    {"id": "width", "at": "Measure it"},
+    {"id": "cant", "at": "So however"},
+    {"id": "term", "at": "This is a"},
+    {"id": "roll", "at": "And bonus"},
+    {"id": "safe", "at": "One shape"},
+    {"id": "again", "at": "That's why"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["manhole", "hundred", "kilos", "round", "square", "diagonal", "oval", "circle", "width", "constant", "worker", "rolls", "bridges"],
+  "caption_replace": {"a hundred kilos": "100 kilos", "hundred kilos": "100 kilos"},
+  "sources": ["https://www.livescience.com/32441-why-are-manhole-covers-round.html", "https://en.wikipedia.org/wiki/Manhole_cover", "https://www.mentalfloss.com/transportation/roads/why-are-manhole-covers-round", "https://www.sciencenews.org/article/rolling-reuleaux"],
+  "post": {
+    "hook_text": "Why are manhole covers round?",
+    "caption": "Why are manhole covers round? Because a circle is the same width every way, so it can never fall through its own hole. Hidden Danger #1 🕳️",
+    "hashtags": ["#manhole", "#engineering", "#geometry", "#didyouknow", "#animation", "#hiddendanger", "#shorts"]
+  }
+}

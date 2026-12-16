@@ -466,7 +466,7 @@
     {
       "id": "manholeround",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 23,
       "hook": "Manhole covers are round so they can't kill you.",
       "angle": "A round cover is wider than its hole at every angle, so can't fall through; square or oval can drop in diagonally. Also rolls easily and fits round pipe. Payoff: one shape means no cover falls on workers below.",
@@ -474,7 +474,10 @@
         "https://www.livescience.com/32441-why-are-manhole-covers-round.html",
         "https://en.wikipedia.org/wiki/Manhole_cover"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "started": "2026-12-16T01:16:54",
+      "finished": "2026-12-16T01:28:53",
+      "title": "Why are manhole covers round?"
     },
     {
       "id": "breakstep",
