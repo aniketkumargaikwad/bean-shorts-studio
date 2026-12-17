@@ -1,0 +1,40 @@
+{
+  "id": "whatiflightning",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if lightning never touched the ground?",
+  "ambience": "sky",
+  "lines": [
+    "Lightning is five times hotter than the Sun's surface.",
+    "So what if it never touched the ground?",
+    "One. It strikes the tallest thing around. Your roof.",
+    "Two. With no rod, the current takes any path through the house. Wiring, pipes, even wet walls.",
+    "Three. Water inside the bricks flashes to steam, and bursts them. Your TV, your fridge, your phone, all fried.",
+    "Here's the twist. Lightning always reaches the ground, because that's where its charge has to go.",
+    "A lightning rod doesn't attract it. It just gives the current a thick metal road to the earth.",
+    "So the strike runs down the metal, and not through your house.",
+    "That's why a rod saves a building. It's a safe path for charge.",
+    "Next: what if the Moon vanished?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Lightning is"},
+    {"id": "ground", "at": "So what"},
+    {"id": "one", "at": "One"},
+    {"id": "two", "at": "Two"},
+    {"id": "three", "at": "Three"},
+    {"id": "twist", "at": "Here's the"},
+    {"id": "rod", "at": "A lightning"},
+    {"id": "safe", "at": "So the strike"},
+    {"id": "end", "at": "That's why"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["Lightning", "five", "hotter", "ground", "roof", "wiring", "pipes", "steam", "fried", "twist", "rod", "metal", "path", "earth", "Moon"],
+  "caption_replace": {"five times": "5x"},
+  "sources": ["https://en.wikipedia.org/wiki/Lightning_rod", "https://www.weather.gov/safety/lightning-science-overview", "https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/"],
+  "post": {
+    "hook_text": "What if lightning never touched the ground?",
+    "caption": "Lightning always reaches the ground. A rod just gives it a safe metal path, so your house isn't the path. Next: what if the Moon vanished? Series: What If? #1",
+    "hashtags": ["#shorts", "#whatif", "#lightning", "#science", "#physics", "#didyouknow"]
+  }
+}

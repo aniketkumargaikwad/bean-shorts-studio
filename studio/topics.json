@@ -676,8 +676,11 @@
         "https://en.wikipedia.org/wiki/Lightning_rod",
         "https://www.weather.gov/safety/lightning-science-overview"
       ],
-      "status": "new",
-      "source": "growth-brain"
+      "status": "done",
+      "source": "growth-brain",
+      "started": "2026-12-17T19:16:47",
+      "finished": "2026-12-17T19:32:09",
+      "title": "What if lightning never touched the ground?"
     },
     {
       "id": "fuseswitch",
