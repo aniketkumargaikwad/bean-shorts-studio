@@ -1,0 +1,120 @@
+{
+  "id": "expansionjoint",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why don't bridges tear themselves apart?",
+  "lines": [
+    "A bridge one kilometre long grows almost fifty centimetres.",
+    "So why don't bridges tear themselves apart?",
+    "Look closely, and every bridge has a gap.",
+    "From winter to summer, steel stretches, a tiny bit for every metre.",
+    "But a kilometre of tiny bits pushes with enormous force.",
+    "With nowhere to grow, a bridge buckles, cracks, and shoves its own supports.",
+    "So engineers leave a gap in the road.",
+    "This is an expansion joint.",
+    "On big bridges, two metal combs interlock, so cars roll over, and the bridge slides.",
+    "Indian railway tracks do the same: a small gap between rails.",
+    "On a really hot day, rails with no room can bend sideways.",
+    "At night, it shrinks back. The bridge breathes.",
+    "So the gap isn't a flaw. It's why bridges don't tear themselves apart.",
+    "Next: why don't power lines snap in winter?"
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "A bridge"
+    },
+    {
+      "id": "why",
+      "at": "So why"
+    },
+    {
+      "id": "gap",
+      "at": "Look closely"
+    },
+    {
+      "id": "heat",
+      "at": "From winter"
+    },
+    {
+      "id": "add",
+      "at": "But a"
+    },
+    {
+      "id": "buckle",
+      "at": "With nowhere"
+    },
+    {
+      "id": "engineers",
+      "at": "So engineers"
+    },
+    {
+      "id": "term",
+      "at": "This is"
+    },
+    {
+      "id": "comb",
+      "at": "On big"
+    },
+    {
+      "id": "rail",
+      "at": "Indian railway"
+    },
+    {
+      "id": "sun",
+      "at": "On a"
+    },
+    {
+      "id": "night",
+      "at": "At night"
+    },
+    {
+      "id": "end",
+      "at": "So the"
+    },
+    {
+      "id": "next",
+      "at": "Next"
+    }
+  ],
+  "keywords": [
+    "bridge",
+    "bridges",
+    "gap",
+    "steel",
+    "concrete",
+    "expansion",
+    "joint",
+    "combs",
+    "interlock",
+    "rails",
+    "bend",
+    "hot",
+    "breathes",
+    "fifty",
+    "kilometre",
+    "force"
+  ],
+  "caption_replace": {
+    "fifty": "50"
+  },
+  "ambience": "railway",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Expansion_joint",
+    "https://en.wikipedia.org/wiki/Thermal_expansion",
+    "https://practical.engineering/blog/2023/12/5/why-railroads-dont-need-expansion-joints"
+  ],
+  "post": {
+    "hook_text": "Why don't bridges tear themselves apart?",
+    "caption": "Why don't bridges tear themselves apart? Steel stretches in the heat, so every bridge leaves a gap on purpose. HIDDEN DANGER #expansionjoint",
+    "hashtags": [
+      "#shorts",
+      "#bridges",
+      "#engineering",
+      "#science",
+      "#physics",
+      "#hiddendanger"
+    ]
+  }
+}

@@ -82,5 +82,9 @@
  "wheelcone": {
   "arm": "countdown_whatif",
   "at": "2026-12-16T19:17Z"
+ },
+ "expansionjoint": {
+  "arm": "shock_number",
+  "at": "2026-12-17T01:17Z"
  }
 }
