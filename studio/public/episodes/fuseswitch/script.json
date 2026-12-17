@@ -1,0 +1,51 @@
+{
+  "id": "fuseswitch",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Why does a tiny wire save your house?",
+  "series": "hidden-danger",
+  "lines": [
+    "Why does a tiny wire save your house?",
+    "Relax. It's supposed to die.",
+    "Every wire heats up when current flows.",
+    "Double the current, and the heat is four times bigger.",
+    "Push too much, and the wall wires glow, and start a fire.",
+    "So you add a weak link on purpose. This is a fuse.",
+    "A thin wire, built to melt first.",
+    "It melts, the circuit breaks, the power stops.",
+    "But replacing it every time? Annoying.",
+    "So Indian homes use an MCB, the switches on your board.",
+    "Inside, a strip of two metals bends when it gets hot.",
+    "It flips the switch off, and a magnet slams it off in a short circuit.",
+    "Then you just flip it back on.",
+    "Tiny wire. Huge sacrifice.",
+    "Next: why can birds sit on power lines?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "Why"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "heat", "at": "Every wire"},
+    {"id": "four", "at": "Double"},
+    {"id": "fire", "at": "Push too"},
+    {"id": "weak", "at": "So you add"},
+    {"id": "thin", "at": "A thin"},
+    {"id": "melt", "at": "It melts"},
+    {"id": "annoy", "at": "But replacing"},
+    {"id": "mcb", "at": "So Indian"},
+    {"id": "bimetal", "at": "Inside"},
+    {"id": "magnet", "at": "It flips"},
+    {"id": "flip", "at": "Then you"},
+    {"id": "verdict", "at": "Tiny wire"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["wire", "house", "die", "heat", "four", "fire", "fuse", "melt", "melts", "MCB", "metals", "magnet", "short", "circuit", "sacrifice", "birds"],
+  "caption_replace": {"four": "4"},
+  "ambience": "workshop",
+  "sources": ["https://en.wikipedia.org/wiki/Fuse_(electrical)", "https://en.wikipedia.org/wiki/Circuit_breaker"],
+  "post": {
+    "hook_text": "Why does a tiny wire save your house?",
+    "caption": "Why does a tiny wire save your house? A fuse is a deliberate weak link: too much current melts it first. An MCB does the same with a bending metal strip and a magnet, and you can reset it. Hidden Danger #1. Next: why can birds sit on power lines?",
+    "hashtags": ["#shorts", "#electricity", "#fuse", "#MCB", "#science", "#howitworks", "#hiddendanger"]
+  }
+}

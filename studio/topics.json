@@ -689,8 +689,11 @@
         "https://en.wikipedia.org/wiki/Fuse_(electrical)",
         "https://en.wikipedia.org/wiki/Circuit_breaker"
       ],
-      "status": "new",
-      "source": "growth-brain"
+      "status": "done",
+      "source": "growth-brain",
+      "started": "2026-12-17T13:17:17",
+      "finished": "2026-12-17T13:32:43",
+      "title": "Why does a tiny wire save your house?"
     },
     {
       "id": "whatifbrakesfail",
