@@ -60,8 +60,8 @@
   "why": "What-if on a real system; India relevance."
  },
  "whatifmoon": {
-  "score": 20,
-  "why": "Hook duplicates expansionjoint; rewrite as a physically correct what-if (tides, gravity)."
+  "score": 18,
+  "why": "Tides are physical but far from everyday; weaker."
  },
  "dabbawala": {
   "skip": true,
@@ -69,7 +69,7 @@
  },
  "plimsoll": {
   "score": 21,
-  "why": "Hidden danger line on every ship; keep the safety mechanism, drop history."
+  "why": "Hidden-danger mechanism on every ship; keep."
  },
  "catseye": {
   "score": 23,
@@ -82,5 +82,21 @@
  "deadmanswitch": {
   "score": 23,
   "why": "Hidden danger on Indian locomotives; matches high stayed rates."
+ },
+ "whatifgravityhalf": {
+  "score": 23,
+  "why": "Everyday-force what-if like friction (76% viewed, our best retention)."
+ },
+ "whatifozone": {
+  "score": 15,
+  "why": "Environmental and abstract, drifts toward off-series."
+ },
+ "whatiflightning": {
+  "score": 22,
+  "why": "What-if on an everyday system; fine."
+ },
+ "fuseswitch": {
+  "score": 23,
+  "why": "Hidden danger in a household object, relatable in India."
  }
 }

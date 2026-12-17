@@ -104,5 +104,29 @@
    "https://en.wikipedia.org/wiki/Fuse_(electrical)",
    "https://en.wikipedia.org/wiki/Circuit_breaker"
   ]
+ },
+ {
+  "id": "whatifbrakesfail",
+  "format": "story-2d",
+  "status": "new",
+  "score": 22,
+  "hook": "What if every brake stopped working for five seconds?",
+  "angle": "What-if on friction brakes: vehicles keep rolling and only drag slows them, trains need over a kilometre to stop; then the real reason brakes fail safe (train air brakes apply when pressure is lost). Physically correct, no crash footage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Railway_air_brake",
+   "https://en.wikipedia.org/wiki/Braking_distance"
+  ]
+ },
+ {
+  "id": "lightningrod",
+  "format": "story-2d",
+  "status": "new",
+  "score": 21,
+  "hook": "The metal spike on your roof is there to save you.",
+  "angle": "Hidden danger: a lightning rod does not attract strikes, it gives one a safe low-resistance path to the ground. Thick cable into the earth does the work.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lightning_rod",
+   "https://www.weather.gov/safety/lightning-science-rods"
+  ]
  }
 ]
