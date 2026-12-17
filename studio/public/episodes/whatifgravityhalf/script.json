@@ -1,0 +1,40 @@
+{
+  "id": "whatifgravityhalf",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if gravity halved for 5 seconds?",
+  "ambience": "sky",
+  "lines": [
+    "What if gravity halved for five seconds?",
+    "Everyone thinks you'd float away. Wrong.",
+    "One. You weigh half. Your jump gets twice as high, so a hop clears a fence.",
+    "Two. Buildings feel half the load. They're built with a safety margin, so nothing falls.",
+    "Three. Cars lose half their grip, because grip comes from weight. Braking distance doubles. Corners get scary.",
+    "And the air? It stays. Five seconds is far too short for it to go anywhere.",
+    "Relax. This can't happen.",
+    "Gravity comes from Earth's mass and size, and neither can change in a second.",
+    "So you'd just jump higher, and brake worse.",
+    "Next: what if the Moon vanished?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if"},
+    {"id": "wrong", "at": "Everyone thinks"},
+    {"id": "jump", "at": "One. You weigh"},
+    {"id": "build", "at": "Two"},
+    {"id": "cars", "at": "Three"},
+    {"id": "air", "at": "And the air"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "why", "at": "Gravity comes"},
+    {"id": "end", "at": "So you'd"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["gravity", "halved", "five", "seconds", "weigh", "half", "twice", "jump", "buildings", "grip", "doubles", "air", "mass", "size", "brake", "Moon"],
+  "caption_replace": {"five seconds": "5 seconds"},
+  "sources": ["https://en.wikipedia.org/wiki/Gravity", "https://www.nasa.gov/audience/forstudents/5-8/features/what-is-gravity-58.html", "https://en.wikipedia.org/wiki/Braking_distance", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"],
+  "post": {
+    "hook_text": "What if gravity halved for 5 seconds?",
+    "caption": "You wouldn't float away. You'd jump twice as high, buildings would stand, and cars would brake worse. Next: what if the Moon vanished?",
+    "hashtags": ["#shorts", "#whatif", "#gravity", "#physics", "#science", "#didyouknow"]
+  }
+}

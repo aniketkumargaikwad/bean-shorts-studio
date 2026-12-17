@@ -86,5 +86,9 @@
  "expansionjoint": {
   "arm": "shock_number",
   "at": "2026-12-17T01:17Z"
+ },
+ "whatifgravityhalf": {
+  "arm": "myth_bust",
+  "at": "2026-12-17T07:17Z"
  }
 }

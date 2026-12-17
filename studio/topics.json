@@ -580,7 +580,7 @@
       "id": "whatifmoon",
       "format": "story-2d",
       "status": "new",
-      "score": 20,
+      "score": 18,
       "hook": "Every bridge has a gap, or it would tear itself apart.",
       "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
       "sources": [
@@ -608,15 +608,18 @@
     {
       "id": "whatifgravityhalf",
       "format": "story-2d",
-      "status": "new",
-      "score": 22,
+      "status": "done",
+      "score": 23,
       "hook": "What if gravity halved for five seconds?",
       "angle": "Everyday-force what-if: objects and bodies lighter, vehicle grip and building loads change, atmosphere not instantly lost. Keep to buildings, vehicles, tyre grip, jumping; end on why gravity is constant.",
       "sources": [
         "https://en.wikipedia.org/wiki/Gravity",
         "https://www.nasa.gov/audience/forstudents/5-8/features/what-is-gravity-58.html"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "started": "2026-12-17T07:17:12",
+      "finished": "2026-12-17T07:32:20",
+      "title": "What if gravity halved for 5 seconds?"
     },
     {
       "id": "whatifrailsignals",
@@ -654,7 +657,7 @@
       "id": "whatifozone",
       "format": "story-2d",
       "status": "new",
-      "score": 20,
+      "score": 15,
       "hook": "What if the ozone layer vanished for a day?",
       "angle": "What-if about an atmospheric system: UV rises sharply but no overnight collapse; frame as UV and shade, not medical advice; end on the Montreal Protocol recovery.",
       "sources": [
@@ -679,7 +682,7 @@
     {
       "id": "fuseswitch",
       "format": "story-2d",
-      "score": 22,
+      "score": 23,
       "hook": "Why does a tiny wire in your plug save your house?",
       "angle": "Hidden danger: a fuse or MCB melts or trips when current exceeds its rating, cutting power before wires overheat. Indian MCB boards for Hindi.",
       "sources": [
@@ -687,6 +690,32 @@
         "https://en.wikipedia.org/wiki/Circuit_breaker"
       ],
       "status": "new",
+      "source": "growth-brain"
+    },
+    {
+      "id": "whatifbrakesfail",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "What if every brake stopped working for five seconds?",
+      "angle": "What-if on friction brakes: vehicles keep rolling and only drag slows them, trains need over a kilometre to stop; then the real reason brakes fail safe (train air brakes apply when pressure is lost). Physically correct, no crash footage.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Railway_air_brake",
+        "https://en.wikipedia.org/wiki/Braking_distance"
+      ],
+      "source": "growth-brain"
+    },
+    {
+      "id": "lightningrod",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "The metal spike on your roof is there to save you.",
+      "angle": "Hidden danger: a lightning rod does not attract strikes, it gives one a safe low-resistance path to the ground. Thick cable into the earth does the work.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lightning_rod",
+        "https://www.weather.gov/safety/lightning-science-rods"
+      ],
       "source": "growth-brain"
     }
   ]
