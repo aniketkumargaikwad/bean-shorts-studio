@@ -189,7 +189,7 @@ def src_hash(d):
     h = hashlib.sha1()
     for f in ("script.json", "words.json"):
         if (d / f).exists():
-            h.update((d / f).read_bytes())
+            h.update((d / f).read_bytes().replace(b"\r\n", b"\n"))   # same hash on Windows and in the cloud
     return h.hexdigest()[:12]
 
 
