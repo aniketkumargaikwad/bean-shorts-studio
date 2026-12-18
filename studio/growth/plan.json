@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17",
-  "note": "Day 5: still no arm with 4 topics or retention (n<=2), none retired. Added wait_for_it arm (what-if visual promise). Explore 0.4.",
-  "explore": 0.4,
+  "updated": "2026-12-18",
+  "note": "Day 6: no arm has 4 topics with retention, none retired. Number-led short what-ifs lead retention (cables 78% EN, 104% HI; friction 76%). Added 2 arms, explore 0.35.",
+  "explore": 0.35,
   "arms": [
     {
       "id": "shock_number",
@@ -80,21 +80,33 @@
       "name": "Wait for it (visual promise)",
       "status": "active",
       "instruction": "Line 1 (max 9 words) names the one visual the viewer is waiting for ('Watch what the tyre does at second four.'), and the first frame shows the everyday scene with a small on-screen 'wait for it' tag. Build 2-3 consequences toward it, with Bean reacting, and show it only in the last 8 seconds, then the one-line real reason. Same in Hindi with short sentences and '!'."
+    },
+    {
+      "id": "fix_it_chain",
+      "name": "If you... but... so you... chain",
+      "status": "active",
+      "instruction": "Line 1 (max 10 words) sets one everyday failure ('If you seal a train door with tape, it still blows open.'). Each next line fixes the last failure with 'But... So...' until the real mechanism appears; the first frame shows Bean's failed attempt. Same chain and numbers in Hindi, short sentences."
+    },
+    {
+      "id": "two_second_payoff",
+      "name": "Payoff image in the first 2 seconds",
+      "status": "active",
+      "instruction": "Line 1 (max 8 words) names the strangest result up front ('Gravity doubles. Your fridge sinks into the floor.') and the first frame shows that result big. Lines 2-4 explain how it gets there in order, and the last line returns to the opening image. Same in Hindi with '!' on the result."
     }
   ],
   "directions": {
     "prefer": "WHAT IF? hypotheticals about everyday forces, machines and systems, and HIDDEN DANGER mechanisms of everyday objects; Indian railways, machines and infrastructure for Hindi. Told in 2D.",
     "careful": "Off-series topics (history oddities, wars, disasters, animals, people stories) are out. Keep every consequence physically correct: no pop-science myths (e.g. 'concrete turns to dust without oxygen').",
     "india": "Bean Samjhaye got 17,865 YouTube views in 28 days vs 13,025 for Bean Explains (about 1.4x); keep at least one India-relevant topic in every three.",
-    "length": "Cap 50 s English, 55 s Hindi; allow up to 60 s Hindi only for Indian machines. Data: whatiffriction 40.6 s 76% viewed; pambanbridge_hi 74.5 s 71.5% viewed and 4 subs (so topic beats length); burjkhalifa_hi 78.5 s 37% viewed and 585 views.",
+    "length": "Cap 50 s English, 55 s Hindi; up to 60 s Hindi only for Indian machines. Best retention is in 40-50 s Shorts (friction 40.6 s 76%, cables 40.2 s 78%); 74-78 s Shorts lost viewers except pambanbridge_hi (71.5%). expansionjoint (46 s, shock_number) has 317 views so far: recheck.",
     "formats": "vidIQ (13 Dec): 'How a simple thing becomes a giant machine' and danger + everyday mechanism break out at millions of views on tiny channels; see studio/growth/MARKET.md. 14 Dec: 'What if X disappeared for 5 seconds' is the strongest repeatable breakout format found (see identity).",
     "hindi": "Bunty voice, V1 takes no tags: emotion through short sentences, '!' and '?' and a repeated key word. Hindi 28-day avg viewed 49% vs English 57%: open on a physical image or a person-sized problem, one idea per sentence. Indian machines with a huge number in the title. Day-1 whatifcables_hi 618 vs EN 1,116 but gps_hi 821 vs EN 285: Hindi is not reliably worse; judge by retention.",
     "titles": "Title is ALWAYS a question under 60 chars that the video answers, the series' wording first. EN: 'What If <thing> Vanished for 5 Seconds?', 'Why Don't <thing> <danger>?', 'What Happens If <everyday moment>?'. HI: 'अगर <thing> 5 सेकंड के लिए गायब हो जाए तो?', '<thing> … क्यों नहीं <danger>?', English nouns as people say them, one emoji. Line 1 = the same question, spoken in under 3 s.",
-    "series": "WHAT IF? and HIDDEN DANGER stay 50/50. Day-1 views remain ~1,000 for both (what-if 285-1,184; hidden-danger chenab 1,190). Only retention separates them: whatiffriction 76% viewed. If what-if retention beats hidden-danger when the 15-16 Dec Shorts land, move to 60/40 what-if. End every Short with a one-line tease of the next question in the series, never an ask. Number the series in the description only.",
+    "series": "WHAT IF? and HIDDEN DANGER stay 50/50 for now. Retention so far: what-if cables 78% EN / 104% HI, friction 76% / 60%, earthstops 63% EN; hidden-danger chenab 48%, ballast 45%. Views are all in the ~1,000 pool, so move to 60/40 what-if only if the 15-17 Dec what-ifs also beat hidden-danger on stayed. Pair what-ifs as numbered parts (gravity halved / doubled). End with a one-line tease of the next question, never an ask.",
     "endings": "Loop the last line back to line 1 (EN pilotmeals 153% and emuwar 107% average viewed). Hindi: end on a short punchy line that echoes line 1.",
     "identity": "Two recurring series, nothing else (owner push 14 Dec 2026). (1) WHAT IF?: a hypothetical about an everyday force, machine or system ('What if friction vanished for 5 seconds?', 'What if every GPS satellite switched off?'), told as 3-4 escalating, physically correct consequences with Bean reacting, ending on the real reason it never happens (or the day it nearly did). vidIQ 14 Dec: 'What If Friction Disappeared 5 Seconds' 3.3M on a 4.9K channel, 'Skeleton' 2.8M, 'Oxygen' 1.5M, 15-40K on sub-300 channels (our ceiling is ~1.2K). (2) HIDDEN DANGER: the hidden mechanism in an everyday object or machine that keeps you alive (ballast 70% stayed, elevator 62%, submarine 62%); Hindi leans to Indian railways and big machines. Fast-growing peer Deep Cut Explained (14.8K subs, +460%/30 d) posts one tight theme with question titles. No more random history oddities, wars or disasters (emu war 42%, Hiroshima 46%): they give a viewer no reason to subscribe.",
     "descriptions": "Description: line 1 repeats the title question, line 2 gives the one-sentence answer without the payoff twist, then series name + number and 3 hashtags (#Shorts plus topic and series). EN and HI written separately, no link or sub request.",
-    "arms_note": "Subs lead so far: simple_to_giant 5 subs (pamban pair), you_pov 2, why_you 2. Views are pinned at the ~1,000 test pool, so judge arms by stayed and avg % viewed."
+    "arms_note": "Arm n is 1-2 each, so nothing is retired. Best: shock_number via whatifcables (EN 78%, HI 104% viewed). simple_to_giant 5 subs, you_pov 2. Weakest stayed: contrast_flip 0.49 (n=1). Judge by stayed and avg % viewed until a Short passes ~1,500 views."
   },
   "format_test": {
     "status": "ended: 2D only (owner decision 2026-12-14)",

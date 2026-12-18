@@ -60,16 +60,16 @@
   "why": "What-if on a real system; India relevance."
  },
  "whatifmoon": {
-  "score": 18,
-  "why": "Tides are physical but far from everyday; weaker."
+  "skip": true,
+  "why": "Duplicate of published expansionjoint (and the id does not match the topic)."
  },
  "dabbawala": {
   "skip": true,
   "why": "Off-series (people/business story); not a what-if or hidden danger."
  },
  "plimsoll": {
-  "score": 21,
-  "why": "Hidden-danger mechanism on every ship; keep."
+  "score": 16,
+  "why": "Reads as history (coffin ships); history lost viewers (emuwar 32% viewed). Only with a modern first line about the painted line on a ship you can see."
  },
  "catseye": {
   "score": 23,
@@ -88,8 +88,8 @@
   "why": "Everyday-force what-if like friction (76% viewed, our best retention)."
  },
  "whatifozone": {
-  "score": 15,
-  "why": "Environmental and abstract, drifts toward off-series."
+  "skip": true,
+  "why": "Abstract, UV/health-adjacent, drifts off both series."
  },
  "whatiflightning": {
   "score": 22,
@@ -98,5 +98,9 @@
  "fuseswitch": {
   "score": 23,
   "why": "Hidden danger in a household object, relatable in India."
+ },
+ "lightningrod": {
+  "score": 23,
+  "why": "Everyday object plus danger, relatable; fits best stayed pattern."
  }
 }

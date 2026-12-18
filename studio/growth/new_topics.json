@@ -128,5 +128,70 @@
    "https://en.wikipedia.org/wiki/Lightning_rod",
    "https://www.weather.gov/safety/lightning-science-rods"
   ]
+ },
+ {
+  "id": "planewindowhole",
+  "format": "story-2d",
+  "status": "new",
+  "score": 23,
+  "hook": "Why does every plane window have a tiny hole?",
+  "angle": "Hidden danger: the breather hole in the middle pane of an airliner window lets cabin pressure load the outer pane, so the outer pane carries the pressure, and keeps the inner pane fog-free. Payoff: if the outer pane failed, the middle pane still holds. Everyday object, relatable for Indian flyers.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aircraft_window",
+   "https://www.faa.gov/"
+  ],
+  "series": "hidden-danger"
+ },
+ {
+  "id": "earthwire",
+  "format": "story-2d",
+  "status": "new",
+  "score": 23,
+  "hook": "Why is the middle pin on your plug longer?",
+  "angle": "Hidden danger: the longer earth pin opens the socket shutters and connects the metal body to the ground first, so a fault current trips the fuse or breaker instead of shocking you. Indian 3-pin plug with a fridge or iron as the example. No medical claims.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ground_(electricity)",
+   "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+  ],
+  "series": "hidden-danger"
+ },
+ {
+  "id": "whatifgravitydouble",
+  "format": "story-2d",
+  "status": "new",
+  "score": 22,
+  "hook": "What if gravity doubled for five seconds?",
+  "angle": "What-if, part 2 of the gravity pair: everything weighs twice as much, so shelves, cables and floors take double load. Most structures survive thanks to safety factors of about two or more, but people stumble and falling things hit harder. End on why gravity is fixed by Earth's mass.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gravity_of_Earth",
+   "https://en.wikipedia.org/wiki/Factor_of_safety"
+  ],
+  "series": "what-if"
+ },
+ {
+  "id": "lhbcoach",
+  "format": "story-2d",
+  "status": "new",
+  "score": 22,
+  "hook": "Why do new Indian train coaches stay upright in a crash?",
+  "angle": "Hidden danger: LHB coaches use centre buffer couplers and anti-climbing design so coaches stay in line instead of riding over each other; older ICF coaches telescoped more. Indian Railways has been replacing ICF with LHB. Keep factual, no accident gore.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Linke-Hofmann-Busch",
+   "https://en.wikipedia.org/wiki/Integral_Coach_Factory"
+  ],
+  "series": "hidden-danger"
+ },
+ {
+  "id": "tyretread",
+  "format": "story-2d",
+  "status": "new",
+  "score": 21,
+  "hook": "Why do tyres have grooves, and what if they didn't?",
+  "angle": "Hidden danger plus what-if: the grooves channel water out from under the tyre so it does not ride on a film of water (aquaplaning). Payoff: a bald tyre in heavy rain loses grip fast, which is why monsoon roads are risky; tread wear indicator bars and the coin check.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hydroplaning",
+   "https://en.wikipedia.org/wiki/Tire"
+  ],
+  "series": "hidden-danger"
  }
 ]
