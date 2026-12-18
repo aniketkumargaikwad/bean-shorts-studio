@@ -1,0 +1,64 @@
+{
+ "id": "deadmanswitch_hi",
+ "lang": "hi",
+ "title": {
+  "text": "ड्राइवर बेहोश हो तो ट्रेन क्यों रुकती है? 🚆",
+  "score": 80,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why does a train stop if the driver...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:00Z",
+ "draft": false,
+ "src": "303b68dfc11f",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.7,
+  "total_s": 51.2,
+  "lines": 14,
+  "longest_s": 4.2,
+  "long_beats": [],
+  "wpm": 178,
+  "score": 100
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "ड्राइवर बेहोश हो तो ट्रेन क्यों रुकती है?\nविजिलेंस डिवाइस बार बार पूछता है: जाग रहे हो? जवाब ना मिले तो ब्रेक अपने आप लग जाते",
+  "issues": [
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A driver faints, and the train stops by itself. Why?",
+  "score": 39,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 39,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 76,
+ "grade": "A",
+ "fixes": []
+}

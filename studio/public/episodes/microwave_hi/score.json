@@ -1,0 +1,107 @@
+{
+ "id": "microwave_hi",
+ "lang": "hi",
+ "title": {
+  "text": "तुम्हारा माइक्रोवेव खाना गरम नहीं करता, हिलाता है 🍫",
+  "score": 80,
+  "chars": 47,
+  "issues": [
+   "mobile: a mobile feed shows about \"Your microwave doesn't heat food. It...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:25:03Z",
+ "draft": false,
+ "src": "5c83267d371f",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.6,
+  "total_s": 73.5,
+  "lines": 14,
+  "longest_s": 7.6,
+  "long_beats": [
+   [
+    2,
+    7.6
+   ],
+   [
+    4,
+    5.8
+   ],
+   [
+    5,
+    7.4
+   ],
+   [
+    7,
+    6.4
+   ],
+   [
+    8,
+    5.6
+   ],
+   [
+    9,
+    4.7
+   ],
+   [
+    11,
+    6.7
+   ],
+   [
+    12,
+    7.3
+   ],
+   [
+    13,
+    5.7
+   ]
+  ],
+  "wpm": 171,
+  "score": 23
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "1945 में जेब में पिघली एक चॉकलेट से माइक्रोवेव बना। अगली बार प्लेट घूमते देखो तो याद करना।\n\n#microwave #howitworks #science #",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A chocolate bar just melted in his pocket.",
+  "score": 31,
+  "yt": {
+   "verdict": 32,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 29,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 30,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 42,
+ "grade": "C",
+ "fixes": [
+  "Line 2 runs 7.6 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 5.8 s with one picture: split it or change the visual mid-line",
+  "73.5 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

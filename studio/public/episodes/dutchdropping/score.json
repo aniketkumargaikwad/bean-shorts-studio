@@ -1,0 +1,75 @@
+{
+ "id": "dutchdropping",
+ "lang": "en",
+ "title": {
+  "text": "Dutch scouts get dropped in a forest at night",
+  "score": 76,
+  "chars": 45,
+  "issues": [
+   "mobile: a mobile feed shows about \"Dutch scouts get dropped in a forest at...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:17Z",
+ "draft": false,
+ "src": "484bdc7c6727",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.4,
+  "total_s": 49.0,
+  "lines": 17,
+  "longest_s": 3.8,
+  "long_beats": [],
+  "wpm": 212,
+  "score": 75
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "The Dutch 'dropping' is a real scouting tradition: blindfolded, driven around, left to find the way back. Would you survive i",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 143 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In the Netherlands, kids get dropped in a forest at night, on purpose.",
+  "score": 35,
+  "yt": {
+   "verdict": 34,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 36,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 36,
+  "verdict": "FLAGGED",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.26 across 17 sentences (want 0.55+)"
+ },
+ "overall": 54,
+ "grade": "C",
+ "fixes": [
+  "Hook 35: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.4 s: say the question in under 3 s",
+  "Title: mobile: a mobile feed shows about \"Dutch scouts get dropped in a forest at...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+  "Reads machine-written (36): variation 0.26 across 17 sentences (want 0.55+)"
+ ]
+}

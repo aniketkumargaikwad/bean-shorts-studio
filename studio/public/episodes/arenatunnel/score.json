@@ -1,0 +1,92 @@
+{
+ "id": "arenatunnel",
+ "lang": "en",
+ "title": {
+  "text": "How do you dig a tunnel under the SEA without flooding it?",
+  "score": 84,
+  "chars": 58,
+  "issues": [
+   "mobile: a mobile feed shows about \"How do you dig a tunnel under the SEA...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:09Z",
+ "draft": false,
+ "src": "9302b1420257",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.4,
+  "total_s": 54.2,
+  "lines": 13,
+  "longest_s": 6.0,
+  "long_beats": [
+   [
+    5,
+    6.0
+   ],
+   [
+    6,
+    5.3
+   ],
+   [
+    10,
+    5.1
+   ],
+   [
+    13,
+    5.5
+   ]
+  ],
+  "wpm": 209,
+  "score": 68
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Two crews dug toward each other from England and France and met in the middle in 1990 🤯 Send this to someone who loves engine",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 131 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "How do you dig a tunnel under the sea, without flooding it?",
+  "score": 44,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 45,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 54,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.38 across 17 sentences (want 0.55+)"
+ },
+ "overall": 60,
+ "grade": "B",
+ "fixes": [
+  "Hook 44: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 5 runs 6.0 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"How do you dig a tunnel under the SEA...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

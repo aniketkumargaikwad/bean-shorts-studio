@@ -1,0 +1,79 @@
+{
+ "id": "vasa",
+ "lang": "en",
+ "title": {
+  "text": "3 reasons Sweden's mightiest warship sank. The 3rd is wild.",
+  "score": 94,
+  "chars": 59,
+  "issues": [
+   "mobile: a mobile feed shows about \"3 reasons Sweden's mightiest warship...\" - check the subject survives"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:48Z",
+ "draft": false,
+ "src": "2adc2cc110b9",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.8,
+  "total_s": 51.6,
+  "lines": 16,
+  "longest_s": 5.2,
+  "long_beats": [
+   [
+    3,
+    5.2
+   ]
+  ],
+  "wpm": 212,
+  "score": 67
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "The Vasa sank 1,300 m into its first trip in 1628, and was raised almost intact 333 years later. The best preserved ship is t",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 145 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Three reasons Sweden's mightiest warship sank. The third is wild.",
+  "score": 42,
+  "yt": {
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 49,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 68,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "1.8 contractions, 1.2 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 63,
+ "grade": "B",
+ "fixes": [
+  "Hook 42: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.8 s: say the question in under 3 s",
+  "Line 3 runs 5.2 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"3 reasons Sweden's mightiest warship...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

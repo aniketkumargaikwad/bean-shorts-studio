@@ -1,0 +1,96 @@
+{
+ "id": "planewindows",
+ "lang": "en",
+ "title": {
+  "text": "Plane windows were square… until planes fell out of the sky",
+  "score": 76,
+  "chars": 59,
+  "issues": [
+   "mobile: a mobile feed shows about \"Plane windows were square… until planes...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:41Z",
+ "draft": false,
+ "src": "3856b94bc08f",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.2,
+  "total_s": 50.6,
+  "lines": 10,
+  "longest_s": 6.7,
+  "long_beats": [
+   [
+    2,
+    6.7
+   ],
+   [
+    4,
+    6.0
+   ],
+   [
+    6,
+    6.3
+   ],
+   [
+    9,
+    6.0
+   ],
+   [
+    10,
+    5.2
+   ]
+  ],
+  "wpm": 194,
+  "score": 35
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "The de Havilland Comet disasters of 1954 are why every plane window is round ✈️ Never looking at that tiny hole the same way.",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Airplane windows used to be square, until planes started falling out of the sky.",
+  "score": 36,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Before and After",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 37,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 60,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "1.9 contractions, 1.3 personal pronouns per 100 words, 1 structural tell(s) [triad]"
+ },
+ "overall": 50,
+ "grade": "C",
+ "fixes": [
+  "Hook 36: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 1 takes 4.2 s: say the question in under 3 s",
+  "Line 2 runs 6.7 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 6.0 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"Plane windows were square… until planes...\" - check the subject survives",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

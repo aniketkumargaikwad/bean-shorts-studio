@@ -1,0 +1,72 @@
+{
+ "id": "whatifindiagrid",
+ "lang": "en",
+ "title": {
+  "text": "What if India's power grid shut off?",
+  "score": 94,
+  "chars": 36,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:54Z",
+ "draft": false,
+ "src": "53dc58940010",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 37.9,
+  "lines": 12,
+  "longest_s": 3.9,
+  "long_beats": [],
+  "wpm": 198,
+  "score": 100
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "In July 2012, India's grids collapsed and about 620 million people lost power. A grid must hold 50 Hz: when demand beats supp",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 210 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "You're in Delhi. What if the whole grid shut off?",
+  "score": 42,
+  "yt": {
+   "verdict": 45,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "FRONTLOAD",
+   "weakest_detail": "no payload word anywhere in the line; weak opener \"yo\""
+  }
+ },
+ "human": {
+  "score": 66,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.44 across 19 sentences (want 0.55+)"
+ },
+ "overall": 71,
+ "grade": "B",
+ "fixes": [
+  "Hook 42: put something at stake (what you'd lose, break, never get back); no payload word anywhere in the line; weak opener \"yo\"",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

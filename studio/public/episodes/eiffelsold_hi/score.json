@@ -1,0 +1,95 @@
+{
+ "id": "eiffelsold_hi",
+ "lang": "hi",
+ "title": {
+  "text": "इस ठग ने एफ़िल टावर बेच दिया… दो बार 😳",
+  "score": 80,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"This con man sold the Eiffel Tower…...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:01Z",
+ "draft": false,
+ "src": "6e2ab3a49d35",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 61.9,
+  "lines": 15,
+  "longest_s": 5.7,
+  "long_beats": [
+   [
+    2,
+    5.5
+   ],
+   [
+    3,
+    5.7
+   ],
+   [
+    4,
+    4.6
+   ],
+   [
+    5,
+    5.3
+   ],
+   [
+    7,
+    4.8
+   ],
+   [
+    8,
+    4.5
+   ]
+  ],
+  "wpm": 185,
+  "score": 21
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "1925 में विक्टर लस्टिग ने सरकारी अफ़सर बनकर एफ़िल टावर कबाड़ में बेच दिया। खरीदार इतना शर्मिंदा था कि पुलिस तक नहीं गया, तो ल",
+  "issues": [
+   "FIRST LINE: 144 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A man sold the Eiffel Tower. Twice.",
+  "score": 40,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 48,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.1 s: say the question in under 3 s",
+  "Line 2 runs 5.5 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.7 s with one picture: split it or change the visual mid-line",
+  "61.9 s long: cut to 55 s or less",
+  "Caption: FIRST LINE: 144 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

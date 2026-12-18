@@ -1,0 +1,107 @@
+{
+ "id": "arenatunnel_hi",
+ "lang": "hi",
+ "title": {
+  "text": "समुद्र के नीचे टनल, बिना पानी भरे कैसे? 🤯",
+  "score": 84,
+  "chars": 58,
+  "issues": [
+   "mobile: a mobile feed shows about \"How do you dig a tunnel under the SEA...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:59Z",
+ "draft": false,
+ "src": "860ff252eaf9",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.0,
+  "total_s": 69.9,
+  "lines": 13,
+  "longest_s": 8.0,
+  "long_beats": [
+   [
+    2,
+    5.7
+   ],
+   [
+    3,
+    4.7
+   ],
+   [
+    4,
+    5.6
+   ],
+   [
+    5,
+    6.3
+   ],
+   [
+    6,
+    8.0
+   ],
+   [
+    9,
+    4.7
+   ],
+   [
+    10,
+    7.5
+   ],
+   [
+    12,
+    5.5
+   ],
+   [
+    13,
+    7.4
+   ]
+  ],
+  "wpm": 176,
+  "score": 5
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "इंग्लैंड और फ्रांस की टीमें दोनों तरफ़ से खोदती हुई 1990 में बीच में मिलीं। किसी इंजीनियरिंग वाले दोस्त को भेजो!\n\n#engineerin",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "How do you dig a tunnel under the sea, without flooding it?",
+  "score": 44,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 45,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 42,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 4.0 s: say the question in under 3 s",
+  "Line 2 runs 5.7 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "69.9 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

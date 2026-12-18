@@ -1,0 +1,93 @@
+{
+ "id": "microwave",
+ "lang": "en",
+ "title": {
+  "text": "Your microwave doesn't heat food. It SHAKES it.",
+  "score": 80,
+  "chars": 47,
+  "issues": [
+   "mobile: a mobile feed shows about \"Your microwave doesn't heat food. It...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:31Z",
+ "draft": false,
+ "src": "14b97fda823a",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 55.6,
+  "lines": 14,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    2,
+    4.6
+   ],
+   [
+    5,
+    6.8
+   ],
+   [
+    7,
+    4.6
+   ],
+   [
+    11,
+    5.3
+   ]
+  ],
+  "wpm": 196,
+  "score": 67
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "A melted chocolate bar in 1945 gave us the microwave 🍫⚡ Your food is just billions of water molecules flipping every second. ",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 172 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A chocolate bar just melted in his pocket.",
+  "score": 31,
+  "yt": {
+   "verdict": 32,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 29,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 30,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 63,
+  "verdict": "REVIEW",
+  "weakest": "SPECIFICITY",
+  "detail": "5 concrete markers, 2.9 per 100 words (want 4+)"
+ },
+ "overall": 57,
+ "grade": "C",
+ "fixes": [
+  "Hook 31: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 2 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 6.8 s with one picture: split it or change the visual mid-line",
+  "55.6 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"Your microwave doesn't heat food. It...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

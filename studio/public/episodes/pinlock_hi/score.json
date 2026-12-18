@@ -1,0 +1,95 @@
+{
+ "id": "pinlock_hi",
+ "lang": "hi",
+ "title": {
+  "text": "तुम्हारी चाबी असल में धातु का पासवर्ड है 🔑",
+  "score": 90,
+  "chars": 36,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "0f6287b3e671",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.2,
+  "total_s": 60.0,
+  "lines": 13,
+  "longest_s": 6.5,
+  "long_beats": [
+   [
+    2,
+    5.5
+   ],
+   [
+    4,
+    4.9
+   ],
+   [
+    5,
+    5.2
+   ],
+   [
+    11,
+    4.8
+   ],
+   [
+    12,
+    6.5
+   ],
+   [
+    13,
+    6.3
+   ]
+  ],
+  "wpm": 173,
+  "score": 25
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "पिन टंबलर लॉक कैसे काम करता है, 1 मिलीमीटर का खेल।\n\n#howitworks #engineering #हिंदी #facts #hindifacts #shorts #viral",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Your house key is a password, made of metal. Here's how it works.",
+  "score": 37,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 33,
+   "verdict": "WEAK",
+   "weakest": "FRONTLOAD",
+   "weakest_detail": "no payload word anywhere in the line; weak opener \"yo\""
+  },
+  "inherited": true
+ },
+ "overall": 46,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 4.2 s: say the question in under 3 s",
+  "Line 2 runs 5.5 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "60.0 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

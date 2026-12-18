@@ -1,0 +1,97 @@
+{
+ "id": "romanaqueduct",
+ "lang": "en",
+ "title": {
+  "text": "The Romans moved water 50 km using only gravity",
+  "score": 94,
+  "chars": 47,
+  "issues": [
+   "mobile: a mobile feed shows about \"The Romans moved water 50 km using only...\" - check the subject survives"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:45Z",
+ "draft": false,
+ "src": "50e3a2419a99",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.1,
+  "total_s": 56.4,
+  "lines": 12,
+  "longest_s": 5.4,
+  "long_beats": [
+   [
+    4,
+    5.3
+   ],
+   [
+    5,
+    5.1
+   ],
+   [
+    7,
+    5.2
+   ],
+   [
+    8,
+    4.8
+   ],
+   [
+    9,
+    5.4
+   ]
+  ],
+  "wpm": 192,
+  "score": 32
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "A drop of just ~17 m over 50 km carried water to Nîmes for centuries 🏛️💧 Tag an engineer.\n\n#romanempire #engineering #aqueduc",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "The Romans moved water 50 kilometres using nothing but gravity.",
+  "score": 50,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 58,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 70,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "1.1 contractions, 3.4 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 58,
+ "grade": "C",
+ "fixes": [
+  "Hook 50: say 'you' or 'your' in the first six words; third person, nobody in the room",
+  "Line 1 takes 4.1 s: say the question in under 3 s",
+  "Line 4 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 5.1 s with one picture: split it or change the visual mid-line",
+  "56.4 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"The Romans moved water 50 km using only...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

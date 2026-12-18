@@ -1,0 +1,103 @@
+{
+ "id": "pisatower_hi",
+ "lang": "hi",
+ "title": {
+  "text": "पीसा की मीनार को सदियों पहले गिर जाना चाहिए था 😳",
+  "score": 80,
+  "chars": 51,
+  "issues": [
+   "mobile: a mobile feed shows about \"The Leaning Tower of Pisa should have...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "818056914769",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.8,
+  "total_s": 65.0,
+  "lines": 13,
+  "longest_s": 6.6,
+  "long_beats": [
+   [
+    1,
+    4.8
+   ],
+   [
+    3,
+    5.9
+   ],
+   [
+    7,
+    5.8
+   ],
+   [
+    9,
+    6.5
+   ],
+   [
+    10,
+    6.2
+   ],
+   [
+    11,
+    5.0
+   ],
+   [
+    12,
+    6.6
+   ],
+   [
+    13,
+    4.6
+   ]
+  ],
+  "wpm": 179,
+  "score": 15
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "100 साल की रुकावट ने इसे बचाया, और 1990 के दशक में इंजीनियरों ने नीचे से मिट्टी निकालकर इसे करीब 40 सेमी सीधा किया। ये उस दोस",
+  "issues": [
+   "FIRST LINE: 168 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "The Leaning Tower of Pisa should have fallen centuries ago. Here's why it didn't.",
+  "score": 48,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 58,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 48,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 4.8 s: say the question in under 3 s",
+  "Line 1 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.9 s with one picture: split it or change the visual mid-line",
+  "65.0 s long: cut to 55 s or less",
+  "Caption: FIRST LINE: 168 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

@@ -146,7 +146,8 @@ def merge_brain(topics_path=TOPICS):
     added = 0
     for x in _read(NEW_TOPICS, []):
         if x.get("id") and x["id"] not in have and x.get("format") in BEAN_FORMATS and x.get("hook"):
-            t["topics"].append({**x, "status": "new", "source": "growth-brain"})
+            t["topics"].append({**x, "status": "new", "source": "growth-brain",
+                                "added": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
             have.add(x["id"])
             added += 1
     scored = 0

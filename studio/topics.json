@@ -10,7 +10,9 @@
       "angle": "Victor Lustig's 1925 con: fake government letters, scrap-metal dealers, the second attempt.",
       "started": "2026-12-03T13:44:42",
       "finished": "2026-12-03T14:27:16",
-      "title": "The man who sold the Eiffel Tower twice"
+      "title": "The man who sold the Eiffel Tower twice",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "pisatower",
@@ -21,7 +23,9 @@
       "angle": "Soft clay, construction pauses that let soil settle, 1990s soil extraction that straightened it 45 cm.",
       "started": "2026-12-05T10:00:10",
       "reason": "pisatower: render failed (see channels/_shared/render_log.txt)",
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "deadtown",
@@ -34,7 +38,9 @@
       "reason": "deadtown: 6 broken (white/black) frames",
       "render_tries": 1,
       "finished": "2026-12-07T02:10:01",
-      "title": "The town where dying is 'illegal'"
+      "title": "The town where dying is 'illegal'",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "greatwallrice",
@@ -44,7 +50,9 @@
       "hook": "Parts of the Great Wall of China are held together with rice.",
       "angle": "Sticky rice-lime mortar (amylopectin), Ming dynasty, why it outlasted plain lime.",
       "started": "2026-12-05T19:03:13",
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "hachiko",
@@ -55,7 +63,9 @@
       "angle": "Hachiko, Shibuya 1925-1935, the professor who never came back, the statue.",
       "started": "2026-12-07T09:52:30",
       "finished": "2026-12-07T10:07:57",
-      "title": "The dog who waited ten years"
+      "title": "The dog who waited ten years",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "eiffelgrows",
@@ -65,7 +75,9 @@
       "hook": "The Eiffel Tower grows about 15 cm every summer.",
       "angle": "Thermal expansion of iron, why it also leans away from the sun, how engineers design for it.",
       "started": "2026-12-06T06:47:51",
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "dutchdropping",
@@ -76,7 +88,9 @@
       "angle": "Dropping: a scouting tradition, how it works, the safety rules, what kids learn.",
       "started": "2026-12-08T05:43:48",
       "finished": "2026-12-08T06:01:35",
-      "title": "Dutch kids get dropped in a forest at night"
+      "title": "Dutch kids get dropped in a forest at night",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "submarinedive",
@@ -89,7 +103,9 @@
       "reason": "render hit the 40-min laptop limit in the cloud",
       "render_tries": 1,
       "finished": "2026-12-06T18:24:19",
-      "title": "How a 19,000-ton submarine floats, then sinks on command"
+      "title": "How a 19,000-ton submarine floats, then sinks on command",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "zanzibarwar",
@@ -98,7 +114,9 @@
       "score": 15,
       "hook": "The shortest war in history lasted 38 minutes.",
       "angle": "Anglo-Zanzibar War 1896: the succession, the ultimatum, the bombardment, the flag.",
-      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "romanaqueduct",
@@ -112,7 +130,9 @@
       "render_tries": 2,
       "fix": null,
       "finished": "2026-12-10T10:06:19",
-      "title": "How the Romans moved water 50 km using only gravity"
+      "title": "How the Romans moved water 50 km using only gravity",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "phineasgage",
@@ -121,7 +141,9 @@
       "score": 21,
       "hook": "An iron rod shot through his skull, and he got up and talked.",
       "angle": "Phineas Gage 1848: the tamping iron, survival, personality change, what it taught neuroscience.",
-      "reason": "Skull injury is gore-adjacent and touches medical claims; poor fit."
+      "reason": "Skull injury is gore-adjacent and touches medical claims; poor fit.",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "arenatunnel",
@@ -132,7 +154,9 @@
       "angle": "Tunnel boring machine: cutter head, pressurised face, segment rings, the Channel Tunnel.",
       "started": "2026-12-11T02:41:59",
       "reason": "arenatunnel_hi: render hit the time limit",
-      "render_tries": 1
+      "render_tries": 1,
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "molassesflood",
@@ -143,7 +167,9 @@
       "angle": "Great Molasses Flood: a tank burst, a 7 m wave at ~56 km/h, why sticky syrup was so deadly, 21 died.",
       "started": "2026-12-08T21:24:59",
       "finished": "2026-12-08T21:40:43",
-      "title": "The day a wave of molasses flooded Boston"
+      "title": "The day a wave of molasses flooded Boston",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "microwave",
@@ -154,7 +180,9 @@
       "angle": "Magnetron, 2.45 GHz waves, water molecules rotating, why the plate spins, the melted chocolate bar discovery.",
       "started": "2026-12-13T05:41:50",
       "finished": "2026-12-13T08:39:20",
-      "title": "Your microwave doesn't heat food. It shakes it."
+      "title": "Your microwave doesn't heat food. It shakes it.",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "londonbeer",
@@ -163,7 +191,9 @@
       "score": 14,
       "hook": "In 1814, a beer flood swept through London.",
       "angle": "London Beer Flood: a brewery vat burst, over a million litres, the St Giles slum.",
-      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity"
+      "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "burjkhalifa",
@@ -174,7 +204,9 @@
       "angle": "Burj Khalifa Y-shaped buttressed core, setbacks that break up vortex shedding, piles in sand.",
       "started": "2026-12-13T10:25:14",
       "finished": "2026-12-13T13:05:46",
-      "title": "Why the Burj Khalifa is shaped to confuse the wind"
+      "title": "Why the Burj Khalifa is shaped to confuse the wind",
+      "added": "2026-12-06T07:00:09Z",
+      "source": "manual"
     },
     {
       "id": "pambanbridge",
@@ -190,7 +222,8 @@
       "source": "growth-brain",
       "started": "2026-12-13T08:41:45",
       "finished": "2026-12-13T10:22:46",
-      "title": "How a Sash Window Becomes a Railway Bridge"
+      "title": "How a Sash Window Becomes a Railway Bridge",
+      "added": "2026-12-13T08:39:52Z"
     },
     {
       "id": "ironpillar",
@@ -206,7 +239,8 @@
       "source": "growth-brain",
       "started": "2026-12-13T13:08:09",
       "finished": "2026-12-13T13:25:39",
-      "title": "Delhi's 1,600-year-old iron pillar that barely rusts"
+      "title": "Delhi's 1,600-year-old iron pillar that barely rusts",
+      "added": "2026-12-13T08:39:52Z"
     },
     {
       "id": "gimliglider",
@@ -221,7 +255,9 @@
       ],
       "started": "2026-12-13T22:51:45",
       "finished": "2026-12-13T23:15:06",
-      "title": "The jet that ran out of fuel and glided to a race track"
+      "title": "The jet that ran out of fuel and glided to a race track",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "vasa",
@@ -236,7 +272,9 @@
       ],
       "started": "2026-12-14T01:38:46",
       "finished": "2026-12-14T01:54:10",
-      "title": "Three reasons Sweden's mightiest warship sank"
+      "title": "Three reasons Sweden's mightiest warship sank",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "howrahbridge",
@@ -251,7 +289,9 @@
       ],
       "started": "2026-12-13T23:17:20",
       "finished": "2026-12-13T23:33:17",
-      "title": "Kolkata's giant bridge has not one bolt"
+      "title": "Kolkata's giant bridge has not one bolt",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "pitchdrop",
@@ -265,7 +305,9 @@
         "https://www.guinnessworldrecords.com/world-records/longest-continuously-running-laboratory-experiment"
       ],
       "dropped_why": "owner 14 Dec 2026: two series only (What If? / Hidden Danger); off-series history oddity",
-      "reason": "Not in either series."
+      "reason": "Not in either series.",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "airplanetoilet",
@@ -278,7 +320,9 @@
         "https://www.popsci.com/science/how-do-airplane-toilets-work/",
         "https://howthingsfly.si.edu/ask-an-explainer/how-do-toilets-work-airplane"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "bulletvest",
@@ -291,7 +335,9 @@
         "https://en.wikipedia.org/wiki/Bulletproof_vest",
         "https://science.howstuffworks.com/body-armor.htm"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "damgate",
@@ -304,7 +350,9 @@
         "https://en.wikipedia.org/wiki/Radial_gate",
         "https://en.wikipedia.org/wiki/Hirakud_Dam"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "vendingcoin",
@@ -317,7 +365,9 @@
         "https://en.wikipedia.org/wiki/Coin_acceptor",
         "https://science.howstuffworks.com/vending-machine.htm"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "seatbeltlock",
@@ -330,7 +380,9 @@
         "https://en.wikipedia.org/wiki/Seat_belt",
         "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt.htm"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "railgap",
@@ -343,7 +395,9 @@
         "https://en.wikipedia.org/wiki/Track_(rail_transport)",
         "https://en.wikipedia.org/wiki/Continuous_welded_rail"
       ],
-      "dropped_why": "owner 2026-12-14: Bean is 2D only"
+      "dropped_why": "owner 2026-12-14: Bean is 2D only",
+      "added": "2026-12-13T23:15:35Z",
+      "source": "researcher"
     },
     {
       "id": "railfirst1853",
@@ -359,7 +413,9 @@
       "series": "hidden-danger",
       "started": "2026-12-14T05:49:58",
       "finished": "2026-12-14T05:59:34",
-      "title": "Why can you take a train anywhere in India?"
+      "title": "Why can you take a train anywhere in India?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "chenab",
@@ -375,7 +431,9 @@
       "series": "hidden-danger",
       "started": "2026-12-15T01:16:48",
       "finished": "2026-12-15T01:35:55",
-      "title": "Why doesn't India's highest bridge fall?"
+      "title": "Why doesn't India's highest bridge fall?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "gasodor",
@@ -390,7 +448,9 @@
       ],
       "started": "2026-12-14T01:57:42",
       "finished": "2026-12-14T02:09:03",
-      "title": "Natural gas has no smell. Someone added it."
+      "title": "Natural gas has no smell. Someone added it.",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "catseye",
@@ -406,7 +466,9 @@
       "series": "hidden-danger",
       "started": "2026-12-15T19:16:39",
       "finished": "2026-12-15T19:29:10",
-      "title": "How do road cat's eyes glow with no power?"
+      "title": "How do road cat's eyes glow with no power?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "wheelcone",
@@ -422,7 +484,9 @@
       "series": "hidden-danger",
       "started": "2026-12-16T19:17:13",
       "finished": "2026-12-16T19:33:55",
-      "title": "Why don't trains slide off their rails?"
+      "title": "Why don't trains slide off their rails?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "plimsoll",
@@ -435,7 +499,9 @@
         "https://www.rmg.co.uk/stories/maritime-history/samuel-plimsoll-ship-safety",
         "https://en.wikipedia.org/wiki/Samuel_Plimsoll"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "pressurecooker",
@@ -451,7 +517,9 @@
       "series": "hidden-danger",
       "started": "2026-12-14T07:16:47",
       "finished": "2026-12-14T07:35:23",
-      "title": "Why doesn't a pressure cooker explode?"
+      "title": "Why doesn't a pressure cooker explode?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "dabbawala",
@@ -465,7 +533,9 @@
         "https://en.wikipedia.org/wiki/Dabbawala"
       ],
       "series": "hidden-danger",
-      "reason": "Off-series (people/business story); not a what-if or hidden danger."
+      "reason": "Off-series (people/business story); not a what-if or hidden danger.",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "manholeround",
@@ -481,7 +551,9 @@
       "series": "hidden-danger",
       "started": "2026-12-16T01:16:54",
       "finished": "2026-12-16T01:28:53",
-      "title": "Why are manhole covers round?"
+      "title": "Why are manhole covers round?",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "breakstep",
@@ -494,7 +566,9 @@
         "https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge",
         "https://www.livescience.com/34608-break-stride-frequency-of-vibration."
       ],
-      "reason": "Weak fit, no clear mechanism payoff."
+      "reason": "Weak fit, no clear mechanism payoff.",
+      "added": "2026-12-14T02:09:25Z",
+      "source": "researcher"
     },
     {
       "id": "whatiffriction",
@@ -510,7 +584,9 @@
       "series": "what-if",
       "started": "2026-12-14T05:35:36",
       "finished": "2026-12-14T05:49:32",
-      "title": "What if friction vanished for 5 seconds?"
+      "title": "What if friction vanished for 5 seconds?",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "whatifgps",
@@ -526,7 +602,9 @@
       "series": "what-if",
       "started": "2026-12-14T13:17:05",
       "finished": "2026-12-14T13:33:13",
-      "title": "What if every GPS satellite switched off?"
+      "title": "What if every GPS satellite switched off?",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "whatifindiagrid",
@@ -542,7 +620,9 @@
       "series": "what-if",
       "started": "2026-12-14T19:17:02",
       "finished": "2026-12-14T19:34:13",
-      "title": "What if India's power grid shut off?"
+      "title": "What if India's power grid shut off?",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "whatifearthstops",
@@ -558,7 +638,9 @@
       "series": "what-if",
       "started": "2026-12-15T07:16:50",
       "finished": "2026-12-15T07:34:28",
-      "title": "What if Earth stopped for one second?"
+      "title": "What if Earth stopped for one second?",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "whatifcables",
@@ -574,7 +656,9 @@
       "series": "what-if",
       "started": "2026-12-15T13:16:49",
       "finished": "2026-12-15T13:33:40",
-      "title": "What if undersea internet cables were cut?"
+      "title": "What if undersea internet cables were cut?",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "whatifmoon",
@@ -587,7 +671,9 @@
         "https://en.wikipedia.org/wiki/Expansion_joint",
         "https://en.wikipedia.org/wiki/Thermal_expansion"
       ],
-      "series": "hidden-danger"
+      "series": "hidden-danger",
+      "added": "2026-12-14T05:28:03Z",
+      "source": "manual"
     },
     {
       "id": "expansionjoint",
@@ -603,7 +689,8 @@
       "source": "growth-brain",
       "started": "2026-12-17T01:17:14",
       "finished": "2026-12-17T01:32:41",
-      "title": "Why don't bridges tear themselves apart?"
+      "title": "Why don't bridges tear themselves apart?",
+      "added": "2026-12-14T05:34:07Z"
     },
     {
       "id": "whatifgravityhalf",
@@ -619,7 +706,8 @@
       "source": "growth-brain",
       "started": "2026-12-17T07:17:12",
       "finished": "2026-12-17T07:32:20",
-      "title": "What if gravity halved for 5 seconds?"
+      "title": "What if gravity halved for 5 seconds?",
+      "added": "2026-12-15T07:35:00Z"
     },
     {
       "id": "whatifrailsignals",
@@ -635,7 +723,8 @@
       "source": "growth-brain",
       "started": "2026-12-16T07:16:37",
       "finished": "2026-12-16T07:30:35",
-      "title": "What if every railway signal failed for 5 seconds?"
+      "title": "What if every railway signal failed for 5 seconds?",
+      "added": "2026-12-15T07:35:00Z"
     },
     {
       "id": "deadmanswitch",
@@ -651,7 +740,8 @@
       "source": "growth-brain",
       "started": "2026-12-16T13:17:03",
       "finished": "2026-12-16T13:31:50",
-      "title": "Why does a train stop if the driver faints?"
+      "title": "Why does a train stop if the driver faints?",
+      "added": "2026-12-15T07:35:00Z"
     },
     {
       "id": "whatifozone",
@@ -664,7 +754,8 @@
         "https://en.wikipedia.org/wiki/Ozone_layer",
         "https://en.wikipedia.org/wiki/Montreal_Protocol"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "added": "2026-12-15T07:35:00Z"
     },
     {
       "id": "whatiflightning",
@@ -680,7 +771,8 @@
       "source": "growth-brain",
       "started": "2026-12-17T19:16:47",
       "finished": "2026-12-17T19:32:09",
-      "title": "What if lightning never touched the ground?"
+      "title": "What if lightning never touched the ground?",
+      "added": "2026-12-16T07:30:59Z"
     },
     {
       "id": "fuseswitch",
@@ -696,7 +788,8 @@
       "source": "growth-brain",
       "started": "2026-12-17T13:17:17",
       "finished": "2026-12-17T13:32:43",
-      "title": "Why does a tiny wire save your house?"
+      "title": "Why does a tiny wire save your house?",
+      "added": "2026-12-16T07:30:59Z"
     },
     {
       "id": "whatifbrakesfail",
@@ -709,7 +802,8 @@
         "https://en.wikipedia.org/wiki/Railway_air_brake",
         "https://en.wikipedia.org/wiki/Braking_distance"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "added": "2026-12-17T07:32:52Z"
     },
     {
       "id": "lightningrod",
@@ -722,7 +816,8 @@
         "https://en.wikipedia.org/wiki/Lightning_rod",
         "https://www.weather.gov/safety/lightning-science-rods"
       ],
-      "source": "growth-brain"
+      "source": "growth-brain",
+      "added": "2026-12-17T07:32:52Z"
     }
   ]
 }

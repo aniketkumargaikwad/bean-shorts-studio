@@ -1,0 +1,81 @@
+{
+ "id": "chenab_hi",
+ "lang": "hi",
+ "title": {
+  "text": "चेनाब ब्रिज गिरता क्यों नहीं? 🌉",
+  "score": 94,
+  "chars": 40,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:00Z",
+ "draft": false,
+ "src": "3bf1e12d177a",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.9,
+  "total_s": 44.4,
+  "lines": 12,
+  "longest_s": 6.6,
+  "long_beats": [
+   [
+    2,
+    4.5
+   ],
+   [
+    9,
+    6.6
+   ],
+   [
+    12,
+    5.1
+   ]
+  ],
+  "wpm": 181,
+  "score": 51
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "चेनाब ब्रिज नदी से 359 मीटर ऊपर है, एफिल टावर से भी ऊंचा। राज़ उसके कर्व में है। अगली बार कोई आर्च दिखे, तो ध्यान से देखना।\n\n",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why doesn't this bridge, taller than the Eiffel Tower, fall?",
+  "score": 51,
+  "yt": {
+   "verdict": 39,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 63,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Line 1 takes 3.9 s: say the question in under 3 s",
+  "Line 2 runs 4.5 s with one picture: split it or change the visual mid-line",
+  "Line 9 runs 6.6 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

@@ -102,7 +102,7 @@ jobs:
           # commit once, then push; on a race, replay our commit on top of the newer main (our side wins a
           # conflict: this run's results are the newest). Until 13 Dec 2026 the loop re-checked for staged changes
           # after the rebase, found none and stopped WITHOUT pushing, so results since 11 Dec were lost.
-          git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine studio/growth/experiments.json
+          git add studio/topics.json studio/public/episodes studio/src/episodes studio/src/Root.tsx studio/src/engine studio/growth/experiments.json studio/growth/scripts.json studio/growth/feed.json
           git diff --cached --quiet && exit 0
           git commit -qm "produce: $(date -u +%FT%H:%MZ)"
           for attempt in 1 2 3 4 5; do

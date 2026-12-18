@@ -1,0 +1,87 @@
+{
+ "id": "catseye_hi",
+ "lang": "hi",
+ "title": {
+  "text": "रोड के कैट्स आई बिना बिजली कैसे चमकते हैं? 💡",
+  "score": 80,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"How do road cat's eyes glow with no...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:59Z",
+ "draft": false,
+ "src": "55ed550cba69",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.3,
+  "total_s": 49.4,
+  "lines": 12,
+  "longest_s": 8.0,
+  "long_beats": [
+   [
+    2,
+    4.7
+   ],
+   [
+    5,
+    8.0
+   ],
+   [
+    7,
+    5.5
+   ],
+   [
+    8,
+    5.6
+   ]
+  ],
+  "wpm": 174,
+  "score": 43
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 76,
+  "visible": "रोड के कैट्स आई बिना बिजली कैसे चमकते हैं? ग्लास बीड्स हेडलाइट वापस लौटाते हैं, और हर टायर रबर को दबाकर बारिश के पानी से उन्ह",
+  "issues": [
+   "FIRST LINE: 157 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "How do road cat's eyes glow with no power?",
+  "score": 38,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 37,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 54,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.3 s: say the question in under 3 s",
+  "Line 2 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 8.0 s with one picture: split it or change the visual mid-line",
+  "Caption: FIRST LINE: 157 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

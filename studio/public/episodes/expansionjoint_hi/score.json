@@ -1,0 +1,74 @@
+{
+ "id": "expansionjoint_hi",
+ "lang": "hi",
+ "title": {
+  "text": "ब्रिज टूटते क्यों नहीं? 🌉",
+  "score": 94,
+  "chars": 40,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:01Z",
+ "draft": false,
+ "src": "6e44d3687ab9",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.2,
+  "total_s": 48.6,
+  "lines": 14,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    9,
+    6.8
+   ]
+  ],
+  "wpm": 188,
+  "score": 67
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "ब्रिज टूटते क्यों नहीं? गर्मी में स्टील फैलता है, इसलिए हर ब्रिज में जानबूझकर गैप छोड़ा जाता है। HIDDEN DANGER #expansionjoin",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 126 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A bridge one kilometre long grows almost 50 centimetres.",
+  "score": 41,
+  "yt": {
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 40,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 61,
+ "grade": "B",
+ "fixes": [
+  "Line 1 takes 4.2 s: say the question in under 3 s",
+  "Line 9 runs 6.8 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

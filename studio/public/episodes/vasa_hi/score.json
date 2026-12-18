@@ -1,0 +1,102 @@
+{
+ "id": "vasa_hi",
+ "lang": "hi",
+ "title": {
+  "text": "स्वीडन का सबसे पावरफुल शिप 3 वजहों से डूबा 😳",
+  "score": 94,
+  "chars": 59,
+  "issues": [
+   "mobile: a mobile feed shows about \"3 reasons Sweden's mightiest warship...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:05Z",
+ "draft": false,
+ "src": "1dd2b22be991",
+ "beats": {
+  "source": "voice",
+  "hook_s": 5.1,
+  "total_s": 62.9,
+  "lines": 16,
+  "longest_s": 6.2,
+  "long_beats": [
+   [
+    1,
+    5.0
+   ],
+   [
+    3,
+    6.2
+   ],
+   [
+    5,
+    5.5
+   ],
+   [
+    8,
+    4.7
+   ],
+   [
+    10,
+    4.9
+   ],
+   [
+    11,
+    5.7
+   ],
+   [
+    12,
+    5.5
+   ],
+   [
+    13,
+    4.5
+   ]
+  ],
+  "wpm": 180,
+  "score": 19
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "1628 में वासा पहले ही सफ़र में 1,300 मीटर पर डूब गया, और 333 साल बाद लगभग पूरा निकला। सबसे अच्छा बचा शिप वही जो फेल हुआ ⚓\n\n#h",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Three reasons Sweden's mightiest warship sank. The third is wild.",
+  "score": 42,
+  "yt": {
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 49,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 48,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 5.1 s: say the question in under 3 s",
+  "Line 1 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 6.2 s with one picture: split it or change the visual mid-line",
+  "62.9 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

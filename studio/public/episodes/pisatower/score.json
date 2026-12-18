@@ -1,0 +1,98 @@
+{
+ "id": "pisatower",
+ "lang": "en",
+ "title": {
+  "text": "The Leaning Tower of Pisa should have FALLEN by now",
+  "score": 80,
+  "chars": 51,
+  "issues": [
+   "mobile: a mobile feed shows about \"The Leaning Tower of Pisa should have...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:41Z",
+ "draft": false,
+ "src": "6b725d16607a",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.0,
+  "total_s": 56.6,
+  "lines": 13,
+  "longest_s": 6.3,
+  "long_beats": [
+   [
+    3,
+    6.2
+   ],
+   [
+    7,
+    5.4
+   ],
+   [
+    9,
+    5.6
+   ],
+   [
+    10,
+    6.3
+   ],
+   [
+    12,
+    5.3
+   ]
+  ],
+  "wpm": 201,
+  "score": 32
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "A 100-year pause in construction saved it, and in the 1990s engineers pulled soil out from under the high side to tip it back",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 201 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "The Leaning Tower of Pisa should have fallen centuries ago. Here's why it didn't.",
+  "score": 48,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 58,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 73,
+  "verdict": "PASS",
+  "weakest": "VOICE",
+  "detail": "2.3 contractions, 0.6 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 55,
+ "grade": "C",
+ "fixes": [
+  "Hook 48: put something at stake (what you'd lose, break, never get back); third person, nobody in the room",
+  "Line 1 takes 4.0 s: say the question in under 3 s",
+  "Line 3 runs 6.2 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 5.4 s with one picture: split it or change the visual mid-line",
+  "56.6 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"The Leaning Tower of Pisa should have...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

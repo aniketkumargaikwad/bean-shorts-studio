@@ -1,0 +1,84 @@
+{
+ "id": "emuwar_hi",
+ "lang": "hi",
+ "title": {
+  "text": "ऑस्ट्रेलिया ने पक्षियों से जंग लड़ी… और हार गया 😳",
+  "score": 80,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"Australia declared war on birds… and...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:01Z",
+ "draft": false,
+ "src": "8bbb8e7431cc",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.7,
+  "total_s": 55.9,
+  "lines": 16,
+  "longest_s": 5.5,
+  "long_beats": [
+   [
+    3,
+    5.5
+   ],
+   [
+    9,
+    4.9
+   ],
+   [
+    12,
+    5.2
+   ]
+  ],
+  "wpm": 179,
+  "score": 49
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "1932 का Great Emu War सच में हुआ था। 10,000 गोलियां vs 20,000 एमू। जीता कौन? 🪶\n\n#history #emuwar #हिंदी #facts #hindifacts #s",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In 1932, Australia declared war on birds.",
+  "score": 44,
+  "yt": {
+   "verdict": 37,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 51,
+   "verdict": "OK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 55,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.7 s: say the question in under 3 s",
+  "Line 3 runs 5.5 s with one picture: split it or change the visual mid-line",
+  "Line 9 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "55.9 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

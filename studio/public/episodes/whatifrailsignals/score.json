@@ -1,0 +1,87 @@
+{
+ "id": "whatifrailsignals",
+ "lang": "en",
+ "title": {
+  "text": "What if every railway signal failed for 5 seconds?",
+  "score": 98,
+  "chars": 50,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if every railway signal failed for...\" - check the subject survives"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:56Z",
+ "draft": false,
+ "src": "1f4d87d32bf9",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.7,
+  "total_s": 38.8,
+  "lines": 10,
+  "longest_s": 5.0,
+  "long_beats": [
+   [
+    4,
+    5.0
+   ],
+   [
+    6,
+    4.6
+   ],
+   [
+    8,
+    4.7
+   ]
+  ],
+  "wpm": 181,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Railway signals are built to fail safe: dead means red, and interlocking never clears two crossing routes. Add Kavach, which ",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 205 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if every railway signal failed for 5 seconds?",
+  "score": 50,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 56,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 71,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "2.0 contractions, 1.0 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 69,
+ "grade": "B",
+ "fixes": [
+  "Hook 50: say 'you' or 'your' in the first six words; third person, nobody in the room",
+  "Line 4 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"What if every railway signal failed for...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

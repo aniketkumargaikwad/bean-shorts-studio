@@ -1,0 +1,92 @@
+{
+ "id": "greatwallrice",
+ "lang": "en",
+ "title": {
+  "text": "This 600-year-old wall is held together with RICE 🍚",
+  "score": 98,
+  "chars": 51,
+  "issues": [
+   "mobile: a mobile feed shows about \"This 600-year-old wall is held together...\" - check the subject survives"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:26Z",
+ "draft": false,
+ "src": "7086a66ab28e",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.4,
+  "total_s": 59.9,
+  "lines": 15,
+  "longest_s": 6.4,
+  "long_beats": [
+   [
+    5,
+    4.6
+   ],
+   [
+    6,
+    6.4
+   ],
+   [
+    10,
+    4.9
+   ],
+   [
+    12,
+    5.2
+   ]
+  ],
+  "wpm": 189,
+  "score": 58
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Ming builders cooked sticky rice into soup and stirred it into lime mortar. The rice starch keeps the crystals tiny, so the m",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 202 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "This wall in China is held together with rice.",
+  "score": 37,
+  "yt": {
+   "verdict": 34,
+   "band": "WEAK",
+   "formula": "The Stack",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 39,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 58,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.42 across 18 sentences (want 0.55+)"
+ },
+ "overall": 58,
+ "grade": "C",
+ "fixes": [
+  "Hook 37: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 5 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 6.4 s with one picture: split it or change the visual mid-line",
+  "59.9 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"This 600-year-old wall is held together...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "whatifearthstops_hi",
+ "lang": "hi",
+ "title": {
+  "text": "अगर धरती 1 सेकंड रुक जाए तो? 🌍",
+  "score": 98,
+  "chars": 44,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if Earth stopped spinning for 1...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:06Z",
+ "draft": false,
+ "src": "10c8e91ccfb1",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.6,
+  "total_s": 49.6,
+  "lines": 13,
+  "longest_s": 6.9,
+  "long_beats": [
+   [
+    2,
+    6.9
+   ],
+   [
+    6,
+    5.6
+   ],
+   [
+    9,
+    5.1
+   ],
+   [
+    11,
+    6.4
+   ]
+  ],
+  "wpm": 178,
+  "score": 68
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "इक्वेटर पर ज़मीन करीब 1,670 km/h से घूमती है। रुकी तो बिना बोल्ट की हर चीज़ पूरब की तरफ़ उड़ेगी। अगला सवाल: अगर चांद गायब हो ",
+  "issues": [
+   "FIRST LINE: 132 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if Earth stopped spinning for 1 second?",
+  "score": 45,
+  "yt": {
+   "verdict": 43,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 69,
+ "grade": "B",
+ "fixes": [
+  "Line 2 runs 6.9 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "Caption: FIRST LINE: 132 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

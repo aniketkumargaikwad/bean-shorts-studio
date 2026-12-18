@@ -1,0 +1,94 @@
+{
+ "id": "submarinedive",
+ "lang": "en",
+ "title": {
+  "text": "A 19,000-ton submarine sinks on command. How?",
+  "score": 98,
+  "chars": 45,
+  "issues": [
+   "mobile: a mobile feed shows about \"A 19,000-ton submarine sinks on...\" - check the subject survives"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:46Z",
+ "draft": false,
+ "src": "0bc88a5a5332",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.4,
+  "total_s": 58.8,
+  "lines": 14,
+  "longest_s": 5.2,
+  "long_beats": [
+   [
+    5,
+    4.9
+   ],
+   [
+    7,
+    5.2
+   ],
+   [
+    11,
+    4.5
+   ],
+   [
+    14,
+    5.1
+   ]
+  ],
+  "wpm": 193,
+  "score": 35
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "A submarine never floats or sinks, it just swaps water for air 🌊 Send this to someone who loves engineering.\n\n#submarine #eng",
+  "issues": [
+   "HASHTAGS: 8 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A submarine weighs thousands of tons. So how does it float, then sink on command?",
+  "score": 31,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 35,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 25,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 39,
+  "verdict": "FLAGGED",
+  "weakest": "SPECIFICITY",
+  "detail": "2 concrete markers, 1.1 per 100 words (want 4+)"
+ },
+ "overall": 47,
+ "grade": "C",
+ "fixes": [
+  "Hook 31: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 1 takes 4.4 s: say the question in under 3 s",
+  "Line 5 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 5.2 s with one picture: split it or change the visual mid-line",
+  "58.8 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"A 19,000-ton submarine sinks on...\" - check the subject survives",
+  "Caption: HASHTAGS: 8 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+  "Reads machine-written (39): 2 concrete markers, 1.1 per 100 words (want 4+)"
+ ]
+}

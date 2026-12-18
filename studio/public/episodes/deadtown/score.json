@@ -1,0 +1,87 @@
+{
+ "id": "deadtown",
+ "lang": "en",
+ "title": {
+  "text": "In this town, dying is illegal… sort of",
+  "score": 90,
+  "chars": 39,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:16Z",
+ "draft": false,
+ "src": "af80cd04eb4f",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.6,
+  "total_s": 47.0,
+  "lines": 15,
+  "longest_s": 5.6,
+  "long_beats": [
+   [
+    6,
+    4.6
+   ],
+   [
+    7,
+    5.6
+   ],
+   [
+    8,
+    4.8
+   ]
+  ],
+  "wpm": 198,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Longyearbyen, Svalbard has banned burials since 1950 because the permafrost keeps bodies from rotting. Dying isn't illegal, b",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 228 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In this town, dying is illegal.",
+  "score": 35,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 37,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 59,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.41 across 18 sentences (want 0.55+)"
+ },
+ "overall": 61,
+ "grade": "B",
+ "fixes": [
+  "Hook 35: open a question the viewer can't close without watching; 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 6 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

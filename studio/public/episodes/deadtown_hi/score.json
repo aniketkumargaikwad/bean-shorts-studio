@@ -1,0 +1,78 @@
+{
+ "id": "deadtown_hi",
+ "lang": "hi",
+ "title": {
+  "text": "इस शहर में मरना गैरकानूनी है… लगभग 🥶",
+  "score": 90,
+  "chars": 39,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:00Z",
+ "draft": false,
+ "src": "d97db6eb2232",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 60.3,
+  "lines": 15,
+  "longest_s": 7.2,
+  "long_beats": [
+   [
+    7,
+    7.2
+   ],
+   [
+    8,
+    6.2
+   ]
+  ],
+  "wpm": 167,
+  "score": 73
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "नॉर्वे के लॉन्गइयरबयेन में 1950 से दफ़नाना मना है, क्योंकि परमाफ्रॉस्ट में लाशें सड़ती नहीं। मरना गैरकानूनी नहीं, पर दफ़न होन",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 189 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In this town, dying is illegal.",
+  "score": 35,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 37,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Line 7 runs 7.2 s with one picture: split it or change the visual mid-line",
+  "Line 8 runs 6.2 s with one picture: split it or change the visual mid-line",
+  "60.3 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

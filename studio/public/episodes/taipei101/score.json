@@ -1,0 +1,93 @@
+{
+ "id": "taipei101",
+ "lang": "en",
+ "title": {
+  "text": "This 660-ton ball saves a skyscraper",
+  "score": 100,
+  "chars": 36,
+  "issues": []
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:47Z",
+ "draft": false,
+ "src": "c0204ef94487",
+ "beats": {
+  "source": "voice",
+  "hook_s": 6.9,
+  "total_s": 53.6,
+  "lines": 14,
+  "longest_s": 6.9,
+  "long_beats": [
+   [
+    1,
+    6.9
+   ],
+   [
+    8,
+    5.4
+   ],
+   [
+    11,
+    5.0
+   ],
+   [
+    12,
+    4.7
+   ],
+   [
+    13,
+    5.4
+   ]
+  ],
+  "wpm": 208,
+  "score": 35
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Taipei 101 hangs a 660-ton steel ball near its top to fight typhoons 🌪️ Would you stand next to it?\n\n#engineering #taipei101 ",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "If you want to build one of the tallest towers on Earth, on soft wet clay, in a city hit by typhoons and earthquakes, you start by digging.",
+  "score": 33,
+  "yt": {
+   "verdict": 39,
+   "band": "WEAK",
+   "formula": "The Direct Address",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 72
+   }
+  },
+  "ig": {
+   "score": 27,
+   "verdict": "WEAK",
+   "weakest": "LENGTH",
+   "weakest_detail": "28 words, 139 chars, ~10.2s spoken (want 5-12 words)"
+  }
+ },
+ "human": {
+  "score": 72,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "0.6 contractions, 4.3 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 54,
+ "grade": "C",
+ "fixes": [
+  "Hook 33: put something at stake (what you'd lose, break, never get back); 28 words, 139 chars, ~10.2s spoken (want 5-12 words)",
+  "Line 1 takes 6.9 s: say the question in under 3 s",
+  "Line 1 runs 6.9 s with one picture: split it or change the visual mid-line",
+  "Line 8 runs 5.4 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

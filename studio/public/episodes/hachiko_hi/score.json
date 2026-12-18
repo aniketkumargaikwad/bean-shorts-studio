@@ -1,0 +1,87 @@
+{
+ "id": "hachiko_hi",
+ "lang": "hi",
+ "title": {
+  "text": "एक कुत्ता 10 साल तक स्टेशन पर इंतज़ार करता रहा",
+  "score": 76,
+  "chars": 45,
+  "issues": [
+   "mobile: a mobile feed shows about \"A dog waited at a train station for ten...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:02Z",
+ "draft": false,
+ "src": "7d002b088326",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.9,
+  "total_s": 64.8,
+  "lines": 15,
+  "longest_s": 7.0,
+  "long_beats": [
+   [
+    6,
+    7.0
+   ],
+   [
+    10,
+    5.2
+   ],
+   [
+    11,
+    4.9
+   ],
+   [
+    14,
+    4.9
+   ]
+  ],
+  "wpm": 167,
+  "score": 23
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "हाचिको 1925 से 1935 तक शिबुया स्टेशन पर उस प्रोफेसर का इंतज़ार करता रहा जो कभी नहीं लौटे। 🐕💔 किसी वफ़ादार दोस्त को टैग करो।\n\n",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A dog waited at the same train station for almost ten years.",
+  "score": 38,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 40,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 45,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.9 s: say the question in under 3 s",
+  "Line 6 runs 7.0 s with one picture: split it or change the visual mid-line",
+  "Line 10 runs 5.2 s with one picture: split it or change the visual mid-line",
+  "64.8 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

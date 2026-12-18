@@ -1,0 +1,78 @@
+{
+ "id": "molassesflood_hi",
+ "lang": "hi",
+ "title": {
+  "text": "1919 में बोस्टन में शीरे की लहर आई 😳",
+  "score": 94,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"In 1919, a wave of molasses flooded...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "04ae12bd0105",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.8,
+  "total_s": 58.8,
+  "lines": 17,
+  "longest_s": 5.3,
+  "long_beats": [
+   [
+    3,
+    5.3
+   ],
+   [
+    6,
+    4.6
+   ]
+  ],
+  "wpm": 180,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Great Molasses Flood सच में हुआ था: 20 लाख गैलन की टंकी फटी, शीरे की लहर 56 km/h से दौड़ी और 21 लोग मरे 🍯\n\n#history #molasses",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In 1919, a wave of molasses flooded Boston.",
+  "score": 44,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 51,
+   "verdict": "OK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 67,
+ "grade": "B",
+ "fixes": [
+  "Line 3 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "58.8 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

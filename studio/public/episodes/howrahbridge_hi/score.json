@@ -1,0 +1,84 @@
+{
+ "id": "howrahbridge_hi",
+ "lang": "hi",
+ "title": {
+  "text": "26,000 टन स्टील। एक भी बोल्ट नहीं।",
+  "score": 100,
+  "chars": 37,
+  "issues": [],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:03Z",
+ "draft": false,
+ "src": "2e84cddcb489",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.4,
+  "total_s": 60.9,
+  "lines": 17,
+  "longest_s": 6.6,
+  "long_beats": [
+   [
+    5,
+    5.0
+   ],
+   [
+    6,
+    5.0
+   ],
+   [
+    10,
+    6.6
+   ],
+   [
+    13,
+    5.6
+   ]
+  ],
+  "wpm": 186,
+  "score": 31
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "कोलकाता का हावड़ा ब्रिज बोल्ट से नहीं, रिवेट से जुड़ा है। और रोज़ करीब 1,00,000 गाड़ियां इस पर से गुज़रती हैं 🌉\n\n#howrahbridg",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "26,000 tonnes of steel. Not one bolt.",
+  "score": 50,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Statistic",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 63,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 55,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.4 s: say the question in under 3 s",
+  "Line 5 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "60.9 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

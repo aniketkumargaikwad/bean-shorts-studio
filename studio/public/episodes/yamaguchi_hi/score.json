@@ -1,0 +1,96 @@
+{
+ "id": "yamaguchi_hi",
+ "lang": "hi",
+ "title": {
+  "text": "हिरोशिमा से बचे… फिर ट्रेन पकड़कर नागासाकी गए",
+  "score": 76,
+  "chars": 52,
+  "issues": [
+   "mobile: a mobile feed shows about \"He survived Hiroshima… then took a...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:07Z",
+ "draft": false,
+ "src": "379c3ae25530",
+ "beats": {
+  "source": "voice",
+  "hook_s": 5.3,
+  "total_s": 62.6,
+  "lines": 13,
+  "longest_s": 9.4,
+  "long_beats": [
+   [
+    1,
+    5.3
+   ],
+   [
+    2,
+    6.6
+   ],
+   [
+    5,
+    9.4
+   ],
+   [
+    6,
+    5.5
+   ],
+   [
+    8,
+    4.9
+   ],
+   [
+    13,
+    4.7
+   ]
+  ],
+  "wpm": 163,
+  "score": 20
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "त्सुतोमु यामागुची, दोनों परमाणु हमलों से बचने वाले इकलौते आधिकारिक इंसान। 93 साल जिए। 🕊️\n\n#history #ww2 #हिंदी #facts #hindif",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "One man survived the atomic bomb in Hiroshima. Then he took a train home, to Nagasaki.",
+  "score": 36,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 36,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 42,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 5.3 s: say the question in under 3 s",
+  "Line 1 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "Line 2 runs 6.6 s with one picture: split it or change the visual mid-line",
+  "62.6 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

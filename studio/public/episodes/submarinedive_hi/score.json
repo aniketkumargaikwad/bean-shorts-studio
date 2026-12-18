@@ -1,0 +1,104 @@
+{
+ "id": "submarinedive_hi",
+ "lang": "hi",
+ "title": {
+  "text": "19,000 टन की पनडुब्बी हुक्म पर कैसे डूबती है? 🌊",
+  "score": 98,
+  "chars": 45,
+  "issues": [
+   "mobile: a mobile feed shows about \"A 19,000-ton submarine sinks on...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:25:05Z",
+ "draft": false,
+ "src": "e1fc7914e497",
+ "beats": {
+  "source": "voice",
+  "hook_s": 5.6,
+  "total_s": 72.7,
+  "lines": 14,
+  "longest_s": 8.0,
+  "long_beats": [
+   [
+    1,
+    5.5
+   ],
+   [
+    3,
+    5.6
+   ],
+   [
+    5,
+    5.5
+   ],
+   [
+    7,
+    8.0
+   ],
+   [
+    9,
+    5.7
+   ],
+   [
+    12,
+    4.6
+   ],
+   [
+    13,
+    4.9
+   ],
+   [
+    14,
+    5.8
+   ]
+  ],
+  "wpm": 179,
+  "score": 0
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "पनडुब्बी न तैरती है, न डूबती है। वो बस पानी को हवा से बदलती है।\n\n#submarine #engineering #howitworks #हिंदी #facts #hindifact",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A submarine weighs thousands of tons. So how does it float, then sink on command?",
+  "score": 31,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 35,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 25,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 35,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 5.6 s: say the question in under 3 s",
+  "Line 1 runs 5.5 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "72.7 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

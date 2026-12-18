@@ -1,0 +1,80 @@
+{
+ "id": "whatifcables",
+ "lang": "en",
+ "title": {
+  "text": "What if undersea internet cables were cut?",
+  "score": 80,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if undersea internet cables were...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:49Z",
+ "draft": false,
+ "src": "84808ce758fa",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.4,
+  "total_s": 38.9,
+  "lines": 12,
+  "longest_s": 5.7,
+  "long_beats": [
+   [
+    8,
+    5.7
+   ]
+  ],
+  "wpm": 187,
+  "score": 67
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "What if undersea internet cables were cut? About 99% of intercontinental data runs through them, not satellites. In 2008 cuts",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 237 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "99 percent of intercontinental internet runs underwater.",
+  "score": 43,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "The List",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 51,
+   "verdict": "OK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 72,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.48 across 13 sentences (want 0.55+)"
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Hook 43: open a question the viewer can't close without watching; 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.4 s: say the question in under 3 s",
+  "Line 8 runs 5.7 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"What if undersea internet cables were...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

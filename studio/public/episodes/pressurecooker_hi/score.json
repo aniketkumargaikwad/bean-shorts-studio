@@ -1,0 +1,76 @@
+{
+ "id": "pressurecooker_hi",
+ "lang": "hi",
+ "title": {
+  "text": "प्रेशर कुकर फटता क्यों नहीं? 🍲",
+  "score": 94,
+  "chars": 38,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:05Z",
+ "draft": false,
+ "src": "4b584f9b8926",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 41.0,
+  "lines": 13,
+  "longest_s": 5.1,
+  "long_beats": [
+   [
+    4,
+    4.6
+   ],
+   [
+    7,
+    5.1
+   ]
+  ],
+  "wpm": 187,
+  "score": 84
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "वो सीटी वॉर्निंग नहीं, सेफ्टी वाल्व है जो तुम्हें बचा रहा है। 1679 में डेनिस पैपिन के बर्तन फटते रहे, फिर वाल्व आया। अगला सवा",
+  "issues": [
+   "FIRST LINE: 149 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why doesn't your pressure cooker explode?",
+  "score": 46,
+  "yt": {
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 52,
+   "verdict": "OK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 74,
+ "grade": "B",
+ "fixes": [
+  "Line 4 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 5.1 s with one picture: split it or change the visual mid-line",
+  "Caption: FIRST LINE: 149 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

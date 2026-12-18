@@ -1,0 +1,72 @@
+{
+ "id": "chenab",
+ "lang": "en",
+ "title": {
+  "text": "Why doesn't India's highest bridge fall?",
+  "score": 94,
+  "chars": 40,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:14Z",
+ "draft": false,
+ "src": "738b74848134",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.6,
+  "total_s": 38.1,
+  "lines": 13,
+  "longest_s": 4.1,
+  "long_beats": [],
+  "wpm": 197,
+  "score": 100
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "The Chenab Bridge stands 359 m above the river, taller than the Eiffel Tower. The secret is in its curve. Next time you see a",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 148 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why doesn't this bridge, taller than the Eiffel Tower, fall?",
+  "score": 51,
+  "yt": {
+   "verdict": 39,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 63,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 53,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.31 across 14 sentences (want 0.55+)"
+ },
+ "overall": 71,
+ "grade": "B",
+ "fixes": [
+  "Hook 51: put something at stake (what you'd lose, break, never get back); third person, nobody in the room",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

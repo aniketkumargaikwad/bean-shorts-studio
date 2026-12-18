@@ -1,0 +1,80 @@
+{
+ "id": "expansionjoint",
+ "lang": "en",
+ "title": {
+  "text": "Why don't bridges tear themselves apart?",
+  "score": 94,
+  "chars": 40,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:22Z",
+ "draft": false,
+ "src": "a8a05be152a2",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.8,
+  "total_s": 45.2,
+  "lines": 14,
+  "longest_s": 5.0,
+  "long_beats": [
+   [
+    9,
+    5.0
+   ]
+  ],
+  "wpm": 185,
+  "score": 67
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Why don't bridges tear themselves apart? Steel stretches in the heat, so every bridge leaves a gap on purpose. HIDDEN DANGER ",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 140 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A bridge one kilometre long grows almost 50 centimetres.",
+  "score": 41,
+  "yt": {
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 40,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 38,
+  "verdict": "FLAGGED",
+  "weakest": "SPECIFICITY",
+  "detail": "1 concrete markers, 0.7 per 100 words (want 4+)"
+ },
+ "overall": 57,
+ "grade": "C",
+ "fixes": [
+  "Hook 41: say 'you' or 'your' in the first six words; 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.8 s: say the question in under 3 s",
+  "Line 9 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+  "Reads machine-written (38): 1 concrete markers, 0.7 per 100 words (want 4+)"
+ ]
+}

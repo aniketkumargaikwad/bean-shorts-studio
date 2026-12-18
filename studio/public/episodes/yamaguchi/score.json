@@ -1,0 +1,93 @@
+{
+ "id": "yamaguchi",
+ "lang": "en",
+ "title": {
+  "text": "He survived Hiroshima… then took a train to Nagasaki",
+  "score": 76,
+  "chars": 52,
+  "issues": [
+   "mobile: a mobile feed shows about \"He survived Hiroshima… then took a...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:58Z",
+ "draft": false,
+ "src": "191f7f00e26c",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.8,
+  "total_s": 52.4,
+  "lines": 13,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    1,
+    4.8
+   ],
+   [
+    2,
+    6.8
+   ],
+   [
+    5,
+    6.2
+   ],
+   [
+    6,
+    4.6
+   ]
+  ],
+  "wpm": 177,
+  "score": 43
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Tsutomu Yamaguchi, the only officially recognized survivor of both atomic bombings. He lived to 93. 🕊️\n\n#history #ww2 #japan ",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "One man survived the atomic bomb in Hiroshima. Then he took a train home, to Nagasaki.",
+  "score": 36,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 36,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 68,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.46 across 22 sentences (want 0.55+)"
+ },
+ "overall": 53,
+ "grade": "C",
+ "fixes": [
+  "Hook 36: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 4.8 s: say the question in under 3 s",
+  "Line 1 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Line 2 runs 6.8 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"He survived Hiroshima… then took a...\" - check the subject survives",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

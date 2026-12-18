@@ -1,0 +1,89 @@
+{
+ "id": "eiffelgrows",
+ "lang": "en",
+ "title": {
+  "text": "The Eiffel Tower is TALLER in summer than in winter",
+  "score": 80,
+  "chars": 51,
+  "issues": [
+   "mobile: a mobile feed shows about \"The Eiffel Tower is TALLER in summer...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:18Z",
+ "draft": false,
+ "src": "30299e37d056",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 50.6,
+  "lines": 13,
+  "longest_s": 7.2,
+  "long_beats": [
+   [
+    2,
+    4.8
+   ],
+   [
+    4,
+    6.0
+   ],
+   [
+    9,
+    7.2
+   ]
+  ],
+  "wpm": 206,
+  "score": 51
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Heat stretches its 7,300 tonnes of iron, and on a sunny day the top even traces a loop about 15 cm wide as it leans away from",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 173 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "The Eiffel Tower is taller in summer than in winter. Here's why.",
+  "score": 39,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 41,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 66,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.46 across 15 sentences (want 0.55+)"
+ },
+ "overall": 56,
+ "grade": "C",
+ "fixes": [
+  "Hook 39: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.1 s: say the question in under 3 s",
+  "Line 2 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 6.0 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"The Eiffel Tower is TALLER in summer...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

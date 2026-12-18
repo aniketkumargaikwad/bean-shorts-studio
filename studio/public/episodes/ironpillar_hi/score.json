@@ -1,0 +1,95 @@
+{
+ "id": "ironpillar_hi",
+ "lang": "hi",
+ "title": {
+  "text": "दिल्ली के 1,600 साल पुराने पिलर को जंग क्यों नहीं लगती?",
+  "score": 94,
+  "chars": 53,
+  "issues": [
+   "mobile: a mobile feed shows about \"This 1,600-year-old iron pillar in...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:03Z",
+ "draft": false,
+ "src": "ec88cc401992",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.2,
+  "total_s": 63.1,
+  "lines": 17,
+  "longest_s": 6.7,
+  "long_beats": [
+   [
+    4,
+    4.7
+   ],
+   [
+    7,
+    5.6
+   ],
+   [
+    10,
+    6.7
+   ],
+   [
+    12,
+    4.6
+   ],
+   [
+    13,
+    4.6
+   ],
+   [
+    17,
+    5.3
+   ]
+  ],
+  "wpm": 185,
+  "score": 19
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "दिल्ली का आयरन पिलर करीब 1,600 साल से खड़ा है। राज़ जादू नहीं, कारीगरों की रेसिपी है। बस ज़मीन में दबे हिस्से को जंग लगती है ",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 126 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "You're in Delhi, staring at iron that won't rust.",
+  "score": 43,
+  "yt": {
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "FRONTLOAD",
+   "weakest_detail": "payload at word 8, too late; weak opener \"yo\""
+  },
+  "inherited": true
+ },
+ "overall": 46,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 4.2 s: say the question in under 3 s",
+  "Line 4 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "63.1 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

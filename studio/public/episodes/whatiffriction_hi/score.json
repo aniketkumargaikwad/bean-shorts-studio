@@ -1,0 +1,86 @@
+{
+ "id": "whatiffriction_hi",
+ "lang": "hi",
+ "title": {
+  "text": "अगर फ्रिक्शन 5 सेकंड गायब हो जाए तो? 😳",
+  "score": 100,
+  "chars": 40,
+  "issues": [],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:06Z",
+ "draft": false,
+ "src": "bd0e3577e0ab",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.9,
+  "total_s": 49.3,
+  "lines": 11,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    3,
+    6.2
+   ],
+   [
+    4,
+    6.8
+   ],
+   [
+    5,
+    5.8
+   ],
+   [
+    7,
+    4.5
+   ],
+   [
+    8,
+    5.5
+   ]
+  ],
+  "wpm": 185,
+  "score": 60
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 76,
+  "visible": "गांठें खुल जाएंगी, कीलें निकल जाएंगी, कोई चल नहीं पाएगा। फ्रिक्शन की वजह से ही सब कुछ अपनी जगह टिका है।\n\n#shorts #hindifacts ",
+  "issues": [
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if friction vanished for 5 seconds?",
+  "score": 42,
+  "yt": {
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 44,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 64,
+ "grade": "B",
+ "fixes": [
+  "Line 3 runs 6.2 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 6.8 s with one picture: split it or change the visual mid-line"
+ ]
+}

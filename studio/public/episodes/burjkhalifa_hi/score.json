@@ -1,0 +1,114 @@
+{
+ "id": "burjkhalifa_hi",
+ "lang": "hi",
+ "title": {
+  "text": "हवा तुम्हें ऊंची बिल्डिंगों के बीच धक्का क्यों मारती है? 🌬️",
+  "score": 84,
+  "chars": 46,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why does wind shove YOU around between...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:59Z",
+ "draft": false,
+ "src": "4c32adeb86f4",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.9,
+  "total_s": 77.2,
+  "lines": 13,
+  "longest_s": 8.1,
+  "long_beats": [
+   [
+    2,
+    8.1
+   ],
+   [
+    3,
+    5.7
+   ],
+   [
+    4,
+    5.0
+   ],
+   [
+    5,
+    5.0
+   ],
+   [
+    6,
+    7.0
+   ],
+   [
+    7,
+    6.5
+   ],
+   [
+    8,
+    5.1
+   ],
+   [
+    9,
+    4.6
+   ],
+   [
+    11,
+    7.5
+   ],
+   [
+    12,
+    5.3
+   ],
+   [
+    13,
+    6.2
+   ]
+  ],
+  "wpm": 179,
+  "score": 16
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 76,
+  "visible": "बुर्ज खलीफा की शेप ही हवा को कन्फ्यूज़ करने के लिए बनी है। अगली बार ऊपर देखना 👀\n\n#shorts #hindifacts #burjkhalifa #engineerin",
+  "issues": [
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why does wind shove you around between tall buildings?",
+  "score": 41,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 46,
+ "grade": "C",
+ "fixes": [
+  "Line 2 runs 8.1 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.7 s with one picture: split it or change the visual mid-line",
+  "77.2 s long: cut to 55 s or less"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "whatifgps",
+ "lang": "en",
+ "title": {
+  "text": "What if every GPS satellite switched off?",
+  "score": 84,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if every GPS satellite switched...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:52Z",
+ "draft": false,
+ "src": "941068a9deca",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.9,
+  "total_s": 43.1,
+  "lines": 11,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    5,
+    6.0
+   ],
+   [
+    6,
+    4.6
+   ],
+   [
+    9,
+    6.8
+   ]
+  ],
+  "wpm": 170,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "GPS is really a set of atomic clocks. Phone towers, stock trades and power grids lean on its time far more than on its maps. ",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 157 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if GPS switched off? Maps die. Banks too.",
+  "score": 42,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 42,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 67,
+  "verdict": "REVIEW",
+  "weakest": "SPECIFICITY",
+  "detail": "4 concrete markers, 3.4 per 100 words (want 4+)"
+ },
+ "overall": 64,
+ "grade": "B",
+ "fixes": [
+  "Hook 42: say 'you' or 'your' in the first six words; 0 tension marker(s) - nothing is at stake in this line",
+  "Line 5 runs 6.0 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"What if every GPS satellite switched...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "gimliglider",
+ "lang": "en",
+ "title": {
+  "text": "A jet with no fuel doesn't drop. It glides.",
+  "score": 76,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"A jet with no fuel doesn't drop. It...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:25Z",
+ "draft": false,
+ "src": "161b71634985",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.6,
+  "total_s": 51.1,
+  "lines": 18,
+  "longest_s": 4.7,
+  "long_beats": [
+   [
+    3,
+    4.7
+   ]
+  ],
+  "wpm": 204,
+  "score": 92
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Air Canada Flight 143, 1983: fuel loaded in pounds instead of kilograms. Both engines quit at 41,000 feet, and the pilot glid",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 206 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Everyone thinks a jet without fuel drops like a rock.",
+  "score": 37,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Contrarian Flip",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 29,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 41,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 48,
+  "verdict": "FLAGGED",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.29 across 17 sentences (want 0.55+)"
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Hook 37: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 3 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"A jet with no fuel doesn't drop. It...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+  "Reads machine-written (48): variation 0.29 across 17 sentences (want 0.55+)"
+ ]
+}

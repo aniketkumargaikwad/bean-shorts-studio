@@ -1,0 +1,105 @@
+{
+ "id": "ballast_hi",
+ "lang": "hi",
+ "title": {
+  "text": "रेल की पटरी के नीचे ये पत्थर ट्रेन को उतरने से बचाते हैं 🚆",
+  "score": 76,
+  "chars": 46,
+  "issues": [
+   "mobile: a mobile feed shows about \"The stones under train tracks stop...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:24:59Z",
+ "draft": false,
+ "src": "20f943beca7c",
+ "beats": {
+  "source": "voice",
+  "hook_s": 6.2,
+  "total_s": 63.1,
+  "lines": 11,
+  "longest_s": 7.0,
+  "long_beats": [
+   [
+    1,
+    6.1
+   ],
+   [
+    3,
+    5.5
+   ],
+   [
+    4,
+    5.1
+   ],
+   [
+    6,
+    6.6
+   ],
+   [
+    7,
+    5.3
+   ],
+   [
+    8,
+    7.0
+   ],
+   [
+    9,
+    4.5
+   ],
+   [
+    11,
+    6.8
+   ]
+  ],
+  "wpm": 179,
+  "score": 19
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "बैलास्ट: सबसे कम आंकी गई इंजीनियरिंग।\n\n#engineering #indianrailways #हिंदी #facts #hindifacts #shorts #viral",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Those stones under train tracks aren't decoration. Without them, trains would derail.",
+  "score": 42,
+  "yt": {
+   "verdict": 34,
+   "band": "WEAK",
+   "formula": "The Impossible Claim",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 51,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 42,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 6.2 s: say the question in under 3 s",
+  "Line 1 runs 6.1 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.5 s with one picture: split it or change the visual mid-line",
+  "63.1 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

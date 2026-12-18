@@ -60,7 +60,8 @@ jobs:
           # commit once, then push; on a race, replay our commit on top of the newer main (our side wins a
           # conflict: this run's results are the newest). Until 13 Dec 2026 the loop re-checked for staged changes
           # after the rebase, found none and stopped WITHOUT pushing, so results since 11 Dec were lost.
-          git add studio/growth/plan.json studio/growth/MARKET.md studio/growth/LEARNINGS.md studio/growth/topic_scores.json studio/growth/new_topics.json studio/growth/reports studio/growth/last_summary.txt
+          python tools/feed.py || echo "feed skipped"   # dashboard Growth brain tab
+          git add studio/growth/plan.json studio/growth/MARKET.md studio/growth/LEARNINGS.md studio/growth/topic_scores.json studio/growth/new_topics.json studio/growth/reports studio/growth/last_summary.txt studio/growth/feed.json
           git diff --cached --quiet && exit 0
           git commit -qm "growth: $(date -u +%FT%H:%MZ)"
           for attempt in 1 2 3 4 5; do

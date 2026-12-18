@@ -1,0 +1,90 @@
+{
+ "id": "monalisa_a",
+ "lang": "en",
+ "title": {
+  "text": "He stole the Mona Lisa… and made it famous",
+  "score": 76,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"He stole the Mona Lisa… and made it...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "doodle-3d",
+ "at": "2026-12-18T01:24:34Z",
+ "draft": false,
+ "src": "e6e8f0cca1bf",
+ "beats": {
+  "source": "voice",
+  "hook_s": 4.0,
+  "total_s": 56.8,
+  "lines": 15,
+  "longest_s": 6.0,
+  "long_beats": [
+   [
+    3,
+    4.7
+   ],
+   [
+    9,
+    6.0
+   ],
+   [
+    12,
+    4.6
+   ]
+  ],
+  "wpm": 220,
+  "score": 47
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "On Monday 21 August 1911, Vincenzo Peruggia, who had helped build the Mona Lisa's glass case, walked out of the closed Louvre",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 306 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "In 1911, a man walked into the Louvre, and walked out with the Mona Lisa.",
+  "score": 43,
+  "yt": {
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 74,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 45,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 56,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "0.5 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 54,
+ "grade": "C",
+ "fixes": [
+  "Hook 43: open a question the viewer can't close without watching; 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 4.0 s: say the question in under 3 s",
+  "Line 3 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Line 9 runs 6.0 s with one picture: split it or change the visual mid-line",
+  "56.8 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"He stole the Mona Lisa… and made it...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

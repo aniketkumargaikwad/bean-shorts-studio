@@ -1,0 +1,88 @@
+{
+ "id": "elevator",
+ "lang": "en",
+ "title": {
+  "text": "If your elevator cable snaps, you WON'T fall",
+  "score": 80,
+  "chars": 44,
+  "issues": [
+   "mobile: a mobile feed shows about \"If your elevator cable snaps, you WON'T...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:20Z",
+ "draft": false,
+ "src": "ba6826139d41",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 48.6,
+  "lines": 13,
+  "longest_s": 4.9,
+  "long_beats": [
+   [
+    8,
+    4.6
+   ],
+   [
+    11,
+    4.7
+   ],
+   [
+    12,
+    4.9
+   ]
+  ],
+  "wpm": 206,
+  "score": 51
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Elisha Otis proved it in 1854 by cutting his own rope in front of a crowd 😳 Tag someone who takes the stairs.\n\n#engineering #",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "If your elevator cable snaps, you won't fall. Here's why.",
+  "score": 61,
+  "yt": {
+   "verdict": 45,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 78,
+   "verdict": "STRONG",
+   "weakest": "STAKES",
+   "weakest_detail": "1 tension marker(s): won't"
+  }
+ },
+ "human": {
+  "score": 58,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.40 across 14 sentences (want 0.55+)"
+ },
+ "overall": 61,
+ "grade": "B",
+ "fixes": [
+  "Line 1 takes 3.1 s: say the question in under 3 s",
+  "Line 8 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 11 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"If your elevator cable snaps, you WON'T...\" - check the subject survives",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

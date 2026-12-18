@@ -1,0 +1,101 @@
+{
+ "id": "pambanbridge_hi",
+ "lang": "hi",
+ "title": {
+  "text": "सैश विंडो से रेलवे ब्रिज कैसे बनता है? 🚆",
+  "score": 76,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"How a sash window becomes a railway...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "445d35554c7f",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 73.2,
+  "lines": 15,
+  "longest_s": 6.9,
+  "long_beats": [
+   [
+    2,
+    4.9
+   ],
+   [
+    3,
+    6.9
+   ],
+   [
+    5,
+    5.8
+   ],
+   [
+    7,
+    6.0
+   ],
+   [
+    8,
+    5.4
+   ],
+   [
+    9,
+    5.4
+   ],
+   [
+    14,
+    5.6
+   ]
+  ],
+  "wpm": 184,
+  "score": 0
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "भारत का नया पंबन ब्रिज सीधा ऊपर उठता है, ठीक पुरानी खिड़की के वेट वाले ट्रिक से। किसी ट्रेन-प्रेमी को भेजो 🚆\n\n#shorts #hindif",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Lift a railway bridge by hand? Good luck.",
+  "score": 36,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 39,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 33,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.1 s: say the question in under 3 s",
+  "Line 2 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 6.9 s with one picture: split it or change the visual mid-line",
+  "73.2 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

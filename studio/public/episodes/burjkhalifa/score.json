@@ -1,0 +1,97 @@
+{
+ "id": "burjkhalifa",
+ "lang": "en",
+ "title": {
+  "text": "Why does wind shove YOU around between towers?",
+  "score": 84,
+  "chars": 46,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why does wind shove YOU around between...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:12Z",
+ "draft": false,
+ "src": "d945f11a7ac9",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.5,
+  "total_s": 60.0,
+  "lines": 13,
+  "longest_s": 6.4,
+  "long_beats": [
+   [
+    2,
+    6.4
+   ],
+   [
+    3,
+    4.7
+   ],
+   [
+    7,
+    5.1
+   ],
+   [
+    8,
+    5.1
+   ],
+   [
+    11,
+    5.2
+   ]
+  ],
+  "wpm": 201,
+  "score": 50
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "The Burj Khalifa is shaped to confuse the wind. Next time a tower throws a gust at you, look up 👀\n\n#shorts #burjkhalifa #engi",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why does wind shove you around between tall buildings?",
+  "score": 41,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 50,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.37 across 21 sentences (want 0.55+)"
+ },
+ "overall": 54,
+ "grade": "C",
+ "fixes": [
+  "Hook 41: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 2 runs 6.4 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "60.0 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"Why does wind shove YOU around between...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

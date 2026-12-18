@@ -1,0 +1,89 @@
+{
+ "id": "eiffelsold",
+ "lang": "en",
+ "title": {
+  "text": "This con man sold the Eiffel Tower… TWICE",
+  "score": 80,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"This con man sold the Eiffel Tower…...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:19Z",
+ "draft": false,
+ "src": "7b7784ad30e1",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.3,
+  "total_s": 55.1,
+  "lines": 15,
+  "longest_s": 5.3,
+  "long_beats": [
+   [
+    2,
+    4.9
+   ],
+   [
+    3,
+    5.3
+   ],
+   [
+    5,
+    5.2
+   ]
+  ],
+  "wpm": 200,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "In 1925 Victor Lustig faked being a government official and sold the Eiffel Tower for scrap. The buyer was too embarrassed to",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 220 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A man sold the Eiffel Tower. Twice.",
+  "score": 40,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 62,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "0.6 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Hook 40: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 2 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "55.1 s long: cut to 55 s or less",
+  "Title: mobile: a mobile feed shows about \"This con man sold the Eiffel Tower…...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

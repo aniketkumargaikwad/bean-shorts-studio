@@ -1,0 +1,79 @@
+{
+ "id": "gimliglider_hi",
+ "lang": "hi",
+ "title": {
+  "text": "बिना फ्यूल का जेट गिरा नहीं, ग्लाइड हुआ ✈️",
+  "score": 76,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"A jet with no fuel doesn't drop. It...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:02Z",
+ "draft": false,
+ "src": "3ec809b80801",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.9,
+  "total_s": 54.0,
+  "lines": 18,
+  "longest_s": 4.8,
+  "long_beats": [
+   [
+    3,
+    4.5
+   ],
+   [
+    7,
+    4.8
+   ]
+  ],
+  "wpm": 178,
+  "score": 59
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "1983: एयर कनाडा फ्लाइट 143 में फ्यूल पाउंड में भरा गया, किलोग्राम की जगह। 41,000 फ़ीट पर दोनों इंजन बंद, फिर भी पायलट ने सबको",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 187 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Everyone thinks a jet without fuel drops like a rock.",
+  "score": 37,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Contrarian Flip",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 29,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 41,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 56,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.9 s: say the question in under 3 s",
+  "Line 3 runs 4.5 s with one picture: split it or change the visual mid-line",
+  "Line 7 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

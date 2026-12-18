@@ -1,0 +1,100 @@
+{
+ "id": "ashtray",
+ "lang": "en",
+ "title": {
+  "text": "Smoking is banned on planes. So why is there an ashtray on every toilet door?",
+  "score": 62,
+  "chars": 77,
+  "issues": [
+   "length: 77 characters - desktop search cuts near 60",
+   "mobile: a mobile feed shows about \"Smoking is banned on planes. So why is...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "toon-3d",
+ "at": "2026-12-18T01:24:10Z",
+ "draft": false,
+ "src": "2a97bf73331d",
+ "beats": {
+  "source": "voice",
+  "hook_s": 7.3,
+  "total_s": 64.5,
+  "lines": 16,
+  "longest_s": 7.3,
+  "long_beats": [
+   [
+    1,
+    7.3
+   ],
+   [
+    6,
+    6.2
+   ],
+   [
+    10,
+    4.7
+   ],
+   [
+    13,
+    5.3
+   ],
+   [
+    16,
+    5.2
+   ]
+  ],
+  "wpm": 188,
+  "score": 16
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "Smoking has been banned on flights for decades, yet every airplane toilet door still has an ashtray, and a plane can be held ",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 378 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Smoking on planes has been banned for decades. And yet, a plane can't leave the gate if one of its toilets is missing an ashtray.",
+  "score": 33,
+  "yt": {
+   "verdict": 33,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 93
+   }
+  },
+  "ig": {
+   "score": 34,
+   "verdict": "WEAK",
+   "weakest": "LENGTH",
+   "weakest_detail": "25 words, 129 chars, ~9.1s spoken (want 5-12 words)"
+  }
+ },
+ "human": {
+  "score": 64,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.46 across 21 sentences (want 0.55+)"
+ },
+ "overall": 42,
+ "grade": "C",
+ "fixes": [
+  "Hook 33: put something at stake (what you'd lose, break, never get back); 25 words, 129 chars, ~9.1s spoken (want 5-12 words)",
+  "Line 1 takes 7.3 s: say the question in under 3 s",
+  "Line 1 runs 7.3 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 6.2 s with one picture: split it or change the visual mid-line",
+  "64.5 s long: cut to 55 s or less",
+  "Title: length: 77 characters - desktop search cuts near 60",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

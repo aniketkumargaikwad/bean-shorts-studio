@@ -1,0 +1,79 @@
+{
+ "id": "railfirst1853",
+ "lang": "en",
+ "title": {
+  "text": "Why can you take a train anywhere in India?",
+  "score": 80,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why can you take a train anywhere in...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:44Z",
+ "draft": false,
+ "src": "66fa637bdf71",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.4,
+  "total_s": 37.5,
+  "lines": 13,
+  "longest_s": 5.0,
+  "long_beats": [
+   [
+    3,
+    5.0
+   ]
+  ],
+  "wpm": 200,
+  "score": 92
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "It all began on 16 April 1853: about 400 people, 34 km, Bori Bunder to Thane. Today: 68,000+ km of track 🚂\n\n#shorts #indianra",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why can you take a train anywhere in India?",
+  "score": 46,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 56,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.33 across 14 sentences (want 0.55+)"
+ },
+ "overall": 66,
+ "grade": "B",
+ "fixes": [
+  "Hook 46: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 3 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"Why can you take a train anywhere in...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

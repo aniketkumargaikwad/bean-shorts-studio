@@ -1,0 +1,84 @@
+{
+ "id": "pilotmeals_hi",
+ "lang": "hi",
+ "title": {
+  "text": "पायलट कभी एक जैसा खाना नहीं खाते। वजह जानकर हैरान हो जाओगे ✈️",
+  "score": 76,
+  "chars": 58,
+  "issues": [
+   "mobile: a mobile feed shows about \"Pilots are never supposed to eat the...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "8efd1f07d2ea",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 55.6,
+  "lines": 14,
+  "longest_s": 7.1,
+  "long_beats": [
+   [
+    3,
+    7.1
+   ],
+   [
+    5,
+    4.9
+   ],
+   [
+    13,
+    7.0
+   ]
+  ],
+  "wpm": 172,
+  "score": 50
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "1975 के एक ऑमलेट ने एयरलाइंस का नियम बदल दिया 🍳\n\n#aviation #pilot #हिंदी #facts #hindifacts #shorts #viral",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Pilots on the same flight are never supposed to eat the same meal.",
+  "score": 38,
+  "yt": {
+   "verdict": 37,
+   "band": "WEAK",
+   "formula": "The Impossible Claim",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 53,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 3.1 s: say the question in under 3 s",
+  "Line 3 runs 7.1 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 4.9 s with one picture: split it or change the visual mid-line",
+  "55.6 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

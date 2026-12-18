@@ -1,0 +1,94 @@
+{
+ "id": "whatifrailsignals_hi",
+ "lang": "hi",
+ "title": {
+  "text": "अगर सारे रेलवे सिग्नल 5 सेकंड फेल हो जाएं तो? 🚦",
+  "score": 98,
+  "chars": 50,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if every railway signal failed for...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:07Z",
+ "draft": false,
+ "src": "34b4ffb0d489",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.0,
+  "total_s": 47.8,
+  "lines": 10,
+  "longest_s": 6.6,
+  "long_beats": [
+   [
+    2,
+    5.4
+   ],
+   [
+    4,
+    5.6
+   ],
+   [
+    6,
+    6.6
+   ],
+   [
+    7,
+    4.9
+   ],
+   [
+    8,
+    6.1
+   ],
+   [
+    9,
+    4.8
+   ]
+  ],
+  "wpm": 187,
+  "score": 60
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "रेलवे सिग्नल फेल होने पर रेड हो जाते हैं, और इंटरलॉकिंग दो क्रॉसिंग रूट कभी क्लियर नहीं करती। ऊपर से कवच ट्रेन को अपने आप रोक",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 143 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if every railway signal failed for 5 seconds?",
+  "score": 50,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 56,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 62,
+ "grade": "B",
+ "fixes": [
+  "Line 2 runs 5.4 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

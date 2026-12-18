@@ -1,0 +1,75 @@
+{
+ "id": "deadmanswitch",
+ "lang": "en",
+ "title": {
+  "text": "Why does a train stop if the driver faints?",
+  "score": 80,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why does a train stop if the driver...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:15Z",
+ "draft": false,
+ "src": "6f265b134996",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.3,
+  "total_s": 41.2,
+  "lines": 14,
+  "longest_s": 3.3,
+  "long_beats": [],
+  "wpm": 185,
+  "score": 75
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Why does a train stop if the driver faints?\nA hidden vigilance device keeps asking the driver: are you awake? No answer, and ",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "A driver faints, and the train stops by itself. Why?",
+  "score": 39,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 39,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 36,
+  "verdict": "FLAGGED",
+  "weakest": "SPECIFICITY",
+  "detail": "1 concrete markers, 0.8 per 100 words (want 4+)"
+ },
+ "overall": 56,
+ "grade": "C",
+ "fixes": [
+  "Hook 39: put something at stake (what you'd lose, break, never get back); 0 tension marker(s) - nothing is at stake in this line",
+  "Line 1 takes 3.3 s: say the question in under 3 s",
+  "Title: mobile: a mobile feed shows about \"Why does a train stop if the driver...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+  "Reads machine-written (36): 1 concrete markers, 0.8 per 100 words (want 4+)"
+ ]
+}

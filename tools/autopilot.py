@@ -159,6 +159,11 @@ def ensure_backlog():
     log(f"backlog low ({len(new)} new topics): researching 10 more")
     prompt = (ROOT / "tools" / "prompts" / "research.md").read_text(encoding="utf-8").replace("{n}", "10")
     claude(with_perf(prompt), timeout=40 * 60)
+    try:  # date the new topics for the dashboard's Research tab (studio/growth/feed.json)
+        import feed  # noqa: E402
+        log(f"research: added {feed.stamp('researcher') or 'nothing'}")
+    except Exception as exc:  # noqa: BLE001
+        log(f"research log skipped: {exc}")
 
 
 def next_topic():

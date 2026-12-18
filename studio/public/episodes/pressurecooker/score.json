@@ -1,0 +1,78 @@
+{
+ "id": "pressurecooker",
+ "lang": "en",
+ "title": {
+  "text": "Why doesn't a pressure cooker explode?",
+  "score": 94,
+  "chars": 38,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:43Z",
+ "draft": false,
+ "src": "98066fcc859b",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.3,
+  "total_s": 32.8,
+  "lines": 13,
+  "longest_s": 4.6,
+  "long_beats": [
+   [
+    7,
+    4.6
+   ]
+  ],
+  "wpm": 221,
+  "score": 92
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "That whistle isn't a warning, it's the safety valve saving you. Denis Papin's 1679 steam digester kept bursting until he adde",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 165 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why doesn't your pressure cooker explode?",
+  "score": 46,
+  "yt": {
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 52,
+   "verdict": "OK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 72,
+  "verdict": "REVIEW",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.47 across 14 sentences (want 0.55+)"
+ },
+ "overall": 72,
+ "grade": "B",
+ "fixes": [
+  "Hook 46: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 7 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "railfirst1853_hi",
+ "lang": "hi",
+ "title": {
+  "text": "इंडिया में हर जगह ट्रेन कैसे पहुंची? 🚂",
+  "score": 80,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"Why can you take a train anywhere in...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:05Z",
+ "draft": false,
+ "src": "88c7fd70ed43",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.9,
+  "total_s": 45.8,
+  "lines": 13,
+  "longest_s": 5.7,
+  "long_beats": [
+   [
+    3,
+    5.7
+   ],
+   [
+    5,
+    4.5
+   ]
+  ],
+  "wpm": 187,
+  "score": 84
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "16 अप्रैल 1853: करीब 400 लोग, 34 किमी, बोरी बंदर से ठाणे। आज 68,000+ किमी का नेटवर्क 🚂\n\n#shorts #hindifacts #indianrailways #",
+  "issues": [
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why can you take a train anywhere in India?",
+  "score": 46,
+  "yt": {
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 72,
+ "grade": "B",
+ "fixes": [
+  "Line 3 runs 5.7 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 4.5 s with one picture: split it or change the visual mid-line"
+ ]
+}

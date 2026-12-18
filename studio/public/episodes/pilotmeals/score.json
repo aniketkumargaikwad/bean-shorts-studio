@@ -1,0 +1,84 @@
+{
+ "id": "pilotmeals",
+ "lang": "en",
+ "title": {
+  "text": "Pilots are never supposed to eat the same meal. Here's why",
+  "score": 76,
+  "chars": 58,
+  "issues": [
+   "mobile: a mobile feed shows about \"Pilots are never supposed to eat the...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:39Z",
+ "draft": false,
+ "src": "0552b3a8a041",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.8,
+  "total_s": 44.6,
+  "lines": 14,
+  "longest_s": 7.3,
+  "long_beats": [
+   [
+    3,
+    7.3
+   ],
+   [
+    13,
+    5.4
+   ]
+  ],
+  "wpm": 211,
+  "score": 84
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "One omelette in 1975 changed airline rules forever ✈️🍳 Send this to someone who always orders the chicken.\n\n#aviation #pilot ",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Pilots on the same flight are never supposed to eat the same meal.",
+  "score": 38,
+  "yt": {
+   "verdict": 37,
+   "band": "WEAK",
+   "formula": "The Impossible Claim",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 67,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "1.4 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 64,
+ "grade": "B",
+ "fixes": [
+  "Hook 38: open a question the viewer can't close without watching; 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 3 runs 7.3 s with one picture: split it or change the visual mid-line",
+  "Line 13 runs 5.4 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"Pilots are never supposed to eat the...\" - check the subject survives",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

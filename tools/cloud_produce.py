@@ -226,7 +226,19 @@ def main():
             report("error", f"cloud studio {tid}: {str(exc)[:250]}")
             break
     ap.log(f"done: made {made or 'nothing'}")
+    dashboard_files()
     again_if_low(made)
+
+
+def dashboard_files():
+    """Script scores (tools/score_script.py, the owner's ig-/yt- skill checks) and the Research / Growth brain
+    feed (tools/feed.py) that the Shorts Control Room shows. Cached and fast; never fatal."""
+    for name, fn in (("script scores", lambda: len(__import__("score_script").collect())),
+                     ("feed", lambda: len(__import__("feed").build()["research"]))):
+        try:
+            ap.log(f"{name}: {fn()}")
+        except Exception as exc:  # noqa: BLE001
+            ap.log(f"{name} skipped: {exc}")
 
 
 def again_if_low(made):

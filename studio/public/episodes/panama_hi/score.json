@@ -1,0 +1,100 @@
+{
+ "id": "panama_hi",
+ "lang": "hi",
+ "title": {
+  "text": "पनामा में जहाज़ 26 मीटर ऊंचा पानी का पहाड़ चढ़ते हैं 🚢",
+  "score": 94,
+  "chars": 52,
+  "issues": [
+   "mobile: a mobile feed shows about \"Ships climb a 26 m mountain of water to...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:04Z",
+ "draft": false,
+ "src": "745b21580b2e",
+ "beats": {
+  "source": "voice",
+  "hook_s": 5.6,
+  "total_s": 66.7,
+  "lines": 13,
+  "longest_s": 7.6,
+  "long_beats": [
+   [
+    1,
+    5.6
+   ],
+   [
+    3,
+    7.6
+   ],
+   [
+    4,
+    7.1
+   ],
+   [
+    6,
+    4.8
+   ],
+   [
+    7,
+    4.9
+   ],
+   [
+    8,
+    4.5
+   ],
+   [
+    12,
+    6.6
+   ]
+  ],
+  "wpm": 172,
+  "score": 12
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "कोई पंप नहीं, सिर्फ़ गुरुत्वाकर्षण।\n\n#engineering #panamacanal #हिंदी #facts #hindifacts #shorts #viral",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "To cross Panama, ships climb a mountain of water, 26 metres high, with no pumps.",
+  "score": 44,
+  "yt": {
+   "verdict": 39,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 50,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 43,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 5.6 s: say the question in under 3 s",
+  "Line 1 runs 5.6 s with one picture: split it or change the visual mid-line",
+  "Line 3 runs 7.6 s with one picture: split it or change the visual mid-line",
+  "66.7 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

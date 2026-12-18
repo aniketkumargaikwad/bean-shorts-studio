@@ -1,0 +1,100 @@
+{
+ "id": "planewindows_hi",
+ "lang": "hi",
+ "title": {
+  "text": "प्लेन की खिड़कियां पहले चौकोर थीं… फिर प्लेन टूटने लगे ✈️",
+  "score": 76,
+  "chars": 59,
+  "issues": [
+   "mobile: a mobile feed shows about \"Plane windows were square… until planes...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "",
+ "at": "2026-12-18T01:25:05Z",
+ "draft": false,
+ "src": "929fd9950577",
+ "beats": {
+  "source": "voice",
+  "hook_s": 5.2,
+  "total_s": 55.9,
+  "lines": 10,
+  "longest_s": 6.8,
+  "long_beats": [
+   [
+    1,
+    5.1
+   ],
+   [
+    2,
+    5.9
+   ],
+   [
+    4,
+    6.8
+   ],
+   [
+    6,
+    5.9
+   ],
+   [
+    7,
+    4.6
+   ],
+   [
+    9,
+    6.1
+   ],
+   [
+    10,
+    6.1
+   ]
+  ],
+  "wpm": 187,
+  "score": 33
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "1954 के कॉमेट हादसों की वजह से आज हर खिड़की गोल है।\n\n#aviation #engineering #हिंदी #facts #hindifacts #shorts #viral",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Airplane windows used to be square, until planes started falling out of the sky.",
+  "score": 36,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Before and After",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 37,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 47,
+ "grade": "C",
+ "fixes": [
+  "Line 1 takes 5.2 s: say the question in under 3 s",
+  "Line 1 runs 5.1 s with one picture: split it or change the visual mid-line",
+  "Line 2 runs 5.9 s with one picture: split it or change the visual mid-line",
+  "55.9 s long: cut to 55 s or less",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

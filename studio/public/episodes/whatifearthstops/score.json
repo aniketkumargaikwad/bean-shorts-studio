@@ -1,0 +1,83 @@
+{
+ "id": "whatifearthstops",
+ "lang": "en",
+ "title": {
+  "text": "What if Earth stopped spinning for 1 second?",
+  "score": 98,
+  "chars": 44,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if Earth stopped spinning for 1...\" - check the subject survives"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:50Z",
+ "draft": false,
+ "src": "3ad1b4610dad",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.8,
+  "total_s": 40.7,
+  "lines": 13,
+  "longest_s": 6.1,
+  "long_beats": [
+   [
+    2,
+    6.1
+   ],
+   [
+    11,
+    4.7
+   ]
+  ],
+  "wpm": 187,
+  "score": 84
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "The ground at the equator moves about 1,670 km/h. Stop it and everything not bolted down keeps flying east. Next: what if the",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 140 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if Earth stopped spinning for 1 second?",
+  "score": 45,
+  "yt": {
+   "verdict": 43,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 47,
+   "verdict": "WEAK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  }
+ },
+ "human": {
+  "score": 74,
+  "verdict": "PASS",
+  "weakest": "BURSTINESS",
+  "detail": "variation 0.52 across 17 sentences (want 0.55+)"
+ },
+ "overall": 70,
+ "grade": "B",
+ "fixes": [
+  "Hook 45: say 'you' or 'your' in the first six words; 0 tension marker(s) - nothing is at stake in this line",
+  "Line 2 runs 6.1 s with one picture: split it or change the visual mid-line",
+  "Line 11 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"What if Earth stopped spinning for 1...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

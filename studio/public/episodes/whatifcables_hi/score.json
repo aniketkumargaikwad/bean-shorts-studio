@@ -1,0 +1,85 @@
+{
+ "id": "whatifcables_hi",
+ "lang": "hi",
+ "title": {
+  "text": "अगर समंदर के नीचे के इंटरनेट केबल कट जाएं तो? 🌊",
+  "score": 80,
+  "chars": 42,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if undersea internet cables were...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:06Z",
+ "draft": false,
+ "src": "78247c3eea51",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.7,
+  "total_s": 46.1,
+  "lines": 13,
+  "longest_s": 5.7,
+  "long_beats": [
+   [
+    4,
+    4.8
+   ],
+   [
+    6,
+    4.5
+   ],
+   [
+    8,
+    5.7
+   ],
+   [
+    11,
+    4.7
+   ]
+  ],
+  "wpm": 181,
+  "score": 68
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 72,
+  "visible": "अगर समंदर के नीचे के इंटरनेट केबल कट जाएं तो?\nदूसरे महाद्वीप जाने वाला करीब 99% डेटा सैटेलाइट से नहीं, समंदर की तली पर बिछी क",
+  "issues": [
+   "HASHTAGS: 8 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "99 percent of intercontinental internet runs underwater.",
+  "score": 43,
+  "yt": {
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "The List",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 51,
+   "verdict": "OK",
+   "weakest": "STAKES",
+   "weakest_detail": "0 tension marker(s) - nothing is at stake in this line"
+  },
+  "inherited": true
+ },
+ "overall": 63,
+ "grade": "B",
+ "fixes": [
+  "Line 4 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 4.5 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 8 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

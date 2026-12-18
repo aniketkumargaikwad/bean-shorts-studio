@@ -1,0 +1,79 @@
+{
+ "id": "gasodor",
+ "lang": "en",
+ "title": {
+  "text": "Natural gas has no smell. Someone added it.",
+  "score": 76,
+  "chars": 43,
+  "issues": [
+   "mobile: a mobile feed shows about \"Natural gas has no smell. Someone added...\" - check the subject survives",
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:24Z",
+ "draft": false,
+ "src": "f9daee2836dc",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 38.7,
+  "lines": 12,
+  "longest_s": 5.0,
+  "long_beats": [
+   [
+    3,
+    5.0
+   ]
+  ],
+  "wpm": 198,
+  "score": 92
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Raw natural gas is odorless. After the 1937 New London school disaster, Texas required a rotten-egg smell (mercaptan) as an a",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 163 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "One switch. A whole school explodes.",
+  "score": 30,
+  "yt": {
+   "verdict": 30,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 30,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 55,
+  "verdict": "REVIEW",
+  "weakest": "SPECIFICITY",
+  "detail": "3 concrete markers, 2.4 per 100 words (want 4+)"
+ },
+ "overall": 61,
+ "grade": "B",
+ "fixes": [
+  "Hook 30: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Line 3 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"Natural gas has no smell. Someone added...\" - check the subject survives",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

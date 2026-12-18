@@ -1,0 +1,84 @@
+{
+ "id": "pinlock",
+ "lang": "en",
+ "title": {
+  "text": "Your key is a password made of metal",
+  "score": 90,
+  "chars": 36,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "build-up-3d",
+ "at": "2026-12-18T01:24:40Z",
+ "draft": false,
+ "src": "e125031fe5ed",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.5,
+  "total_s": 47.3,
+  "lines": 13,
+  "longest_s": 5.3,
+  "long_beats": [
+   [
+    12,
+    4.6
+   ],
+   [
+    13,
+    5.3
+   ]
+  ],
+  "wpm": 210,
+  "score": 59
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "How a pin tumbler lock actually works 🔑 Less than a millimetre is the difference between open and locked.\n\n#howitworks #engin",
+  "issues": [
+   "HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Your house key is a password, made of metal. Here's how it works.",
+  "score": 37,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   }
+  },
+  "ig": {
+   "score": 33,
+   "verdict": "WEAK",
+   "weakest": "FRONTLOAD",
+   "weakest_detail": "no payload word anywhere in the line; weak opener \"yo\""
+  }
+ },
+ "human": {
+  "score": 54,
+  "verdict": "REVIEW",
+  "weakest": "SPECIFICITY",
+  "detail": "4 concrete markers, 2.5 per 100 words (want 4+)"
+ },
+ "overall": 57,
+ "grade": "C",
+ "fixes": [
+  "Hook 37: put something at stake (what you'd lose, break, never get back); no payload word anywhere in the line; weak opener \"yo\"",
+  "Line 1 takes 3.5 s: say the question in under 3 s",
+  "Line 12 runs 4.6 s with one picture: split it or change the visual mid-line",
+  "Line 13 runs 5.3 s with one picture: split it or change the visual mid-line",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Caption: HASHTAGS: 9 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

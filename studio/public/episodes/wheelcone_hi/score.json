@@ -1,0 +1,86 @@
+{
+ "id": "wheelcone_hi",
+ "lang": "hi",
+ "title": {
+  "text": "ट्रेन पटरी से फिसलती क्यों नहीं? 🚆",
+  "score": 94,
+  "chars": 39,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:25:07Z",
+ "draft": false,
+ "src": "6daeecb2e15e",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.1,
+  "total_s": 46.6,
+  "lines": 12,
+  "longest_s": 6.1,
+  "long_beats": [
+   [
+    5,
+    5.0
+   ],
+   [
+    6,
+    4.7
+   ],
+   [
+    7,
+    5.9
+   ],
+   [
+    8,
+    6.1
+   ]
+  ],
+  "wpm": 180,
+  "score": 68
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 56,
+  "visible": "ट्रेन पटरी से फिसलती क्यों नहीं? क्योंकि हर पहिया एक कोन है, और एक्सल खुद ही मुड़ता है। अगला सवाल: रेल की पटरियों में गैप क्य",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 136 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Why don't trains slide off their rails?",
+  "score": 40,
+  "yt": {
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 78
+   }
+  },
+  "ig": {
+   "score": 44,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 61,
+ "grade": "B",
+ "fixes": [
+  "Line 5 runs 5.0 s with one picture: split it or change the visual mid-line",
+  "Line 6 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

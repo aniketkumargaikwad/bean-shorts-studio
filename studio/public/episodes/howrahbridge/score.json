@@ -1,0 +1,80 @@
+{
+ "id": "howrahbridge",
+ "lang": "en",
+ "title": {
+  "text": "26,000 tonnes of steel. Not one bolt.",
+  "score": 100,
+  "chars": 37,
+  "issues": []
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T01:24:27Z",
+ "draft": false,
+ "src": "22bb0552a634",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.8,
+  "total_s": 50.4,
+  "lines": 17,
+  "longest_s": 4.8,
+  "long_beats": [
+   [
+    6,
+    4.7
+   ],
+   [
+    10,
+    4.8
+   ]
+  ],
+  "wpm": 206,
+  "score": 84
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "Kolkata's Howrah Bridge is held together by rivets, not bolts, and about 100,000 vehicles cross it every day 🌉\n\n#howrahbridge",
+  "issues": [
+   "HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "26,000 tonnes of steel. Not one bolt.",
+  "score": 50,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Statistic",
+   "weakest": "CURIOSITY",
+   "props": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 63,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 60,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "0.0 contractions, 1.3 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 69,
+ "grade": "B",
+ "fixes": [
+  "Hook 50: open a question the viewer can't close without watching; third person, nobody in the room",
+  "Line 6 runs 4.7 s with one picture: split it or change the visual mid-line",
+  "Line 10 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Caption: HASHTAGS: 7 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}
