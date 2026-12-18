@@ -1,0 +1,46 @@
+{
+  "id": "whatifbrakesfail",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "What if every brake failed for 5 seconds?",
+  "ambience": "railway",
+  "lines": [
+    "What if every brake failed for five seconds?",
+    "Brakes off. Starting now.",
+    "One. Your bike keeps rolling. You squeeze the lever, and nothing grips.",
+    "Two. A car at one hundred kilometres an hour normally stops in about eighty metres. Now only air and tyre drag slow it. It sails through the junction.",
+    "Three. A bullet train at three hundred kilometres an hour needs about three kilometres to stop, even with brakes. Without them, it just keeps rolling.",
+    "In five seconds, it covers over four hundred metres, barely slower.",
+    "Relax. Train brakes are built backwards.",
+    "Air pressure holds the brakes off. If a hose bursts, the pressure drops, and the brakes slam on.",
+    "This is a fail-safe.",
+    "So no brakes means rolling on. But a broken train brakes itself.",
+    "Next: what if the Moon vanished?"
+  ],
+  "shots": [
+    {"id": "hook", "at": "What if"},
+    {"id": "off", "at": "Brakes off"},
+    {"id": "bike", "at": "One"},
+    {"id": "car", "at": "Two"},
+    {"id": "drag", "at": "Now only"},
+    {"id": "sail", "at": "It sails"},
+    {"id": "train", "at": "Three"},
+    {"id": "need", "at": "needs about"},
+    {"id": "nobrake", "at": "Without them"},
+    {"id": "cover", "at": "In five"},
+    {"id": "relax", "at": "Relax"},
+    {"id": "air", "at": "Air pressure"},
+    {"id": "fail", "at": "This is"},
+    {"id": "end", "at": "So no"},
+    {"id": "next", "at": "Next"}
+  ],
+  "keywords": ["brake", "brakes", "five", "seconds", "bike", "car", "train", "kilometres", "metres", "air", "pressure", "fail-safe", "slam", "Moon"],
+  "caption_replace": {"five seconds": "5 seconds", "one hundred": "100", "eighty": "80", "three hundred": "300", "three kilometres": "3 kilometres", "four hundred": "400"},
+  "sources": ["https://en.wikipedia.org/wiki/Railway_air_brake", "https://en.wikipedia.org/wiki/Braking_distance", "https://www.qld.gov.au/transport/safety/road-safety/driving-safely/stopping-distances/graph"],
+  "post": {
+    "hook_text": "What if every brake failed for 5 seconds?",
+    "caption": "A bike rolls, a car sails through the junction, a bullet train needs about 3 km even WITH brakes. Train brakes are built backwards so a failure means stopping. Next: what if the Moon vanished?",
+    "hashtags": ["#shorts", "#whatif", "#physics", "#trains", "#science", "#didyouknow"]
+  }
+}

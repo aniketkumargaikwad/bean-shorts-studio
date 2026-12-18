@@ -794,7 +794,7 @@
     {
       "id": "whatifbrakesfail",
       "format": "story-2d",
-      "status": "new",
+      "status": "done",
       "score": 22,
       "hook": "What if every brake stopped working for five seconds?",
       "angle": "What-if on friction brakes: vehicles keep rolling and only drag slows them, trains need over a kilometre to stop; then the real reason brakes fail safe (train air brakes apply when pressure is lost). Physically correct, no crash footage.",
@@ -803,7 +803,9 @@
         "https://en.wikipedia.org/wiki/Braking_distance"
       ],
       "source": "growth-brain",
-      "added": "2026-12-17T07:32:52Z"
+      "started": "2026-12-18T01:17:07",
+      "finished": "2026-12-18T01:40:00",
+      "title": "What if every brake failed for 5 seconds?"
     },
     {
       "id": "lightningrod",

@@ -98,5 +98,9 @@
  "whatiflightning": {
   "arm": "shock_number",
   "at": "2026-12-17T19:16Z"
+ },
+ "whatifbrakesfail": {
+  "arm": "cold_open",
+  "at": "2026-12-18T01:17Z"
  }
 }
