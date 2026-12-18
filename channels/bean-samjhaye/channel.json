@@ -34,18 +34,18 @@
     "schedule_text": "रोज़ एक नया SHORT"
   },
   "about": {
-    "description": "अजीब सच और चीज़ें असल में कैसे काम करती हैं, 60 सेकंड के 2D और 3D एनिमेटेड Shorts में। Hindi facts, how it works, science और history, आसान हिंदी में।\n\nप्लेन की खिड़कियां गोल क्यों होती हैं? लिफ्ट की केबल टूटे तो भी हम क्यों नहीं गिरते? ऑस्ट्रेलिया पक्षियों से जंग कैसे हार गया? Bean समझाए, तेज़, मज़ेदार और रिसर्च के साथ।\n\n🎬 रोज़ एक नया Short\n🧠 इतिहास • इंजीनियरिंग • विज्ञान • अजीब सच\n✅ हर कहानी असली स्रोतों से रिसर्च की हुई\n\nसब्सक्राइब करें और दुनिया को नए नज़रिए से देखें।",
+    "description": "अगर 5 सेकंड के लिए फ्रिक्शन गायब हो जाए तो? लिफ्ट क्यों नहीं गिरती? Bean के साथ रोज़ एक सवाल, 1 मिनट में जवाब।\n\nदो सीरीज़:\n❓ WHAT IF?: अगर कोई रोज़ की चीज़ या मशीन अचानक रुक जाए तो क्या होगा\n⚠️ HIDDEN DANGER: वो छुपा सिस्टम जो चुपचाप आपकी जान बचाता है\n\n🎬 रोज़ नए एनिमेटेड Shorts\n✅ हर जवाब असली स्रोतों से जांचा हुआ",
     "keywords": [
-      "hindi facts",
-      "facts in hindi",
+      "what if hindi",
+      "agar aisa ho to",
       "kaise kaam karta hai",
       "science in hindi",
-      "history in hindi",
-      "amazing facts hindi",
       "engineering in hindi",
-      "rochak tathya",
-      "did you know hindi",
-      "animated facts hindi",
+      "indian railways facts",
+      "hidden danger",
+      "hindi facts",
+      "facts in hindi",
+      "animated science hindi",
       "hindi shorts",
       "bean samjhaye"
     ],
@@ -54,16 +54,16 @@
       "#hindifacts",
       "#factsinhindi"
     ],
-    "video_footer": "🔔 रोज़ एक नया Short: अजीब सच और चीज़ें कैसे काम करती हैं।\n#shorts #hindifacts #factsinhindi",
+    "video_footer": "🔔 रोज़ नए Shorts: WHAT IF? और HIDDEN DANGER, रोज़ का विज्ञान 1 मिनट में।\n#shorts #whatif #hindifacts",
     "links": [],
     "playlists": [
       {
-        "title": "चीज़ें कैसे काम करती हैं (3D)",
-        "description": "लिफ्ट, ताले, नहरें, प्लेन और ट्रेन: रोज़ की इंजीनियरिंग 3D में।"
+        "title": "What If? (अगर ऐसा हो तो?)",
+        "description": "अगर कोई रोज़ की ताकत या मशीन कुछ सेकंड के लिए रुक जाए तो क्या होगा? सही विज्ञान, 1 मिनट में।"
       },
       {
-        "title": "अजीब लेकिन सच (2D)",
-        "description": "ऐसा इतिहास जो झूठ लगता है, पर सच है।"
+        "title": "Hidden Danger (छुपा खतरा)",
+        "description": "रोज़ की चीज़ों और मशीनों का वो छुपा सिस्टम जो चुपचाप आपकी जान बचाता है।"
       }
     ],
     "watermark_text": "Subscribe"

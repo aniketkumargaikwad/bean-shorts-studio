@@ -1,0 +1,21 @@
+[
+ {"label": "@beanexplains07", "platform": "Instagram", "date": "2026-12-18", "score": 31,
+  "how": "ig-profile rubric (12 items, 100 points) on the public profile: name 'Bean', bio 'Weird true stories & how things really work… Full channel on YouTube 👇', no link, 0 followers, 17 posts.",
+  "fixes": [
+   "Name field (indexed by Instagram search) says only 'Bean' (2/12): make it 'Bean | What If? Science'.",
+   "Bio line 1 promises the old 'weird true stories' (5/12): 'What if friction vanished? Why don't lifts fall? 🫘 Everyday science, answered in 60 s.'",
+   "The bio points down to YouTube but there is no link (0/8): add youtube.com/@BeanExplains as the one link.",
+   "Pin 3 Reels (0/10): the best What If? (friction), the best Hidden Danger, and one that explains the channel.",
+   "Handle has digits (beanexplains07) and differs from YouTube @BeanExplains (2/6). Keep it unless @beanexplains frees up.",
+   "No stories or highlights (0/14). Not automated; skip unless you want to post them by hand."
+  ]},
+ {"label": "@beansamjhaye", "platform": "Instagram", "date": "2026-12-18", "score": 35,
+  "how": "ig-profile rubric (12 items, 100 points) on the public profile: name 'Bean', bio 'अजीब लेकिन सच, आसान हिंदी में… YouTube पर और देखें 👇', no link, 3 followers, 17 posts.",
+  "fixes": [
+   "Name field says only 'Bean' (2/12): make it 'Bean | विज्ञान के सवाल'.",
+   "Bio line 1 promises the old 'अजीब लेकिन सच' (5/12): 'अगर फ्रिक्शन गायब हो जाए तो? लिफ्ट क्यों नहीं गिरती? 🫘 रोज़ एक सवाल, 60 सेकंड में जवाब।'",
+   "No link (0/8): add youtube.com/@BeanSamjhaye.",
+   "Pin 3 Reels (0/10): undersea internet cables (104% watched), Pamban bridge, and the friction What If?.",
+   "No stories or highlights (0/14). Not automated."
+  ]}
+]

@@ -147,7 +147,8 @@ def build():
     old = read(OUT, {})
     reports, current = brain()
     feed = {"updated": now(), "research": research(), "brain": reports, "brain_now": current,
-            "decisions": decisions(old.get("decisions", []))}
+            "decisions": decisions(old.get("decisions", [])),
+            "profiles": read(GROWTH / "profiles.json", None)}   # ig-profile rubric scores (checked by hand)
     OUT.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     return feed
 
