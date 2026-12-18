@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "title": "Does your roof spike attract lightning?",
+  "summary": "Hidden-danger story: a lightning rod does not attract strikes, it gives the bolt a thick low-resistance copper path to a buried ground rod instead of your wiring.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lightning_rod",
+    "https://www.weather.gov/safety/lightning-rods",
+    "https://www.nps.gov/orgs/1739/upload/preservation-brief-50-lightning-protection.pdf",
+    "https://noaa.gov/jetstream/lightning/frequently-asked-questions"
+  ],
+  "allow_flash": false
+}

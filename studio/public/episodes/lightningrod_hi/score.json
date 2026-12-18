@@ -1,0 +1,66 @@
+{
+ "id": "lightningrod_hi",
+ "lang": "hi",
+ "title": {
+  "text": "छत की रॉड बिजली को बुलाती है क्या? ⚡",
+  "score": 94,
+  "chars": 39,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T07:31:02Z",
+ "draft": false,
+ "src": "e365d5d870fe",
+ "beats": {
+  "source": "voice",
+  "hook_s": 3.1,
+  "total_s": 50.2,
+  "lines": 15,
+  "longest_s": 4.0,
+  "long_beats": [],
+  "wpm": 164,
+  "score": 75
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 76,
+  "visible": "छत की रॉड बिजली को बुलाती है क्या? नहीं। वो बिजली को ज़मीन तक जाने का सेफ रास्ता देती है।\nहिडन डेंजर\n\n#shorts #hindifacts #li",
+  "issues": [
+   "HOOK IS CONCRETE: 0 number(s) or name(s) in the visible window - nothing checkable before the tap",
+   "TAG PLACEMENT: a hashtag is inside the visible window, spending feed space on a label",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Does your roof spike attract lightning?",
+  "score": 38,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 42,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  },
+  "inherited": true
+ },
+ "overall": 67,
+ "grade": "B",
+ "fixes": [
+  "Line 1 takes 3.1 s: say the question in under 3 s"
+ ]
+}

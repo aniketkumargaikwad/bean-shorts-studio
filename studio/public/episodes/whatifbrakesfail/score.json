@@ -1,0 +1,87 @@
+{
+ "id": "whatifbrakesfail",
+ "lang": "en",
+ "title": {
+  "text": "What if every brake failed for 5 seconds?",
+  "score": 98,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if every brake failed for 5...\" - check the subject survives"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T07:31:02Z",
+ "draft": false,
+ "src": "0d1222bea964",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.4,
+  "total_s": 44.0,
+  "lines": 11,
+  "longest_s": 8.4,
+  "long_beats": [
+   [
+    4,
+    8.4
+   ],
+   [
+    5,
+    7.6
+   ],
+   [
+    8,
+    5.0
+   ]
+  ],
+  "wpm": 183,
+  "score": 76
+ },
+ "caption": {
+  "verdict": "FIX",
+  "score": 64,
+  "visible": "A bike rolls, a car sails through the junction, a bullet train needs about 3 km even WITH brakes. Train brakes are built back",
+  "issues": [
+   "HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old",
+   "FIRST LINE: 192 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if every brake failed for 5 seconds?",
+  "score": 49,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 56,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  }
+ },
+ "human": {
+  "score": 59,
+  "verdict": "REVIEW",
+  "weakest": "VOICE",
+  "detail": "0.0 contractions, 1.6 personal pronouns per 100 words, 0 structural tell(s)"
+ },
+ "overall": 67,
+ "grade": "B",
+ "fixes": [
+  "Hook 49: say 'you' or 'your' in the first six words; third person, nobody in the room",
+  "Line 4 runs 8.4 s with one picture: split it or change the visual mid-line",
+  "Line 5 runs 7.6 s with one picture: split it or change the visual mid-line",
+  "Title: mobile: a mobile feed shows about \"What if every brake failed for 5...\" - check the subject survives",
+  "Caption: HASHTAGS: 6 tags, over Instagram's cap of 5. Tags past the fifth do not count and the block reads as old"
+ ]
+}

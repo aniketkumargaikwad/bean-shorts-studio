@@ -1,0 +1,113 @@
+{
+  "id": "lightningrod",
+  "lang": "en",
+  "rate": "+22%",
+  "format": "story-2d",
+  "title": "Does your roof spike pull in lightning?",
+  "ambience": "sky",
+  "lines": [
+    "Does your roof spike attract lightning?",
+    "One bolt carries about thirty thousand amps, and your roof is high.",
+    "But the bolt doesn't want your house. It wants the ground.",
+    "Without a spike, it takes any path it finds.",
+    "Wiring, pipes, even the walls.",
+    "So the spike gives it one easy road, an air terminal.",
+    "Thick copper cable runs down the wall.",
+    "So little resistance, the current takes it, not your house.",
+    "But that still isn't the whole trick.",
+    "The cable ends in a metal rod, buried deep in the earth.", "This is the ground.",
+    "The current spreads into the soil, and your house stays quiet.",
+    "So does the spike attract lightning? No.", "It gives it a safe road down.",
+    "Next: why doesn't lightning bring down a plane?"
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "Does"
+    },
+    {
+      "id": "tall",
+      "at": "One bolt"
+    },
+    {
+      "id": "want",
+      "at": "But the bolt"
+    },
+    {
+      "id": "paths",
+      "at": "Without a spike"
+    },
+    {
+      "id": "walls",
+      "at": "Wiring, pipes"
+    },
+    {
+      "id": "spike",
+      "at": "So the spike"
+    },
+    {
+      "id": "cable",
+      "at": "Thick copper"
+    },
+    {
+      "id": "resist",
+      "at": "So little"
+    },
+    {
+      "id": "reopen",
+      "at": "But that still"
+    },
+    {
+      "id": "ground",
+      "at": "The cable ends"
+    },
+    {
+      "id": "spread",
+      "at": "The current spreads"
+    },
+    {
+      "id": "answer",
+      "at": "So does"
+    },
+    {
+      "id": "next",
+      "at": "Next"
+    }
+  ],
+  "keywords": [
+    "spike",
+    "lightning",
+    "bolt",
+    "ground",
+    "copper",
+    "cable",
+    "air",
+    "terminal",
+    "rod",
+    "safe",
+    "road",
+    "No",
+    "amps",
+    "thirty"
+  ],
+  "caption_replace": {
+    "thirty thousand": "30,000"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lightning_rod",
+    "https://www.weather.gov/safety/lightning-rods",
+    "https://www.nps.gov/orgs/1739/upload/preservation-brief-50-lightning-protection.pdf",
+    "https://noaa.gov/jetstream/lightning/frequently-asked-questions"
+  ],
+  "post": {
+    "hook_text": "Does your roof spike pull in lightning?",
+    "caption": "Does the spike on your roof attract lightning? No. It gives a bolt a safe, low-resistance road into the ground.\nHidden Danger: how a lightning rod really works.",
+    "hashtags": [
+      "#shorts",
+      "#lightning",
+      "#science",
+      "#hiddendanger",
+      "#howitworks"
+    ]
+  }
+}

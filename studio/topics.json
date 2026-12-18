@@ -492,7 +492,7 @@
       "id": "plimsoll",
       "format": "story-2d",
       "status": "new",
-      "score": 21,
+      "score": 16,
       "hook": "That line painted on every ship's side was fought for with lives.",
       "angle": "Overloaded insured 'coffin ships' sank in 1800s; MP Samuel Plimsoll campaigned; Merchant Shipping Act 1876 required load lines. Payoff: one painted line says when water makes ship safe to sail.",
       "sources": [
@@ -663,7 +663,7 @@
     {
       "id": "whatifmoon",
       "format": "story-2d",
-      "status": "new",
+      "status": "skipped",
       "score": 18,
       "hook": "Every bridge has a gap, or it would tear itself apart.",
       "angle": "Steel and concrete expand in heat; bridges and rail tracks leave comb-shaped gaps so they can grow without buckling. Payoff: a hot day can lengthen a long bridge by tens of centimetres. Everyday object plus danger; Indian bridges and rail as the example.",
@@ -673,7 +673,8 @@
       ],
       "series": "hidden-danger",
       "added": "2026-12-14T05:28:03Z",
-      "source": "manual"
+      "source": "manual",
+      "reason": "Duplicate of published expansionjoint (and the id does not match the topic)."
     },
     {
       "id": "expansionjoint",
@@ -746,7 +747,7 @@
     {
       "id": "whatifozone",
       "format": "story-2d",
-      "status": "new",
+      "status": "skipped",
       "score": 15,
       "hook": "What if the ozone layer vanished for a day?",
       "angle": "What-if about an atmospheric system: UV rises sharply but no overnight collapse; frame as UV and shade, not medical advice; end on the Montreal Protocol recovery.",
@@ -755,7 +756,8 @@
         "https://en.wikipedia.org/wiki/Montreal_Protocol"
       ],
       "source": "growth-brain",
-      "added": "2026-12-15T07:35:00Z"
+      "added": "2026-12-15T07:35:00Z",
+      "reason": "Abstract, UV/health-adjacent, drifts off both series."
     },
     {
       "id": "whatiflightning",
@@ -810,8 +812,8 @@
     {
       "id": "lightningrod",
       "format": "story-2d",
-      "status": "new",
-      "score": 21,
+      "status": "done",
+      "score": 23,
       "hook": "The metal spike on your roof is there to save you.",
       "angle": "Hidden danger: a lightning rod does not attract strikes, it gives one a safe low-resistance path to the ground. Thick cable into the earth does the work.",
       "sources": [
@@ -819,7 +821,85 @@
         "https://www.weather.gov/safety/lightning-science-rods"
       ],
       "source": "growth-brain",
-      "added": "2026-12-17T07:32:52Z"
+      "added": "2026-12-17T07:32:52Z",
+      "started": "2026-12-18T07:16:53",
+      "finished": "2026-12-18T07:30:36",
+      "title": "Does your roof spike attract lightning?"
+    },
+    {
+      "id": "planewindowhole",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "Why does every plane window have a tiny hole?",
+      "angle": "Hidden danger: the breather hole in the middle pane of an airliner window lets cabin pressure load the outer pane, so the outer pane carries the pressure, and keeps the inner pane fog-free. Payoff: if the outer pane failed, the middle pane still holds. Everyday object, relatable for Indian flyers.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aircraft_window",
+        "https://www.faa.gov/"
+      ],
+      "series": "hidden-danger",
+      "source": "growth-brain",
+      "added": "2026-12-18T07:16:51Z"
+    },
+    {
+      "id": "earthwire",
+      "format": "story-2d",
+      "status": "new",
+      "score": 23,
+      "hook": "Why is the middle pin on your plug longer?",
+      "angle": "Hidden danger: the longer earth pin opens the socket shutters and connects the metal body to the ground first, so a fault current trips the fuse or breaker instead of shocking you. Indian 3-pin plug with a fridge or iron as the example. No medical claims.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ground_(electricity)",
+        "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+      ],
+      "series": "hidden-danger",
+      "source": "growth-brain",
+      "added": "2026-12-18T07:16:51Z"
+    },
+    {
+      "id": "whatifgravitydouble",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "What if gravity doubled for five seconds?",
+      "angle": "What-if, part 2 of the gravity pair: everything weighs twice as much, so shelves, cables and floors take double load. Most structures survive thanks to safety factors of about two or more, but people stumble and falling things hit harder. End on why gravity is fixed by Earth's mass.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gravity_of_Earth",
+        "https://en.wikipedia.org/wiki/Factor_of_safety"
+      ],
+      "series": "what-if",
+      "source": "growth-brain",
+      "added": "2026-12-18T07:16:51Z"
+    },
+    {
+      "id": "lhbcoach",
+      "format": "story-2d",
+      "status": "new",
+      "score": 22,
+      "hook": "Why do new Indian train coaches stay upright in a crash?",
+      "angle": "Hidden danger: LHB coaches use centre buffer couplers and anti-climbing design so coaches stay in line instead of riding over each other; older ICF coaches telescoped more. Indian Railways has been replacing ICF with LHB. Keep factual, no accident gore.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Linke-Hofmann-Busch",
+        "https://en.wikipedia.org/wiki/Integral_Coach_Factory"
+      ],
+      "series": "hidden-danger",
+      "source": "growth-brain",
+      "added": "2026-12-18T07:16:51Z"
+    },
+    {
+      "id": "tyretread",
+      "format": "story-2d",
+      "status": "new",
+      "score": 21,
+      "hook": "Why do tyres have grooves, and what if they didn't?",
+      "angle": "Hidden danger plus what-if: the grooves channel water out from under the tyre so it does not ride on a film of water (aquaplaning). Payoff: a bald tyre in heavy rain loses grip fast, which is why monsoon roads are risky; tread wear indicator bars and the coin check.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hydroplaning",
+        "https://en.wikipedia.org/wiki/Tire"
+      ],
+      "series": "hidden-danger",
+      "source": "growth-brain",
+      "added": "2026-12-18T07:16:51Z"
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+ "id": "whatifbrakesfail_hi",
+ "lang": "hi",
+ "title": {
+  "text": "अगर सारे ब्रेक 5 सेकंड फेल हो जाएं तो? 😳",
+  "score": 98,
+  "chars": 41,
+  "issues": [
+   "mobile: a mobile feed shows about \"What if every brake failed for 5...\" - check the subject survives"
+  ],
+  "inherited": true
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T07:31:02Z",
+ "draft": false,
+ "src": "3b614438c591",
+ "beats": {
+  "source": "voice",
+  "hook_s": 2.3,
+  "total_s": 51.0,
+  "lines": 11,
+  "longest_s": 8.1,
+  "long_beats": [
+   [
+    3,
+    4.8
+   ],
+   [
+    4,
+    7.6
+   ],
+   [
+    5,
+    8.1
+   ],
+   [
+    8,
+    5.4
+   ]
+  ],
+  "wpm": 161,
+  "score": 68
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 84,
+  "visible": "साइकिल चलती रहेगी, कार चौराहा पार करेगी, बुलेट ट्रेन को ब्रेक के साथ भी 3 किमी लगते हैं। ट्रेन के ब्रेक उल्टे बने हैं, इसलिए ",
+  "issues": [
+   "FIRST LINE: 152 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause",
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "What if every brake failed for 5 seconds?",
+  "score": 49,
+  "yt": {
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "ADDRESS",
+   "props": {
+    "SPECIFICITY": 56,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 89
+   }
+  },
+  "ig": {
+   "score": 56,
+   "verdict": "OK",
+   "weakest": "ADDRESS",
+   "weakest_detail": "third person, nobody in the room"
+  },
+  "inherited": true
+ },
+ "overall": 70,
+ "grade": "B",
+ "fixes": [
+  "Line 3 runs 4.8 s with one picture: split it or change the visual mid-line",
+  "Line 4 runs 7.6 s with one picture: split it or change the visual mid-line",
+  "Caption: FIRST LINE: 152 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+ ]
+}

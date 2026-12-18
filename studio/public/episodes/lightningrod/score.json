@@ -1,0 +1,70 @@
+{
+ "id": "lightningrod",
+ "lang": "en",
+ "title": {
+  "text": "Does your roof spike pull in lightning?",
+  "score": 94,
+  "chars": 39,
+  "issues": [
+   "no-number: no number, date or name - the most reliable single fix"
+  ]
+ },
+ "format": "story-2d",
+ "at": "2026-12-18T07:31:02Z",
+ "draft": false,
+ "src": "c2362dd9c0b7",
+ "beats": {
+  "source": "voice",
+  "hook_s": 1.7,
+  "total_s": 37.2,
+  "lines": 15,
+  "longest_s": 3.5,
+  "long_beats": [],
+  "wpm": 205,
+  "score": 100
+ },
+ "caption": {
+  "verdict": "REVIEW",
+  "score": 92,
+  "visible": "Does the spike on your roof attract lightning? No. It gives a bolt a safe, low-resistance road into the ground.\nHidden Danger",
+  "issues": [
+   "ONE ASK: no call to action. Decide what this post is for"
+  ]
+ },
+ "hook": {
+  "line": "Does your roof spike attract lightning?",
+  "score": 38,
+  "yt": {
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question",
+   "weakest": "STAKES",
+   "props": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 42,
+    "BREVITY": 67
+   }
+  },
+  "ig": {
+   "score": 38,
+   "verdict": "WEAK",
+   "weakest": "SPECIFICITY",
+   "weakest_detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+  }
+ },
+ "human": {
+  "score": 38,
+  "verdict": "FLAGGED",
+  "weakest": "SPECIFICITY",
+  "detail": "1 concrete markers, 0.8 per 100 words (want 4+)"
+ },
+ "overall": 67,
+ "grade": "B",
+ "fixes": [
+  "Hook 38: put something at stake (what you'd lose, break, never get back); 0 concrete marker(s) - no number, no name, nothing checkable",
+  "Title: no-number: no number, date or name - the most reliable single fix",
+  "Reads machine-written (38): 1 concrete markers, 0.8 per 100 words (want 4+)"
+ ]
+}
