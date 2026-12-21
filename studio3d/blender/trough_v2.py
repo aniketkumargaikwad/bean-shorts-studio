@@ -14,7 +14,7 @@ What changed from v1 (owner's review, 21 Dec: "where is the detailing, where is 
   cloud split a render across many machines.
 
     blender --background --factory-startup --python trough_v2.py -- <out dir> [--fast|--medium] [--still N ...]
-            [--res 720|1080] [--cycles] [--range A B] [--no-render]
+            [--res 720|1080] [--use-cycles] [--range A B] [--no-render]
 Needs studio3d/assets/fetch.py to have run (CC0 assets) and voice_samples/hi_vikram_v3.whisper.json (word times).
 """
 import json
@@ -35,7 +35,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = (Path(ARGS[0]) if ARGS and not ARGS[0].startswith("--") else HERE.parent / "out" / "trough_v2").resolve()
 
 STILLS = [int(a) for a in ARGS[ARGS.index("--still") + 1:] if a.isdigit()] if "--still" in ARGS else []
-FAST, MEDIUM, CYCLES = "--fast" in ARGS, "--medium" in ARGS, "--cycles" in ARGS
+FAST, MEDIUM, CYCLES = "--fast" in ARGS, "--medium" in ARGS, "--use-cycles" in ARGS
 RES = int(ARGS[ARGS.index("--res") + 1]) if "--res" in ARGS else 720
 RANGE = (int(ARGS[ARGS.index("--range") + 1]), int(ARGS[ARGS.index("--range") + 2])) if "--range" in ARGS else None
 LANG = ARGS[ARGS.index("--lang") + 1] if "--lang" in ARGS else "hi"

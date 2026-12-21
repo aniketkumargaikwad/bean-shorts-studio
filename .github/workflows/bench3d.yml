@@ -20,7 +20,7 @@ jobs:
       - name: Cycles on CPU (3 frames, 720x1280, 24 samples + denoise)
         run: |
           start=$(date +%s)
-          blender/blender --background --factory-startup --python studio3d/blender/trough_v2.py -- out_cycles --cycles --fast --still 30 262 395 > cyc.log 2>&1 || true
+          blender/blender --background --factory-startup --python studio3d/blender/trough_v2.py -- out_cycles --use-cycles --fast --still 30 262 395 > cyc.log 2>&1 || true
           grep -E "Saved|STILLS|strike" cyc.log | head; echo ----; grep -v -E "^Fra:|Sample|Denois|Synchron|Updating|Loading|Initializ" cyc.log | tail -40
           echo "cycles total $(( $(date +%s) - start )) s (includes ~2-3 min scene build)"
       - name: EEVEE on software OpenGL (3 frames)

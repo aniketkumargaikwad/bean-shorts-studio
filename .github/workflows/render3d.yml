@@ -45,7 +45,7 @@ jobs:
           N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
           A=$(( (LAST + 1) * C / N )); B=$(( (LAST + 1) * (C + 1) / N - 1 ))
           echo "frames $A..$B"
-          EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--cycles" || echo "")
+          EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--use-cycles" || echo "")
           RUN="blender/blender --background --factory-startup"
           [ "${{ inputs.engine }}" = eevee ] && RUN="xvfb-run -a -s '-screen 0 1280x720x24' blender/blender --background --factory-startup --gpu-backend opengl"
           eval $RUN --python studio3d/blender/trough_v2.py -- out --fast --lang ${{ inputs.lang }} --range $A $B $EXTRA 2>&1 | grep -E "Saved|Error|Traceback" | tail -5
