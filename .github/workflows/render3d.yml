@@ -1,0 +1,74 @@
+# Render a 3D Short's frames on free GitHub runners (public repo = free minutes), split across parallel jobs.
+# Every effect in the scene is computed from time (no simulation), so any frame renders on its own.
+# Manual trigger only; production is paused.
+name: render3d
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: hi or en
+        default: hi
+      chunks:
+        description: parallel jobs (max 20 on the free plan)
+        default: "20"
+      engine:
+        description: cycles (CPU) or eevee (software GL)
+        default: cycles
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: python3 -c "import json;n=int('${{ inputs.chunks }}');print('matrix='+json.dumps(list(range(n))))" >> "$GITHUB_OUTPUT"
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.1 + assets
+        run: |
+          curl -sL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz -o b.tar.xz
+          tar xf b.tar.xz && mv blender-5.3.1-linux-x64 blender && rm b.tar.xz
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 xvfb >/dev/null
+          python3 studio3d/assets/fetch.py
+      - name: Render this chunk
+        run: |
+          LAST=$([ "${{ inputs.lang }}" = en ] && echo 408 || echo 423)
+          N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
+          A=$(( (LAST + 1) * C / N )); B=$(( (LAST + 1) * (C + 1) / N - 1 ))
+          echo "frames $A..$B"
+          EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--cycles" || echo "")
+          RUN="blender/blender --background --factory-startup"
+          [ "${{ inputs.engine }}" = eevee ] && RUN="xvfb-run -a -s '-screen 0 1280x720x24' blender/blender --background --factory-startup --gpu-backend opengl"
+          eval $RUN --python studio3d/blender/trough_v2.py -- out --fast --lang ${{ inputs.lang }} --range $A $B $EXTRA 2>&1 | grep -E "Saved|Error|Traceback" | tail -5
+          ls out/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ inputs.lang }}-${{ matrix.chunk }}
+          path: out/frames
+          retention-days: 3
+  encode:
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ inputs.lang }}-*
+          merge-multiple: true
+          path: frames
+      - name: Encode
+        run: |
+          ls frames | wc -l
+          ffmpeg -v error -framerate 30 -start_number 0 -i frames/%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p trough_v2_${{ inputs.lang }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trough_v2_${{ inputs.lang }}
+          path: trough_v2_${{ inputs.lang }}.mp4

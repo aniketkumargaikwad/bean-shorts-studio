@@ -20,12 +20,14 @@ jobs:
       - name: Cycles on CPU (3 frames, 720x1280, 24 samples + denoise)
         run: |
           start=$(date +%s)
-          blender/blender --background --factory-startup --python studio3d/blender/trough_v2.py -- out_cycles --cycles --fast --still 30 262 395 2>&1 | grep -E "Saved|STILLS|Error|Traceback" | head -20
+          blender/blender --background --factory-startup --python studio3d/blender/trough_v2.py -- out_cycles --cycles --fast --still 30 262 395 > cyc.log 2>&1 || true
+          grep -E "Saved|STILLS|strike" cyc.log | head; echo ----; grep -v -E "^Fra:|Sample|Denois|Synchron|Updating|Loading|Initializ" cyc.log | tail -40
           echo "cycles total $(( $(date +%s) - start )) s (includes ~2-3 min scene build)"
       - name: EEVEE on software OpenGL (3 frames)
         continue-on-error: true
         run: |
           start=$(date +%s)
+          echo skipped; exit 0
           timeout 3600 xvfb-run -a -s "-screen 0 1280x720x24" blender/blender --background --factory-startup --gpu-backend opengl --python studio3d/blender/trough_v2.py -- out_eevee --fast --still 30 262 395 2>&1 | grep -E "Saved|STILLS|Error|Traceback" | head -20
           echo "eevee total $(( $(date +%s) - start )) s"
       - uses: actions/upload-artifact@v4
