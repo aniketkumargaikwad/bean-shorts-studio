@@ -12,10 +12,13 @@ Checks (each PASS / WARN / FAIL with the measured value):
               no repeated word the script doesn't have (catches TTS stutters like "तेज़ तेज़")
   cuts        a cut every <= 3.5 s (longest shot), >= 1 cut or strong motion in the first 2 s (the hook)
   hook motion mean frame-to-frame change in the first 2 s vs the rest: the hook must not be the calmest part
+  look        detail, contrast, range, colour, light pools and haze vs the 1M+ reference Shorts (tools/qa_look.py);
+              catches flat, plastic, evenly lit or washed-out pictures (the v1 3D preview failed it)
 Writes a contact sheet (<video>.qa.jpg: one frame per second + every cut) for the vision review.
 Exit code 1 if anything FAILs.
 """
 import argparse
+import os
 import json
 import re
 import subprocess
@@ -163,6 +166,7 @@ def sheet(path, duration, cut_times, out):
 
 
 def main():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser(description="QA a finished Short")
     ap.add_argument("video")
     ap.add_argument("--script")
@@ -187,6 +191,9 @@ def main():
     res["hook motion"] = check_hook_motion(a.video, dur)
     st, note, cut_t = check_cuts(a.video, dur, hook_moves=res["hook motion"][0] == "PASS")
     res["cuts"] = (st, note + (" (hook carried by camera motion)" if res["hook motion"][0] == "PASS" else ""))
+    from qa_look import check_look
+    st, note, _ = check_look(a.video)
+    res["look"] = (st, note)
     if text:
         res["voice"] = check_voice(a.video, text, a.lang)
     shot = sheet(a.video, dur, cut_t, str(Path(a.video).with_suffix(".qa.jpg")))

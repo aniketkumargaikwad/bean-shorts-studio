@@ -1,0 +1,36 @@
+# One-off benchmark: how fast does the 3D trough scene render on a free GitHub runner (CPU only)?
+# Feeds the render-options cost table (docs/RENDER_OPTIONS.md). Manual trigger only; no schedule.
+name: bench3d
+on: workflow_dispatch
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.3.1 (official build)
+        run: |
+          curl -sL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz -o b.tar.xz
+          tar xf b.tar.xz && mv blender-5.3.1-linux-x64 blender && rm b.tar.xz
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 xvfb >/dev/null
+          echo "cpus $(nproc)"; free -g | head -2
+      - name: CC0 assets
+        run: python3 studio3d/assets/fetch.py
+      - name: Cycles on CPU (3 frames, 720x1280, 24 samples + denoise)
+        run: |
+          start=$(date +%s)
+          blender/blender --background --factory-startup --python studio3d/blender/trough_v2.py -- out_cycles --cycles --fast --still 30 262 395 2>&1 | grep -E "Saved|STILLS|Error|Traceback" | head -20
+          echo "cycles total $(( $(date +%s) - start )) s (includes ~2-3 min scene build)"
+      - name: EEVEE on software OpenGL (3 frames)
+        continue-on-error: true
+        run: |
+          start=$(date +%s)
+          timeout 3600 xvfb-run -a -s "-screen 0 1280x720x24" blender/blender --background --factory-startup --gpu-backend opengl --python studio3d/blender/trough_v2.py -- out_eevee --fast --still 30 262 395 2>&1 | grep -E "Saved|STILLS|Error|Traceback" | head -20
+          echo "eevee total $(( $(date +%s) - start )) s"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench3d-stills
+          path: |
+            out_cycles/stills
+            out_eevee/stills
