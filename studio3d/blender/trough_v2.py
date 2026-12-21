@@ -410,7 +410,7 @@ def wetify(m, amount=0.85, dark=(0.5, 0.52, 0.58)):
 
 M = {
     "snow": wetify(pbr("snow", "snow_02", 0.5, tint=(0.93, 0.96, 1.04), bump=0.8, vary=0.18), 0.6, (0.42, 0.45, 0.52)),
-    "gravel": wetify(pbr("gravel", "gravel_stones", 1.1, tint=(0.75, 0.72, 0.7), bump=0.9, vary=0.2)),
+    "gravel": wetify(pbr("gravel", "gravel_stones", 1.1, tint=(0.75, 0.72, 0.7), bump=0.9, vary=0.2), 0.45, (0.75, 0.75, 0.78)),
     "sleeper": wetify(pbr("sleeper", "weathered_brown_planks", 0.9, tint=(0.62, 0.5, 0.42), bump=0.6)),
     "rust": wetify(pbr("rust", "rusty_metal_02", 1.6, tint=(0.62, 0.55, 0.5), bump=0.5)),
     "trough": wetify(pbr("trough", "rusty_metal_02", 1.2, tint=(0.45, 0.38, 0.34), bump=0.45)),
@@ -1215,7 +1215,7 @@ for fr in range(0, F(END) + 1, 10):
     fireman["hips"].rotation_euler = Euler((math.radians(28 if ph else 8), 0, 0))
     fireman["hips"].keyframe_insert("rotation_euler", frame=fr)
 
-eng_key = light("engine_key", "AREA", (-4.5, 2.0, 5.0), 4000, (0.62, 0.74, 1.0), 4.0, eng)
+eng_key = light("engine_key", "AREA", (-5.0, -1.0, 5.5), 6000, (0.62, 0.74, 1.0), 4.0, eng)
 eng_key.data.size = 5.0
 eng_key.rotation_euler = Euler((math.radians(-40), math.radians(-35), 0))
 V = 26.0   # m/s (~95 km/h)
@@ -1327,7 +1327,7 @@ def cam_pos(t):
     if t < T_S5:
         return (1.4, -8.5, 0.6)
     u = t - T_S5
-    return (7.2 - 0.2 * u, engine_y(t) + 1.0 - 2.2 * u, 2.1 + 0.3 * u)
+    return (6.4 - 0.3 * u, engine_y(t) + 7.5 - 3.0 * u, 3.0 + 0.2 * u)
 
 
 def f_rain(t):
@@ -1520,8 +1520,8 @@ c6 = camera("cam_scoop", 24, None)
 for fr in range(F(T_S5), F(END) + 1, 2):
     t = (fr - F(T_S5)) / FPS
     y = engine_y(T_S5 + t)
-    c6.location = Vector((7.2 - 0.2 * t, y + 1.0 - 2.2 * t, 2.1 + 0.3 * t))
-    aim(c6, (0, y - 2.5 - 1.2 * t, 1.5))
+    c6.location = Vector((6.4 - 0.3 * t, y + 7.5 - 3.0 * t, 3.0 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
+    aim(c6, (0, y - 1.5 - 1.5 * t, 1.4))
     c6.rotation_euler.x += rng.uniform(-0.004, 0.004)
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
