@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, Still, staticFile} from 'remotion';
 import {Avatar, Banner, BrandProps, Watermark} from './brand/Brand';
 import {MotionKitDemo} from './engine/Motion';
+import {Bean3DTroughHi} from './engine/Bean3DPreview';
 import {EpisodeProps, EpisodeView, EpisodeModule, baseId} from './engine/Episode';
 import {FPS, Timeline} from './engine/kit';
 import {taipei101} from './episodes/taipei101';
@@ -77,6 +78,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="BrandBanner" component={Banner} width={2560} height={1440} defaultProps={BRAND_DEFAULT} />
     <Still id="BrandWatermark" component={Watermark} width={150} height={150} defaultProps={BRAND_DEFAULT} />
     <Composition id="MotionKitDemo" component={MotionKitDemo} fps={FPS} width={1080} height={1920} durationInFrames={150} />
+    <Composition id="Bean3DTroughHi" component={Bean3DTroughHi} fps={30} width={1080} height={1920} durationInFrames={423} />
     <Composition
       id="Episode"
       component={Ep}

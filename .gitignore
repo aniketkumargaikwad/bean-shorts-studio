@@ -30,3 +30,8 @@ rclone.conf
 channels/_shared/*.out
 .claude/settings.local.json
 studio/growth/data_pack.json
+
+# 3D renders, frames and voice samples stay local (large / generated)
+studio3d/out/
+studio3d/voice_samples/*.mp3
+studio/public/3d/
