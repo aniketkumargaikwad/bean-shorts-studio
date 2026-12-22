@@ -469,7 +469,7 @@ M = {
     "dust": puff("dust", (0.92, 0.94, 0.98), 0.5),
     "rain": mat("rain", (0.75, 0.82, 0.95), 0.1, emit=(0.7, 0.8, 1.0), emit_strength=0.9, alpha=0.6),
     "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=0.9, alpha=0.85),
-    "mist": puff("spray_mist", (0.84, 0.91, 1.0), 0.3, emit=(0.6, 0.75, 1.0), emit_strength=0.12),
+    "mist": puff("spray_mist", (0.84, 0.91, 1.0), 0.17, emit=(0.6, 0.75, 1.0), emit_strength=0.12),
     "smoke": puff("smoke", (0.3, 0.29, 0.29), 0.5),
     "steam": puff("steam", (0.9, 0.92, 0.95), 0.34),
     "bolt": mat("bolt", (0.8, 0.9, 1.0), emit=(0.75, 0.85, 1.0), emit_strength=150),
@@ -995,7 +995,8 @@ def person(name, loc, rz, o, faces, switches, R=0.33):
     elif o.get("apron"):        # a leather work apron wrapped round the front, bib on top, tied over the belt
         wrap(f"{name}_apron", M["leather"], hips, -0.36, 0.17, lambda u: (-62, 62), 0.026, belly)
         wrap(f"{name}_bib", M["leather"], hips, 0.16, 0.5, lambda u: (-50 + 12 * u, 50 - 12 * u), 0.02, belly)
-        wrap(f"{name}_tie", M["leather_dk"], hips, 0.13, 0.155, full, 0.042, belly, n=48, rows=2)
+        wrap(f"{name}_tie", M["leather_dk"], hips, 0.13, 0.155, lambda u: (-62, 62), 0.036, belly, thick=0.008, rows=2)
+        wrap(f"{name}_tieback", M["leather_dk"], hips, 0.13, 0.155, lambda u: (62, 298), 0.004, belly, n=40, rows=2)
         wrap(f"{name}_pocket", M["leather_dk"], hips, -0.2, 0.0, lambda u: (-34, 34), 0.04, belly, thick=0.008)
         for sx in (-1, 1):
             wrap(f"{name}_strap{sx}", M["leather_dk"], hips, 0.42, 0.6, lambda u, sx=sx: tuple(sorted((sx * 32, sx * 42))), 0.03, belly, n=4)
@@ -1146,7 +1147,7 @@ for ob in (hero["root"], swing, hero["hips"]):
         for kp in fc.keyframe_points:
             if kp.co.x in (STORM_F - 1, STORM_F):
                 kp.interpolation = "CONSTANT"
-light("storm_lantern", "POINT", (4.15, HY + 0.75, 0.75), 60, (1.0, 0.66, 0.3), 0.06)
+light("storm_lantern", "POINT", (4.15, HY + 0.75, 0.75), 60, (1.0, 0.66, 0.3), 0.16)
 place("wooden_lantern_01", 0.42, (4.15, HY + 0.6, ground_h(4.15, HY + 0.6)), 0.4)
 
 # the strike: a plate jolts, a flash
@@ -1277,7 +1278,7 @@ for sx in (-1, 1):
         WHEELS.append((spoked_wheel(f"tw{sx}_{y:.1f}", 0.6, (sx * WX0, y, RAIL_TOP + 0.6), 10, eng), 0.6))
 box("tender_tool", (1.0, 0.3, 0.25), (0, TY + 2.7, 2.6), M["iron"], eng, bevel=0.02)
 cyl("tail_lamp", 0.1, 0.18, (0.6, TY + 2.72, 1.9), M["fire"], eng, rot=(math.pi / 2, 0, 0), verts=16)
-for c_ in range(3):
+for c_ in range(6):          # long enough to still be passing on the last frame
     cy_c = TY + 8.4 + c_ * 10.2
     box(f"car{c_}_frame", (2.2, 9.7, 0.3), (0, cy_c, 0.95), M["eng_black"], eng, bevel=0.02)
     box(f"car{c_}_lower", (2.5, 9.5, 1.0), (0, cy_c, 1.6), M["eng_red"], eng, bevel=0.04)
@@ -1290,8 +1291,7 @@ for c_ in range(3):
         for sx in (-1, 1):
             cyl(f"car{c_}_wh{k}{sx}", 0.5, 0.12, (sx * WX0, cy_c - 3.6 + k * 2.4, RAIL_TOP + 0.5), M["eng_black"], eng, rot=(0, math.pi / 2, 0), verts=28)
     light(f"car{c_}_glow", "POINT", (2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
-    light(f"car{c_}_glowL", "POINT", (-2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
-light("scoop_light", "POINT", (-3.4, TY + 0.5, 2.6), 500, (0.75, 0.88, 1.0), 0.5, eng, volume_factor=0.0).visible_volume_scatter = False
+light("scoop_light", "POINT", (-4.6, TY - 1.5, 3.4), 220, (0.75, 0.88, 1.0), 0.5, eng, volume_factor=0.0).visible_volume_scatter = False
 scoop_p = empty("scoop_pivot", (0, TY + 0.2, 0.8), eng)
 box("scoop", (0.5, 0.9, 0.06), (0, -0.42, -0.2), M["scoop"], scoop_p, bevel=0.02, rot=(math.radians(-25), 0, 0))
 limb("scoop_pipe", (0, -0.1, 0), (0, 0.0, 0.9), 0.1, M["scoop"], scoop_p)
@@ -1512,8 +1512,8 @@ for i in range(NS):
     side = rng.choice((-1, 1))
     sxv = rng.uniform(1.0, 4.6) if side > 0 else rng.uniform(1.0, 6.5)   # a little less toward the camera side
     # carried along with the train, so the wall of water stands beside the tender instead of far behind it
-    SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 8.5 * rng.random() ** 1.6), rng.uniform(0.7, 1.4)))
-spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.06, M["spray"]))
+    SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 10.5 * rng.random() ** 1.5), rng.uniform(0.7, 1.4)))
+spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.09, M["spray"]))
 MIST = SPRAY[::14]
 mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.75, M["mist"]))
 
@@ -1560,16 +1560,16 @@ bolt.data.materials.append(M["bolt"])
 STRIKES = [STORM_F + 6, F(END) - 10]
 bolt.hide_render = True
 bolt.keyframe_insert("hide_render", frame=0)
-for s_ in STRIKES:
+for s_ in STRIKES[:1]:       # the second strike lands behind the camera: light only
     for fr, h in ((s_, False), (s_ + 3, True)):
         bolt.hide_render = h
         bolt.keyframe_insert("hide_render", frame=fr)
 lf = light("lightning", "SUN", (0, 0, 30), 0, (0.75, 0.85, 1.0), angle=math.radians(4), volume_factor=0.6)
 lf.rotation_euler = Euler((math.radians(35), 0, math.radians(-40)))
 lf.data.keyframe_insert("energy", frame=0)
-for s_ in STRIKES:
+for s_, g_ in zip(STRIKES, (1.0, 0.45)):
     for fr, e in ((s_ - 1, 0), (s_, 7), (s_ + 1, 1.5), (s_ + 2, 5), (s_ + 4, 0)):
-        lf.data.energy = e
+        lf.data.energy = e * g_
         lf.data.keyframe_insert("energy", frame=fr)
 
 # ======================================================================= cameras: one per shot, cut on the voice
@@ -1708,6 +1708,12 @@ except Exception as exc:  # noqa: BLE001
 
 # ======================================================================= render
 OUT.mkdir(parents=True, exist_ok=True)
+if "--use-cycles" in ARGS:      # the last close-up has many small lights: more samples there, or the denoiser leaves spots
+    base_ = sc.cycles.samples
+    for fr, v in ((0, base_), (F(T_S6), base_ * 2)):
+        sc.cycles.samples = v
+        sc.cycles.keyframe_insert("samples", frame=fr)
+    interp(sc, "CONSTANT", "cycles.samples")
 if "--step" in ARGS:            # every Nth frame of --range: cloud machines share slow and quick shots evenly
     sc.frame_step = int(ARGS[ARGS.index("--step") + 1])
 sc.render.image_settings.file_format = "PNG"
