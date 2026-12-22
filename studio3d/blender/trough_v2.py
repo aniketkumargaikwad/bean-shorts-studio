@@ -1107,8 +1107,9 @@ class Cloud:
         self.me, self.n = me, n
 
     def set(self, pts):
-        pts = pts[: self.n]
-        flat = [c for p in pts for c in p] + [0.0, 0.0, -500.0] * (self.n - len(pts))
+        """One entry per particle, None = not there. A particle keeps its slot for life: motion blur joins equal slots."""
+        pts = list(pts[: self.n]) + [None] * (self.n - len(pts))
+        flat = [c for p in pts for c in (p or (0.0, 0.0, -500.0))]
         self.me.vertices.foreach_set("co", flat)
         self.me.update()
 
@@ -1157,6 +1158,8 @@ def f_sparks(t):
         if 0 <= tau < life and t < T_STORM:
             x, y, z = ballistic(HIT_POINT, v0, tau, 0.6)
             out.append((x, y, max(z, 0.16)))
+        else:
+            out.append(None)
     return out
 
 
@@ -1164,7 +1167,7 @@ CLOUDS.append((spark_c, f_sparks))
 # snow dust kicked up by each blow
 DUST = [(t, (rng.uniform(-0.6, 1.2), rng.uniform(-0.9, 0.9), rng.uniform(0.3, 1.4)), rng.uniform(0.5, 0.9)) for t in HITS for _ in range(14)]
 dust_c = Cloud("dust", len(DUST), inst("dust_i", "puff", 0.07, M["dust"]))
-CLOUDS.append((dust_c, lambda t: [ballistic(HIT_POINT, v, t - tb, 2.5, 1.5) for tb, v, life in DUST if 0 <= t - tb < life and t < T_STORM]))
+CLOUDS.append((dust_c, lambda t: [ballistic(HIT_POINT, v, t - tb, 2.5, 1.5) if 0 <= t - tb < life and t < T_STORM else None for tb, v, life in DUST]))
 # falling snow at dusk
 FLAKES = [(rng.uniform(-14, 14), rng.uniform(-14, 24), rng.uniform(0, 12), rng.uniform(0, 6.28)) for _ in range(7000)]
 flake_c = Cloud("snowfall", len(FLAKES), inst("flake_i", "ico", 0.012, M["flake"]))
@@ -1196,7 +1199,7 @@ def cam_pos(t):
 def clear_of_lens(pts, t, r):
     """Drop points within r of the camera: puffs on the lens hide the shot and cost minutes a frame."""
     cx_, cy_, cz_ = cam_pos(t)
-    return [p for p in pts if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > r * r]
+    return [p if p and (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > r * r else None for p in pts]
 
 
 def f_rain(t):
@@ -1209,8 +1212,7 @@ def f_rain(t):
     for x, y, z0 in DROPS:
         z = (z0 - off) % 20
         p = (x + 1.5 * z / 20, cy + y, z)
-        if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > 14.0:
-            out.append(p)
+        out.append(p if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > 14.0 else None)
     return out
 
 
@@ -1232,6 +1234,8 @@ def f_smoke(age_lo, age_hi):
                 y0 = engine_y(tb) + 2.85
                 p = ballistic((0, y0, BZ + 1.95), v, tau, 1.4, -0.6)
                 out.append(p)
+            else:
+                out.append(None)
         return clear_of_lens(out, t, 4.0)
     return fn
 
@@ -1246,6 +1250,8 @@ def f_steam(t):
         if 0 <= tau < 0.9:
             p0 = (sx * 1.0, engine_y(tb) + 2.6, 0.7)
             out.append(ballistic(p0, (sx * v[0], v[1], v[2]), tau, 2.0, -0.3))
+        else:
+            out.append(None)
     return clear_of_lens(out, t, 4.0)
 
 
@@ -1273,8 +1279,9 @@ def f_spray(src, scale_life=1.0, near=2.2):
             if 0 <= tau < life * scale_life:
                 p0 = (math.copysign(0.9, v[0]), engine_y(tb) - TY + 0.6, 0.4)
                 x, y, z = ballistic(p0, v, tau, 0.35)
-                if z > 0.05:
-                    out.append((x, y, z))
+                out.append((x, y, z) if z > 0.05 else None)
+            else:
+                out.append(None)
         return clear_of_lens(out, t, near)
     return fn
 
@@ -1282,10 +1289,21 @@ def f_spray(src, scale_life=1.0, near=2.2):
 CLOUDS += [(spray_c, f_spray(SPRAY)), (mist_c, f_spray(MIST, 1.3, 3.8))]
 
 
+_AT_FRAME = {}
+
+
 def on_frame(scene, depsgraph=None):
-    t = (scene.frame_current + scene.frame_subframe) / FPS
-    for c, fn in CLOUDS:
-        c.set(fn(t))
+    """Within one open shutter the same particles are alive: births, deaths and wrap-arounds would smear into long lines."""
+    ft = scene.frame_current + scene.frame_subframe
+    fr = round(ft)
+    if _AT_FRAME.get("fr") != fr:
+        _AT_FRAME.update(fr=fr, pts=[fn(fr / FPS) for _, fn in CLOUDS])
+    for (c, fn), base in zip(CLOUDS, _AT_FRAME["pts"]):
+        if abs(ft - fr) < 1e-4:
+            c.set(base)
+            continue
+        now = fn(ft / FPS) or [None] * len(base)
+        c.set([a and (b if b and sum(abs(p - q) for p, q in zip(a, b)) < 2.0 else a) for a, b in zip(base, now)])
 
 
 bpy.app.handlers.frame_change_pre.append(on_frame)
@@ -1371,21 +1389,21 @@ fly(c1, 0, F(T_S2),
     lambda u: lerp((HC.x - 0.05, HC.y, HC.z + 0.02), (1.5, 6.0, 0.9), u ** 2.2))
 shots.append((0, c1))
 # S2 low over the water in the trough, gliding to the blows
-c2 = camera("cam_trough", 21, 3.5, None, 6.0)
-fly(c2, F(T_S2), F(T_S3), lambda u: lerp((0.3, 13.0, 0.95), (0.35, 2.6, 0.85), u), lambda u: (1.0, -2.3, 0.9))
+c2 = camera("cam_trough", 27, 3.5, None, 6.0)
+fly(c2, F(T_S2), F(T_S3), lambda u: lerp((0.3, 11.0, 0.95), (0.35, 1.7, 0.95), u), lambda u: (0.95, -2.3, 1.05))
 c2.data.dof.focus_object = tip
 shots.append((F(T_S2), c2))
 # S3 over the mockers' shoulders, the ganger small and lit beyond them
 sc.frame_set(F(T_S3B))
 gh = bpy.data.objects["gent_head"].matrix_world.translation.copy()
-c3 = camera("cam_mock", 32, 5.6, bpy.data.objects["gent_head"])
-fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.4, 6.0, 1.6), (-4.4, 6.0, 1.55), u))
+c3 = camera("cam_mock", 26, 5.6, bpy.data.objects["gent_head"])
+fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.55, 6.0, 1.5), (-4.6, 6.0, 1.45), u))
 shots.append((F(T_S3), c3))
 # S3b the gentleman's laugh, close: "पागल है!"
 d = (Vector((1.35, -2.3, gh.z)) - gh).normalized()
-c3b = camera("cam_laugh", 50, 4.0, bpy.data.objects["gent_head"])
+c3b = camera("cam_laugh", 42, 4.0, bpy.data.objects["gent_head"])
 fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (2.35 - 0.3 * u) + Vector((0.35, 0, 0.0))),
-    lambda u: tuple(gh + Vector((0, 0, -0.16))))
+    lambda u: tuple(gh + Vector((0.12, 0, 0.0))))
 shots.append((F(T_S3B), c3b))
 # S4 the storm: low and wide down the line, the cabin lit, wires against the sky, the bolt lands
 c4 = camera("cam_storm", 22, None)
