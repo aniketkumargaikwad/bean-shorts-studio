@@ -128,7 +128,7 @@ export const KineticCaptions: React.FC<{
     <div style={{display: 'inline-flex', flexDirection: 'column', position: 'relative', maxWidth: 960 * k}}>
       {lead.length > 0 && (
         <div style={{alignSelf: 'flex-start', display: 'flex', columnGap: 12 * k, marginLeft: 6 * k,
-          marginBottom: hi ? -keySize * 0.12 : -keySize * 0.16, zIndex: 1}}>
+          marginBottom: hi ? keySize * 0.02 : -keySize * 0.16, zIndex: 1}}>
           {lead.map((i) => word(i, leadSize, 700))}
         </div>
       )}
