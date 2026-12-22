@@ -6,7 +6,7 @@ import math
 import numpy as np
 import skia
 
-INK = 0xFF2A1A1D
+INK = 0xFF140C10
 CREAM = 0xFFFFE9C4
 
 
