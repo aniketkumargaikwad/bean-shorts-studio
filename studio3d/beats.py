@@ -25,7 +25,7 @@ class Beats:
         self.head = w(b["head"])            # "तूफ़ानी" / "stormy": the engine rushes in
         self.s5 = w(b["s5"])                # "इसी नाली ने" / "that trough": the scoop drops
         self.s6 = w(b["s6"])                # "सबसे" / "fastest": the ganger's face as the mail thunders past
-        self.hits = [w(i) for i in b["hits"]]
+        self.hits = [F(w(i)) / FPS for i in b["hits"]]      # on a whole frame, so hammer, sparks and flash land together
         self.laugh, self.porter, self.proud = w(b["laugh"]), w(b["porter"]), w(b["proud"])
 
 
