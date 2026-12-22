@@ -490,8 +490,6 @@ def draw(c, who, pose):
         hand(c, hands[i], ang if not ham else math.radians(ham[1] + 90 * p.get("fist", 1)), 6.8, p["thumb"][i], p["spread"][i])
 
     def props():
-        for g_, a_, al in p.get("ghosts", ()):        # smear of a fast swing
-            c.saveLayerAlpha(None, int(255 * al)); hammer(c, g_, a_); c.restore()
         if ham:
             hammer(c, *ham)
         if p.get("cane"):
@@ -499,6 +497,8 @@ def draw(c, who, pose):
         if p.get("shovel"):
             shovel(c, hands[1], hands[0])
 
+    for g_, a_, al in p.get("ghosts", ()):        # smear of a fast swing, behind the figure
+        c.saveLayerAlpha(None, int(255 * al)); hammer(c, g_, a_); c.restore()
     behind = p["over"]             # tools lifted overhead pass behind the head
     if not behind:
         for i in (0, 1):

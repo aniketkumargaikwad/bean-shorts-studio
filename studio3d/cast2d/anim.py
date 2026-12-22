@@ -121,7 +121,7 @@ def porter(t, b):
 def driver(t, b):
     k = track(t, [(b.proud - 0.15, 0.0), (b.proud + 0.1, 1.0)])
     j = math.sin(t * 31) * 0.7
-    return dict(hands=((-44, -118 + j), (58, -178 + j)), bend=(1, -1), lean=6 + j, tilt=mix(3, -5, k) + j, hy=j, turn=0.45, look=(0.7, 0), eyes="lid" if k < 0.5 else "happy",
+    return dict(hands=((-44, -118 + j), (92, -152 + j)), bend=(1, 1), lean=6 + j, tilt=mix(3, -5, k) + j, hy=j, turn=0.45, look=(0.7, 0), eyes="lid" if k < 0.5 else "happy",
                 brows=(mix(13, -4, k), 3 * k), mouth="grit" if k < 0.5 else "laugh", open=0.8, wind=-30 + 10 * math.sin(t * 19))
 
 
