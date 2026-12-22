@@ -1538,10 +1538,9 @@ if "--try" in ARGS:             # one suspect switched off at a time, to find wh
     if "bounces" in what:
         sc.cycles.transparent_max_bounces = 64
     if "nofog" in what:
-        for n_ in list(sc.world.node_tree.nodes):
-            if n_.type == "OUTPUT_WORLD":
-                for l_ in list(n_.inputs["Volume"].links):
-                    sc.world.node_tree.links.remove(l_)
+        for o in sc.objects:
+            if o.type == "MESH" and fog_m.name in [m_.name for m_ in o.data.materials if m_]:
+                o.hide_render = True
     if "noshadow" in what:
         bpy.data.objects["hero_card"].visible_shadow = False
     if "nocomp" in what:
