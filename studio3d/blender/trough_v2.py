@@ -1314,6 +1314,9 @@ bpy.app.handlers.frame_change_pre.append(on_frame)
 pts = [Vector((0, 0, 0))]
 for i in range(16):
     pts.append(pts[-1] + Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1, 1), -2.4)))
+up_ = random.Random(5)
+for i in range(22):          # on up out of the frame, so it comes from the clouds
+    pts.insert(0, pts[0] + Vector((up_.uniform(-2.5, 2.2), up_.uniform(-1, 1), 2.4)))
 cu = bpy.data.curves.new("bolt", "CURVE")
 cu.dimensions, cu.bevel_depth = "3D", 0.14
 spl = cu.splines.new("POLY")
