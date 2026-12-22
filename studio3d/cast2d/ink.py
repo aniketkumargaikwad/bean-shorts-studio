@@ -112,12 +112,9 @@ def noise(freq, oct_=3, seed=1, stretch=(1, 1)):
     return skia.PerlinNoiseShader.MakeFractalNoise(freq * stretch[0], freq * stretch[1], oct_, seed)
 
 
-_TO_LUMA = skia.ColorFilters.Matrix([0.9, 0, 0, 0, 0.05, 0.9, 0, 0, 0, 0.05, 0.9, 0, 0, 0, 0.05, 0, 0, 0, 0, 1])
-
-
 def grainy(c, box, freq, amount, seed=1, stretch=(1, 1), oct_=3):
-    p = skia.Paint(AntiAlias=True, Shader=noise(freq, oct_, seed, stretch), ColorFilter=_TO_LUMA, BlendMode=skia.BlendMode.kSoftLight)
-    p.setAlphaf(amount)
+    p = skia.Paint(AntiAlias=True, Shader=noise(freq, oct_, seed, stretch), 
+                   ColorFilter=skia.ColorFilters.Matrix([0.9, 0, 0, 0, 0.05] * 3 + [0, 0, 0, 0, amount]), BlendMode=skia.BlendMode.kSoftLight)
     c.drawRect(box, p)
 
 
@@ -133,29 +130,43 @@ def hatch(c, box, step, ang, color, a, w):
     c.restore()
 
 
+def folds(c, b, seed, n=7, a=0.16):
+    """Soft painted folds: broad airbrushed strokes, light beside dark, as on a hand-painted cel."""
+    r = np.random.default_rng(seed)
+    w, h = b.width(), b.height()
+    for i in range(n):
+        x, y = b.left() + w * r.uniform(0.08, 0.92), b.top() + h * r.uniform(0.05, 0.85)
+        dx, dy = w * r.uniform(-0.10, 0.10), h * r.uniform(0.16, 0.34)
+        q = bez((x, y), (x + dx * 1.6, y + dy * 0.5), (x + dx, y + dy), 12)
+        s = min(w, h) * r.uniform(0.05, 0.10)
+        c.drawPath(ribbon(q, lambda u: s * math.sin(math.pi * u) ** 0.8), paint(0x1A0F2A, a, blur=s * 0.35))
+        c.drawPath(ribbon([(px + s * 0.8, py) for px, py in q], lambda u: s * 0.6 * math.sin(math.pi * u) ** 0.8), paint(0xFFF0D8, a * 0.8, blur=s * 0.3))
+
+
 def cloth(kind):
     def fn(c, b):
         if kind == "denim":
             hatch(c, b, 1.5, 32, 0xFFFFFF, 0.10, 0.45)
             hatch(c, b, 1.5, -58, 0x000022, 0.07, 0.4)
-            grainy(c, b, 0.02, 0.45, 3, oct_=2)
+            folds(c, b, 3)
         elif kind == "tweed":
             hatch(c, b, 2.6, 45, 0x000000, 0.16, 0.7)
             hatch(c, b, 2.6, -45, 0xFFF0D0, 0.13, 0.6)
-            grainy(c, b, 0.22, 0.8, 5)
+            grainy(c, b, 0.22, 0.3, 5)
+            folds(c, b, 5, 6, 0.13)
         elif kind == "leather":
-            grainy(c, b, 0.022, 0.75, 7, oct_=2)
-            grainy(c, b, 0.34, 0.45, 9)
+            folds(c, b, 7, 8, 0.15)
+            grainy(c, b, 0.34, 0.28, 9)
         elif kind == "wool":
             hatch(c, b, 1.9, 20, 0x000000, 0.06, 0.6)
-            grainy(c, b, 0.34, 0.26, 11)
-            grainy(c, b, 0.018, 0.4, 12, oct_=1)
+            hatch(c, b, 1.9, -70, 0xFFFFFF, 0.05, 0.5)
+            folds(c, b, 12)
         elif kind == "pinstripe":
             hatch(c, b, 5.2, 2, 0xFFFFFF, 0.17, 0.6)
-            grainy(c, b, 0.25, 0.5, 13)
+            folds(c, b, 13)
         elif kind == "ribbed":
             hatch(c, b, 2.4, 1, 0x000000, 0.17, 0.8)
-            grainy(c, b, 0.04, 0.7, 15)
+            folds(c, b, 15)
         elif kind == "felt":
             grainy(c, b, 0.02, 0.4, 17, (1.6, 0.3), oct_=2)
         elif kind == "wood":
