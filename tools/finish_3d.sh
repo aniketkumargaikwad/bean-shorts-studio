@@ -6,7 +6,7 @@ L=$1; SRC=$2
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/studio3d/out/final"; mkdir -p "$OUT"
 # 1) plate: lanczos upscale, gentle sharpen, film look (soft vignette + fine grain), BT.709
-ffmpeg -v error -y -i "$SRC" -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,vignette=PI/5,noise=alls=5:allf=t" \
+ffmpeg -v error -y -i "$SRC" -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.7,eq=saturation=1.2,vignette=PI/5,noise=alls=5:allf=t" \
   -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p "$ROOT/studio/public/3d/trough_v2_$L.mp4"
 # 2) composite: voice, sound design, kinetic captions
 COMP=$([ "$L" = en ] && echo Bean3DTroughEn || echo Bean3DTroughHi)

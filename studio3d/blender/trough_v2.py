@@ -80,6 +80,7 @@ if CYCLES:
     sc.cycles.use_denoising = True
     sc.cycles.volume_step_rate = 4.0
     sc.cycles.max_bounces = 6
+    sc.cycles.transparent_max_bounces = 24
 else:
     sc.render.engine = "BLENDER_EEVEE"
     ee = sc.eevee
@@ -266,6 +267,19 @@ def mat(name, color, rough=0.5, metal=0.0, emit=None, emit_strength=0.0, alpha=1
     return m
 
 
+def puff(name, color, alpha, power=1.7, **kw):
+    """Smoke, steam, mist, dust: a lumpy ball whose edge fades to nothing."""
+    m = mat(name, color, 1.0, alpha=0.5, spec=0.0, **kw)
+    N, L = m.node_tree.nodes, m.node_tree.links
+    lw = N.new("ShaderNodeLayerWeight")
+    inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+    po = N.new("ShaderNodeMath"); po.operation = "POWER"; po.inputs[1].default_value = power
+    mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = alpha
+    L.new(lw.outputs["Facing"], inv.inputs[1]); L.new(inv.outputs[0], po.inputs[0])
+    L.new(po.outputs[0], mu.inputs[0]); L.new(mu.outputs[0], N["Principled BSDF"].inputs["Alpha"])
+    return m
+
+
 def pbr(name, tex, scale=1.0, tint=(1, 1, 1), bump=0.3, rough=None, metal=None, vary=0.0):
     """Poly Haven texture set, box-projected in object space (no UVs needed), `scale` = tiles per metre."""
     m = bpy.data.materials.new(name)
@@ -446,17 +460,18 @@ M = {
     "steel": painted("steel", (0.55, 0.56, 0.58), 0.2, (0.15, 0.13, 0.12), 0.35, metal=1.0, scale=4),
     "coal": mat("coal", (0.015, 0.015, 0.017), 0.3, 0.1),
     "scoop": painted("scoop", (0.92, 0.66, 0.06), 0.3, (0.2, 0.15, 0.05), 0.35, scale=3),
-    "glass_warm": mat("glass_warm", (1, 0.8, 0.5), 0.2, emit=(1.0, 0.68, 0.32), emit_strength=7),
+    "glass_warm": mat("glass_warm", (1, 0.8, 0.5), 0.2, emit=(1.0, 0.6, 0.24), emit_strength=3.5),
+    "car_window": mat("car_window", (1, 0.75, 0.42), 0.25, emit=(1.0, 0.56, 0.2), emit_strength=2.2),
     "lamp_glass": mat("lamp_glass", (1, 0.9, 0.7), 0.2, emit=(1.0, 0.78, 0.45), emit_strength=25),
     "fire": mat("fire", (1, 0.5, 0.1), 0.5, emit=(1.0, 0.42, 0.08), emit_strength=30),
     "spark": mat("spark", (1, 0.6, 0.2), emit=(1.0, 0.55, 0.15), emit_strength=80),
     "flake": mat("flake", (0.95, 0.97, 1.0), 0.6, emit=(0.85, 0.9, 1.0), emit_strength=0.4),
-    "dust": mat("dust", (0.92, 0.94, 0.98), 0.9, alpha=0.45),
+    "dust": puff("dust", (0.92, 0.94, 0.98), 0.5),
     "rain": mat("rain", (0.75, 0.82, 0.95), 0.1, emit=(0.7, 0.8, 1.0), emit_strength=0.9, alpha=0.6),
     "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=0.5, alpha=0.7),
-    "mist": mat("spray_mist", (0.85, 0.9, 0.97), 0.6, emit=(0.6, 0.72, 0.9), emit_strength=0.4, alpha=0.22),
-    "smoke": mat("smoke", (0.32, 0.31, 0.3), 0.95, alpha=0.5),
-    "steam": mat("steam", (0.92, 0.93, 0.95), 0.9, alpha=0.4),
+    "mist": puff("spray_mist", (0.8, 0.87, 0.97), 0.16),
+    "smoke": puff("smoke", (0.3, 0.29, 0.29), 0.5),
+    "steam": puff("steam", (0.9, 0.92, 0.95), 0.34),
     "bolt": mat("bolt", (0.8, 0.9, 1.0), emit=(0.75, 0.85, 1.0), emit_strength=150),
     "board": mat("board", (0.04, 0.05, 0.08), 0.5),
     "letters": mat("letters", (0.92, 0.9, 0.84), 0.5),
@@ -613,13 +628,13 @@ tint.inputs[0].default_value = 1.0
 WL.new(env_s.outputs["Color"], tint.inputs[6])
 tint.inputs[7].default_value = (0.28, 0.36, 0.62, 1)
 wmix = WN.new("ShaderNodeMix"); wmix.data_type = "RGBA"
-SUN_DIR = Vector((0.34, 0.94, 0.07)).normalized()       # where the low sun stands: down the line
+SUN_DIR = Vector((0.17, 0.98, 0.07)).normalized()       # where the low sun stands: down the line
 sep = WN.new("ShaderNodeSeparateXYZ"); WL.new(wtc.outputs["Generated"], sep.inputs[0])
 ramp = WN.new("ShaderNodeValToRGB"); WL.new(sep.outputs["Z"], ramp.inputs[0])
 el = ramp.color_ramp.elements
-el[0].position, el[0].color = 0.0, (1.0, 0.36, 0.13, 1)
-el[1].position, el[1].color = 0.75, (0.035, 0.06, 0.2, 1)
-for pos_, col_ in ((0.10, (0.85, 0.25, 0.2, 1)), (0.24, (0.34, 0.15, 0.32, 1)), (0.45, (0.09, 0.1, 0.3, 1))):
+el[0].position, el[0].color = 0.0, (1.0, 0.27, 0.06, 1)
+el[1].position, el[1].color = 0.75, (0.012, 0.03, 0.15, 1)
+for pos_, col_ in ((0.10, (0.72, 0.15, 0.10, 1)), (0.24, (0.24, 0.075, 0.23, 1)), (0.45, (0.045, 0.055, 0.24, 1))):
     el.new(pos_).color = col_
 dot = WN.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
 WL.new(wtc.outputs["Generated"], dot.inputs[0]); dot.inputs[1].default_value = SUN_DIR
@@ -633,20 +648,20 @@ for pw, col_ in ((14.0, (0.9, 0.36, 0.1, 1)), (900.0, (9.0, 5.0, 2.2, 1))):     
     WL.new(po.outputs[0], ad_.inputs[0]); WL.new(glow_sum, ad_.inputs[6]); ad_.inputs[7].default_value = col_
     glow_sum = ad_.outputs[2]
 cloud = WN.new("ShaderNodeMix"); cloud.data_type, cloud.blend_type = "RGBA", "ADD"
-cloud.inputs[0].default_value = 0.45
+cloud.inputs[0].default_value = 0.14
 WL.new(glow_sum, cloud.inputs[6]); WL.new(env_d.outputs["Color"], cloud.inputs[7])
 WL.new(cloud.outputs[2], wmix.inputs[6]); WL.new(tint.outputs[2], wmix.inputs[7])
 bg = WN["Background"]
 WL.new(wmix.outputs[2], bg.inputs["Color"])
 keyval(wmix.inputs[0], ((0, 0.0), (STORM_F, 1.0)))
-keyval(bg.inputs["Strength"], ((0, 0.75), (STORM_F, 0.12)))
+keyval(bg.inputs["Strength"], ((0, 0.7), (STORM_F, 0.12)))
 interp(world.node_tree, "CONSTANT")
 world.mist_settings.start, world.mist_settings.depth, world.mist_settings.falloff = 15.0, 260.0, "QUADRATIC"
 sc.view_layers[0].use_pass_mist = True
 
-sun = light("sun", "SUN", (0, 0, 20), 3.0, (1.0, 0.56, 0.34), angle=math.radians(1.2), volume_factor=0.25)
-sun.rotation_euler = Euler((math.radians(86), 0, math.radians(160)))   # low, from down the line, rims the ganger
-for fr, v in ((0, 3.0), (STORM_F, 0.0)):
+sun = light("sun", "SUN", (0, 0, 20), 5.5, (1.0, 0.5, 0.24), angle=math.radians(1.2), volume_factor=0.25)
+sun.rotation_euler = Euler((math.radians(86), 0, math.radians(170)))   # low, from down the line, rims the ganger
+for fr, v in ((0, 5.5), (STORM_F, 0.0)):
     sun.data.energy = v
     sun.data.keyframe_insert("energy", frame=fr)
 moon = light("moon", "SUN", (0, 0, 20), 0.0, (0.55, 0.68, 1.0), angle=math.radians(3), volume_factor=0.6)
@@ -914,6 +929,43 @@ for i in range(14):
 
 
 # ======================================================================= characters
+def body_r(z, b):
+    """Radii (x, y) of the clothed body at height z above the hips: skirt below the belt, blending into the chest."""
+    k = math.sqrt(max(0.0, 1 - ((z - 0.3) / 0.33) ** 2)) * 1.015 * b
+    tx, ty = 0.285 * k, 0.222 * k
+    lo = (0.292 + 0.09 * max(0.0, 0.14 - z)) * b
+    if z <= 0.14:
+        return lo, lo * 0.93
+    u = min(1.0, (z - 0.14) / 0.2)
+    u = u * u * (3 - 2 * u)
+    return lo + (tx - lo) * u, lo * 0.93 + (ty - lo * 0.93) * u
+
+
+def wrap(name, m, parent, z0, z1, ang, off, b, thick=0.012, n=28, rows=16):
+    """A piece of cloth lying on the body from z0 to z1; ang(u) = (from, to) in degrees around the front, u = 0..1 upward."""
+    me = bpy.data.meshes.new(name)
+    vs, fs = [], []
+    for j in range(rows + 1):
+        u = j / rows
+        z = z0 + (z1 - z0) * u
+        rx, ry = body_r(z, b)
+        a0, a1 = ang(u)
+        for i in range(n + 1):
+            a_ = math.radians(a0 + (a1 - a0) * i / n)
+            vs.append(((rx + off) * math.sin(a_), -(ry + off) * math.cos(a_), z))
+    for j in range(rows):
+        for i in range(n):
+            q = j * (n + 1) + i
+            fs.append((q, q + 1, q + n + 2, q + n + 1))
+    me.from_pydata(vs, [], fs)
+    ob = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(ob)
+    add(ob, m, parent, smooth=True)
+    so = ob.modifiers.new("cloth", "SOLIDIFY")
+    so.thickness, so.offset = thick, 1.0
+    return ob
+
+
 def person(name, loc, rz, o, faces, switches, R=0.33):
     """A costumed bean: legs, boots, coat, belt, buttons, collar, sleeves with elbows, gloves, head with a drawn face."""
     root = empty(name, loc)
@@ -925,21 +977,32 @@ def person(name, loc, rz, o, faces, switches, R=0.33):
         box(f"{name}_sole{sx}", (0.18, 0.33, 0.03), (sx * 0.13, -0.07, 0.016), M["sole"], root, bevel=0.01)
     belly = o.get("belly", 1.0)
     sphere(f"{name}_torso", 0.3, (0, 0, 0.3), o["coat"], hips, scale=(0.95 * belly, 0.74 * belly, 1.1))
-    if o.get("long"):
-        cyl(f"{name}_skirt", 0.34, 0.7, (0, 0.01, -0.12), o["coat"], hips, r2=0.29, verts=36)
+    full = lambda u: (-180.0, 180.0)
+    wrap(f"{name}_skirt", o["coat"], hips, -0.47 if o.get("long") else -0.08, 0.36, full, 0.0, belly, n=48)
+    wrap(f"{name}_belt", M["leather_dk"], hips, 0.075, 0.135, full, 0.012, belly, n=48, rows=2)
+    front = lambda z, off: -(body_r(z, belly)[1] + off)
+    if not o.get("apron"):
+        box(f"{name}_buckle", (0.075, 0.02, 0.065), (0, front(0.105, 0.03), 0.105), M["brass"], hips, bevel=0.005)
+    if o.get("waistcoat"):      # the coat hangs open over a waistcoat, with lapels, buttons and a watch chain
+        wrap(f"{name}_vest", o["waistcoat"], hips, 0.14, 0.56, lambda u: (-16 - 22 * u, 16 + 22 * u), 0.008, belly)
+        for sx in (-1, 1):
+            wrap(f"{name}_lapel{sx}", M["black"], hips, 0.17, 0.56,
+                 lambda u, sx=sx: tuple(sorted((sx * (16 + 22 * u), sx * (20 + 44 * u)))), 0.016, belly, n=8)
+        for k, bz in enumerate((0.2, 0.28, 0.36, 0.44)):
+            sphere(f"{name}_btn{k}", 0.014, (0, front(bz, 0.024), bz), M["brass"], hips, segs=10)
+        limb(f"{name}_chain", (-0.075, front(0.3, 0.024), 0.31), (0.0, front(0.27, 0.03), 0.265), 0.006, M["brass"], hips, caps=False)
+        limb(f"{name}_chain2", (0.0, front(0.27, 0.03), 0.265), (0.075, front(0.3, 0.024), 0.31), 0.006, M["brass"], hips, caps=False)
+    elif o.get("apron"):        # a leather work apron wrapped round the front, bib on top, tied over the belt
+        wrap(f"{name}_apron", M["leather"], hips, -0.36, 0.17, lambda u: (-62, 62), 0.026, belly)
+        wrap(f"{name}_bib", M["leather"], hips, 0.16, 0.5, lambda u: (-50 + 12 * u, 50 - 12 * u), 0.02, belly)
+        wrap(f"{name}_tie", M["leather_dk"], hips, 0.13, 0.155, full, 0.042, belly, n=48, rows=2)
+        wrap(f"{name}_pocket", M["leather_dk"], hips, -0.2, 0.0, lambda u: (-34, 34), 0.04, belly, thick=0.008)
+        for sx in (-1, 1):
+            wrap(f"{name}_strap{sx}", M["leather_dk"], hips, 0.42, 0.6, lambda u, sx=sx: tuple(sorted((sx * 32, sx * 42))), 0.03, belly, n=4)
+            sphere(f"{name}_rivet{sx}", 0.016, (sx * 0.12, front(0.46, 0.022), 0.45), M["brass"], hips, segs=10)
     else:
-        cyl(f"{name}_hem", 0.3 * belly, 0.2, (0, 0, 0.04), o["coat"], hips, r2=0.285 * belly, verts=36)
-    if o.get("waistcoat"):
-        box(f"{name}_vest", (0.2, 0.05, 0.42), (0, -0.215 * belly, 0.36), o["waistcoat"], hips, bevel=0.02)
-        limb(f"{name}_chain", (-0.08, -0.24 * belly, 0.25), (0.06, -0.245 * belly, 0.22), 0.006, M["brass"], hips, caps=False)
-    if o.get("apron"):
-        box(f"{name}_apron", (0.42, 0.04, 0.72), (0, -0.235, 0.05), M["leather"], hips, bevel=0.03)
-        limb(f"{name}_strap", (-0.16, -0.2, 0.42), (0.16, -0.2, 0.42), 0.012, M["leather"], hips, caps=False)
-    cyl(f"{name}_belt", 0.29 * belly, 0.06, (0, 0, 0.1), M["leather_dk"], hips, verts=36)
-    box(f"{name}_buckle", (0.07, 0.03, 0.06), (0, -0.215 * belly, 0.1), M["brass"], hips, bevel=0.005)
-    for k, bz in enumerate((0.22, 0.34, 0.46)):
-        if not o.get("apron"):
-            sphere(f"{name}_btn{k}", 0.018, (0.0, -0.225 * belly + 0.005 * k, bz), M["brass"], hips, segs=10)
+        for k, bz in enumerate((0.22, 0.32, 0.42, 0.51)):
+            sphere(f"{name}_btn{k}", 0.018, (0.0, front(bz, 0.012), bz), M["brass"], hips, segs=10)
     torus(f"{name}_collar", 0.13, 0.045, (0, 0, 0.62), o.get("collar", o["coat"]), hips)
     if o.get("scarf"):
         torus(f"{name}_scarf", 0.14, 0.055, (0, 0, 0.6), o["scarf"], hips)
@@ -1074,7 +1137,7 @@ hero["root"].location = (hero_storm.x, hero_storm.y, ground_h(3.4, HY))
 face_toward(hero["root"], (5.2, HY + 2.6, 0))       # three-quarter to the camera, the line behind him
 hero["root"].keyframe_insert("location", frame=STORM_F)
 hero["root"].keyframe_insert("rotation_euler", frame=STORM_F)
-swing.rotation_euler = Euler((math.radians(-8), 0, 0))
+swing.rotation_euler = Euler((math.radians(-40), 0, 0))
 swing.keyframe_insert("rotation_euler", frame=STORM_F)
 hero["hips"].rotation_euler = Euler((math.radians(4), 0, 0))
 hero["hips"].keyframe_insert("rotation_euler", frame=STORM_F)
@@ -1222,7 +1285,7 @@ for c_ in range(3):
     box(f"car{c_}_waist", (2.56, 9.5, 0.06), (0, cy_c, 2.12), M["brass"], eng)
     cyl(f"car{c_}_roof", 1.35, 9.8, (0, cy_c, 2.95), M["eng_black"], eng, rot=(math.pi / 2, 0, 0), verts=40).scale = (1, 0.42, 1)
     for k in range(7):
-        box(f"car{c_}_win{k}", (2.5, 0.8, 0.68), (0, cy_c - 3.9 + k * 1.3, 2.62), M["glass_warm"], eng)
+        box(f"car{c_}_win{k}", (2.5, 0.8, 0.68), (0, cy_c - 3.9 + k * 1.3, 2.62), M["car_window"], eng)
     for k in range(4):
         for sx in (-1, 1):
             cyl(f"car{c_}_wh{k}{sx}", 0.5, 0.12, (sx * WX0, cy_c - 3.6 + k * 2.4, RAIL_TOP + 0.5), M["eng_black"], eng, rot=(0, math.pi / 2, 0), verts=28)
@@ -1255,7 +1318,8 @@ for fr in range(0, F(END) + 1, 10):
     fireman["hips"].rotation_euler = Euler((math.radians(28 if ph else 8), 0, 0))
     fireman["hips"].keyframe_insert("rotation_euler", frame=fr)
 
-eng_key = light("engine_key", "AREA", (-5.0, -1.0, 5.5), 6000, (0.62, 0.74, 1.0), 4.0, eng)
+eng_key = light("engine_key", "AREA", (-5.0, -1.0, 5.5), 1500, (0.62, 0.74, 1.0), 4.0, eng, volume_factor=0.0)
+eng_key.visible_volume_scatter = False
 eng_key.data.size = 5.0
 eng_key.rotation_euler = Euler((math.radians(-40), math.radians(-35), 0))
 V = 26.0   # m/s (~95 km/h)
@@ -1304,10 +1368,19 @@ class Cloud:
 def inst(name, kind, r, m):
     if kind == "ico":
         bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=2, location=(0, 0, 0))
+    elif kind == "puff":
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=4, location=(0, 0, 0))
+        lump = random.Random(name)
+        ph = [lump.uniform(0, 6.28) for _ in range(6)]
+        for v in bpy.context.object.data.vertices:
+            d_ = v.co.normalized()
+            v.co *= 1 + 0.10 * (math.sin(3.1 * d_.x + ph[0]) + math.sin(3.7 * d_.y + ph[1]) + math.sin(4.3 * d_.z + ph[2])) \
+                + 0.05 * (math.sin(7.0 * d_.x + ph[3]) + math.sin(8.0 * d_.y + ph[4]) + math.sin(9.0 * d_.z + ph[5]))
     else:   # streak
         bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.7, vertices=6, location=(0, 0, 0), rotation=(0.08, -0.12, 0))
     o = bpy.context.object
     o.name = name
+    o.visible_shadow = False       # thousands of tiny shadows only read as dirt on faces and snow
     return add(o, m, smooth=True)
 
 
@@ -1342,7 +1415,7 @@ def f_sparks(t):
 CLOUDS.append((spark_c, f_sparks))
 # snow dust kicked up by each blow
 DUST = [(t, (rng.uniform(-0.6, 1.2), rng.uniform(-0.9, 0.9), rng.uniform(0.3, 1.4)), rng.uniform(0.5, 0.9)) for t in HITS for _ in range(14)]
-dust_c = Cloud("dust", len(DUST), inst("dust_i", "ico", 0.035, M["dust"]))
+dust_c = Cloud("dust", len(DUST), inst("dust_i", "puff", 0.07, M["dust"]))
 CLOUDS.append((dust_c, lambda t: [ballistic(HIT_POINT, v, t - tb, 2.5, 1.5) for tb, v, life in DUST if 0 <= t - tb < life and t < T_STORM]))
 # falling snow at dusk
 FLAKES = [(rng.uniform(-14, 14), rng.uniform(-14, 24), rng.uniform(0, 12), rng.uniform(0, 6.28)) for _ in range(7000)]
@@ -1369,7 +1442,7 @@ def cam_pos(t):
     if t >= T_S6:
         return (6.0, HY + 2.3, 1.75)
     u = t - T_S5
-    return (6.4 - 0.3 * u, engine_y(t) + 7.5 - 3.0 * u, 3.0 + 0.2 * u)
+    return (7.2 - 0.2 * u, engine_y(t) + 9.5 - 1.6 * u, 2.9 + 0.2 * u)
 
 
 def f_rain(t):
@@ -1382,7 +1455,7 @@ def f_rain(t):
     for x, y, z0 in DROPS:
         z = (z0 - off) % 20
         p = (x + 1.5 * z / 20, cy + y, z)
-        if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > 6.0:
+        if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > 14.0:
             out.append(p)
     return out
 
@@ -1390,10 +1463,10 @@ def f_rain(t):
 CLOUDS.append((rain_c, f_rain))
 # chimney smoke and drain-cock steam from the moving engine
 PUFFS = [(T_HEAD - 0.6 + i / 28.0, (rng.uniform(-0.6, 0.6), rng.uniform(-1.0, 1.0), rng.uniform(2.5, 4.0))) for i in range(int((END - T_HEAD + 0.6) * 28))]
-smoke_young = Cloud("smoke_young", len(PUFFS), inst("smoke_y", "ico", 0.32, M["smoke"]))
-smoke_old = Cloud("smoke_old", len(PUFFS), inst("smoke_o", "ico", 0.7, M["smoke"]))
+smoke_young = Cloud("smoke_young", len(PUFFS), inst("smoke_y", "puff", 0.42, M["smoke"]))
+smoke_old = Cloud("smoke_old", len(PUFFS), inst("smoke_o", "puff", 1.0, M["smoke"]))
 STEAM = [(T_HEAD - 0.4 + i / 24.0, rng.choice((-1, 1)), (rng.uniform(0.8, 2.2), rng.uniform(-1, 1), rng.uniform(0.2, 0.8))) for i in range(int((END - T_HEAD + 0.4) * 24))]
-steam_c = Cloud("steam", len(STEAM), inst("steam_i", "ico", 0.28, M["steam"]))
+steam_c = Cloud("steam", len(STEAM), inst("steam_i", "puff", 0.42, M["steam"]))
 
 
 def f_smoke(age_lo, age_hi):
@@ -1434,7 +1507,7 @@ for i in range(NS):
     SPRAY.append((tb, (side * sxv, V * rng.uniform(0.15, 0.6), rng.uniform(4.0, 12.0)), rng.uniform(0.7, 1.5)))
 spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.055, M["spray"]))
 MIST = SPRAY[::7]
-mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "ico", 0.45, M["mist"]))
+mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.6, M["mist"]))
 
 
 def f_spray(src, scale_life=1.0):
@@ -1528,8 +1601,8 @@ shots = []
 # S1 hook: on the ganger's face mid-swing (brazier and lamps as bokeh), then a pull-back and crane that reveals the trough
 c1 = camera("cam_hook", 40, 2.0, head_obj)
 fly(c1, 0, F(T_S2),
-    lambda u: lerp((HC.x - 2.7, HC.y - 0.95, HC.z - 0.1), (-1.9, -11.5, 3.5), u ** 1.5),
-    lambda u: lerp((HC.x, HC.y, HC.z - 0.22), (0.4, 30.0, 0.9), u ** 1.7))
+    lambda u: lerp((HC.x - 2.7, HC.y - 0.95, HC.z - 0.1), (-0.9, -11.5, 3.5), u ** 1.5),
+    lambda u: lerp((HC.x, HC.y, HC.z - 0.22), (1.5, 6.0, 0.9), u ** 2.2))
 shots.append((0, c1))
 # S2 low over the water in the trough, gliding to the blows
 c2 = camera("cam_trough", 21, 3.5, None, 6.0)
@@ -1540,7 +1613,7 @@ shots.append((F(T_S2), c2))
 sc.frame_set(F(T_S3B))
 gh = bpy.data.objects["gent_head"].matrix_world.translation.copy()
 c3 = camera("cam_mock", 32, 2.8, bpy.data.objects["gent_head"])
-fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.0, 6.0, 1.75), (-4.0, 6.0, 1.7), u))
+fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.4, 6.0, 1.6), (-4.4, 6.0, 1.55), u))
 shots.append((F(T_S3), c3))
 # S3b the gentleman's laugh, close: "पागल है!"
 d = (Vector((hero["root"].location.x, -2.3, gh.z)) - gh).normalized()
@@ -1562,8 +1635,8 @@ c6 = camera("cam_scoop", 24, None)
 for fr in range(F(T_S5), F(T_S6) + 2, 2):
     t = (fr - F(T_S5)) / FPS
     y = engine_y(T_S5 + t)
-    c6.location = Vector((6.4 - 0.3 * t, y + 7.5 - 3.0 * t, 3.0 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
-    aim(c6, (0, y - 1.5 - 1.5 * t, 1.4))
+    c6.location = Vector((7.2 - 0.2 * t, y + 9.5 - 1.6 * t, 2.9 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
+    aim(c6, (0, y - 0.5 - 1.2 * t, 1.9))
     c6.rotation_euler.x += rng.uniform(-0.004, 0.004)
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
@@ -1585,7 +1658,7 @@ try:
     out = tree.nodes.new("NodeGroupOutput")
     tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     glare = tree.nodes.new("CompositorNodeGlare")
-    for name, val in (("Type", "Fog Glow"), ("Threshold", 1.0), ("Strength", 0.55), ("Size", 0.7)):
+    for name, val in (("Type", "Fog Glow"), ("Threshold", 1.0), ("Strength", 0.4), ("Size", 0.7)):
         if name in glare.inputs:
             try:
                 glare.inputs[name].default_value = val
@@ -1599,7 +1672,7 @@ try:
         haze.outputs[0].keyframe_insert("default_value", frame=fr)
     amt = tree.nodes.new("ShaderNodeMath")
     amt.operation = "MULTIPLY"
-    for fr, v_ in ((0, 0.2), (STORM_F, 0.45)):
+    for fr, v_ in ((0, 0.12), (STORM_F, 0.45)):
         amt.inputs[1].default_value = v_
         amt.inputs[1].keyframe_insert("default_value", frame=fr)
     tree.links.new(rl.outputs["Mist"], amt.inputs[0])

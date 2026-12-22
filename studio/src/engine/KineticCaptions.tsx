@@ -120,7 +120,8 @@ export const KineticCaptions: React.FC<{
   const kOn = t >= kw.s - 0.03;
   const flash = interpolate(t, [kw.s - 0.03, kw.s + 1 / fps, kw.s + 4 / fps], [0, 0.85, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const strike = p.mark === 'strike' ? interpolate(t, [kw.e, kw.e + 6 / fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
-  const draw = interpolate(t, [pStart + 2 / fps, pStart + 12 / fps], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const iconAt = (tail.length ? words[tail[0]].s : kw.s) - 0.03;   // with the word it sits beside, never before it
+  const draw = interpolate(t, [iconAt, iconAt + 9 / fps], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const iconSize = tail.length ? tailSize * 0.95 : leadSize * 1.25;
 
   return wrap(
@@ -163,7 +164,7 @@ export const KineticCaptions: React.FC<{
 const Icon: React.FC<{name: CapIcon; size: number; color: string; draw: number; k: number}> = ({name, size, color, draw, k}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{filter: `drop-shadow(0 0 ${8 * k}px ${color}99)`, overflow: 'visible'}}>
     <path d={ICONS[name]} fill="none" stroke={color} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"
-      pathLength={1} strokeDasharray={1} strokeDashoffset={draw} />
+      pathLength={1} strokeDasharray={1} strokeDashoffset={draw} opacity={draw >= 1 ? 0 : 1} />
   </svg>
 );
 
