@@ -55,11 +55,24 @@ export const TROUGH_EN: Spec = {lang: 'en', video: '3d/trough_v2_en.mp4', vo: '3
   phrases: TROUGH_EN_PHRASES, end: 15.1, ...beat(TROUGH_EN_WORDS, [1, 3, 4, 7, 8, 11], 16, 18, 20, 25)};
 
 const FPS = 30;
-const at = (key: string, t: number, src: string, volume: number | ((f: number) => number)) => (
-  <Sequence key={key} from={Math.max(0, Math.round(t * FPS))}><Audio loop={src.endsWith('rain.wav')} src={staticFile(src)} volume={volume} /></Sequence>
-);
+/** Sounds step back while a word is being spoken (softly, over 3 frames) and come up again in the gaps. */
+const duck = (words: CapWord[], f: number, depth: number) => {
+  const t = f / FPS;
+  const away = Math.min(...words.map((w) => Math.max(w.s - t, t - w.e, 0)));
+  return interpolate(away, [0, 0.1], [depth, 1], {extrapolateRight: 'clamp'});
+};
+const placer = (words: CapWord[], gain: number) => (key: string, t: number, src: string, volume: number | ((f: number) => number), depth = 0.36) => {
+  const from = Math.max(0, Math.round(t * FPS));
+  return (
+    <Sequence key={key} from={from}>
+      <Audio loop={src.endsWith('rain.wav')} src={staticFile(src)}
+        volume={(f) => (typeof volume === 'number' ? volume : volume(f)) * duck(words, from + f, depth) * gain} />
+    </Sequence>
+  );
+};
 
 const Trough3D: React.FC<{spec: Spec}> = ({spec: s}) => {
+  const at = placer(s.words, s.lang === 'en' ? 0.8 : 1);   // Brian's recording is about 2 dB quieter
   const stormF = Math.round(s.storm * FPS);
   const strikes = [stormF + 6, Math.round(s.end * FPS) - 10];   // lightning frames in the scene
   return (
@@ -69,11 +82,11 @@ const Trough3D: React.FC<{spec: Spec}> = ({spec: s}) => {
       {/* dusk: cold wind and the brazier, until the storm */}
       <Audio loop src={staticFile('sfx3d/wind.wav')} volume={(f) => (f < stormF ? 0.22 : 0)} />
       <Audio src={staticFile('sfx3d/crackle.wav')} volume={(f) => (f < Math.round(s.hits[s.hits.length - 1] * FPS) + 30 ? 0.16 : 0)} />
-      {s.hits.map((t, i) => at(`clang${i}`, Math.round(t * FPS) / FPS, 'sfx3d/clang.wav', 0.42))}
+      {s.hits.map((t, i) => at(`clang${i}`, Math.round(t * FPS) / FPS, 'sfx3d/clang.wav', 0.42, 0.7))}
       {at('riser', s.storm - 0.85, 'sfx/riser.wav', 0.22)}
       {/* storm: rain bed, thunder on each lightning strike */}
       {at('rain', s.storm, 'sfx3d/rain.wav', (f) => interpolate(f, [0, 6], [0, 0.42], {extrapolateRight: 'clamp'}))}
-      {strikes.map((fr, i) => at(`thunder${i}`, fr / FPS, 'sfx3d/thunder.wav', 0.75))}
+      {strikes.map((fr, i) => at(`thunder${i}`, fr / FPS, 'sfx3d/thunder.wav', 0.75, 0.22))}
       {/* the engine: chuffs rushing past, a whoosh at the head-on, the water eruption */}
       {at('chuff', s.head - 0.5, 'sfx3d/chuff_pass.wav', 0.55)}
       {at('whoosh', s.head - 0.05, 'sfx/whoosh.wav', 0.4)}
