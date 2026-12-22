@@ -216,7 +216,7 @@ def fireman(t, b, shot):
 
 ACTS = {"hero": hero, "gent": gent, "porter": porter, "driver": driver, "fireman": fireman}
 STAGE = {"hero": ("think", "idea", "respect"), "gent": ("tank", "mockers", "respect"), "porter": ("mockers",),
-         "driver": ("station", "tank", "never", "away"), "fireman": ("tank", "tank_cut", "cheer", "never", "away")}
+         "driver": ("station", "never", "away"), "fireman": ("tank", "tank_cut", "cheer", "never", "away")}
 
 
 def render(who, fr, b, scale=PX):
