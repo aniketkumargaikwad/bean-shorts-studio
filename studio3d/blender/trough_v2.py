@@ -1392,7 +1392,7 @@ fly(c1, 0, F(T_S2),
 shots.append((0, c1))
 # S2 low over the water in the trough, gliding to the blows
 c2 = camera("cam_trough", 27, 3.5, None, 6.0)
-fly(c2, F(T_S2), F(T_S3), lambda u: lerp((0.3, 11.0, 0.95), (0.35, 1.7, 0.95), u), lambda u: (0.95, -2.3, 1.05))
+fly(c2, F(T_S2), F(T_S3), lambda u: lerp((0.3, 6.5, 0.95), (0.4, 1.2, 1.0), u), lambda u: (0.95, -2.3, 1.05))
 c2.data.dof.focus_object = tip
 shots.append((F(T_S2), c2))
 # S3 over the mockers' shoulders, the ganger small and lit beyond them
@@ -1405,7 +1405,7 @@ shots.append((F(T_S3), c3))
 d = (Vector((1.35, -2.3, gh.z)) - gh).normalized()
 c3b = camera("cam_laugh", 42, 4.0, bpy.data.objects["gent_head"])
 fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (2.35 - 0.3 * u) + Vector((0.35, 0, 0.0))),
-    lambda u: tuple(gh + Vector((0.12, 0, 0.0))))
+    lambda u: tuple(gh + Vector((-0.1, 0, 0.0))))
 shots.append((F(T_S3B), c3b))
 # S4 the storm: low and wide down the line, the cabin lit, wires against the sky, the bolt lands
 c4 = camera("cam_storm", 22, None)
