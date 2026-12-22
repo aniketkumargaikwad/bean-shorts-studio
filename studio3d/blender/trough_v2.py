@@ -620,6 +620,12 @@ keyval(pv.inputs["Color"], ((0, (1.0, 0.86, 0.75, 1)), (STORM_F, (0.7, 0.8, 0.95
 interp(fog_m.node_tree, "CONSTANT")
 fog = box("fog_volume", (90, 260, 28), (0, 40, 13.9), fog_m)
 fog.visible_shadow = False
+# seen through a drawing's see-through card, a fog volume comes out darker (a line in the snow at his feet) and speckled by the
+# lantern: the ganger's last close-up does without it (the distance haze stays)
+for fr, v in ((0, False), (F(T_S6), True)):
+    fog.hide_render = v
+    fog.keyframe_insert("hide_render", frame=fr)
+interp(fog, "CONSTANT", "hide_render")
 
 # ======================================================================= ground: snow field, drifts, hills, mountains
 def terrain(name, x0, x1, y0, y1, nx, ny, hfn, m):
