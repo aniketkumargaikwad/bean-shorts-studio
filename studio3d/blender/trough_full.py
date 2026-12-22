@@ -90,14 +90,14 @@ def day_dusk(sock, day, dusk, owner):
 
 blue = WN.new("ShaderNodeValToRGB"); WL.new(sep.outputs["Z"], blue.inputs[0])      # clear blue over a pale horizon, a few thin clouds
 be = blue.color_ramp.elements
-be[0].position, be[0].color = 0.0, (0.66, 0.83, 0.98, 1)
-be[1].position, be[1].color = 0.85, (0.035, 0.16, 0.56, 1)
-for pos_, col_ in ((0.10, (0.42, 0.68, 0.96, 1)), (0.32, (0.14, 0.40, 0.88, 1))):
+be[0].position, be[0].color = 0.0, (0.52, 0.76, 0.98, 1)
+be[1].position, be[1].color = 0.75, (0.008, 0.06, 0.36, 1)
+for pos_, col_ in ((0.09, (0.26, 0.55, 0.95, 1)), (0.30, (0.045, 0.22, 0.74, 1))):
     be.new(pos_).color = col_
 squash = WN.new("ShaderNodeMapping"); squash.inputs["Scale"].default_value = (1.6, 1.6, 7.0); WL.new(wtc.outputs["Generated"], squash.inputs["Vector"])
 puffs = WN.new("ShaderNodeTexNoise"); puffs.inputs["Scale"].default_value, puffs.inputs["Detail"].default_value = 1.7, 9; WL.new(squash.outputs["Vector"], puffs.inputs["Vector"])
 wisps = WN.new("ShaderNodeMapRange"); WL.new(puffs.outputs["Fac"], wisps.inputs["Value"])
-for nm_, v_ in (("From Min", 0.52), ("From Max", 0.74), ("To Min", 0.0), ("To Max", 0.8)):
+for nm_, v_ in (("From Min", 0.55), ("From Max", 0.78), ("To Min", 0.0), ("To Max", 0.75)):
     wisps.inputs[nm_].default_value = v_
 sky = WN.new("ShaderNodeMix"); sky.data_type = "RGBA"
 WL.new(wisps.outputs[0], sky.inputs[0]); WL.new(blue.outputs[0], sky.inputs[6]); sky.inputs[7].default_value = (0.95, 0.97, 1.0, 1)
@@ -163,10 +163,10 @@ for k in SHOTS:                         # placed between two frames, while no sh
 for ob_ in [eng, *(p_ for p_, _ in WHEELS)]:
     interp(ob_, "LINEAR")
 show(eng, ("station", "tank", *MOVING))
-UP, DOWN = Euler((math.radians(35), 0, 0)), Euler((0, 0, 0))
+UP, DOWN = Euler((math.radians(-40), 0, 0)), Euler((0, 0, 0))
 fd = F(FB.drop)
 scoop_p.location.z = 0.70
-for fr, r_ in ((0, UP), (fd - 2, UP), (fd + 3, Euler((math.radians(-4), 0, 0))), (fd + 6, DOWN), (S["think"][0], UP)):
+for fr, r_ in ((0, UP), (fd - 2, UP), (fd + 3, Euler((math.radians(5), 0, 0))), (fd + 6, DOWN), (S["think"][0], UP)):
     scoop_p.rotation_euler = r_
     scoop_p.keyframe_insert("rotation_euler", frame=fr)
 
@@ -191,26 +191,32 @@ full_side = [o_ for o_ in eng.children if o_.name in ("tender_frame", "tender_ta
 full_side += [bpy.data.objects[f"tw{sx}_{TY:.1f}"] for sx in (-1, 1)]            # the middle wheels stand in front of the scoop
 for o_ in full_side + [bpy.data.objects["scoop"], bpy.data.objects["scoop_pipe"], bpy.data.objects["scoop_pipe_j0"], bpy.data.objects["scoop_pipe_j1"]]:
     show(o_, ("station", "tank", "cheer", "never", "mockers", "away"))
-M["section"] = mat("section", (0.86, 0.16, 0.09), 0.45)
-M["tank_in"] = painted("tank_in", (0.62, 0.66, 0.66), 0.45, (0.30, 0.31, 0.30), 0.35, scale=1.2)
-M["tank_water"] = mat("tank_water", (0.03, 0.30, 0.55), 0.05, emit=(0.02, 0.30, 0.55), emit_strength=0.30, spec=1.0)
+M["section"] = mat("section", (0.62, 0.025, 0.012), 0.5)
+M["tank_in"] = painted("tank_in", (0.34, 0.36, 0.35), 0.6, (0.20, 0.17, 0.14), 0.4, scale=7)
+M["tank_water"] = mat("tank_water", (0.006, 0.13, 0.36), 0.06, emit=(0.01, 0.22, 0.55), emit_strength=0.10, spec=1.0)
+M["spray_day"] = mat("spray_day", (0.70, 0.85, 1.0), 0.08, emit=(0.6, 0.8, 1.0), emit_strength=0.10, alpha=0.62, spec=1.0)
+M["mist_day"] = puff("mist_day", (0.86, 0.92, 1.0), 0.10)
 M["glass"] = mat("glass", (0.80, 0.92, 1.0), 0.04, alpha=0.20, spec=1.0)
 M["yellow"] = painted("spoon_yellow", (0.98, 0.66, 0.05), 0.22, (0.45, 0.28, 0.04), 0.2, scale=3)
 cutaway = empty("cutaway", (0, 0, 0), eng)
 NEAR = -1.12                              # the engine is turned round: its local -x side faces the camera
-TOP, FLOOR, HL = 2.46, 1.18, 2.6
-box("c_frame", (0.12, 5.4, 0.34), (0.95, TY, 0.95), M["eng_black"], cutaway)
-box("c_back", (0.05, 5.2, 1.3), (1.12, TY, 1.82), M["tank_in"], cutaway)
+TOP, FLOOR, HL = 2.98, 1.70, 2.6          # raised a little, so the wheels stay under the tank
+box("c_frame", (0.12, 5.4, 0.34), (0.95, TY, 1.42), M["eng_black"], cutaway)
+box("c_back", (0.05, 5.2, 1.3), (1.12, TY, (TOP + FLOOR) / 2), M["tank_in"], cutaway)
 box("c_floor", (2.24, 5.2, 0.06), (0, TY, FLOOR - 0.03), M["tank_in"], cutaway)
 for s_ in (-1, 1):
-    box(f"c_end{s_}", (2.24, 0.05, 1.3), (0, TY + s_ * HL, 1.82), M["tank_in"], cutaway)
-    box(f"c_cut_end{s_}", (0.07, 0.10, 1.40), (NEAR, TY + s_ * HL, 1.82), M["section"], cutaway, bevel=0.012)
+    box(f"c_end{s_}", (2.24, 0.05, 1.3), (0, TY + s_ * HL, (TOP + FLOOR) / 2), M["tank_in"], cutaway)
+    box(f"c_cut_end{s_}", (0.07, 0.10, 1.40), (NEAR, TY + s_ * HL, (TOP + FLOOR) / 2), M["section"], cutaway, bevel=0.012)
 box("c_cut_floor", (0.07, 5.3, 0.10), (NEAR, TY, FLOOR - 0.03), M["section"], cutaway, bevel=0.012)
+for k_ in range(-3, 4):                   # ribs and rivets inside the tank
+    box(f"c_rib{k_}", (0.05, 0.07, 1.28), (1.07, TY + k_ * 0.75, (TOP + FLOOR) / 2), M["iron"], cutaway, bevel=0.01)
+    for j_ in range(6):
+        sphere(f"c_riv{k_}_{j_}", 0.022, (1.04, TY + k_ * 0.75, FLOOR + 0.12 + j_ * 0.21), M["iron"], cutaway, segs=8)
 box("c_deck", (1.35, 5.3, 0.07), (0.46, TY, TOP + 0.03), M["eng_green"], cutaway, bevel=0.01)
 box("c_cut_deck", (0.05, 5.3, 0.10), (-0.24, TY, TOP + 0.03), M["section"], cutaway, bevel=0.01)
 for k_ in range(26):
     r_ = random.Random(k_)
-    sphere(f"c_coal{k_}", r_.uniform(0.12, 0.24), (r_.uniform(0.1, 0.95), TY - 2.3 + r_.uniform(0, 1.5) * 0.5, 2.56 + r_.uniform(0, 0.14)), M["coal"], cutaway, scale=(1, 1, 0.7), segs=8)
+    sphere(f"c_coal{k_}", r_.uniform(0.12, 0.24), (r_.uniform(0.1, 0.95), TY - 2.3 + r_.uniform(0, 0.75), TOP + 0.10 + r_.uniform(0, 0.14)), M["coal"], cutaway, scale=(1, 1, 0.7), segs=8)
 # the scoop: a giant spoon on a pipe that turns up through the floor of the tank
 SY = 0.2                                  # its hinge, along the tender
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=36, ring_count=20, location=(0, 0, 0))
@@ -227,7 +233,7 @@ bowl.location, bowl.rotation_euler = (0, -0.62, -0.25), (math.radians(-9), 0, 0)
 stem = limb("spoon_stem", (0, -0.20, -0.18), (0, 0.0, 0.16), 0.10, M["yellow"], scoop_p, r1=0.13)
 for o_ in (bowl, stem, bpy.data.objects["spoon_stem_j0"], bpy.data.objects["spoon_stem_j1"]):
     show(o_, CUT)
-PY, PIPE_TOP = TY + SY, 2.22
+PY, PIPE_TOP = TY + SY, 2.70
 cyl("c_pipe", 0.17, PIPE_TOP - 0.80, (0, PY, (PIPE_TOP + 0.80) / 2), M["glass"], cutaway, verts=36)
 for z_ in (0.82, FLOOR + 0.02, PIPE_TOP):
     torus(f"c_ring{z_:.2f}", 0.18, 0.03, (0, PY, z_), M["copper"], cutaway)
@@ -273,14 +279,14 @@ per_shot(gent, "location", GENT_AT)
 show(gent, tuple(GENT_AT))
 porter.location = (-3.55, GENT_Y - 1.55, ground_h(-3.55, GENT_Y - 1.55))
 show(porter, ("mockers",))
-FM = {"tank": (-0.30, TY + 0.55, 2.52), "tank_cut": (0.35, TY - 1.55, 2.53), "cheer": (-0.35, TY - 1.7, 2.66), "never": (-0.35, TY - 1.7, 2.62), "away": (-0.35, TY - 1.7, 2.62)}
+FM = {"tank": (-0.30, TY + 0.55, 2.52), "tank_cut": (0.35, TY - 0.95, 3.04), "cheer": (-0.35, TY - 1.7, 2.66), "never": (-0.35, TY - 1.7, 2.62), "away": (-0.35, TY - 1.7, 2.62)}
 per_shot(fireman, "location", FM)
 show(fireman, tuple(FM))
 show(driver, ("station", "never", "away"))
 light("day_fill", "AREA", (-5.5, TY - 0.5, 3.0), 260, (1.0, 0.95, 0.88), parent=eng, volume_factor=0.0).data.size = 3.0
 fill = bpy.data.objects["day_fill"]
 fill.rotation_euler = _to((1, 0, -0.35))
-per_shot(fill.data, "energy", {k: 260.0 if k in CUT else 0.0 for k in SHOTS})
+per_shot(fill.data, "energy", {k: 110.0 if k in CUT else 0.0 for k in SHOTS})
 show(bpy.data.objects["engine_key"], ("away",))
 show(bpy.data.objects["scoop_light"], ("away",))
 bpy.data.objects["engine_key"].data.energy = 500
@@ -343,7 +349,7 @@ def f_steam(k, t):
 cloud_of("steam", STEAM_N, inst("steam_i", "puff", 0.42, M["steam"]), f_steam, ("station", "tank", "never", "mockers", "away"))
 
 # the great plume behind the scoop when the train is seen whole
-NS = 9000
+NS = 6500
 SPAN = 1.7                                # seconds of water in the air
 PLUME = []
 for i_ in range(NS):
@@ -365,15 +371,15 @@ def f_plume(src, near, stretch=1.0, born=-99.0):
     return fn
 
 
-cloud_of("plume", NS, inst("plume_i", "splash", 0.030, M["spray"]), f_plume(PLUME, 2.4), ("cheer", "never", "away"))
-cloud_of("plume_fine", NS, inst("plume_f", "splash", 0.012, M["spray"]), f_plume(PLUME, 1.6), ("mockers",))
+cloud_of("plume", NS, inst("plume_i", "splash", 0.026, M["spray_day"]), f_plume(PLUME, 2.4), ("cheer", "never", "away"))
+cloud_of("plume_fine", NS, inst("plume_f", "splash", 0.012, M["spray_day"]), f_plume(PLUME, 4.4), ("mockers",))
 MISTY = PLUME[::9]
-cloud_of("plume_mist", len(MISTY), inst("plume_m", "puff", 0.75, M["mist"]), f_plume(MISTY, 3.2, 1.25), ("cheer", "never", "mockers", "away"))
+cloud_of("plume_mist", len(MISTY), inst("plume_m", "puff", 0.75, M["mist_day"]), f_plume(MISTY, 5.2, 1.25), ("cheer", "never", "mockers", "away"))
 
 # the wave that hits the mockers: thrown sideways from the line as the scoop goes by
 T_WAVE = FB.splash + 0.06
-NW = 5200
-WAVE = [(T_WAVE + rng.uniform(0.0, 0.46), GENT_Y - 0.7 + rng.uniform(-3.2, 2.2), (-rng.uniform(3.2, 8.2), rng.uniform(-0.8, 3.2), 1.6 + 5.4 * rng.random() ** 1.2), rng.uniform(0.8, 1.35)) for _ in range(NW)]
+NW = 1700
+WAVE = [(T_WAVE + rng.uniform(0.0, 0.46), GENT_Y - 0.7 + rng.uniform(-3.2, 2.2), (-rng.uniform(2.6, 6.4), rng.uniform(-0.8, 3.2), 1.6 + 5.0 * rng.random() ** 1.2), rng.uniform(0.8, 1.35)) for _ in range(NW)]
 
 
 def f_wave(src, near):
@@ -388,12 +394,12 @@ def f_wave(src, near):
     return fn
 
 
-cloud_of("wave", NW, inst("wave_i", "splash", 0.019, M["spray"]), f_wave(WAVE, 1.7), ("mockers",))
-cloud_of("wave_mist", 240, inst("wave_m", "puff", 0.42, M["mist"]), f_wave(WAVE[:240], 2.6), ("mockers",))
+cloud_of("wave", NW, inst("wave_i", "splash", 0.015, M["spray_day"]), f_wave(WAVE, 2.7), ("mockers",))
+cloud_of("wave_mist", 70, inst("wave_m", "puff", 0.40, M["mist_day"]), f_wave(WAVE[:70], 3.6), ("mockers",))
 
 # close under the tender: two sheets of water peeling off the spoon
-NC = 5200
-CURL = [(0.6 * i_ / NC, (rng.choice((-1, 1)) * rng.uniform(0.7, 2.6), V * rng.uniform(0.72, 0.99), 0.7 + 2.6 * rng.random() ** 1.6), rng.uniform(0.28, 0.6)) for i_ in range(NC)]
+NC = 2600
+CURL = [(0.6 * i_ / NC, (rng.choice((-1, 1)) * rng.uniform(0.7, 2.6), V * rng.uniform(0.80, 0.985), 0.5 + 2.0 * rng.random() ** 1.6), rng.uniform(0.28, 0.6)) for i_ in range(NC)]
 
 
 def f_curl(k, t):
@@ -401,32 +407,32 @@ def f_curl(k, t):
     for i, (ph, v, life) in enumerate(CURL):
         tau = (t - ph) % 0.6
         if tau < life and t - tau > FB.drop + 0.10:
-            p = ballistic((math.copysign(0.24, v[0]), engine_at(k, t - tau) - PY + 0.95, 0.42), v, tau, 0.4)
+            p = ballistic((math.copysign(0.24, v[0]), engine_at(k, t - tau) - PY + 0.34, 0.40), v, tau, 0.4)
             out[i] = p if p[2] > 0.12 else None
     return clear_of(out, t, 1.2)
 
 
-cloud_of("curl", NC, inst("curl_i", "splash", 0.0085, M["spray"]), f_curl, CUT)
-CURL_M = [(0.6 * i_ / 150, (rng.choice((-1, 1)) * rng.uniform(0.6, 1.8), V * rng.uniform(0.70, 0.95), rng.uniform(0.5, 1.7)), rng.uniform(0.3, 0.55)) for i_ in range(150)]
+cloud_of("curl", NC, inst("curl_i", "splash", 0.0085, M["spray_day"]), f_curl, CUT)
+CURL_M = [(0.6 * i_ / 70, (rng.choice((-1, 1)) * rng.uniform(0.6, 1.8), V * rng.uniform(0.70, 0.95), rng.uniform(0.5, 1.7)), rng.uniform(0.3, 0.55)) for i_ in range(70)]
 
 
 def f_curl_m(k, t):
-    out = [None] * 150
+    out = [None] * 70
     for i, (ph, v, life) in enumerate(CURL_M):
         tau = (t - ph) % 0.6
         if tau < life and t - tau > FB.drop + 0.10:
-            out[i] = ballistic((math.copysign(0.3, v[0]), engine_at(k, t - tau) - PY + 0.7, 0.45), v, tau, 0.5)
+            out[i] = ballistic((math.copysign(0.3, v[0]), engine_at(k, t - tau) - PY + 0.15, 0.42), v, tau, 0.5)
     return clear_of(out, t, 1.8)
 
 
-cloud_of("curl_mist", 150, inst("curl_m", "puff", 0.22, M["mist"]), f_curl_m, CUT)
+cloud_of("curl_mist", 70, inst("curl_m", "puff", 0.20, M["mist_day"]), f_curl_m, CUT)
 
 # inside the tank: the water bursts from the top of the pipe, hits the cap and falls all round
-NG = 3600
+NG = 2200
 GUSH = []
 for i_ in range(NG):
     a_ = rng.uniform(0, 2 * math.pi)
-    v_ = rng.uniform(0.9, 2.5)
+    v_ = rng.uniform(0.5, 2.5)
     GUSH.append((0.7 * i_ / NG, (math.cos(a_) * v_, math.sin(a_) * v_, rng.uniform(-0.5, 0.9))))
 
 
@@ -443,7 +449,7 @@ def f_gush(k, t):
     return out
 
 
-cloud_of("gush", NG, inst("gush_i", "splash", 0.012, M["spray"]), f_gush, ("tank_cut",))
+cloud_of("gush", NG, inst("gush_i", "splash", 0.011, M["spray_day"]), f_gush, ("tank_cut",))
 FOAM = [(0.35 * i_ / 70, rng.uniform(0, 6.28), rng.uniform(0.25, 0.95)) for i_ in range(70)]
 
 
@@ -478,10 +484,10 @@ def f_over(k, t):
     return clear_of(out, t, 1.5)
 
 
-cloud_of("overflow", NO, inst("over_i", "splash", 0.016, M["spray"]), f_over, ("cheer", "never"))
+cloud_of("overflow", NO, inst("over_i", "splash", 0.015, M["spray_day"]), f_over, ("cheer", "never"))
 NT = 700
 FILL = [(0.5 * i_ / NT, (rng.gauss(0, 0.75), rng.gauss(0, 0.75), rng.uniform(0.8, 2.6))) for i_ in range(NT)]
-cloud_of("fill_splash", NT, inst("fill_i", "splash", 0.010, M["spray"]),
+cloud_of("fill_splash", NT, inst("fill_i", "splash", 0.010, M["spray_day"]),
          lambda k, t: [(lambda p: p if p[2] > 2.45 else None)(ballistic((0, 44.0, 2.62), v, (t - ph) % 0.5)) for ph, v in FILL], ("tank",))
 # falling snow at dusk around the ganger, as in the opening
 FLAKES = [(rng.uniform(-14, 14), rng.uniform(-14, 24), rng.uniform(0, 12), rng.uniform(0, 6.28)) for _ in range(7000)]
@@ -517,16 +523,18 @@ def riding(k, p0, p1, q0, q1):
 
 
 LENS = {}
-still("station", (4.1, 63.6, 1.35), (4.0, 63.2, 1.5), (-3.7, 47.0, 3.5), (-3.6, 47.0, 3.3)); LENS["station"] = (25, 5.6, None, 9.0)
+still("station", (4.1, 62.6, 1.35), (4.0, 62.2, 1.5), (-3.7, 47.0, 3.5), (-3.6, 47.0, 3.3)); LENS["station"] = (25, 5.6, None, 9.0)
 still("tank", (6.15, 50.35, 1.62), (6.0, 50.15, 1.66), (3.05, 46.25, 1.98), (3.0, 46.25, 2.0)); LENS["tank"] = (25, 5.0, None, 4.1)
 still("think", (HC.x - 0.55, HC.y - 3.7, HC.z + 0.02), (HC.x - 0.35, HC.y - 3.5, HC.z + 0.02), (HC.x + 0.14, HC.y, HC.z - 0.06), (HC.x + 0.14, HC.y, HC.z - 0.06)); LENS["think"] = (36, 4.0, None, 3.6)
 still("idea", (HC.x + 0.95, HC.y - 2.75, HC.z - 0.12), (HC.x + 0.85, HC.y - 2.6, HC.z - 0.1), (HC.x + 0.22, HC.y, HC.z - 0.06), (HC.x + 0.22, HC.y, HC.z - 0.04)); LENS["idea"] = (38, 4.0, None, 2.75)
-riding("scoop", (3.5, -TY - 0.35, 1.32), (3.0, -TY + 0.05, 1.16), (0, -TY + 0.15, 0.72), (0, -TY + 0.30, 0.60)); LENS["scoop"] = (29, 5.6, None, 3.3)
-riding("tank_cut", (5.3, -TY - 0.3, 2.05), (5.0, -TY - 0.1, 2.25), (0, -TY, 1.95), (0, -TY, 2.35)); LENS["tank_cut"] = (29, 8.0, None, 5.2)
+riding("scoop", (3.0, -TY + 0.95, 1.20), (2.65, -TY + 0.85, 1.10), (0, -TY + 0.22, 0.74), (0, -TY + 0.30, 0.62)); LENS["scoop"] = (30, 5.6, None, 2.9)
+riding("tank_cut", (5.3, -TY + 0.5, 2.55), (5.0, -TY + 0.4, 2.85), (0, -TY + 0.12, 2.15), (0, -TY + 0.15, 2.75)); LENS["tank_cut"] = (28, 8.0, None, 5.2)
 riding("cheer", (4.0, -0.7, 4.45), (3.8, -1.0, 4.35), (0.05, -5.9, 3.9), (0.05, -5.8, 4.0)); LENS["cheer"] = (29, 5.6, None, 5.6)
 riding("never", (6.6, 25.0, 12.5), (6.4, 17.5, 11.0), (-0.6, -9.0, 0.5), (-0.5, -7.0, 0.8)); LENS["never"] = (29, None, None, None)
 still("mockers", (-8.4, GENT_Y - 0.45, 1.62), (-8.15, GENT_Y - 0.55, 1.6), (-3.4, GENT_Y - 0.72, 1.62), (-3.4, GENT_Y - 0.72, 1.58)); LENS["mockers"] = (27, 5.6, None, 4.9)
-riding("away", (11.6, 3.6, 1.9), (11.6, -1.4, 2.1), (0.0, 0.4, 3.5), (0.0, -3.0, 3.5)); LENS["away"] = (23, None, None, None)
+riding("away", (11.2, 4.6, 1.35), (11.2, 0.2, 1.45), (0.0, 1.4, 2.9), (0.0, -1.6, 2.9)); LENS["away"] = (23, None, None, None)
+for o_ in [o for o in sc.objects if o.name.startswith("fence_")]:
+    show(o_, [k for k in SHOTS if k != "away"])
 still("respect", (0.20, -8.45, 1.60), (0.24, -7.95, 1.62), (0.20, -2.5, 1.55), (0.24, -2.5, 1.58)); LENS["respect"] = (29, 5.6, None, 5.7)
 CAMOB, shots = {}, []
 for k in SHOTS:
