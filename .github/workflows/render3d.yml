@@ -65,16 +65,17 @@ jobs:
         run: |
           LAST=$([ "${{ inputs.lang }}" = en ] && echo 453 || echo 540)
           N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
-          A=$(( (LAST + 1) * C / N )); B=$(( (LAST + 1) * (C + 1) / N - 1 ))
-          [ -n "${{ inputs.stills }}" ] && { A=$C; B=$C; }
-          echo "frames $A..$B"
+          A=$C; B=$LAST; STEP=$N                                    # every Nth frame: slow and quick shots shared evenly
+          [ -n "${{ inputs.stills }}" ] && { B=$C; STEP=1; }
+          WANT=$(( (B - A) / STEP + 1 ))
+          echo "frames $A..$B step $STEP ($WANT)"
           EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--use-cycles" || echo "")
           RUN="blender/blender --background --factory-startup"
           [ "${{ inputs.engine }}" = eevee ] && RUN="xvfb-run -a -s '-screen 0 1280x720x24' blender/blender --background --factory-startup --gpu-backend opengl"
-          eval $RUN --python studio3d/blender/trough_v2.py -- out --fast --lang ${{ inputs.lang }} --range $A $B $EXTRA > render.log 2>&1 || true
+          eval $RUN --python studio3d/blender/trough_v2.py -- out --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA > render.log 2>&1 || true
           grep -E "Saved|Traceback" render.log | tail -3
-          GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $((B - A + 1))"
-          [ "$GOT" -eq $((B - A + 1)) ] || { tail -40 render.log; exit 1; }
+          GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $WANT"
+          [ "$GOT" -eq "$WANT" ] || { tail -40 render.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ inputs.lang }}-${{ matrix.chunk }}

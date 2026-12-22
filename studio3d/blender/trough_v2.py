@@ -468,8 +468,8 @@ M = {
     "flake": mat("flake", (0.95, 0.97, 1.0), 0.6, emit=(0.85, 0.9, 1.0), emit_strength=0.4),
     "dust": puff("dust", (0.92, 0.94, 0.98), 0.5),
     "rain": mat("rain", (0.75, 0.82, 0.95), 0.1, emit=(0.7, 0.8, 1.0), emit_strength=0.9, alpha=0.6),
-    "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=0.5, alpha=0.7),
-    "mist": puff("spray_mist", (0.8, 0.87, 0.97), 0.16),
+    "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=0.9, alpha=0.85),
+    "mist": puff("spray_mist", (0.84, 0.91, 1.0), 0.3, emit=(0.6, 0.75, 1.0), emit_strength=0.12),
     "smoke": puff("smoke", (0.3, 0.29, 0.29), 0.5),
     "steam": puff("steam", (0.9, 0.92, 0.95), 0.34),
     "bolt": mat("bolt", (0.8, 0.9, 1.0), emit=(0.75, 0.85, 1.0), emit_strength=150),
@@ -654,7 +654,7 @@ WL.new(cloud.outputs[2], wmix.inputs[6]); WL.new(tint.outputs[2], wmix.inputs[7]
 bg = WN["Background"]
 WL.new(wmix.outputs[2], bg.inputs["Color"])
 keyval(wmix.inputs[0], ((0, 0.0), (STORM_F, 1.0)))
-keyval(bg.inputs["Strength"], ((0, 0.7), (STORM_F, 0.12)))
+keyval(bg.inputs["Strength"], ((0, 0.85), (STORM_F, 0.12)))
 interp(world.node_tree, "CONSTANT")
 world.mist_settings.start, world.mist_settings.depth, world.mist_settings.falloff = 15.0, 260.0, "QUADRATIC"
 sc.view_layers[0].use_pass_mist = True
@@ -1291,6 +1291,7 @@ for c_ in range(3):
             cyl(f"car{c_}_wh{k}{sx}", 0.5, 0.12, (sx * WX0, cy_c - 3.6 + k * 2.4, RAIL_TOP + 0.5), M["eng_black"], eng, rot=(0, math.pi / 2, 0), verts=28)
     light(f"car{c_}_glow", "POINT", (2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
     light(f"car{c_}_glowL", "POINT", (-2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
+light("scoop_light", "POINT", (-3.4, TY + 0.5, 2.6), 500, (0.75, 0.88, 1.0), 0.5, eng, volume_factor=0.0).visible_volume_scatter = False
 scoop_p = empty("scoop_pivot", (0, TY + 0.2, 0.8), eng)
 box("scoop", (0.5, 0.9, 0.06), (0, -0.42, -0.2), M["scoop"], scoop_p, bevel=0.02, rot=(math.radians(-25), 0, 0))
 limb("scoop_pipe", (0, -0.1, 0), (0, 0.0, 0.9), 0.1, M["scoop"], scoop_p)
@@ -1431,7 +1432,7 @@ def f_flakes(t):
 CLOUDS.append((flake_c, f_flakes))
 # rain in the storm, around wherever the action is
 DROPS = [(rng.uniform(-16, 16), rng.uniform(-26, 26), rng.uniform(0, 20)) for _ in range(10000)]
-rain_c = Cloud("rain", len(DROPS), inst("rain_i", "streak", 0.006, M["rain"]))
+rain_c = Cloud("rain", len(DROPS), inst("rain_i", "streak", 0.004, M["rain"]))
 
 
 def cam_pos(t):
@@ -1442,7 +1443,7 @@ def cam_pos(t):
     if t >= T_S6:
         return (6.0, HY + 2.3, 1.75)
     u = t - T_S5
-    return (7.2 - 0.2 * u, engine_y(t) + 9.5 - 1.6 * u, 2.9 + 0.2 * u)
+    return (7.4, engine_y(t) + 9.5 + 0.3 * u, 2.9 + 0.2 * u)
 
 
 def f_rain(t):
@@ -1498,15 +1499,16 @@ def f_steam(t):
 CLOUDS.append((steam_c, f_steam))
 # the scoop: a wall of water thrown up and out on both sides, plus a fine mist
 T_SPRAY = T_S5 + 5 / FPS
-NS = 9000
+NS = 15000
 SPRAY = []
 for i in range(NS):
     tb = T_SPRAY + (END - T_SPRAY) * i / NS
     side = rng.choice((-1, 1))
-    sxv = rng.uniform(0.6, 3.2) if side > 0 else rng.uniform(0.8, 6.5)   # less toward the camera side
-    SPRAY.append((tb, (side * sxv, V * rng.uniform(0.15, 0.6), rng.uniform(4.0, 12.0)), rng.uniform(0.7, 1.5)))
-spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.055, M["spray"]))
-MIST = SPRAY[::7]
+    sxv = rng.uniform(1.0, 4.6) if side > 0 else rng.uniform(1.0, 6.5)   # a little less toward the camera side
+    # carried along with the train, so the wall of water stands beside the tender instead of far behind it
+    SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 8.5 * rng.random() ** 1.6), rng.uniform(0.7, 1.4)))
+spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.06, M["spray"]))
+MIST = SPRAY[::8]
 mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.6, M["mist"]))
 
 
@@ -1516,8 +1518,8 @@ def f_spray(src, scale_life=1.0):
         for tb, v, life in src:
             tau = t - tb
             if 0 <= tau < life * scale_life:
-                p0 = (0, engine_y(tb) - TY - 0.2, 0.4)
-                x, y, z = ballistic(p0, v, tau, 1.1)
+                p0 = (math.copysign(0.9, v[0]), engine_y(tb) - TY + 0.6, 0.4)
+                x, y, z = ballistic(p0, v, tau, 0.35)
                 if z > 0.05:
                     out.append((x, y, z))
         return out
@@ -1599,7 +1601,18 @@ head_obj = bpy.data.objects["hero_head"]
 HC = head_obj.matrix_world.translation.copy()
 shots = []
 # S1 hook: on the ganger's face mid-swing (brazier and lamps as bokeh), then a pull-back and crane that reveals the trough
-c1 = camera("cam_hook", 40, 2.0, head_obj)
+c1 = camera("cam_hook", 40, 4.0, head_obj)
+# warm key lights on the faces at dusk (firelight side), off in the storm
+for nm, at_, to_, en_ in (("hero_key", (HC.x - 2.3, HC.y + 1.3, HC.z + 0.9), HC, 95.0),
+                          ("mock_key", (-1.5, 4.0, 2.7), (-4.2, 6.0, 1.6), 170.0)):
+    kl = light(nm, "AREA", at_, en_, (1.0, 0.68, 0.42), volume_factor=0.0)
+    kl.data.size = 1.0
+    kl.visible_glossy = kl.visible_volume_scatter = False
+    aim(kl, to_)
+    for fr, v in ((0, en_), (STORM_F, 0.0)):
+        kl.data.energy = v
+        kl.data.keyframe_insert("energy", frame=fr)
+    interp(kl.data, "CONSTANT")
 fly(c1, 0, F(T_S2),
     lambda u: lerp((HC.x - 2.7, HC.y - 0.95, HC.z - 0.1), (-0.9, -11.5, 3.5), u ** 1.5),
     lambda u: lerp((HC.x, HC.y, HC.z - 0.22), (1.5, 6.0, 0.9), u ** 2.2))
@@ -1612,12 +1625,12 @@ shots.append((F(T_S2), c2))
 # S3 over the mockers' shoulders, the ganger small and lit beyond them
 sc.frame_set(F(T_S3B))
 gh = bpy.data.objects["gent_head"].matrix_world.translation.copy()
-c3 = camera("cam_mock", 32, 2.8, bpy.data.objects["gent_head"])
+c3 = camera("cam_mock", 32, 5.6, bpy.data.objects["gent_head"])
 fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.4, 6.0, 1.6), (-4.4, 6.0, 1.55), u))
 shots.append((F(T_S3), c3))
 # S3b the gentleman's laugh, close: "पागल है!"
 d = (Vector((hero["root"].location.x, -2.3, gh.z)) - gh).normalized()
-c3b = camera("cam_laugh", 50, 1.8, bpy.data.objects["gent_head"])
+c3b = camera("cam_laugh", 50, 4.0, bpy.data.objects["gent_head"])
 fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (2.35 - 0.3 * u) + Vector((0.35, 0, 0.0))),
     lambda u: tuple(gh + Vector((0, 0, -0.16))))
 shots.append((F(T_S3B), c3b))
@@ -1635,8 +1648,8 @@ c6 = camera("cam_scoop", 24, None)
 for fr in range(F(T_S5), F(T_S6) + 2, 2):
     t = (fr - F(T_S5)) / FPS
     y = engine_y(T_S5 + t)
-    c6.location = Vector((7.2 - 0.2 * t, y + 9.5 - 1.6 * t, 2.9 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
-    aim(c6, (0, y - 0.5 - 1.2 * t, 1.9))
+    c6.location = Vector((7.4, y + 9.5 + 0.3 * t, 2.9 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
+    aim(c6, (0, y - 0.5 - 0.7 * t, 1.9))
     c6.rotation_euler.x += rng.uniform(-0.004, 0.004)
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
@@ -1689,6 +1702,8 @@ except Exception as exc:  # noqa: BLE001
 
 # ======================================================================= render
 OUT.mkdir(parents=True, exist_ok=True)
+if "--step" in ARGS:            # every Nth frame of --range: cloud machines share slow and quick shots evenly
+    sc.frame_step = int(ARGS[ARGS.index("--step") + 1])
 sc.render.image_settings.file_format = "PNG"
 print("SHOTS", [(c.name, fr) for fr, c in shots], "STORM_F", STORM_F, "END", F(END))
 if "--save" in ARGS:
