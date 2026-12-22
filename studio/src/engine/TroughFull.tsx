@@ -25,7 +25,7 @@ const EN_REST: Cap[] = [
   {w: [12, 15]}, {w: [16, 18]},                          // So how do you / fill a train
   {w: [19, 21], key: 19, icon: 'train'},                 // WITHOUT stopping it?
   {w: [22, 23], key: 23},                                // A SCOOP
-  {w: [24, 27]}, {w: [28, 31]},                          // like a giant spoon / drops under the engine
+  {w: [24, 27]}, {w: [28, 29]}, {w: [30, 31]},           // like a giant spoon / drops under / the engine
   {w: [32, 34], key: 33, icon: 'bolt'},                  // and SPEED alone
   {w: [35, 38]},                                         // pushes the water up
   {w: [39, 41], key: 39, icon: 'drop'},                  // THOUSANDS of litres
@@ -100,7 +100,7 @@ const Story: React.FC<{s: Spec}> = ({s: {lang, cal, open: o, phrases, video, vo}
     {key: 'wind2', t: S.think, src: 'sfx3d/wind.wav', vol: 0.18, until: S.scoop, loop: true, depth: 1},
     {key: 'crackle2', t: S.think, src: 'sfx3d/crackle.wav', vol: 0.16, until: S.scoop, depth: 1},
     {key: 'q', t: S.think + 0.42, src: 'sfx/pop.wav', vol: 0.5, depth: 0.7},
-    {key: 'ding', t: S.idea + 0.43, src: 'sfx/ding.wav', vol: 0.42, depth: 0.65},
+    {key: 'ding', t: S.idea + 0.43, src: 'sfx/ding.wav', vol: 0.36, depth: 0.24},
     // ---- the scoop at speed
     {key: 'run', t: S.scoop, src: 'sfx3d/train_run.wav', vol: 0.42, until: S.mockers, loop: true, fadeIn: 0.05},
     {key: 'dropin', t: cal.drop, src: 'sfx/impact.wav', vol: 0.35},

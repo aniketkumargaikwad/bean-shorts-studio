@@ -10,15 +10,15 @@ read -r _ LAST1 <<< "$(python "$ROOT/studio3d/beats.py" "$L" 1 | tr -d '\r')"
 read -r F2 LAST2 <<< "$(python "$ROOT/studio3d/beats.py" "$L" 2 | tr -d '\r')"
 frames() { ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$1" | tr -d '\r,'; }
 [ "$(frames "$P1")" -eq $((LAST1 + 1)) ] && [ "$(frames "$P2")" -eq $((LAST2 - F2 + 1)) ] || { echo "frame counts do not fit: $(frames "$P1") $(frames "$P2")"; exit 1; }
-# 1) one plate: same finish as the approved opening
-ffmpeg -v error -y -i "$P1" -i "$P2" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.7,eq=saturation=1.4:contrast=1.08,vignette=PI/9,noise=alls=5:allf=t[v]" \
+# 1) one plate: same finish as the approved opening (KEEP_PLATE=1: only sound or captions changed)
+[ -n "${KEEP_PLATE:-}" ] || ffmpeg -v error -y -i "$P1" -i "$P2" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.7,eq=saturation=1.4:contrast=1.08,vignette=PI/9,noise=alls=5:allf=t[v]" \
   -map "[v]" -r 30 -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p "$ROOT/studio/public/3d/trough_full_$L.mp4"
 # 2) voice, sounds, captions
 COMP=$([ "$L" = en ] && echo TroughFullEn || echo TroughFullHi)
 (cd "$ROOT/studio" && npx remotion render "$COMP" "$OUT/raw_full_$L.mp4" --log=error)
 # 3) reel standard: H.264 High, yuv420p, BT.709 tags, AAC 48 kHz, -14 LUFS, faststart
 NAME=$([ "$L" = en ] && echo WaterTrough_English || echo WaterTrough_Hindi)
-ffmpeg -v error -y -i "$OUT/raw_full_$L.mp4" -c:v libx264 -profile:v high -preset slow -crf 18 -maxrate 18M -bufsize 36M -pix_fmt yuv420p \
+ffmpeg -v error -y -i "$OUT/raw_full_$L.mp4" -c:v libx264 -profile:v high -preset slow -crf 18 -maxrate 13M -bufsize 26M -pix_fmt yuv420p \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
   -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/${NAME}_full.mp4"
