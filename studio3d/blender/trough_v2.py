@@ -230,9 +230,12 @@ def face_toward(root, target):
 
 
 def aim(cam, target):
-    e = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
-    e.make_compatible(cam.rotation_euler)      # the short way round from its last pose: -180 and +180 are the same direction,
-    cam.rotation_euler = e                     # but a camera keyed from one to the other spins a full turn in between
+    # worked out directly (tilt, no roll, heading): to_euler() may answer with the same direction written half a turn apart on every
+    # axis, and heading -180 is heading +180; a camera keyed from one form to the other spins in between
+    d = Vector(target) - cam.location
+    heading = math.atan2(-d.x, d.y)
+    heading += 2 * math.pi * round((cam.rotation_euler.z - heading) / (2 * math.pi))      # the short way round from its last pose
+    cam.rotation_euler = Euler((math.atan2(math.hypot(d.x, d.y), -d.z), 0.0, heading))
 
 
 # ======================================================================= materials
