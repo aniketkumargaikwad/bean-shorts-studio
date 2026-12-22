@@ -163,7 +163,7 @@ for k in SHOTS:                         # placed between two frames, while no sh
 for ob_ in [eng, *(p_ for p_, _ in WHEELS)]:
     interp(ob_, "LINEAR")
 show(eng, ("station", "tank", *MOVING))
-UP, DOWN = Euler((math.radians(-40), 0, 0)), Euler((0, 0, 0))
+UP, DOWN = Euler((math.radians(-20), 0, 0)), Euler((0, 0, 0))
 fd = F(FB.drop)
 scoop_p.location.z = 0.70
 for fr, r_ in ((0, UP), (fd - 2, UP), (fd + 3, Euler((math.radians(5), 0, 0))), (fd + 6, DOWN), (S["think"][0], UP)):
