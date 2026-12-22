@@ -1060,9 +1060,11 @@ box("scoop", (0.5, 0.9, 0.06), (0, -0.42, -0.2), M["scoop"], scoop_p, bevel=0.02
 limb("scoop_pipe", (0, -0.1, 0), (0, 0.0, 0.9), 0.1, M["scoop"], scoop_p)
 keys(scoop_p, "rotation_euler", [(0, Euler((math.radians(35), 0, 0))), (F(T_S5), Euler((math.radians(35), 0, 0))),
                                  (F(T_S5) + 6, Euler((0, 0, 0)))])
-# crew on the open footplate
-driver = card("driver", (0.55, 3.0, RAIL_TOP + 1.03), 0.92, eng)
-fireman = card("fireman", (-0.5, 3.45, RAIL_TOP + 1.03), 0.92, eng)
+# the crew, on the camera's side: the driver hangs out from the step to see ahead, the fireman shovels up on the coal
+box("crew_step", (0.75, 0.8, 0.06), (-1.42, 3.2, RAIL_TOP + 1.0), M["planks"], eng, bevel=0.01)
+limb("crew_rail", (-1.12, 2.7, RAIL_TOP + 1.0), (-1.12, 2.7, RAIL_TOP + 2.5), 0.025, M["brass"], eng)
+driver = card("driver", (-1.5, 3.15, RAIL_TOP + 1.03), 1.0, eng)
+fireman = card("fireman", (-0.35, TY - 1.7, 2.62), 1.0, eng)
 for p in (driver, fireman):
     p.rotation_euler.z = math.radians(-34)      # towards the tracking camera ahead of the engine
 
