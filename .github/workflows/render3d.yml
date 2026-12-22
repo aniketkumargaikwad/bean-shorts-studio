@@ -20,6 +20,9 @@ on:
       stills:
         description: only these frames, one job each, as a contact sheet (e.g. 2,60,130); check these before a full render
         default: ""
+      extra:
+        description: extra scene options for a check frame (e.g. --try strip+nofog)
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -95,7 +98,7 @@ jobs:
           [ "${{ inputs.engine }}" = eevee ] && RUN="xvfb-run -a -s '-screen 0 1280x720x24' blender/blender --background --factory-startup --gpu-backend opengl"
           python3 -m venv /tmp/draw && /tmp/draw/bin/pip -q install skia-python==144.1 numpy
           /tmp/draw/bin/python studio3d/cast2d/anim.py --lang ${{ inputs.lang }} --range $A $B --step $STEP --out out/cast      # the 2D characters
-          eval $RUN --python studio3d/blender/trough_v2.py -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA > render.log 2>&1 || true
+          eval $RUN --python studio3d/blender/trough_v2.py -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA ${{ inputs.extra }} > render.log 2>&1 || true
           grep -E "Saved|Traceback" render.log | tail -3
           GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $WANT"
           [ "$GOT" -eq "$WANT" ] || { tail -40 render.log; exit 1; }

@@ -1533,6 +1533,27 @@ sc.render.image_settings.file_format = "PNG"
 print("SHOTS", [(c.name, fr) for fr, c in shots], "STORM_F", STORM_F, "END", F(END))
 if "--save" in ARGS:
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "trough_v2.blend"))
+if "--try" in ARGS:             # one suspect switched off at a time, to find what causes a flaw in a check frame
+    what = ARGS[ARGS.index("--try") + 1].split("+")
+    if "bounces" in what:
+        sc.cycles.transparent_max_bounces = 64
+    if "nofog" in what:
+        for n_ in list(sc.world.node_tree.nodes):
+            if n_.type == "OUTPUT_WORLD":
+                for l_ in list(n_.inputs["Volume"].links):
+                    sc.world.node_tree.links.remove(l_)
+    if "noshadow" in what:
+        bpy.data.objects["hero_card"].visible_shadow = False
+    if "nocomp" in what:
+        sc.compositing_node_group = None
+    if "nodenoise" in what:
+        sc.cycles.use_denoising = False
+    if "nocard" in what:
+        bpy.data.objects["hero_card"].hide_render = True
+    if "strip" in what:         # only the strip of ground around the feet
+        sc.render.use_border = True
+        sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = 0, 1, 0.08, 0.27
+    print("TRY", what)
 if STILLS:
     for fr in sorted(STILLS):
         sc.frame_set(fr)
