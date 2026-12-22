@@ -217,6 +217,13 @@ box("c_cut_deck", (0.05, 5.3, 0.10), (-0.24, TY, TOP + 0.03), M["section"], cuta
 for k_ in range(26):
     r_ = random.Random(k_)
     sphere(f"c_coal{k_}", r_.uniform(0.12, 0.24), (r_.uniform(0.1, 0.95), TY - 2.3 + r_.uniform(0, 0.75), TOP + 0.10 + r_.uniform(0, 0.14)), M["coal"], cutaway, scale=(1, 1, 0.7), segs=8)
+M["coal"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.55      # broken lumps, not marbles
+for o_ in [o for o in sc.objects if o.type == "MESH" and (o.name.startswith("coal") or o.name.startswith("c_coal"))]:
+    lump_ = random.Random(o_.name)
+    for v_ in o_.data.vertices:
+        v_.co *= lump_.uniform(0.72, 1.12)
+    for p_ in o_.data.polygons:
+        p_.use_smooth = False
 # the scoop: a giant spoon on a pipe that turns up through the floor of the tank
 SY = 0.2                                  # its hinge, along the tender
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=36, ring_count=20, location=(0, 0, 0))
