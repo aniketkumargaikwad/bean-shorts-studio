@@ -1300,11 +1300,16 @@ for i in range(NS):
     SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 10.5 * rng.random() ** 1.5), rng.uniform(0.7, 1.4)))
 spray_c = Cloud("spray", NS, inst("drop_i", "splash", 0.032, M["spray"]))
 MIST = SPRAY[::10]
+# the last close-up is only a few metres away: much finer drops there, or motion blur turns them into white blocks
+fine_c = Cloud("spray_fine", NS, inst("drop_fine_i", "splash", 0.009, M["spray"]))
 mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.75, M["mist"]))
 
 
-def f_spray(src, scale_life=1.0, near=2.2):
+def f_spray(src, scale_life=1.0, near=2.2, shot=None):
     def fn(t):
+        close = t >= T_S6 - 0.5 / FPS
+        if shot is not None and shot != close:
+            return []
         out = []
         for tb, v, life in src:
             tau = t - tb
@@ -1314,11 +1319,11 @@ def f_spray(src, scale_life=1.0, near=2.2):
                 out.append((x, y, z) if z > 0.05 else None)
             else:
                 out.append(None)
-        return clear_of_lens(out, t, near)
+        return clear_of_lens(out, t, 4.8 if close else near)      # close-up: the water stays behind the ganger, off his face
     return fn
 
 
-CLOUDS += [(spray_c, f_spray(SPRAY)), (mist_c, f_spray(MIST, 1.3, 3.8))]
+CLOUDS += [(spray_c, f_spray(SPRAY, shot=False)), (fine_c, f_spray(SPRAY, shot=True)), (mist_c, f_spray(MIST, 1.3, 3.8))]
 
 
 _AT_FRAME = {}
