@@ -15,7 +15,7 @@ on:
         description: cycles (CPU) or eevee (software GL)
         default: cycles
       from_run:
-        description: only join frames already rendered by this run id (no rendering)
+        description: only join frames already rendered by these run ids, later ones win (no rendering)
         default: ""
       stills:
         description: only these frames, one job each, as a contact sheet (e.g. 2,60,130); check these before a full render
@@ -121,24 +121,18 @@ jobs:
     if: ${{ !cancelled() && (needs.frames.result == 'success' || inputs.from_run != '') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: frames-${{ inputs.lang }}-*
-          merge-multiple: true
-          path: frames
-          run-id: ${{ inputs.from_run || github.run_id }}
-          github-token: ${{ github.token }}
-      - if: inputs.base_run != ''
-        uses: actions/download-artifact@v4
-        with:
-          pattern: frames-${{ inputs.lang }}-*
-          merge-multiple: true
-          path: base
-          run-id: ${{ inputs.base_run }}
-          github-token: ${{ github.token }}
+      # frames from one or more runs, in order: a later run's frames replace the same frames of an earlier one
+      - name: Collect the frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frames
+          for r in ${{ inputs.from_run || format('{0} {1}', inputs.base_run, github.run_id) }}; do
+            rm -rf got; gh run download "$r" -R "${{ github.repository }}" -p 'frames-${{ inputs.lang }}-*' -D got
+            echo "run $r: $(ls got/*/*.png | wc -l) frames"; cp -f got/*/*.png frames/
+          done
       - name: Encode
         run: |
-          [ -d base ] && { echo "$(ls frames | wc -l) new frames over $(ls base | wc -l) kept ones"; cp -f frames/*.png base/; rm -rf frames; mv base frames; }
           if [ -n "${{ inputs.stills }}" ]; then
             command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
             N=$(ls frames | wc -l); echo "$N stills"; ls frames

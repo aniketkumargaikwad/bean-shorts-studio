@@ -44,7 +44,8 @@ from geom import CARD, UNIT, strike_point  # noqa: E402
 B = Beats(LANG)                     # the spoken word each cut, blow, laugh and smile lands on
 WORDS, END = B.words, B.end
 F = lambda t: int(round(t * FPS))
-T_S2, T_S3, T_S3B, T_STORM, T_HEAD, T_S5, T_S6 = B.s2, B.s3, B.s3b, B.storm, B.head, B.s5, B.s6
+# cuts on whole frames: a cut a fraction of a frame later left one frame of the old weather after it
+T_S2, T_S3, T_S3B, T_STORM, T_HEAD, T_S5, T_S6 = [round(t * 30) / 30 for t in (B.s2, B.s3, B.s3b, B.storm, B.head, B.s5, B.s6)]
 STORM_F = F(T_STORM)
 HITS = B.hits
 
@@ -1092,7 +1093,8 @@ eng_key.visible_volume_scatter = False
 eng_key.data.size = 5.0
 eng_key.rotation_euler = Euler((math.radians(-40), math.radians(-35), 0))
 V = 26.0   # m/s (~95 km/h)
-ENG_KEYS = [(T_HEAD - 2 / FPS, -60.0), (T_S5 - 1 / FPS, -16.0), (T_S5, 8.0), (END, 8.0 + V * (END - T_S5))]
+# the engine changes place between two frames, while no shutter is open: otherwise the jump smears over the first frame of the shot
+ENG_KEYS = [(T_HEAD - 2 / FPS, -60.0), (T_S5 - 0.55 / FPS, -16.0), (T_S5 - 0.45 / FPS, 8.0 - V * 0.45 / FPS), (END, 8.0 + V * (END - T_S5))]
 
 
 def engine_y(t):
@@ -1104,9 +1106,9 @@ def engine_y(t):
     return ENG_KEYS[-1][1]
 
 
-keys(eng, "location", [(F(t), Vector((0, y, 0))) for t, y in ENG_KEYS], "LINEAR")
+keys(eng, "location", [(t * FPS, Vector((0, y, 0))) for t, y in ENG_KEYS], "LINEAR")
 for piv, r in WHEELS:   # wheels turn with the distance run
-    keys(piv, "rotation_euler", [(F(t), Euler(((y - ENG_KEYS[0][1]) / r, 0, 0))) for t, y in ENG_KEYS], "LINEAR")
+    keys(piv, "rotation_euler", [(t * FPS, Euler(((y - ENG_KEYS[0][1]) / r, 0, 0))) for t, y in ENG_KEYS], "LINEAR")
 visible_between(eng, F(T_HEAD) - 2, F(END) + 2)
 
 # ======================================================================= deterministic effects (computed from time)
@@ -1458,12 +1460,12 @@ fly(c5, F(T_HEAD), F(T_S5), lambda u: lerp((1.35, -8.0, 0.62), (1.45, -9.0, 0.58
 shots.append((F(T_HEAD), c5))
 # S5 tracking with the tender as the scoop drops and the water erupts; the ganger stands in the spray
 c6 = camera("cam_scoop", 24, None)
-for fr in range(F(T_S5), F(T_S6) + 2, 2):
+for fr in range(F(T_S5) - 2, F(T_S6) + 2, 2):       # from just before the cut, so it already moves with the engine on the first frame
     t = (fr - F(T_S5)) / FPS
-    y = engine_y(T_S5 + t)
+    y = 8.0 + V * t
     c6.location = Vector((6.7, y + 8.6 + 0.3 * t, 2.2 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
     aim(c6, (0, y - 0.9 - 0.7 * t, 2.5))
-    c6.rotation_euler.x += rng.uniform(-0.004, 0.004)
+    c6.rotation_euler.x += rng.uniform(-0.004, 0.004) if t >= 0 else 0.0
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
 shots.append((F(T_S5), c6))
