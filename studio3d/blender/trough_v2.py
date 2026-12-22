@@ -229,7 +229,9 @@ def face_toward(root, target):
 
 
 def aim(cam, target):
-    cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    e = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    e.make_compatible(cam.rotation_euler)      # the short way round from its last pose: -180 and +180 are the same direction,
+    cam.rotation_euler = e                     # but a camera keyed from one to the other spins a full turn in between
 
 
 # ======================================================================= materials
@@ -1478,6 +1480,16 @@ for fr, cam in shots:
     mk = sc.timeline_markers.new(cam.name, frame=fr)
     mk.camera = cam
 sc.camera = c1
+# no camera may turn more than a few degrees from one frame to the next inside its shot (a spin smears the whole picture)
+for i, (fr, cam) in enumerate(shots):
+    end_ = shots[i + 1][0] - 1 if i + 1 < len(shots) else F(END)
+    rot = {fc.array_index: fc for fc in all_curves(cam) if fc.data_path == "rotation_euler"}
+    pose = [[math.degrees(rot[a].evaluate(f_)) for a in range(3)] for f_ in range(fr, end_ + 1)]     # raw angles: a full spin shows
+    turn = max(abs(q[a] - p[a]) for p, q in zip(pose, pose[1:]) for a in range(3))
+    print(f"CAMERA {cam.name} frames {fr}-{end_}: fastest turn {turn:.2f} degrees a frame")
+    assert turn < 12, f"{cam.name} spins"
+if "--check-cameras" in ARGS:
+    sys.exit(0)
 # the drawings face the camera of each shot (the ganger's card stays square to the trough he is hammering)
 for p, among in ((hero, (c7,)), (gent, (c1, c2, c3, c3b)), (porter, (c1, c2, c3, c3b))):
     for i, (fr, cam) in enumerate(shots):

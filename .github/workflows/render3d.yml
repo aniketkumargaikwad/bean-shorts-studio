@@ -23,6 +23,12 @@ on:
       extra:
         description: extra scene options for a check frame (e.g. --try strip+nofog)
         default: ""
+      only:
+        description: render only these frames again (first-last, e.g. 312-387), the rest comes from base_run
+        default: ""
+      base_run:
+        description: the run id whose other frames are kept when "only" is set
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -91,6 +97,8 @@ jobs:
           N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
           A=$C; B=$LAST; STEP=$N                                    # every Nth frame: slow and quick shots shared evenly
           [ -n "${{ inputs.stills }}" ] && { B=$C; STEP=1; }
+          ONLY="${{ inputs.only }}"
+          [ -n "$ONLY" ] && { A=$(( ${ONLY%-*} + C )); B=${ONLY#*-}; }
           WANT=$(( (B - A) / STEP + 1 ))
           echo "frames $A..$B step $STEP ($WANT)"
           EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--use-cycles" || echo "")
@@ -99,6 +107,7 @@ jobs:
           python3 -m venv /tmp/draw && /tmp/draw/bin/pip -q install skia-python==144.1 numpy
           /tmp/draw/bin/python studio3d/cast2d/anim.py --lang ${{ inputs.lang }} --range $A $B --step $STEP --out out/cast      # the 2D characters
           eval $RUN --python studio3d/blender/trough_v2.py -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA ${{ inputs.extra }} > render.log 2>&1 || true
+          grep -E "^CAMERA" render.log || true
           grep -E "Saved|Traceback" render.log | tail -3
           GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $WANT"
           [ "$GOT" -eq "$WANT" ] || { tail -40 render.log; exit 1; }
@@ -119,8 +128,17 @@ jobs:
           path: frames
           run-id: ${{ inputs.from_run || github.run_id }}
           github-token: ${{ github.token }}
+      - if: inputs.base_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ inputs.lang }}-*
+          merge-multiple: true
+          path: base
+          run-id: ${{ inputs.base_run }}
+          github-token: ${{ github.token }}
       - name: Encode
         run: |
+          [ -d base ] && { echo "$(ls frames | wc -l) new frames over $(ls base | wc -l) kept ones"; cp -f frames/*.png base/; rm -rf frames; mv base frames; }
           if [ -n "${{ inputs.stills }}" ]; then
             command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
             N=$(ls frames | wc -l); echo "$N stills"; ls frames
