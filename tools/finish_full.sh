@@ -15,7 +15,7 @@ frames() { ffprobe -v error -count_packets -select_streams v -show_entries strea
   -map "[v]" -r 30 -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p "$ROOT/studio/public/3d/trough_full_$L.mp4"
 # 2) voice, sounds, captions
 COMP=$([ "$L" = en ] && echo TroughFullEn || echo TroughFullHi)
-(cd "$ROOT/studio" && npx remotion render "$COMP" "$OUT/raw_full_$L.mp4" --log=error)
+(cd "$ROOT/studio" && npx remotion render "$COMP" "$OUT/raw_full_$L.mp4" --log=error --timeout=240000)
 # 3) reel standard: H.264 High, yuv420p, BT.709 tags, AAC 48 kHz, -14 LUFS, faststart
 NAME=$([ "$L" = en ] && echo WaterTrough_English || echo WaterTrough_Hindi)
 ffmpeg -v error -y -i "$OUT/raw_full_$L.mp4" -c:v libx264 -profile:v high -preset slow -crf 18 -maxrate 13M -bufsize 26M -pix_fmt yuv420p \
