@@ -775,6 +775,7 @@ if lamp_tpl is not None:
 
 # telegraph poles and sagging wires on the right
 poles = []
+before_poles = set(sc.objects)
 for i in range(16):
     py = -60 + i * 32
     cyl(f"pole{i}", 0.11, 7.6, (4.6, py, 3.8), M["post"], verts=12, r2=0.08)
@@ -798,6 +799,7 @@ for zz in (7.32, 6.72):
 wo = bpy.data.objects.new("wires", wc)
 sc.collection.objects.link(wo)
 wo.data.materials.append(M["wire"])
+POLE_OBJECTS = [o for o in sc.objects if o not in before_poles]
 # post-and-rail fence further out on the right
 fp = box("fence_post", (0.12, 0.12, 1.3), (7.4, -40, 0.65), M["post"])
 a = fp.modifiers.new("arr", "ARRAY"); a.count, a.relative_offset_displace = 70, (0, 2.6 / 0.12, 0)
@@ -899,9 +901,18 @@ def card(name, loc, scale=1.0, parent=None, head=248):
     im.extension = "CLIP"
     dif = N.new("ShaderNodeBsdfDiffuse")
     glow = N.new("ShaderNodeEmission")          # drawings keep some light of their own, so white faces stay readable at dusk and in the storm
+    m.cycles.emission_sampling = "NONE"
+    ray, seen = N.new("ShaderNodeLightPath"), N.new("ShaderNodeMath")       # it is for the eye only: it must not light the ground
+    seen.operation = "SUBTRACT"
+    seen.inputs[0].default_value = 1.0
+    L.new(ray.outputs["Is Diffuse Ray"], seen.inputs[1])
+    gain = N.new("ShaderNodeMath")
+    gain.operation = "MULTIPLY"
     for fr, v in ((0, GLOW_DUSK), (STORM_F, GLOW_STORM)):
-        glow.inputs["Strength"].default_value = v
-        glow.inputs["Strength"].keyframe_insert("default_value", frame=fr)
+        gain.inputs[1].default_value = v
+        gain.inputs[1].keyframe_insert("default_value", frame=fr)
+    L.new(seen.outputs[0], gain.inputs[0])
+    L.new(gain.outputs[0], glow.inputs["Strength"])
     both, clear, mix = N.new("ShaderNodeAddShader"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader")
     out = N.new("ShaderNodeOutputMaterial")
     for a, b in ((im.outputs["Color"], dif.inputs["Color"]), (im.outputs["Color"], glow.inputs["Color"]), (dif.outputs[0], both.inputs[0]),
@@ -1127,6 +1138,19 @@ def inst(name, kind, r, m):
             d_ = v.co.normalized()
             v.co *= 1 + 0.10 * (math.sin(3.1 * d_.x + ph[0]) + math.sin(3.7 * d_.y + ph[1]) + math.sin(4.3 * d_.z + ph[2])) \
                 + 0.05 * (math.sin(7.0 * d_.x + ph[3]) + math.sin(8.0 * d_.y + ph[4]) + math.sin(9.0 * d_.z + ph[5]))
+    elif kind == "splash":          # a handful of small stretched droplets flying together
+        lump = random.Random(name)
+        bits = []
+        for _ in range(7):
+            bpy.ops.mesh.primitive_ico_sphere_add(radius=r * lump.uniform(0.5, 1.2), subdivisions=2, rotation=(lump.uniform(-0.5, 0.5), lump.uniform(-0.5, 0.5), 0),
+                                                  location=[lump.uniform(-0.28, 0.28) for _ in range(3)], scale=(1, 1, lump.uniform(1.6, 3.2)))
+            bits.append(bpy.context.object)
+        bpy.ops.object.select_all(action="DESELECT")
+        for b_ in bits:
+            b_.select_set(True)
+        bpy.context.view_layer.objects.active = bits[0]
+        bpy.ops.object.join()
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     else:   # streak
         bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.7, vertices=6, location=(0, 0, 0), rotation=(0.08, -0.12, 0))
     o = bpy.context.object
@@ -1195,7 +1219,7 @@ def cam_pos(t):
     if t >= T_S6:
         return (6.0, HY + 2.3, 1.75)
     u = t - T_S5
-    return (7.4, engine_y(t) + 9.5 + 0.3 * u, 2.9 + 0.2 * u)
+    return (6.7, engine_y(t) + 8.6 + 0.3 * u, 2.2 + 0.2 * u)
 
 
 def clear_of_lens(pts, t, r):
@@ -1268,8 +1292,8 @@ for i in range(NS):
     sxv = rng.uniform(1.0, 4.6) if side > 0 else rng.uniform(1.0, 6.5)   # a little less toward the camera side
     # carried along with the train, so the wall of water stands beside the tender instead of far behind it
     SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 10.5 * rng.random() ** 1.5), rng.uniform(0.7, 1.4)))
-spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.09, M["spray"]))
-MIST = SPRAY[::14]
+spray_c = Cloud("spray", NS, inst("drop_i", "splash", 0.032, M["spray"]))
+MIST = SPRAY[::10]
 mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.75, M["mist"]))
 
 
@@ -1424,12 +1448,17 @@ c6 = camera("cam_scoop", 24, None)
 for fr in range(F(T_S5), F(T_S6) + 2, 2):
     t = (fr - F(T_S5)) / FPS
     y = engine_y(T_S5 + t)
-    c6.location = Vector((7.4, y + 9.5 + 0.3 * t, 2.9 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
-    aim(c6, (0, y - 0.5 - 0.7 * t, 1.9))
+    c6.location = Vector((6.7, y + 8.6 + 0.3 * t, 2.2 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
+    aim(c6, (0, y - 0.9 - 0.7 * t, 2.5))
     c6.rotation_euler.x += rng.uniform(-0.004, 0.004)
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
 shots.append((F(T_S5), c6))
+for o in POLE_OBJECTS:              # they would flash past right in front of the engine
+    for fr, v in ((0, False), (F(T_S5), True), (F(T_S6), False)):
+        o.hide_render = v
+        o.keyframe_insert("hide_render", frame=fr)
+    interp(o, "CONSTANT", "hide_render")
 # S6 the ganger, soaked and proud, as the engine, the water and the lit carriages tear past behind him
 c7 = camera("cam_proud", 34, 3.2, head_obj)
 fly(c7, F(T_S6), F(END), lambda u: lerp((6.3, HY + 2.9, 1.75), (5.75, HY + 2.35, 1.7), u), lambda u: (3.1, HY - 0.1, 1.5), shake=0.003)
