@@ -9,13 +9,20 @@ on:
         description: hi or en
         default: hi
       chunks:
-        description: parallel jobs (max 20 on the free plan)
-        default: "20"
+        description: parallel jobs (the account has 20 slots; 17 leaves room for the posting job)
+        default: "17"
       engine:
         description: cycles (CPU) or eevee (software GL)
         default: cycles
+      from_run:
+        description: only join frames already rendered by this run id (no rendering)
+        default: ""
+permissions:
+  contents: read
+  actions: read
 jobs:
   plan:
+    if: inputs.from_run == ''
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -63,6 +70,7 @@ jobs:
           retention-days: 3
   encode:
     needs: frames
+    if: ${{ !cancelled() && (needs.frames.result == 'success' || inputs.from_run != '') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -70,9 +78,13 @@ jobs:
           pattern: frames-${{ inputs.lang }}-*
           merge-multiple: true
           path: frames
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Encode
         run: |
-          N=$(ls frames | wc -l); echo "$N frames"; [ "$N" -ge 400 ] || exit 1
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          WANT=$([ "${{ inputs.lang }}" = en ] && echo 409 || echo 424)
+          N=$(ls frames | wc -l); echo "$N of $WANT frames"; [ "$N" -eq "$WANT" ] || exit 1
           ffmpeg -v error -framerate 30 -start_number 0 -i frames/%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p trough_v2_${{ inputs.lang }}.mp4
       - uses: actions/upload-artifact@v4
         with:
