@@ -16,6 +16,7 @@ COMP=$([ "$L" = en ] && echo Bean3DTroughEn || echo Bean3DTroughHi)
 NAME=$([ "$L" = en ] && echo BeanExplains3D || echo BeanSamjhaye3D)
 ffmpeg -v error -y -i "$OUT/raw_$L.mp4" -c:v libx264 -profile:v high -preset slow -crf 17 -maxrate 20M -bufsize 40M -pix_fmt yuv420p \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
+  -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/${NAME}_trough_v2.mp4"
 # 4) QA (spec, loudness, black, frozen, silence, hook, cuts, look vs the references, voice vs script)
 if [ "$L" = hi ]; then
