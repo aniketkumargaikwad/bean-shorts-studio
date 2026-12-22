@@ -99,10 +99,16 @@ def tagged_text(spec, tag_map=None):
             trail = " ".join(re.findall(rf"(?:{TAG}\s*)+$", tl))
             out.append(" ".join(x for x in (lead.strip(), line, trail.strip()) if x))
     spoken = " ".join(out)
+    # owner, 21 Dec 2026: upbeat tags only; a calm or slow one ([calm], [serious], [whispers]...) is dropped
+    spoken = re.sub(rf"\s*{TAG}", lambda m: m.group(0) if m.group(0).strip()[1:-1].strip().lower() in UPBEAT_TAGS else "",
+                    spoken).strip()
     if tag_map:
         spoken = re.sub(TAG, lambda m: "[" + tag_map.get(m.group(0)[1:-1].strip().lower(), m.group(0)[1:-1]) + "]", spoken)
     tags = {w.strip("[]").lower() for t in re.findall(TAG, spoken) for w in t.strip("[]").split()}
     return spoken, tags
+
+
+UPBEAT_TAGS = {"excited", "amused", "chuckles", "laughs", "happy", "playful", "curious"}  # = tools/voices/check_tags.py
 
 
 def aiawaaz(ep, spec, out_mp3):

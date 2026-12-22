@@ -85,19 +85,17 @@
     "provider": "aiawaaz",
     "voice_id": "AIA-58TP-ZDZK-V752",
     "voice_name": "Bunty",
-    "model": "v1",
+    "model": "v2",
     "language_code": "hi-IN",
     "speed": 1.0,
     "tag_map": {
-      "sighs": "sighing",
-      "whispers": "whispering",
       "laughs": "laughing",
       "chuckles": "laughing softly",
-      "gasps": "gasping",
       "curious": "curious",
       "excited": "excited",
-      "sarcastic": "sarcastic",
-      "amazed": "amazed"
+      "amused": "amused",
+      "happy": "happy",
+      "playful": "playful"
     },
     "fallback": {
       "provider": "elevenlabs",
@@ -105,6 +103,6 @@
       "voice_name": "Viraj",
       "model": "eleven_v3"
     },
-    "note": "Owner's pick in a blind test 2026-12-13 (AI Awaaz Bunty beat ElevenLabs Viraj v3 on the same script). Made through AI Awaaz's MCP server (lifetime plans include it; secret AIAWAAZ_MCP_KEY), word timings by Whisper. If AI Awaaz fails or the key is missing: ElevenLabs Viraj (fallback), then the Edge voice. The owner's lifetime plan allows only model V1 (MCP said so 2026-12-13); V1 takes no emotion tags, so the plain lines are sent (the blind-test winner was V1 too)."
+    "note": "Owner's pick 21 Dec 2026: Bunty (Punchy, Crisp and Reel King) on V2 Studio with emotion tags, upbeat tags only (excited, amused, chuckles, laughs, happy, playful, curious; tools/tts.py drops any other). Earlier: blind test 2026-12-13 beat ElevenLabs Viraj v3. Made through AI Awaaz's MCP server (secret AIAWAAZ_MCP_KEY), word timings by Whisper. If AI Awaaz fails: ElevenLabs Viraj (fallback), then the Edge voice."
   }
 }
