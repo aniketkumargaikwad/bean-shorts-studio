@@ -1,0 +1,97 @@
+# Runs the private YTAutomation posting job here, because standard runners are free in a public repo
+# (owner's OK, 22 Dec 2026; background: docs/ZERO_RUPEE_SETUP.md). Started by the Cloudflare Worker only.
+# Anyone can read this repo's logs, so nothing the job prints is shown: the log is encrypted and kept 3 days.
+name: post
+on:
+  workflow_dispatch:   # only people with write access (and the Cloudflare Worker) can start it
+    inputs:
+      job:
+        description: tick or review
+        type: choice
+        options: [tick, review]
+        default: tick
+      force:
+        description: tick only, one channel key to publish to right now
+        default: ""
+      actions:
+        description: review only, JSON list from the dashboard
+        default: "[]"
+permissions:
+  contents: read
+concurrency:
+  group: post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKENS: ${{ secrets.YT_REFRESH_TOKENS }}
+      IG_TOKENS: ${{ secrets.IG_TOKENS }}
+      JOB: ${{ inputs.job }}
+      FORCE: ${{ inputs.force }}
+      REVIEW_ACTIONS: ${{ inputs.actions }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: aniketkumargaikwad/YTAutomation
+          ref: main
+          ssh-key: ${{ secrets.YTA_DEPLOY_KEY }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run (output goes to the encrypted log only)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          cat > "$RUNNER_TEMP/run.sh" <<'SH'
+            set -euo pipefail
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+            mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            if [ "$JOB" = review ]; then
+              case "$REVIEW_ACTIONS" in *'"thumb"'*)
+                sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+                python -m pip install -q numpy pillow opencv-python-headless ;; esac
+              python -m engine.review
+            elif [ -n "$FORCE" ]; then python -m engine.tick --force "$FORCE"
+            else python -m engine.tick; fi
+          SH
+          if bash "$RUNNER_TEMP/run.sh" > "$RUNNER_TEMP/post.log" 2>&1; then echo "$JOB ok"
+          else echo "$JOB failed (see the encrypted log)"; exit 1; fi
+      - name: Save state and dashboard data to the private repo
+        run: |
+          cat > "$RUNNER_TEMP/save.sh" <<'SH'
+            set -euo pipefail
+            git config user.name "ytautomation-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            for attempt in 1 2 3 4 5; do
+              git add state dashboard/thumbs
+              git diff --cached --quiet && break
+              git commit -qm "$JOB: $(date -u +%FT%H:%MZ)"
+              git push -q origin HEAD:main && break
+              rm -rf "$RUNNER_TEMP/mine" "$RUNNER_TEMP/thumbs"; mkdir -p "$RUNNER_TEMP/mine"
+              cp state/*.json "$RUNNER_TEMP/mine/"; cp -r dashboard/thumbs "$RUNNER_TEMP/thumbs"
+              git fetch -q origin main && git reset -q --hard origin/main
+              cp -rn "$RUNNER_TEMP/thumbs/." dashboard/thumbs/
+              python -m engine.merge_state "$RUNNER_TEMP/mine"
+            done
+            git fetch -q origin main
+            [ -z "$(git log origin/main..HEAD --oneline)" ] || { echo "state was not pushed"; exit 1; }
+            bash tools/push_dashboard.sh
+          SH
+          if bash "$RUNNER_TEMP/save.sh" >> "$RUNNER_TEMP/post.log" 2>&1; then echo "state saved"
+          else echo "state NOT saved (see the encrypted log)"; exit 1; fi
+      - name: Encrypt the log
+        if: always()
+        env:
+          LOG_KEY: ${{ secrets.POST_LOG_KEY }}
+        run: openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:LOG_KEY -in "$RUNNER_TEMP/post.log" -out "$RUNNER_TEMP/post.log.enc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log
+          path: ${{ runner.temp }}/post.log.enc
+          retention-days: 3
