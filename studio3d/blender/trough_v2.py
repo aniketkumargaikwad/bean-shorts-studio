@@ -80,7 +80,7 @@ if CYCLES:
     sc.cycles.use_denoising = True
     sc.cycles.volume_step_rate = 4.0
     sc.cycles.max_bounces = 6
-    sc.cycles.transparent_max_bounces = 24
+    sc.cycles.transparent_max_bounces = 14
 else:
     sc.render.engine = "BLENDER_EEVEE"
     ee = sc.eevee
@@ -1111,7 +1111,7 @@ bpy.context.view_layer.update()
 HIT_POINT = tip_at(STRIKE)
 print("strike", round(math.degrees(STRIKE), 1), "at", tuple(round(c, 2) for c in HIT_POINT))
 WIND = math.radians(-205)
-sw_pairs, hip_pairs, dip_pairs = [(0, STRIKE - math.radians(40))], [(0, 10)], []
+sw_pairs, hip_pairs, dip_pairs = [(0, WIND + math.radians(6))], [(0, -6)], []    # hammer already up: a sharp first frame
 for t in HITS:
     fh = F(t)
     sw_pairs += [(fh - 8, WIND), (fh, STRIKE), (fh + 3, STRIKE + math.radians(9)), (fh + 6, STRIKE + math.radians(4))]
@@ -1446,6 +1446,12 @@ def cam_pos(t):
     return (7.4, engine_y(t) + 9.5 + 0.3 * u, 2.9 + 0.2 * u)
 
 
+def clear_of_lens(pts, t, r):
+    """Drop points within r of the camera: puffs on the lens hide the shot and cost minutes a frame."""
+    cx_, cy_, cz_ = cam_pos(t)
+    return [p for p in pts if (p[0] - cx_) ** 2 + (p[1] - cy_) ** 2 + (p[2] - cz_) ** 2 > r * r]
+
+
 def f_rain(t):
     if t < T_STORM:
         return []
@@ -1479,7 +1485,7 @@ def f_smoke(age_lo, age_hi):
                 y0 = engine_y(tb) + 2.85
                 p = ballistic((0, y0, BZ + 1.95), v, tau, 1.4, -0.6)
                 out.append(p)
-        return out
+        return clear_of_lens(out, t, 4.0)
     return fn
 
 
@@ -1493,7 +1499,7 @@ def f_steam(t):
         if 0 <= tau < 0.9:
             p0 = (sx * 1.0, engine_y(tb) + 2.6, 0.7)
             out.append(ballistic(p0, (sx * v[0], v[1], v[2]), tau, 2.0, -0.3))
-    return out
+    return clear_of_lens(out, t, 4.0)
 
 
 CLOUDS.append((steam_c, f_steam))
@@ -1508,11 +1514,11 @@ for i in range(NS):
     # carried along with the train, so the wall of water stands beside the tender instead of far behind it
     SPRAY.append((tb, (side * sxv, V * rng.uniform(0.55, 1.0), 2.5 + 8.5 * rng.random() ** 1.6), rng.uniform(0.7, 1.4)))
 spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.06, M["spray"]))
-MIST = SPRAY[::8]
-mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.6, M["mist"]))
+MIST = SPRAY[::14]
+mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "puff", 0.75, M["mist"]))
 
 
-def f_spray(src, scale_life=1.0):
+def f_spray(src, scale_life=1.0, near=2.2):
     def fn(t):
         out = []
         for tb, v, life in src:
@@ -1522,11 +1528,11 @@ def f_spray(src, scale_life=1.0):
                 x, y, z = ballistic(p0, v, tau, 0.35)
                 if z > 0.05:
                     out.append((x, y, z))
-        return out
+        return clear_of_lens(out, t, near)
     return fn
 
 
-CLOUDS += [(spray_c, f_spray(SPRAY)), (mist_c, f_spray(MIST, 1.6))]
+CLOUDS += [(spray_c, f_spray(SPRAY)), (mist_c, f_spray(MIST, 1.3, 3.8))]
 
 
 def on_frame(scene, depsgraph=None):
@@ -1604,7 +1610,7 @@ shots = []
 c1 = camera("cam_hook", 40, 4.0, head_obj)
 # warm key lights on the faces at dusk (firelight side), off in the storm
 for nm, at_, to_, en_ in (("hero_key", (HC.x - 2.3, HC.y + 1.3, HC.z + 0.9), HC, 95.0),
-                          ("mock_key", (-1.5, 4.0, 2.7), (-4.2, 6.0, 1.6), 170.0)):
+                          ("mock_key", (-1.5, 4.0, 2.7), (-4.2, 6.0, 1.6), 110.0)):
     kl = light(nm, "AREA", at_, en_, (1.0, 0.68, 0.42), volume_factor=0.0)
     kl.data.size = 1.0
     kl.visible_glossy = kl.visible_volume_scatter = False
