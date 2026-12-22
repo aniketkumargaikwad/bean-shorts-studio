@@ -41,10 +41,10 @@ RANGE = (int(ARGS[ARGS.index("--range") + 1]), int(ARGS[ARGS.index("--range") + 
 LANG = ARGS[ARGS.index("--lang") + 1] if "--lang" in ARGS else "hi"
 # beats: which spoken word each cut, blow, laugh and smile lands on (indices into the Whisper word list)
 BEATS = {
-    "hi": dict(file="hi_vikram_v3", end=14.1, s2=7, s3=13, s3b=17, storm=19, head=21, s5=23, hits=[1, 3, 4, 7, 11, 12, 13],
+    "hi": dict(file="hi_bunty_v2_cut", end=18.0, s2=7, s3=13, s3b=17, storm=19, head=21, s5=23, s6=30, hits=[1, 3, 4, 7, 11, 12, 13],
                laugh=15, porter=14, proud=28),
-    "en": dict(file="en_vikram_v3", end=13.6, s2=7, s3=11, s3b=14, storm=17, head=19, s5=21, hits=[1, 3, 4, 7, 8, 11],
-               laugh=13, porter=12, proud=23),
+    "en": dict(file="en_brian_v2_cut", end=15.1, s2=7, s3=11, s3b=14, storm=16, head=18, s5=20, s6=25, hits=[1, 3, 4, 7, 8, 11],
+               laugh=13, porter=12, proud=22),
 }[LANG]
 WORDS = json.loads((HERE.parent / "voice_samples" / f"{BEATS['file']}.whisper.json").read_text(encoding="utf-8"))
 END = BEATS["end"]
@@ -57,6 +57,7 @@ T_S3B = W(BEATS["s3b"])             # "पागल" / "He's": laughing close-up
 T_STORM = W(BEATS["storm"])         # "पर" / "But": the storm
 T_HEAD = W(BEATS["head"])           # "तूफ़ानी" / "stormy": the engine rushes in
 T_S5 = W(BEATS["s5"])               # "इसी नाली ने" / "that trough": the scoop drops
+T_S6 = W(BEATS["s6"])               # "सबसे" / "fastest": the ganger's face as the mail thunders past
 STORM_F = F(T_STORM)
 HITS = [W(i) for i in BEATS["hits"]]
 
@@ -230,7 +231,8 @@ def visible_between(o, f0, f1):
             ob.keyframe_insert("hide_render", frame=fr)
             ob.hide_viewport = v
             ob.keyframe_insert("hide_viewport", frame=fr)
-        interp(ob, "CONSTANT")
+        interp(ob, "CONSTANT", "hide_render")     # only these two curves: never the object's movement
+        interp(ob, "CONSTANT", "hide_viewport")
 
 
 def face_toward(root, target):
@@ -451,7 +453,7 @@ M = {
     "flake": mat("flake", (0.95, 0.97, 1.0), 0.6, emit=(0.85, 0.9, 1.0), emit_strength=0.4),
     "dust": mat("dust", (0.92, 0.94, 0.98), 0.9, alpha=0.45),
     "rain": mat("rain", (0.75, 0.82, 0.95), 0.1, emit=(0.7, 0.8, 1.0), emit_strength=0.9, alpha=0.6),
-    "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=1.4, alpha=0.85),
+    "spray": mat("spray", (0.82, 0.9, 1.0), 0.05, emit=(0.7, 0.85, 1.0), emit_strength=0.5, alpha=0.7),
     "mist": mat("spray_mist", (0.85, 0.9, 0.97), 0.6, emit=(0.6, 0.72, 0.9), emit_strength=0.4, alpha=0.22),
     "smoke": mat("smoke", (0.32, 0.31, 0.3), 0.95, alpha=0.5),
     "steam": mat("steam", (0.92, 0.93, 0.95), 0.9, alpha=0.4),
@@ -611,7 +613,29 @@ tint.inputs[0].default_value = 1.0
 WL.new(env_s.outputs["Color"], tint.inputs[6])
 tint.inputs[7].default_value = (0.28, 0.36, 0.62, 1)
 wmix = WN.new("ShaderNodeMix"); wmix.data_type = "RGBA"
-WL.new(env_d.outputs["Color"], wmix.inputs[6]); WL.new(tint.outputs[2], wmix.inputs[7])
+SUN_DIR = Vector((0.34, 0.94, 0.07)).normalized()       # where the low sun stands: down the line
+sep = WN.new("ShaderNodeSeparateXYZ"); WL.new(wtc.outputs["Generated"], sep.inputs[0])
+ramp = WN.new("ShaderNodeValToRGB"); WL.new(sep.outputs["Z"], ramp.inputs[0])
+el = ramp.color_ramp.elements
+el[0].position, el[0].color = 0.0, (1.0, 0.36, 0.13, 1)
+el[1].position, el[1].color = 0.75, (0.035, 0.06, 0.2, 1)
+for pos_, col_ in ((0.10, (0.85, 0.25, 0.2, 1)), (0.24, (0.34, 0.15, 0.32, 1)), (0.45, (0.09, 0.1, 0.3, 1))):
+    el.new(pos_).color = col_
+dot = WN.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
+WL.new(wtc.outputs["Generated"], dot.inputs[0]); dot.inputs[1].default_value = SUN_DIR
+clampd = WN.new("ShaderNodeMath"); clampd.operation = "MAXIMUM"; clampd.inputs[1].default_value = 0.0
+WL.new(dot.outputs["Value"], clampd.inputs[0])
+glow_sum = ramp.outputs[0]
+for pw, col_ in ((14.0, (0.9, 0.36, 0.1, 1)), (900.0, (9.0, 5.0, 2.2, 1))):      # wide glow, then the disc
+    po = WN.new("ShaderNodeMath"); po.operation = "POWER"; po.inputs[1].default_value = pw
+    WL.new(clampd.outputs[0], po.inputs[0])
+    ad_ = WN.new("ShaderNodeMix"); ad_.data_type, ad_.blend_type = "RGBA", "ADD"
+    WL.new(po.outputs[0], ad_.inputs[0]); WL.new(glow_sum, ad_.inputs[6]); ad_.inputs[7].default_value = col_
+    glow_sum = ad_.outputs[2]
+cloud = WN.new("ShaderNodeMix"); cloud.data_type, cloud.blend_type = "RGBA", "ADD"
+cloud.inputs[0].default_value = 0.45
+WL.new(glow_sum, cloud.inputs[6]); WL.new(env_d.outputs["Color"], cloud.inputs[7])
+WL.new(cloud.outputs[2], wmix.inputs[6]); WL.new(tint.outputs[2], wmix.inputs[7])
 bg = WN["Background"]
 WL.new(wmix.outputs[2], bg.inputs["Color"])
 keyval(wmix.inputs[0], ((0, 0.0), (STORM_F, 1.0)))
@@ -641,7 +665,7 @@ FN.remove(FN["Principled BSDF"])
 pv = FN.new("ShaderNodeVolumePrincipled")
 fog_m.node_tree.links.new(pv.outputs[0], FN["Material Output"].inputs["Volume"])
 pv.inputs["Anisotropy"].default_value = 0.45
-keyval(pv.inputs["Density"], ((0, 0.0022), (STORM_F, 0.012)))
+keyval(pv.inputs["Density"], ((0, 0.0009), (STORM_F, 0.012)))
 keyval(pv.inputs["Color"], ((0, (1.0, 0.86, 0.75, 1)), (STORM_F, (0.7, 0.8, 0.95, 1))))
 interp(fog_m.node_tree, "CONSTANT")
 fog = box("fog_volume", (90, 260, 28), (0, 40, 13.9), fog_m)
@@ -1041,11 +1065,13 @@ for fr, z in sorted({fr: z for fr, z in dip_pairs if fr >= 0}.items()):
     hero["root"].location.z = z
     hero["root"].keyframe_insert("location", frame=fr)
 # in the storm: he stands back at the lineside with his hammer, watching (proud on "इसी नाली ने")
-hero_storm = Vector((3.4, 30.0, 0.0))
+HY = 8.0 + 26.0 * (T_S6 + 0.3 - T_S5)      # the engine (26 m/s from y 8 at T_S5) reaches him just after the cut
+HY = -60 + 32 * math.floor((HY + 60) / 32) + min(26, max(9, (HY + 60) % 32))     # clear of the telegraph poles
+hero_storm = Vector((3.4, HY, 0.0))
 for path in ("location", "rotation_euler"):
     hero["root"].keyframe_insert(path, frame=STORM_F - 1)
-hero["root"].location = (hero_storm.x, hero_storm.y, ground_h(3.4, 30.0))
-hero["root"].rotation_euler = (0, 0, math.radians(-120))
+hero["root"].location = (hero_storm.x, hero_storm.y, ground_h(3.4, HY))
+face_toward(hero["root"], (5.2, HY + 2.6, 0))       # three-quarter to the camera, the line behind him
 hero["root"].keyframe_insert("location", frame=STORM_F)
 hero["root"].keyframe_insert("rotation_euler", frame=STORM_F)
 swing.rotation_euler = Euler((math.radians(-8), 0, 0))
@@ -1057,8 +1083,8 @@ for ob in (hero["root"], swing, hero["hips"]):
         for kp in fc.keyframe_points:
             if kp.co.x in (STORM_F - 1, STORM_F):
                 kp.interpolation = "CONSTANT"
-light("storm_lantern", "POINT", (3.0, 29.4, 0.5), 35, (1.0, 0.66, 0.3), 0.06)
-place("wooden_lantern_01", 0.42, (3.0, 29.4, ground_h(3.0, 29.4)), 0.4)
+light("storm_lantern", "POINT", (4.15, HY + 0.75, 0.75), 60, (1.0, 0.66, 0.3), 0.06)
+place("wooden_lantern_01", 0.42, (4.15, HY + 0.6, ground_h(4.15, HY + 0.6)), 0.4)
 
 # the strike: a plate jolts, a flash
 jolt = box("struck_plate", (0.025, 1.0, 0.15), (0.32, HIT_POINT.y, 0.305), M["trough"])
@@ -1188,6 +1214,20 @@ for sx in (-1, 1):
         WHEELS.append((spoked_wheel(f"tw{sx}_{y:.1f}", 0.6, (sx * WX0, y, RAIL_TOP + 0.6), 10, eng), 0.6))
 box("tender_tool", (1.0, 0.3, 0.25), (0, TY + 2.7, 2.6), M["iron"], eng, bevel=0.02)
 cyl("tail_lamp", 0.1, 0.18, (0.6, TY + 2.72, 1.9), M["fire"], eng, rot=(math.pi / 2, 0, 0), verts=16)
+for c_ in range(3):
+    cy_c = TY + 8.4 + c_ * 10.2
+    box(f"car{c_}_frame", (2.2, 9.7, 0.3), (0, cy_c, 0.95), M["eng_black"], eng, bevel=0.02)
+    box(f"car{c_}_lower", (2.5, 9.5, 1.0), (0, cy_c, 1.6), M["eng_red"], eng, bevel=0.04)
+    box(f"car{c_}_upper", (2.46, 9.4, 1.05), (0, cy_c, 2.6), M["planks"], eng, bevel=0.04)
+    box(f"car{c_}_waist", (2.56, 9.5, 0.06), (0, cy_c, 2.12), M["brass"], eng)
+    cyl(f"car{c_}_roof", 1.35, 9.8, (0, cy_c, 2.95), M["eng_black"], eng, rot=(math.pi / 2, 0, 0), verts=40).scale = (1, 0.42, 1)
+    for k in range(7):
+        box(f"car{c_}_win{k}", (2.5, 0.8, 0.68), (0, cy_c - 3.9 + k * 1.3, 2.62), M["glass_warm"], eng)
+    for k in range(4):
+        for sx in (-1, 1):
+            cyl(f"car{c_}_wh{k}{sx}", 0.5, 0.12, (sx * WX0, cy_c - 3.6 + k * 2.4, RAIL_TOP + 0.5), M["eng_black"], eng, rot=(0, math.pi / 2, 0), verts=28)
+    light(f"car{c_}_glow", "POINT", (2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
+    light(f"car{c_}_glowL", "POINT", (-2.4, cy_c, 2.2), 90, (1.0, 0.7, 0.38), 0.6, eng)
 scoop_p = empty("scoop_pivot", (0, TY + 0.2, 0.8), eng)
 box("scoop", (0.5, 0.9, 0.06), (0, -0.42, -0.2), M["scoop"], scoop_p, bevel=0.02, rot=(math.radians(-25), 0, 0))
 limb("scoop_pipe", (0, -0.1, 0), (0, 0.0, 0.9), 0.1, M["scoop"], scoop_p)
@@ -1326,6 +1366,8 @@ def cam_pos(t):
         return (3.1, -3.6, 1.45)
     if t < T_S5:
         return (1.4, -8.5, 0.6)
+    if t >= T_S6:
+        return (6.0, HY + 2.3, 1.75)
     u = t - T_S5
     return (6.4 - 0.3 * u, engine_y(t) + 7.5 - 3.0 * u, 3.0 + 0.2 * u)
 
@@ -1333,7 +1375,7 @@ def cam_pos(t):
 def f_rain(t):
     if t < T_STORM:
         return []
-    cy = 8.0 if t < T_HEAD else (-24.0 if t < T_S5 else engine_y(t) + 6)
+    cy = 8.0 if t < T_HEAD else (-24.0 if t < T_S5 else engine_y(t) + 6 if t < T_S6 else HY)
     off = 14.0 * t
     cx_, cy_, cz_ = cam_pos(t)
     out = []
@@ -1390,7 +1432,7 @@ for i in range(NS):
     side = rng.choice((-1, 1))
     sxv = rng.uniform(0.6, 3.2) if side > 0 else rng.uniform(0.8, 6.5)   # less toward the camera side
     SPRAY.append((tb, (side * sxv, V * rng.uniform(0.15, 0.6), rng.uniform(4.0, 12.0)), rng.uniform(0.7, 1.5)))
-spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.075, M["spray"]))
+spray_c = Cloud("spray", NS, inst("drop_i", "ico", 0.055, M["spray"]))
 MIST = SPRAY[::7]
 mist_c = Cloud("spray_mist", len(MIST), inst("mist_i", "ico", 0.45, M["mist"]))
 
@@ -1486,8 +1528,8 @@ shots = []
 # S1 hook: on the ganger's face mid-swing (brazier and lamps as bokeh), then a pull-back and crane that reveals the trough
 c1 = camera("cam_hook", 40, 2.0, head_obj)
 fly(c1, 0, F(T_S2),
-    lambda u: lerp((HC.x - 1.15, HC.y - 0.5, HC.z + 0.06), (3.4, -12.5, 4.3), u ** 1.5),
-    lambda u: lerp((HC.x, HC.y, HC.z - 0.05), (0.0, 30.0, 0.4), u ** 1.7))
+    lambda u: lerp((HC.x - 2.7, HC.y - 0.95, HC.z - 0.1), (-1.9, -11.5, 3.5), u ** 1.5),
+    lambda u: lerp((HC.x, HC.y, HC.z - 0.22), (0.4, 30.0, 0.9), u ** 1.7))
 shots.append((0, c1))
 # S2 low over the water in the trough, gliding to the blows
 c2 = camera("cam_trough", 21, 3.5, None, 6.0)
@@ -1503,8 +1545,8 @@ shots.append((F(T_S3), c3))
 # S3b the gentleman's laugh, close: "पागल है!"
 d = (Vector((hero["root"].location.x, -2.3, gh.z)) - gh).normalized()
 c3b = camera("cam_laugh", 50, 1.8, bpy.data.objects["gent_head"])
-fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (1.45 - 0.2 * u) + Vector((0.25, 0, 0.05 - 0.04 * u))),
-    lambda u: tuple(gh + Vector((0, 0, 0.02))))
+fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (2.35 - 0.3 * u) + Vector((0.35, 0, 0.0))),
+    lambda u: tuple(gh + Vector((0, 0, -0.16))))
 shots.append((F(T_S3B), c3b))
 # S4 the storm: low and wide down the line, the cabin lit, wires against the sky, the bolt lands
 c4 = camera("cam_storm", 22, None)
@@ -1517,7 +1559,7 @@ fly(c5, F(T_HEAD), F(T_S5), lambda u: lerp((1.35, -8.0, 0.62), (1.45, -9.0, 0.58
 shots.append((F(T_HEAD), c5))
 # S5 tracking with the tender as the scoop drops and the water erupts; the ganger stands in the spray
 c6 = camera("cam_scoop", 24, None)
-for fr in range(F(T_S5), F(END) + 1, 2):
+for fr in range(F(T_S5), F(T_S6) + 2, 2):
     t = (fr - F(T_S5)) / FPS
     y = engine_y(T_S5 + t)
     c6.location = Vector((6.4 - 0.3 * t, y + 7.5 - 3.0 * t, 3.0 + 0.2 * t))   # front three-quarter, high: engine first, the eruption behind
@@ -1526,6 +1568,10 @@ for fr in range(F(T_S5), F(END) + 1, 2):
     c6.keyframe_insert("location", frame=fr)
     c6.keyframe_insert("rotation_euler", frame=fr)
 shots.append((F(T_S5), c6))
+# S6 the ganger, soaked and proud, as the engine, the water and the lit carriages tear past behind him
+c7 = camera("cam_proud", 34, 3.2, head_obj)
+fly(c7, F(T_S6), F(END), lambda u: lerp((6.3, HY + 2.9, 1.75), (5.75, HY + 2.35, 1.7), u), lambda u: (3.1, HY - 0.1, 1.5), shake=0.003)
+shots.append((F(T_S6), c7))
 for fr, cam in shots:
     mk = sc.timeline_markers.new(cam.name, frame=fr)
     mk.camera = cam
@@ -1548,12 +1594,14 @@ try:
     if hasattr(glare, "glare_type"):
         glare.glare_type = "FOG_GLOW"
     haze = tree.nodes.new("CompositorNodeRGB")
-    for fr, col in ((0, (0.55, 0.48, 0.55, 1)), (STORM_F, (0.03, 0.04, 0.07, 1))):
+    for fr, col in ((0, (0.78, 0.36, 0.26, 1)), (STORM_F, (0.03, 0.04, 0.07, 1))):
         haze.outputs[0].default_value = col
         haze.outputs[0].keyframe_insert("default_value", frame=fr)
     amt = tree.nodes.new("ShaderNodeMath")
     amt.operation = "MULTIPLY"
-    amt.inputs[1].default_value = 0.45
+    for fr, v_ in ((0, 0.2), (STORM_F, 0.45)):
+        amt.inputs[1].default_value = v_
+        amt.inputs[1].keyframe_insert("default_value", frame=fr)
     tree.links.new(rl.outputs["Mist"], amt.inputs[0])
     mixh = tree.nodes.new("ShaderNodeMix")
     mixh.data_type = "RGBA"

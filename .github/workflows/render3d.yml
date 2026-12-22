@@ -17,6 +17,9 @@ on:
       from_run:
         description: only join frames already rendered by this run id (no rendering)
         default: ""
+      stills:
+        description: only these frames, one job each, as a contact sheet (e.g. 2,60,130); check these before a full render
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -28,7 +31,15 @@ jobs:
       matrix: ${{ steps.m.outputs.matrix }}
     steps:
       - id: m
-        run: python3 -c "import json;n=int('${{ inputs.chunks }}');print('matrix='+json.dumps(list(range(n))))" >> "$GITHUB_OUTPUT"
+        env:
+          N: ${{ inputs.chunks }}
+          STILLS: ${{ inputs.stills }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          st = [int(x) for x in os.environ["STILLS"].replace(",", " ").split()]
+          print("matrix=" + json.dumps(st or list(range(int(os.environ["N"])))))
+          PY
   frames:
     needs: plan
     runs-on: ubuntu-latest
@@ -52,9 +63,10 @@ jobs:
           python3 studio3d/assets/fetch.py
       - name: Render this chunk
         run: |
-          LAST=$([ "${{ inputs.lang }}" = en ] && echo 408 || echo 423)
+          LAST=$([ "${{ inputs.lang }}" = en ] && echo 453 || echo 540)
           N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
           A=$(( (LAST + 1) * C / N )); B=$(( (LAST + 1) * (C + 1) / N - 1 ))
+          [ -n "${{ inputs.stills }}" ] && { A=$C; B=$C; }
           echo "frames $A..$B"
           EXTRA=$([ "${{ inputs.engine }}" = cycles ] && echo "--use-cycles" || echo "")
           RUN="blender/blender --background --factory-startup"
@@ -82,11 +94,17 @@ jobs:
           github-token: ${{ github.token }}
       - name: Encode
         run: |
+          if [ -n "${{ inputs.stills }}" ]; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+            N=$(ls frames | wc -l); echo "$N stills"; ls frames
+            ffmpeg -v error -framerate 1 -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x$(( (N + 3) / 4 ))" -frames:v 1 stills_${{ inputs.lang }}.jpg
+            exit 0
+          fi
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          WANT=$([ "${{ inputs.lang }}" = en ] && echo 409 || echo 424)
+          WANT=$([ "${{ inputs.lang }}" = en ] && echo 454 || echo 541)
           N=$(ls frames | wc -l); echo "$N of $WANT frames"; [ "$N" -eq "$WANT" ] || exit 1
           ffmpeg -v error -framerate 30 -start_number 0 -i frames/%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p trough_v2_${{ inputs.lang }}.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: trough_v2_${{ inputs.lang }}
-          path: trough_v2_${{ inputs.lang }}.mp4
+          path: ${{ inputs.stills && format('stills_{0}.jpg', inputs.lang) || format('trough_v2_{0}.mp4', inputs.lang) }}

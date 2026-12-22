@@ -20,6 +20,6 @@ ffmpeg -v error -y -i "$OUT/raw_$L.mp4" -c:v libx264 -profile:v high -preset slo
 if [ "$L" = hi ]; then
   TEXT="पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा। लोग हँसते थे… पागल है! पर एक तूफ़ानी रात… इसी नाली ने वो कर दिखाया, जो सबसे तेज़ ट्रेन भी नहीं कर पाई।"
 else
-  TEXT="All winter, this man hammered a long iron trough between the rails. People laughed. He's lost it. But one stormy night, that trough did what the fastest train in the country couldn't."
+  TEXT="All winter, this man hammered a long iron trough between the rails. People laughed. He's mad! But one stormy night, that trough did what the fastest train couldn't."
 fi
 python -X utf8 "$ROOT/tools/video_qa.py" "$OUT/${NAME}_trough_v2.mp4" --lang "$L" --text "$TEXT" --json "$OUT/qa_$L.json" || true
