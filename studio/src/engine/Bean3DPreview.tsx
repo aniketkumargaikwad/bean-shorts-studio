@@ -69,7 +69,7 @@ const Trough3D: React.FC<{spec: Spec}> = ({spec: s}) => {
       {/* dusk: cold wind and the brazier, until the storm */}
       <Audio loop src={staticFile('sfx3d/wind.wav')} volume={(f) => (f < stormF ? 0.22 : 0)} />
       <Audio src={staticFile('sfx3d/crackle.wav')} volume={(f) => (f < Math.round(s.hits[s.hits.length - 1] * FPS) + 30 ? 0.16 : 0)} />
-      {s.hits.map((t, i) => at(`clang${i}`, t - 0.01, 'sfx3d/clang.wav', 0.42))}
+      {s.hits.map((t, i) => at(`clang${i}`, Math.round(t * FPS) / FPS, 'sfx3d/clang.wav', 0.42))}
       {at('riser', s.storm - 0.85, 'sfx/riser.wav', 0.22)}
       {/* storm: rain bed, thunder on each lightning strike */}
       {at('rain', s.storm, 'sfx3d/rain.wav', (f) => interpolate(f, [0, 6], [0, 0.42], {extrapolateRight: 'clamp'}))}
