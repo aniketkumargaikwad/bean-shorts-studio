@@ -1,9 +1,8 @@
 """BeanSamjhaye3D "water trough" preview, v2: a lived-in world instead of primitives.
 
 What changed from v1 (owner's review, 21 Dec: "where is the detailing, where is the lighting"):
-- Characters: costumed per role (ganger with apron, neckerchief, flat cap and a two-hand sledge swing; a gentleman
-  in frock coat, top hat and cane; a porter in a bowler; the driver and the fireman on an open footplate), elbows,
-  boots, gloves, ears, hair, flat drawn faces that change on the key word.
+- Characters (owner's correction, 22 Dec: "precise similar characters to references"): flat 2D drawings with thick dark
+  outlines standing in the 3D set, NOT 3D dolls. They are drawn per frame by studio3d/cast2d/anim.py (run it first).
 - Environment: CC0 Poly Haven sky maps, PBR snow, gravel, rusty iron, weathered timber and brick; a displaced snow
   field, drifts and hills, distant mountains, forest, fence, telegraph poles with sagging wires, a lit signal cabin
   with a nameboard, a water tower, gas lamps, the ganger's work site (brazier, lantern, tool box, plates, buckets).
@@ -14,8 +13,8 @@ What changed from v1 (owner's review, 21 Dec: "where is the detailing, where is 
   cloud split a render across many machines.
 
     blender --background --factory-startup --python trough_v2.py -- <out dir> [--fast|--medium] [--still N ...]
-            [--res 720|1080] [--use-cycles] [--range A B] [--no-render]
-Needs studio3d/assets/fetch.py to have run (CC0 assets) and voice_samples/hi_vikram_v3.whisper.json (word times).
+            [--res 720|1080] [--use-cycles] [--range A B] [--no-render] --cast <folder drawn by cast2d/anim.py>
+Needs studio3d/assets/fetch.py to have run (CC0 assets) and the voice_samples/*.whisper.json word times.
 """
 import json
 import math
@@ -28,7 +27,6 @@ import bpy
 from mathutils import Euler, Matrix, Vector, noise
 
 HERE = Path(__file__).resolve().parent
-FACES = HERE / "faces"
 ASSETS = HERE.parent / "assets" / "cc0"
 FPS = 30
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -39,27 +37,16 @@ FAST, MEDIUM, CYCLES = "--fast" in ARGS, "--medium" in ARGS, "--use-cycles" in A
 RES = int(ARGS[ARGS.index("--res") + 1]) if "--res" in ARGS else 720
 RANGE = (int(ARGS[ARGS.index("--range") + 1]), int(ARGS[ARGS.index("--range") + 2])) if "--range" in ARGS else None
 LANG = ARGS[ARGS.index("--lang") + 1] if "--lang" in ARGS else "hi"
-# beats: which spoken word each cut, blow, laugh and smile lands on (indices into the Whisper word list)
-BEATS = {
-    "hi": dict(file="hi_bunty_v2_cut", end=18.0, s2=7, s3=13, s3b=17, storm=19, head=21, s5=23, s6=30, hits=[1, 3, 4, 7, 11, 12, 13],
-               laugh=15, porter=14, proud=28),
-    "en": dict(file="en_brian_v2_cut", end=15.1, s2=7, s3=11, s3b=14, storm=16, head=18, s5=20, s6=25, hits=[1, 3, 4, 7, 8, 11],
-               laugh=13, porter=12, proud=22),
-}[LANG]
-WORDS = json.loads((HERE.parent / "voice_samples" / f"{BEATS['file']}.whisper.json").read_text(encoding="utf-8"))
-END = BEATS["end"]
-F = lambda t: int(round(t * FPS))
-W = lambda i, k="s": WORDS[i][k]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / "cast2d")]
+from beats import Beats  # noqa: E402
+from geom import CARD, UNIT, strike_point  # noqa: E402
 
-T_S2 = W(BEATS["s2"])               # "लोहे" / "iron": the trough glide
-T_S3 = W(BEATS["s3"], "e") + .2     # after the first sentence: the mockers
-T_S3B = W(BEATS["s3b"])             # "पागल" / "He's": laughing close-up
-T_STORM = W(BEATS["storm"])         # "पर" / "But": the storm
-T_HEAD = W(BEATS["head"])           # "तूफ़ानी" / "stormy": the engine rushes in
-T_S5 = W(BEATS["s5"])               # "इसी नाली ने" / "that trough": the scoop drops
-T_S6 = W(BEATS["s6"])               # "सबसे" / "fastest": the ganger's face as the mail thunders past
+B = Beats(LANG)                     # the spoken word each cut, blow, laugh and smile lands on
+WORDS, END = B.words, B.end
+F = lambda t: int(round(t * FPS))
+T_S2, T_S3, T_S3B, T_STORM, T_HEAD, T_S5, T_S6 = B.s2, B.s3, B.s3b, B.storm, B.head, B.s5, B.s6
 STORM_F = F(T_STORM)
-HITS = [W(i) for i in BEATS["hits"]]
+HITS = B.hits
 
 random.seed(11)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -492,58 +479,6 @@ _wn.links.new(_nz.outputs["Fac"], _bn.inputs["Height"])
 _wn.links.new(_bn.outputs["Normal"], _wn.nodes["Principled BSDF"].inputs["Normal"])
 
 
-def face_material(name, faces, switches, R):
-    """Skin with the drawn faces projected on the front of the head; switches = [(frame, face)] (constant)."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    N, L = nt.nodes, nt.links
-    b = N["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.8, 0.57, 0.44, 1)
-    b.inputs["Roughness"].default_value = 0.5
-    b.inputs["Subsurface Weight"].default_value = 0.12
-    b.inputs["Subsurface Scale"].default_value = 0.02
-    tc = N.new("ShaderNodeTexCoord")
-    sep = N.new("ShaderNodeSeparateXYZ")
-    L.new(tc.outputs["Object"], sep.inputs[0])
-    k = 1.0 / (2 * R)
-    ux = N.new("ShaderNodeMath"); ux.operation = "MULTIPLY_ADD"
-    ux.inputs[1].default_value, ux.inputs[2].default_value = k, 0.5
-    uz = N.new("ShaderNodeMath"); uz.operation = "MULTIPLY_ADD"
-    uz.inputs[1].default_value, uz.inputs[2].default_value = k, 0.47
-    L.new(sep.outputs["X"], ux.inputs[0]); L.new(sep.outputs["Z"], uz.inputs[0])
-    comb = N.new("ShaderNodeCombineXYZ")
-    L.new(ux.outputs[0], comb.inputs["X"]); L.new(uz.outputs[0], comb.inputs["Y"])
-    front = N.new("ShaderNodeMath"); front.operation = "LESS_THAN"
-    front.inputs[1].default_value = -0.05 * R
-    L.new(sep.outputs["Y"], front.inputs[0])
-    sel = N.new("ShaderNodeValue")
-    col = None
-    for i, f in enumerate(faces):
-        im = N.new("ShaderNodeTexImage")
-        im.image = bpy.data.images.load(str(FACES / f"{f}.png"), check_existing=True)
-        im.extension = "CLIP"
-        L.new(comb.outputs[0], im.inputs["Vector"])
-        cmp = N.new("ShaderNodeMath"); cmp.operation = "COMPARE"
-        cmp.inputs[1].default_value, cmp.inputs[2].default_value = i, 0.1
-        L.new(sel.outputs[0], cmp.inputs[0])
-        a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY"
-        L.new(im.outputs["Alpha"], a.inputs[0]); L.new(cmp.outputs[0], a.inputs[1])
-        a2 = N.new("ShaderNodeMath"); a2.operation = "MULTIPLY"
-        L.new(a.outputs[0], a2.inputs[0]); L.new(front.outputs[0], a2.inputs[1])
-        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"
-        L.new(a2.outputs[0], mx.inputs[0])
-        if col is None:
-            mx.inputs[6].default_value = (0.8, 0.57, 0.44, 1)
-        else:
-            L.new(col, mx.inputs[6])
-        L.new(im.outputs["Color"], mx.inputs[7])
-        col = mx.outputs[2]
-    L.new(col, b.inputs["Base Color"])
-    keyval(sel.outputs[0], [(F(t), faces.index(f)) for t, f in switches], nt, "CONSTANT")
-    return m
-
-
 # ======================================================================= CC0 models
 _TPL = {}
 
@@ -928,225 +863,71 @@ for i in range(14):
     pd.scale = (1.0, random.uniform(0.5, 1.0), 1)
 
 
-# ======================================================================= characters
-def body_r(z, b):
-    """Radii (x, y) of the clothed body at height z above the hips: skirt below the belt, blending into the chest."""
-    k = math.sqrt(max(0.0, 1 - ((z - 0.3) / 0.33) ** 2)) * 1.015 * b
-    tx, ty = 0.285 * k, 0.222 * k
-    lo = (0.292 + 0.09 * max(0.0, 0.14 - z)) * b
-    if z <= 0.14:
-        return lo, lo * 0.93
-    u = min(1.0, (z - 0.14) / 0.2)
-    u = u * u * (3 - 2 * u)
-    return lo + (tx - lo) * u, lo * 0.93 + (ty - lo * 0.93) * u
+# ======================================================================= the cast: flat drawings standing in the 3D set
+CAST = Path(ARGS[ARGS.index("--cast") + 1]).resolve() if "--cast" in ARGS else HERE.parent / "out" / "cast" / LANG
 
 
-def wrap(name, m, parent, z0, z1, ang, off, b, thick=0.012, n=28, rows=16):
-    """A piece of cloth lying on the body from z0 to z1; ang(u) = (from, to) in degrees around the front, u = 0..1 upward."""
+def card(name, loc, scale=1.0, parent=None, head=248):
+    """A character drawn by cast2d/anim.py (one PNG per frame) on an upright card: lit by the set, casting its own shadow.
+    Its front looks along local -Y; the empty <name>_head marks the face for focus and framing."""
+    root = empty(name, loc, parent)
+    root.scale = (scale,) * 3
+    empty(name + "_head", (0, 0, head * UNIT), root)
+    drawn = sorted((CAST / name).glob("[0-9]*.png")) if (CAST / name).exists() else []
+    if not drawn:                   # not on stage in this range of frames
+        print("no drawings for", name)
+        return root
+    x0, x1, y0, y1 = (v * UNIT for v in CARD[name])
     me = bpy.data.meshes.new(name)
-    vs, fs = [], []
-    for j in range(rows + 1):
-        u = j / rows
-        z = z0 + (z1 - z0) * u
-        rx, ry = body_r(z, b)
-        a0, a1 = ang(u)
-        for i in range(n + 1):
-            a_ = math.radians(a0 + (a1 - a0) * i / n)
-            vs.append(((rx + off) * math.sin(a_), -(ry + off) * math.cos(a_), z))
-    for j in range(rows):
-        for i in range(n):
-            q = j * (n + 1) + i
-            fs.append((q, q + 1, q + n + 2, q + n + 1))
-    me.from_pydata(vs, [], fs)
-    ob = bpy.data.objects.new(name, me)
+    me.from_pydata([(x0, 0, -y1), (x1, 0, -y1), (x1, 0, -y0), (x0, 0, -y0)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for lp, co in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lp.uv = co
+    ob = bpy.data.objects.new(name + "_card", me)
     sc.collection.objects.link(ob)
-    add(ob, m, parent, smooth=True)
-    so = ob.modifiers.new("cloth", "SOLIDIFY")
-    so.thickness, so.offset = thick, 1.0
-    return ob
+    ob.parent = root
+    m = bpy.data.materials.new(name + "_drawing")
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    N.clear()
+    im = N.new("ShaderNodeTexImage")
+    im.image = bpy.data.images.load(str(drawn[0]))
+    im.image.source = "SEQUENCE"
+    im.image_user.frame_start, im.image_user.frame_duration, im.image_user.frame_offset = 0, 2000, 999   # frame f shows file 1000 + f
+    im.image_user.use_auto_refresh = True
+    im.extension = "CLIP"
+    dif = N.new("ShaderNodeBsdfDiffuse")
+    glow = N.new("ShaderNodeEmission")          # drawings keep some light of their own, so white faces stay readable at dusk and in the storm
+    for fr, v in ((0, GLOW_DUSK), (STORM_F, GLOW_STORM)):
+        glow.inputs["Strength"].default_value = v
+        glow.inputs["Strength"].keyframe_insert("default_value", frame=fr)
+    both, clear, mix = N.new("ShaderNodeAddShader"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader")
+    out = N.new("ShaderNodeOutputMaterial")
+    for a, b in ((im.outputs["Color"], dif.inputs["Color"]), (im.outputs["Color"], glow.inputs["Color"]), (dif.outputs[0], both.inputs[0]),
+                 (glow.outputs[0], both.inputs[1]), (im.outputs["Alpha"], mix.inputs[0]), (clear.outputs[0], mix.inputs[1]),
+                 (both.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs["Surface"])):
+        L.new(a, b)
+    interp(nt, "CONSTANT")
+    me.materials.append(m)
+    return root
 
 
-def person(name, loc, rz, o, faces, switches, R=0.33):
-    """A costumed bean: legs, boots, coat, belt, buttons, collar, sleeves with elbows, gloves, head with a drawn face."""
-    root = empty(name, loc)
-    root.rotation_euler.z = rz
-    hips = empty(name + "_hips", (0, 0, 0.9), root)
-    for sx in (-1, 1):
-        limb(f"{name}_leg{sx}", (sx * 0.12, 0, 0.92), (sx * 0.13, -0.01, 0.16), 0.105, o["trousers"], root, r1=0.085)
-        sphere(f"{name}_boot{sx}", 0.1, (sx * 0.13, -0.07, 0.08), o.get("boots", M["leather_dk"]), root, scale=(0.95, 1.6, 0.8))
-        box(f"{name}_sole{sx}", (0.18, 0.33, 0.03), (sx * 0.13, -0.07, 0.016), M["sole"], root, bevel=0.01)
-    belly = o.get("belly", 1.0)
-    sphere(f"{name}_torso", 0.3, (0, 0, 0.3), o["coat"], hips, scale=(0.95 * belly, 0.74 * belly, 1.1))
-    full = lambda u: (-180.0, 180.0)
-    wrap(f"{name}_skirt", o["coat"], hips, -0.47 if o.get("long") else -0.08, 0.36, full, 0.0, belly, n=48)
-    wrap(f"{name}_belt", M["leather_dk"], hips, 0.075, 0.135, full, 0.012, belly, n=48, rows=2)
-    front = lambda z, off: -(body_r(z, belly)[1] + off)
-    if not o.get("apron"):
-        box(f"{name}_buckle", (0.075, 0.02, 0.065), (0, front(0.105, 0.03), 0.105), M["brass"], hips, bevel=0.005)
-    if o.get("waistcoat"):      # the coat hangs open over a waistcoat, with lapels, buttons and a watch chain
-        wrap(f"{name}_vest", o["waistcoat"], hips, 0.14, 0.56, lambda u: (-16 - 22 * u, 16 + 22 * u), 0.008, belly)
-        for sx in (-1, 1):
-            wrap(f"{name}_lapel{sx}", M["black"], hips, 0.17, 0.56,
-                 lambda u, sx=sx: tuple(sorted((sx * (16 + 22 * u), sx * (20 + 44 * u)))), 0.016, belly, n=8)
-        for k, bz in enumerate((0.2, 0.28, 0.36, 0.44)):
-            sphere(f"{name}_btn{k}", 0.014, (0, front(bz, 0.024), bz), M["brass"], hips, segs=10)
-        limb(f"{name}_chain", (-0.075, front(0.3, 0.024), 0.31), (0.0, front(0.27, 0.03), 0.265), 0.006, M["brass"], hips, caps=False)
-        limb(f"{name}_chain2", (0.0, front(0.27, 0.03), 0.265), (0.075, front(0.3, 0.024), 0.31), 0.006, M["brass"], hips, caps=False)
-    elif o.get("apron"):        # a leather work apron wrapped round the front, bib on top, tied over the belt
-        wrap(f"{name}_apron", M["leather"], hips, -0.36, 0.17, lambda u: (-62, 62), 0.026, belly)
-        wrap(f"{name}_bib", M["leather"], hips, 0.16, 0.5, lambda u: (-50 + 12 * u, 50 - 12 * u), 0.02, belly)
-        wrap(f"{name}_tie", M["leather_dk"], hips, 0.13, 0.155, lambda u: (-62, 62), 0.036, belly, thick=0.008, rows=2)
-        wrap(f"{name}_tieback", M["leather_dk"], hips, 0.13, 0.155, lambda u: (62, 298), 0.004, belly, n=40, rows=2)
-        wrap(f"{name}_pocket", M["leather_dk"], hips, -0.2, 0.0, lambda u: (-34, 34), 0.04, belly, thick=0.008)
-        for sx in (-1, 1):
-            wrap(f"{name}_strap{sx}", M["leather_dk"], hips, 0.42, 0.6, lambda u, sx=sx: tuple(sorted((sx * 32, sx * 42))), 0.03, belly, n=4)
-            sphere(f"{name}_rivet{sx}", 0.016, (sx * 0.12, front(0.46, 0.022), 0.45), M["brass"], hips, segs=10)
-    else:
-        for k, bz in enumerate((0.22, 0.32, 0.42, 0.51)):
-            sphere(f"{name}_btn{k}", 0.018, (0.0, front(bz, 0.012), bz), M["brass"], hips, segs=10)
-    torus(f"{name}_collar", 0.13, 0.045, (0, 0, 0.62), o.get("collar", o["coat"]), hips)
-    if o.get("scarf"):
-        torus(f"{name}_scarf", 0.14, 0.055, (0, 0, 0.6), o["scarf"], hips)
-        box(f"{name}_scarf_tail", (0.09, 0.03, 0.28), (0.07, -0.2, 0.42), o["scarf"], hips, bevel=0.02, rot=(0.15, 0, 0.2))
-    neck = empty(name + "_neck", (0, 0, 0.66), hips)
-    cyl(f"{name}_neckc", 0.08, 0.12, (0, 0, 0.02), M["skin"], neck, verts=16)
-    sphere(f"{name}_head", R, (0, 0, R * 0.95), face_material(f"{name}_face", faces, switches, R), neck,
-           scale=(1, 0.95, 1.02), segs=48)
-    for sx in (-1, 1):
-        sphere(f"{name}_ear{sx}", R * 0.17, (sx * R * 0.98, 0.02, R * 0.9), M["skin"], neck, scale=(0.5, 1, 1.2), segs=12)
-        if o.get("sideburns"):
-            sphere(f"{name}_sb{sx}", R * 0.22, (sx * R * 0.9, -0.05, R * 0.6), o["sideburns"], neck, scale=(0.5, 0.9, 1.4), segs=12)
-    sphere(f"{name}_hair", R * 1.03, (0, R * 0.12, R * 1.08), o.get("hair", M["hair"]), neck, scale=(1, 0.95, 0.86))
-    hat, HZ = o.get("hat"), R * 1.72
-    if hat == "flat":
-        cyl(f"{name}_cap", R * 1.04, 0.12, (0, 0.02, HZ), o.get("hatm", M["wool_char"]), neck, verts=40, bevel=0.03)
-        box(f"{name}_peak", (R * 1.2, R * 0.75, 0.025), (0, -R * 0.95, HZ - 0.05), o.get("hatm", M["wool_char"]), neck,
-            bevel=0.01, rot=(0.18, 0, 0))
-    elif hat == "top":
-        cyl(f"{name}_crown", R * 0.8, 0.46, (0, 0.02, HZ + 0.2), M["black"], neck, verts=40, r2=R * 0.86)
-        cyl(f"{name}_brim", R * 1.3, 0.025, (0, 0.02, HZ - 0.03), M["black"], neck, verts=40, bevel=0.008)
-        cyl(f"{name}_band", R * 0.82, 0.07, (0, 0.02, HZ + 0.02), M["wool_char"], neck, verts=40)
-    elif hat == "bowler":
-        sphere(f"{name}_bowl", R * 0.88, (0, 0.02, HZ - 0.02), M["black"], neck, scale=(1, 1, 0.8))
-        cyl(f"{name}_brim", R * 1.25, 0.025, (0, 0.02, HZ - 0.06), M["black"], neck, verts=40, bevel=0.01)
-    elif hat == "driver":
-        cyl(f"{name}_cap", R * 1.0, 0.16, (0, 0.02, HZ), M["denim_dk"], neck, verts=40, bevel=0.03)
-        box(f"{name}_peak", (R * 1.1, R * 0.7, 0.025), (0, -R * 0.95, HZ - 0.06), M["black"], neck, bevel=0.01, rot=(0.25, 0, 0))
-        for sx in (-1, 1):
-            torus(f"{name}_goggle{sx}", 0.06, 0.016, (sx * 0.08, -R * 0.9, HZ + 0.07), M["brass"], neck, rot=(math.radians(80), 0, 0))
-    arms = {}
-    for sx in (-1, 1):
-        sh = empty(f"{name}_sh{sx}", (sx * 0.31, 0, 0.52), hips)
-        limb(f"{name}_upper{sx}", (0, 0, 0), (0, 0, -0.3), 0.078, o["coat"], sh, r1=0.068)
-        el = empty(f"{name}_el{sx}", (0, 0, -0.3), sh)
-        fore = o.get("forearm", o["coat"])
-        limb(f"{name}_fore{sx}", (0, 0, 0), (0, 0, -0.26), 0.066, fore, el, r1=0.058)
-        if o.get("forearm"):
-            torus(f"{name}_roll{sx}", 0.07, 0.025, (0, 0, -0.02), o["coat"], el)
-        else:
-            torus(f"{name}_cuff{sx}", 0.064, 0.018, (0, 0, -0.25), o.get("collar", M["shirt"]), el)
-        hand = empty(f"{name}_hand{sx}", (0, 0, -0.32), el)
-        sphere(f"{name}_palm{sx}", 0.068, (0, 0, 0), o.get("gloves", M["skin"]), hand, scale=(0.75, 1.0, 1.15), segs=16)
-        sphere(f"{name}_thumb{sx}", 0.028, (-sx * 0.04, -0.04, 0.02), o.get("gloves", M["skin"]), hand, segs=10)
-        arms[sx] = (sh, el, hand)
-    return {"root": root, "hips": hips, "neck": neck, "arms": arms}
-
-
-def pose_arm(p, sx, fr, sh=(0, 0, 0), el=(0, 0, 0)):
-    s, e, _ = p["arms"][sx]
-    s.rotation_euler = Euler([math.radians(v) for v in sh])
-    s.keyframe_insert("rotation_euler", frame=fr)
-    e.rotation_euler = Euler([math.radians(v) for v in el])
-    e.keyframe_insert("rotation_euler", frame=fr)
-
-
-GANGER = {"coat": M["denim"], "trousers": M["denim_dk"], "forearm": M["skin"], "apron": True, "scarf": M["red"],
-          "hat": "flat", "hatm": M["wool_brown"], "gloves": M["leather"], "collar": M["shirt"]}
-GENT = {"coat": M["wool_char"], "trousers": M["wool_char"], "long": True, "waistcoat": M["wool_brown"], "hat": "top",
-        "collar": M["shirt"], "gloves": M["leather_dk"], "sideburns": M["hair_grey"], "hair": M["hair_grey"], "boots": M["black"]}
-PORTER = {"coat": M["wool_brown"], "trousers": M["denim_dk"], "hat": "bowler", "scarf": M["wool_green"], "belly": 1.18,
-          "collar": M["shirt"]}
-DRIVER = {"coat": M["denim_dk"], "trousers": M["denim_dk"], "hat": "driver", "scarf": M["red"], "gloves": M["leather"],
-          "collar": M["shirt"]}
-FIREMAN = {"coat": M["denim"], "trousers": M["denim_dk"], "forearm": M["skin"], "hat": "flat", "hatm": M["wool_char"],
-           "collar": M["shirt"]}
-
-# --- the ganger: two-hand sledge swing on a chest pivot; strikes land on the stressed syllables
-hero = person("hero", (1.4, -2.3, 0.15), math.radians(-90), GANGER, ["determined", "proud", "shock"],
-              [(0, "determined"), (T_S5, "proud")])
-swing = empty("hero_swing", (0, 0, 0.52), hero["hips"])
-for sx in (-1, 1):   # the generic arms are replaced by arms that hold the handle
-    for ob in [hero["arms"][sx][0], *hero["arms"][sx][0].children_recursive]:
-        ob.hide_render = ob.hide_viewport = True
-GRIP = [Vector((0.0, -0.06, -0.58)), Vector((0.0, -0.06, -0.74))]
-for sx, g in zip((-1, 1), GRIP):
-    s0 = Vector((sx * 0.31, 0, 0))
-    elbow = (s0 + g) / 2 + Vector((sx * 0.1, 0.06, 0.02))
-    limb(f"hero_upperS{sx}", s0, elbow, 0.078, M["denim"], swing, r1=0.068)
-    limb(f"hero_foreS{sx}", elbow, g + Vector((sx * 0.05, 0, 0)), 0.064, M["skin"], swing, r1=0.056)
-    sphere(f"hero_gloveS{sx}", 0.07, g + Vector((sx * 0.03, 0, 0)), M["leather"], swing, scale=(1.1, 1.0, 0.9), segs=16)
-hammer = empty("hammer", (0, -0.06, -0.5), swing)
-limb("hammer_handle", (0, 0, 0), (0, 0, -0.95), 0.022, M["handle"], hammer, r1=0.026)
-box("hammer_head", (0.11, 0.3, 0.11), (0, 0, -1.0), M["iron"], hammer, bevel=0.012)
-tip = empty("hammer_face", (0, -0.15, -1.0), hammer)
-hero["hips"].rotation_euler.x = math.radians(22)
-
-
-def tip_at(angle):
-    swing.rotation_euler = Euler((angle, 0, 0))
-    bpy.context.view_layer.update()
-    return tip.matrix_world.translation.copy()
-
-
-lo_a, hi_a = math.radians(-20), math.radians(-120)   # find the swing angle where the face meets the trough lip
-for _ in range(40):
-    mid = (lo_a + hi_a) / 2
-    if tip_at(mid).z > 0.4:
-        hi_a = mid      # too high: swing less far
-    else:
-        lo_a = mid
-STRIKE = (lo_a + hi_a) / 2
-hit_p = tip_at(STRIKE)
-hero["root"].location.x += 0.37 - hit_p.x     # step so the blow lands on the outer lip of the trough wall
-bpy.context.view_layer.update()
-HIT_POINT = tip_at(STRIKE)
-print("strike", round(math.degrees(STRIKE), 1), "at", tuple(round(c, 2) for c in HIT_POINT))
-WIND = math.radians(-205)
-sw_pairs, hip_pairs, dip_pairs = [(0, WIND + math.radians(6))], [(0, -6)], []    # hammer already up: a sharp first frame
-for t in HITS:
-    fh = F(t)
-    sw_pairs += [(fh - 8, WIND), (fh, STRIKE), (fh + 3, STRIKE + math.radians(9)), (fh + 6, STRIKE + math.radians(4))]
-    hip_pairs += [(fh - 8, -8), (fh, 22), (fh + 5, 18)]
-    dip_pairs += [(fh - 8, 0.15), (fh, 0.11), (fh + 6, 0.14)]
-sw_pairs = sorted({fr: v for fr, v in sw_pairs if fr >= 0}.items())
-for fr, v in sw_pairs:
-    swing.rotation_euler = Euler((v, 0, 0))
-    swing.keyframe_insert("rotation_euler", frame=fr)
-for fr, v in sorted({fr: v for fr, v in hip_pairs if fr >= 0}.items()):
-    hero["hips"].rotation_euler = Euler((math.radians(v), 0, 0))
-    hero["hips"].keyframe_insert("rotation_euler", frame=fr)
-for fr, z in sorted({fr: z for fr, z in dip_pairs if fr >= 0}.items()):
-    hero["root"].location.z = z
-    hero["root"].keyframe_insert("location", frame=fr)
+GLOW_DUSK, GLOW_STORM = 0.42, 0.34
+# --- the ganger stands beside the trough; his hammer swings in the plane of the card and lands on the trough's outer lip
+sx_, sy_ = strike_point()
+HIT_POINT = Vector((0.37, -2.3, 0.40))
+hero = card("hero", (HIT_POINT.x - sx_ * UNIT, HIT_POINT.y, HIT_POINT.z + sy_ * UNIT))
+tip = empty("hammer_face", HIT_POINT)
+print("ganger at", tuple(round(c, 2) for c in hero.location), "strike", tuple(round(c, 2) for c in HIT_POINT))
 # in the storm: he stands back at the lineside with his hammer, watching (proud on "इसी नाली ने")
 HY = 8.0 + 26.0 * (T_S6 + 0.3 - T_S5)      # the engine (26 m/s from y 8 at T_S5) reaches him just after the cut
 HY = -60 + 32 * math.floor((HY + 60) / 32) + min(26, max(9, (HY + 60) % 32))     # clear of the telegraph poles
 hero_storm = Vector((3.4, HY, 0.0))
-for path in ("location", "rotation_euler"):
-    hero["root"].keyframe_insert(path, frame=STORM_F - 1)
-hero["root"].location = (hero_storm.x, hero_storm.y, ground_h(3.4, HY))
-face_toward(hero["root"], (5.2, HY + 2.6, 0))       # three-quarter to the camera, the line behind him
-hero["root"].keyframe_insert("location", frame=STORM_F)
-hero["root"].keyframe_insert("rotation_euler", frame=STORM_F)
-swing.rotation_euler = Euler((math.radians(-40), 0, 0))
-swing.keyframe_insert("rotation_euler", frame=STORM_F)
-hero["hips"].rotation_euler = Euler((math.radians(4), 0, 0))
-hero["hips"].keyframe_insert("rotation_euler", frame=STORM_F)
-for ob in (hero["root"], swing, hero["hips"]):
-    for fc in all_curves(ob):
-        for kp in fc.keyframe_points:
-            if kp.co.x in (STORM_F - 1, STORM_F):
-                kp.interpolation = "CONSTANT"
+hero.keyframe_insert("location", frame=0)
+hero.location = (hero_storm.x, hero_storm.y, ground_h(3.4, HY))
+hero.keyframe_insert("location", frame=STORM_F)
+interp(hero, "CONSTANT")
 light("storm_lantern", "POINT", (4.15, HY + 0.75, 0.75), 60, (1.0, 0.66, 0.3), 0.16)
 place("wooden_lantern_01", 0.42, (4.15, HY + 0.6, ground_h(4.15, HY + 0.6)), 0.4)
 
@@ -1161,29 +942,11 @@ for t in HITS:
         fl.data.energy = v
         fl.data.keyframe_insert("energy", frame=fr)
 
-# --- the mockers by the cabin: the gentleman points with his cane hand, the porter holds his belly
-gent = person("gent", (-3.5, 5.4, 0.0), 0, GENT, ["smirk", "laugh"], [(0, "smirk"), (W(BEATS["laugh"]) - 0.05, "laugh")])
-porter = person("porter", (-4.75, 5.0, 0.0), 0, PORTER, ["smirk", "laugh"], [(0, "laugh"), (W(BEATS["porter"]), "smirk"), (W(BEATS["laugh"]) - 0.1, "laugh")])
-face_toward(gent["root"], (hero["root"].location.x, -2.3, 0))
-face_toward(porter["root"], (-1.5, 1.0, 0))
-cane_hand = gent["arms"][-1][2]
-limb("cane", (0, 0, 0), (0, -0.05, -0.95), 0.016, M["black"], cane_hand)
-sphere("cane_knob", 0.03, (0, 0, 0.02), M["brass"], cane_hand, segs=10)
-pose_arm(gent, -1, 0, sh=(-12, 0, -6), el=(-20, 0, 0))
-pose_arm(gent, 1, 0, sh=(-15, 0, 8), el=(-25, 0, 0))
-pose_arm(gent, 1, F(T_S3) + 4, sh=(-88, 0, -12), el=(-8, 0, 0))     # points at the ganger
-pose_arm(porter, -1, 0, sh=(-28, 0, -25), el=(-95, 0, 0))
-pose_arm(porter, 1, 0, sh=(-28, 0, 25), el=(-95, 0, 0))
-for p, ph in ((gent, 0.0), (porter, 1.3)):
-    for fr in range(F(W(BEATS["laugh"])), STORM_F + 2, 2):
-        k = (fr - F(W(BEATS["laugh"]))) * 0.95 + ph
-        p["neck"].rotation_euler = Euler((math.radians(-12 - 9 * abs(math.sin(k))), 0, math.radians(4 * math.sin(k * 0.5))))
-        p["neck"].keyframe_insert("rotation_euler", frame=fr)
-        p["hips"].rotation_euler = Euler((math.radians(-4 - 5 * abs(math.sin(k))), 0, 0))
-        p["hips"].keyframe_insert("rotation_euler", frame=fr)
-        p["root"].location.z = 0.03 * abs(math.sin(k))
-        p["root"].keyframe_insert("location", frame=fr)
-    visible_between(p["root"], 0, STORM_F)
+# --- the mockers by the cabin: the gentleman points and laughs, the porter holds his belly
+gent = card("gent", (-3.35, 5.4, 0.0))
+porter = card("porter", (-4.75, 5.15, 0.0), 0.97)
+for p in (gent, porter):
+    visible_between(p, 0, STORM_F)
 
 # ======================================================================= the engine (a 2-2-2 single, open footplate) and tender
 eng = empty("engine", (0, -60, 0))
@@ -1298,26 +1061,10 @@ limb("scoop_pipe", (0, -0.1, 0), (0, 0.0, 0.9), 0.1, M["scoop"], scoop_p)
 keys(scoop_p, "rotation_euler", [(0, Euler((math.radians(35), 0, 0))), (F(T_S5), Euler((math.radians(35), 0, 0))),
                                  (F(T_S5) + 6, Euler((0, 0, 0)))])
 # crew on the open footplate
-driver = person("driver", (0.55, 3.0, RAIL_TOP + 1.03), math.radians(100), DRIVER, ["determined", "proud"],
-                [(0, "determined"), (W(BEATS["proud"]) - 0.1, "proud")], R=0.3)
-driver["root"].parent = eng
-driver["root"].scale = (0.92, 0.92, 0.92)
-pose_arm(driver, 1, 0, sh=(-150, 0, 20), el=(-30, 0, 0))     # hand up on the weatherboard
-pose_arm(driver, -1, 0, sh=(-40, 0, -10), el=(-70, 0, 0))
-driver["hips"].rotation_euler = Euler((math.radians(10), math.radians(-14), 0))
-fireman = person("fireman", (-0.5, 3.35, RAIL_TOP + 1.03), math.radians(180), FIREMAN, ["determined", "proud"],
-                 [(0, "determined")], R=0.3)
-fireman["root"].parent = eng
-fireman["root"].scale = (0.92, 0.92, 0.92)
-shovel = empty("shovel", (0, 0, -0.32), fireman["arms"][1][1])
-limb("shovel_shaft", (0, 0, 0), (0, -0.05, -0.7), 0.018, M["handle"], shovel)
-box("shovel_blade", (0.24, 0.05, 0.28), (0, -0.07, -0.82), M["iron"], shovel, bevel=0.01)
-for fr in range(0, F(END) + 1, 10):
-    ph = (fr // 10) % 2
-    pose_arm(fireman, 1, fr, sh=(-30 if ph else -75, 0, 10), el=(-40 if ph else -10, 0, 0))
-    pose_arm(fireman, -1, fr, sh=(-40 if ph else -80, 0, -10), el=(-50 if ph else -15, 0, 0))
-    fireman["hips"].rotation_euler = Euler((math.radians(28 if ph else 8), 0, 0))
-    fireman["hips"].keyframe_insert("rotation_euler", frame=fr)
+driver = card("driver", (0.55, 3.0, RAIL_TOP + 1.03), 0.92, eng)
+fireman = card("fireman", (-0.5, 3.45, RAIL_TOP + 1.03), 0.92, eng)
+for p in (driver, fireman):
+    p.rotation_euler.z = math.radians(-34)      # towards the tracking camera ahead of the engine
 
 eng_key = light("engine_key", "AREA", (-5.0, -1.0, 5.5), 1500, (0.62, 0.74, 1.0), 4.0, eng, volume_factor=0.0)
 eng_key.visible_volume_scatter = False
@@ -1609,7 +1356,7 @@ shots = []
 # S1 hook: on the ganger's face mid-swing (brazier and lamps as bokeh), then a pull-back and crane that reveals the trough
 c1 = camera("cam_hook", 40, 4.0, head_obj)
 # warm key lights on the faces at dusk (firelight side), off in the storm
-for nm, at_, to_, en_ in (("hero_key", (HC.x - 2.3, HC.y + 1.3, HC.z + 0.9), HC, 95.0),
+for nm, at_, to_, en_ in (("hero_key", (HC.x - 1.5, HC.y - 2.6, HC.z + 0.9), HC, 95.0),
                           ("mock_key", (-1.5, 4.0, 2.7), (-4.2, 6.0, 1.6), 110.0)):
     kl = light(nm, "AREA", at_, en_, (1.0, 0.68, 0.42), volume_factor=0.0)
     kl.data.size = 1.0
@@ -1620,8 +1367,8 @@ for nm, at_, to_, en_ in (("hero_key", (HC.x - 2.3, HC.y + 1.3, HC.z + 0.9), HC,
         kl.data.keyframe_insert("energy", frame=fr)
     interp(kl.data, "CONSTANT")
 fly(c1, 0, F(T_S2),
-    lambda u: lerp((HC.x - 2.7, HC.y - 0.95, HC.z - 0.1), (-0.9, -11.5, 3.5), u ** 1.5),
-    lambda u: lerp((HC.x, HC.y, HC.z - 0.22), (1.5, 6.0, 0.9), u ** 2.2))
+    lambda u: lerp((HC.x - 0.3, HC.y - 2.75, HC.z - 0.05), (-0.9, -11.5, 3.5), u ** 1.5),
+    lambda u: lerp((HC.x - 0.05, HC.y, HC.z + 0.02), (1.5, 6.0, 0.9), u ** 2.2))
 shots.append((0, c1))
 # S2 low over the water in the trough, gliding to the blows
 c2 = camera("cam_trough", 21, 3.5, None, 6.0)
@@ -1635,7 +1382,7 @@ c3 = camera("cam_mock", 32, 5.6, bpy.data.objects["gent_head"])
 fly(c3, F(T_S3), F(T_S3B), lambda u: lerp((-1.5, 2.2, 1.75), (-1.9, 2.75, 1.7), u), lambda u: lerp((-4.4, 6.0, 1.6), (-4.4, 6.0, 1.55), u))
 shots.append((F(T_S3), c3))
 # S3b the gentleman's laugh, close: "पागल है!"
-d = (Vector((hero["root"].location.x, -2.3, gh.z)) - gh).normalized()
+d = (Vector((1.35, -2.3, gh.z)) - gh).normalized()
 c3b = camera("cam_laugh", 50, 4.0, bpy.data.objects["gent_head"])
 fly(c3b, F(T_S3B), STORM_F, lambda u: tuple(gh + d * (2.35 - 0.3 * u) + Vector((0.35, 0, 0.0))),
     lambda u: tuple(gh + Vector((0, 0, -0.16))))
@@ -1668,6 +1415,20 @@ for fr, cam in shots:
     mk = sc.timeline_markers.new(cam.name, frame=fr)
     mk.camera = cam
 sc.camera = c1
+# the drawings face the camera of each shot (the ganger's card stays square to the trough he is hammering)
+for p, among in ((hero, (c7,)), (gent, (c1, c2, c3, c3b)), (porter, (c1, c2, c3, c3b))):
+    for i, (fr, cam) in enumerate(shots):
+        if cam not in among:
+            continue
+        end_ = shots[i + 1][0] - 1 if i + 1 < len(shots) else F(END)
+        sc.frame_set((fr + end_) // 2)
+        face_toward(p, cam.matrix_world.translation)
+        p.keyframe_insert("rotation_euler", frame=fr)
+    if p is hero:
+        p.keyframe_insert("rotation_euler", frame=STORM_F)
+        p.rotation_euler = Euler((0, 0, 0))
+        p.keyframe_insert("rotation_euler", frame=0)
+    interp(p, "CONSTANT")
 
 # ======================================================================= compositor: distance haze + bloom
 try:
