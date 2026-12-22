@@ -31,3 +31,44 @@ class Beats:
 
 def F(t):
     return int(round(t * FPS))
+
+
+# ------------------------------------------------------------------ the rest of the story, after the opening (frames go on counting)
+# word numbers count from the first word after the opening; "+x" shifts are seconds
+_FULL = {
+    "en": dict(file="en_brian_v2_full", opening=28, f0=454, end=42.45,
+               stop=5, tank=6, think=(12, -.18), idea=(19, -.12), scoop=(22, -.18), drop=28, tank_cut=(32, -.10), rise=33, top=37,
+               cheer=(39, -.14), never=(44, -.10), mockers=(49, -.18), splash=50, away=(53, -.12), respect=(60, -.10)),
+    "hi": dict(file="hi_bunty_v2_full", opening=37, f0=541, end=46.80,
+               stop=8, tank=9, think=(17, -.18), idea=(20, -.12), scoop=(26, -.18), drop=33, tank_cut=(36, -.10), rise=37, top=41,
+               cheer=(45, -.14), never=(51, -.10), mockers=(56, -.18), splash=58, away=(62, -.12), respect=(70, -.10)),
+}
+SHOTS = ("station", "tank", "think", "idea", "scoop", "tank_cut", "cheer", "never", "mockers", "away", "respect")
+
+
+class Full:
+    """Beats of the second part. Shot starts are on whole frames; everything else is in seconds of the whole video."""
+
+    def __init__(self, lang):
+        b = _FULL[lang]
+        self.words = json.loads((Path(__file__).resolve().parent / "voice_samples" / f"{b['file']}.whisper.json").read_text(encoding="utf-8"))
+        new = self.words[b["opening"]:]
+
+        def at(k):
+            v = b[k]
+            return new[v]["s"] if isinstance(v, int) else new[v[0]]["s"] + v[1]
+        self.f0, self.end, self.last = b["f0"], b["end"], F(b["end"])
+        self.start = {"station": b["f0"], **{k: F(at(k)) for k in SHOTS[1:]}}
+        f = [self.start[k] for k in SHOTS] + [self.last + 1]
+        self.span = {k: (a, z) for k, a, z in zip(SHOTS, f, f[1:])}         # first frame, first frame after it
+        self.stop, self.drop, self.rise, self.top, self.splash = (at(k) for k in ("stop", "drop", "rise", "top", "splash"))
+
+    def shot(self, fr):
+        return next((k for k in reversed(SHOTS) if fr >= self.start[k]), SHOTS[0])
+
+
+if __name__ == "__main__":      # python studio3d/beats.py <lang> <1|2>  -> first and last frame of that part
+    import sys
+    lang_, part = sys.argv[1], sys.argv[2]
+    full = Full(lang_)
+    print(*((0, full.f0 - 1) if part == "1" else (full.f0, full.last)))

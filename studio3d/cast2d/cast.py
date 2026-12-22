@@ -371,7 +371,12 @@ def head_gent(c, p):
     c.drawPath(ribbon(bez((mx + 9, my + 9), (mx + 24, my + 28), (30, 52), 14), lambda u: 1.3), paint(INK))
     c.drawCircle(mx, my, 13.4, paint(INK, 1, 4.4)); c.drawCircle(mx, my, 13.4, paint(0xE8B84A, 1, 2.2))
     c.drawPath(ribbon([(mx + 2, my - 10), (mx + 9, my - 4)], lambda u: 2.4), paint(0xFFFFFF, 0.8))
-    hat_top(c)
+    if p.get("hat_off"):       # bare-headed: a shine and three proud hairs
+        c.drawPath(oval(-12, -37, 13, 5, -18), paint(0xFFFFFF, 0.9, blur=1.5))
+        for x0, x1 in ((-5, -15), (1, 1), (7, 17)):
+            brush(c, bez((x0, -47), ((x0 + x1) / 2, -60), (x1, -62), 10), 2.2, 0x6B6876, 1.0)
+    else:
+        hat_top(c, p.get("hat", 5))
 
 
 def head_porter(c, p):

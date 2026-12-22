@@ -8,6 +8,9 @@ on:
       lang:
         description: hi or en
         default: hi
+      part:
+        description: 1 = the opening (trough_v2.py), 2 = the rest of the story (trough_full.py)
+        default: "1"
       chunks:
         description: parallel jobs (the account has 20 slots; 17 leaves room for the posting job)
         default: "17"
@@ -93,10 +96,11 @@ jobs:
           sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 xvfb >/dev/null
       - name: Render this chunk
         run: |
-          LAST=$([ "${{ inputs.lang }}" = en ] && echo 453 || echo 540)
+          read FIRST LAST <<< "$(python3 studio3d/beats.py ${{ inputs.lang }} ${{ inputs.part }})"
+          [ "${{ inputs.part }}" = 1 ] && { ANIM=anim.py; SCENE=trough_v2.py; [ "${{ inputs.lang }}" = en ] || LAST=540; } || { ANIM=anim_full.py; SCENE=trough_full.py; }
           N=${{ inputs.chunks }}; C=${{ matrix.chunk }}
-          A=$C; B=$LAST; STEP=$N                                    # every Nth frame: slow and quick shots shared evenly
-          [ -n "${{ inputs.stills }}" ] && { B=$C; STEP=1; }
+          A=$((FIRST + C)); B=$LAST; STEP=$N                                    # every Nth frame: slow and quick shots shared evenly
+          [ -n "${{ inputs.stills }}" ] && { A=$C; B=$C; STEP=1; }
           ONLY="${{ inputs.only }}"
           [ -n "$ONLY" ] && { A=$(( ${ONLY%-*} + C )); B=${ONLY#*-}; }
           WANT=$(( (B - A) / STEP + 1 ))
@@ -105,8 +109,8 @@ jobs:
           RUN="blender/blender --background --factory-startup"
           [ "${{ inputs.engine }}" = eevee ] && RUN="xvfb-run -a -s '-screen 0 1280x720x24' blender/blender --background --factory-startup --gpu-backend opengl"
           python3 -m venv /tmp/draw && /tmp/draw/bin/pip -q install skia-python==144.1 numpy
-          /tmp/draw/bin/python studio3d/cast2d/anim.py --lang ${{ inputs.lang }} --range $A $B --step $STEP --out out/cast      # the 2D characters
-          eval $RUN --python studio3d/blender/trough_v2.py -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA ${{ inputs.extra }} > render.log 2>&1 || true
+          /tmp/draw/bin/python studio3d/cast2d/$ANIM --lang ${{ inputs.lang }} --range $A $B --step $STEP --out out/cast      # the 2D characters
+          eval $RUN --python studio3d/blender/$SCENE -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA ${{ inputs.extra }} > render.log 2>&1 || true
           grep -E "^CAMERA" render.log || true
           grep -E "Saved|Traceback" render.log | tail -3
           GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $WANT"
@@ -140,10 +144,11 @@ jobs:
             exit 0
           fi
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          WANT=$([ "${{ inputs.lang }}" = en ] && echo 454 || echo 541)
+          read FIRST LAST <<< "$(curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/studio3d/beats.py -o beats.py; mkdir -p voice_samples; for v in en_brian_v2_cut en_brian_v2_full hi_bunty_v2_cut hi_bunty_v2_full; do curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/studio3d/voice_samples/$v.whisper.json -o voice_samples/$v.whisper.json; done; python3 beats.py ${{ inputs.lang }} ${{ inputs.part }})"
+          WANT=$((LAST - FIRST + 1))
           N=$(ls frames | wc -l); echo "$N of $WANT frames"; [ "$N" -eq "$WANT" ] || exit 1
-          ffmpeg -v error -framerate 30 -start_number 0 -i frames/%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p trough_v2_${{ inputs.lang }}.mp4
+          ffmpeg -v error -framerate 30 -start_number $FIRST -i frames/%04d.png -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p trough_v2_${{ inputs.lang }}.mp4   # (the artifact name says which part)
       - uses: actions/upload-artifact@v4
         with:
-          name: trough_v2_${{ inputs.lang }}
+          name: ${{ inputs.part == '1' && 'trough_v2' || 'trough_part2' }}_${{ inputs.lang }}
           path: ${{ inputs.stills && format('stills_{0}.jpg', inputs.lang) || format('trough_v2_{0}.mp4', inputs.lang) }}
