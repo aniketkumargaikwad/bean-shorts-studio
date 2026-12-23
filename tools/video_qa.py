@@ -135,18 +135,19 @@ def check_voice(path, text, lang):
     except ImportError:
         return "WARN", "faster-whisper not installed"
     m = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(path, language=lang, beam_size=5)
+    segs, _ = m.transcribe(path, language=lang, beam_size=5, condition_on_previous_text=False)
     heard = [norm(w) for s in segs for w in s.text.split() if norm(w)]
     want = [norm(w) for w in re.sub(r"\[[^\]]*\]|<[^>]*>", " ", text).split() if norm(w)]
     # fuzzy word match: Whisper's Hindi spelling drifts (आद्मी/आदमी, बीछ/बीच), so a word counts when it is >= 60 %
     # similar by characters; then the in-order match is the share of script words found in sequence
-    j, hit = 0, 0
+    # (longest common sequence: a stretch Whisper mishears no longer loses the place for the rest of a long video, 23 Dec)
+    row = [0] * (len(heard) + 1)
     for w in want:
-        for k in range(j, min(j + 4, len(heard))):
-            if SequenceMatcher(None, w, heard[k]).ratio() >= 0.6:
-                hit, j = hit + 1, k + 1
-                break
-    ratio = hit / max(1, len(want))
+        new = [0]
+        for k, h in enumerate(heard):
+            new.append(max(new[k], row[k + 1], row[k] + (SequenceMatcher(None, w, h).ratio() >= 0.6)))
+        row = new
+    ratio = row[-1] / max(1, len(want))
     rep = [heard[i] for i in range(1, len(heard)) if heard[i] == heard[i - 1] and len(heard[i]) > 1]
     rep = [w for w in rep if not any(want[j] == want[j - 1] == w for j in range(1, len(want)))]
     if rep:  # Whisper small invents repeats in Hindi (18 Dec: "तेज़ तेज़"); only trust a repeat medium also hears
