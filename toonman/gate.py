@@ -55,6 +55,8 @@ def check_voice(video, text, lang):
     from aiawaaz_tts import _letters, lcs_pairs
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
                                      capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+    if lang == "hi":   # Whisper writes "war" or "Onoda" in Hindi letters, so words spelled in Latin letters can't be compared
+        text = " ".join(w for w in text.split() if not re.search(r"[A-Za-z]", w))
     want, best = _letters(text), 0.0
     for size in ("small", "medium"):
         m = WhisperModel(size, device="cpu", compute_type="int8"); heard = []
