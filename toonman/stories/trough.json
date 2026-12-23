@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "queued",
+ "status": "ready",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -14,7 +14,7 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "All winter… this man hammered a long iron trough between the rails.",
+    "text": "All winter, this man hammered a long iron trough between the rails.",
     "screen": "WHY?",
     "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
     "sound": "hammer clang"
@@ -23,51 +23,35 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "All winter… this man hammered a long iron trough between the rails.",
-    "tag": "[excited]",
-    "pause": 0.4
+    "text": "All winter, this man hammered a long iron trough between the rails."
    },
    {
     "shot": "laugh",
-    "text": "People laughed… \"He's mad!\"",
-    "tag": "[amused]",
-    "pause": 0.3
+    "text": "People laughed... He's mad."
    },
    {
     "shot": "storm",
-    "text": "But one stormy night… that trough did what the fastest train couldn't.",
-    "tag": "[playful]",
-    "pause": 0.5
+    "text": "But one stormy night, that trough did what the fastest train couldn't."
    },
    {
     "shot": "stop",
-    "text": "1860. Steam engines had to stop every few miles… just to drink.",
-    "tag": "[excited]",
-    "pause": 0.3
+    "text": "1860. Steam engines had to stop every few miles, just to drink."
    },
    {
     "shot": "think",
-    "text": "So how do you fill a train… without stopping it?",
-    "tag": "[curious]",
-    "pause": 0.6
+    "text": "So how do you fill a train without stopping it?"
    },
    {
     "shot": "scoop",
-    "text": "A scoop, like a giant spoon, drops under the engine… and speed alone pushes the water up.",
-    "tag": "[happy]",
-    "pause": 0.3
+    "text": "A scoop, like a giant spoon, drops under the engine, and speed alone pushes the water up."
    },
    {
     "shot": "cheer",
-    "text": "Thousands of litres in seconds… and the train never slowed.",
-    "tag": "[excited]",
-    "pause": 0.5
+    "text": "Thousands of litres in seconds... and the train never slowed."
    },
    {
     "shot": "away",
-    "text": "The \"mad\" man's trough let the Irish Mail run 84 miles without a single stop.",
-    "tag": "[excited]",
-    "pause": 0.4
+    "text": "The mad man's trough let the Irish Mail run 84 miles without a single stop."
    }
   ],
   "description": "In 1860 steam trains had to stop again and again, just for water. Then one engineer laid a trough between the rails.\n\nA scoop under the engine, and speed did the rest: the Irish Mail ran 84 miles without a stop.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
@@ -85,8 +69,7 @@
    "engineering explained",
    "toonman explains"
   ],
-  "thumb_at": 1.2,
-  "owner_approved": true
+  "thumb_at": 1.2
  },
  "hi": {
   "title": "चलती ट्रेन में पानी कैसे भरता था? 🚂",
@@ -94,7 +77,7 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+    "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
     "gloss": "All winter this man hammered a long iron trough between the rails.",
     "screen": "पागल है?",
     "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
@@ -104,51 +87,35 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
-    "tag": "[excited]",
-    "pause": 0.4
+    "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।"
    },
    {
     "shot": "laugh",
-    "text": "लोग हँसते थे… \"पागल है!\"",
-    "tag": "[amused]",
-    "pause": 0.3
+    "text": "लोग हँसते थे... पागल है।"
    },
    {
     "shot": "storm",
-    "text": "पर एक तूफ़ानी रात… इसी नाली ने वो कर दिखाया, जो सबसे तेज़ ट्रेन भी नहीं कर पाई।",
-    "tag": "[playful]",
-    "pause": 0.5
+    "text": "पर एक तूफ़ानी रात, इसी नाली ने वो कर दिखाया, जो सबसे तेज़ train भी नहीं कर पाई।"
    },
    {
     "shot": "stop",
-    "text": "1860। भाप के इंजन को हर थोड़ी दूर पर रुकना पड़ता था… सिर्फ़ पानी भरने के लिए।",
-    "tag": "[excited]",
-    "pause": 0.3
+    "text": "1860। भाप के engine को हर थोड़ी दूर पर रुकना पड़ता था, सिर्फ़ पानी भरने के लिए।"
    },
    {
     "shot": "think",
-    "text": "पर बिना रुके… चलती ट्रेन में पानी आएगा कैसे?",
-    "tag": "[curious]",
-    "pause": 0.6
+    "text": "पर बिना रुके, चलती train में पानी आएगा कैसे?"
    },
    {
     "shot": "scoop",
-    "text": "इंजन के नीचे एक चम्मच जैसा स्कूप नीचे गिरता है… और रफ़्तार ही पानी को ऊपर धकेल देती है।",
-    "tag": "[happy]",
-    "pause": 0.3
+    "text": "Engine के नीचे एक चम्मच जैसा scoop नीचे गिरता है, और speed ही पानी को ऊपर धकेल देती है।"
    },
    {
     "shot": "cheer",
-    "text": "कुछ ही सेकंड में हज़ारों लीटर… और ट्रेन रुकी तक नहीं।",
-    "tag": "[excited]",
-    "pause": 0.5
+    "text": "कुछ ही seconds में हज़ारों litre... और train रुकी तक नहीं।"
    },
    {
     "shot": "away",
-    "text": "जिसे सब पागल कह रहे थे… उसी की नाली पर आयरिश मेल 135 किलोमीटर बिना रुके दौड़ी।",
-    "tag": "[excited]",
-    "pause": 0.4
+    "text": "जिसे सब पागल कह रहे थे, उसी की नाली पर Irish Mail 135 kilometre बिना रुके दौड़ी।"
    }
   ],
   "description": "1860 में भाप के इंजन को हर थोड़ी दूर पर पानी के लिए रुकना पड़ता था। फिर एक इंजीनियर ने पटरियों के बीच लोहे की नाली बिछा दी।\n\nइंजन के नीचे एक स्कूप, और बाकी काम रफ़्तार ने किया।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
@@ -167,25 +134,31 @@
    "toonman explains hindi"
   ],
   "thumb_at": 1.2,
-  "owner_approved": true
+  "sounds": {
+   "litre": "लीटर",
+   "kilometre": "किलोमीटर",
+   "scoop": "स्कूप",
+   "Irish": "आयरिश",
+   "Mail": "मेल"
+  }
  },
  "scores": {
   "en": {
-   "overall": 53,
+   "overall": 54,
    "pass": false,
    "under": [
     "hook 31 (needs 65)",
-    "overall 53 (needs 75)"
+    "overall 54 (needs 75)"
    ],
-   "hook": "All winter… this man hammered a long iron trough between the rails.",
+   "hook": "All winter, this man hammered a long iron trough between the rails.",
    "parts": {
     "hook": {
      "score": 31
     },
     "opening": {
-     "score": 100,
+     "score": 80,
      "checks": {
-      "first sentence spoken in 2.8 s or less": true,
+      "first sentence spoken in 2.8 s or less": false,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -193,14 +166,13 @@
      }
     },
     "pacing": {
-     "score": 40,
+     "score": 52,
      "seconds": 36.3,
      "issues": [
       "no question to the viewer for 16 s (at 16 s)",
       "'scoop' runs 6.5 s: split it",
       "'away' runs 5.8 s: split it",
-      "no question to the viewer for 16 s (at 36 s)",
-      "voice text must be plain: no [tags], no <break>, no exclamation marks"
+      "no question to the viewer for 16 s (at 36 s)"
      ]
     },
     "title": {
@@ -211,13 +183,13 @@
      ]
     },
     "human": {
-     "score": 31,
-     "note": "FLAGGED"
+     "score": 56,
+     "note": "REVIEW"
     }
    },
    "hooks": [
     {
-     "text": "All winter… this man hammered a long iron trough between the rails.",
+     "text": "All winter, this man hammered a long iron trough between the rails.",
      "gloss": null,
      "score": 31,
      "yt": 34,
@@ -228,21 +200,21 @@
    ]
   },
   "hi": {
-   "overall": 56,
+   "overall": 54,
    "pass": false,
    "under": [
     "hook 31 (needs 65)",
-    "overall 56 (needs 75)"
+    "overall 54 (needs 75)"
    ],
-   "hook": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+   "hook": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
    "parts": {
     "hook": {
      "score": 31
     },
     "opening": {
-     "score": 100,
+     "score": 80,
      "checks": {
-      "first sentence spoken in 2.8 s or less": true,
+      "first sentence spoken in 2.8 s or less": false,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -250,7 +222,7 @@
      }
     },
     "pacing": {
-     "score": 16,
+     "score": 28,
      "seconds": 42.8,
      "issues": [
       "'storm' runs 6.9 s: split it",
@@ -258,8 +230,7 @@
       "'stop' runs 6.5 s: split it",
       "'scoop' runs 7.3 s: split it",
       "'away' runs 6.5 s: split it",
-      "no question to the viewer for 18 s (at 43 s)",
-      "voice text must be plain: no [tags], no <break>, no exclamation marks"
+      "no question to the viewer for 18 s (at 43 s)"
      ]
     },
     "title": {
@@ -276,7 +247,7 @@
    },
    "hooks": [
     {
-     "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+     "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
      "gloss": "All winter this man hammered a long iron trough between the rails.",
      "score": 31,
      "yt": 34,
@@ -287,254 +258,7 @@
    ]
   }
  },
- "qa": {
-  "hi": {
-   "score": 81,
-   "pass": true,
-   "owner_approved": true,
-   "scores": {
-    "hook": 84,
-    "story": 80,
-    "picture": 82,
-    "detail": 77,
-    "sound": 82,
-    "subtitles": 81
-   },
-   "why": [],
-   "verdict": "Publishable: the story is complete, the characters are consistent and the ending pays off, with only minor flaws, mainly an awkward-looking scoop in the key mechanism shot.",
-   "best": "The cutaway at 31-33 s shows the scoop, the pipe and the filling tank in one picture, and the mockers getting drenched at 39.75 s is a funny payoff.",
-   "improve": [
-    "Rebuild the scoop as one connected piece: a metal spoon joined to an open pipe by a visible hinge, with no ball in the pipe mouth.",
-    "Make the water leave the top of the pipe as one continuous gush into the tank.",
-    "Brighten the 9.0 s storm opening with a lightning flash or put the inventor or the train in the frame.",
-    "Clear each caption before the cut, and keep the small lead-in words off faces and white clothing.",
-    "Add a short viewer question in the first 12 s.",
-    "Remove the trough from the 1860 water-stop shots so the before and after are clear."
-   ],
-   "faults": [
-    {
-     "t": 27.75,
-     "serious": false,
-     "rule": "P3",
-     "what": "Until about 29.5 s the raised scoop looks like two separate yellow, banana-like pieces touching only at a tip, with a solid ball plugging the pipe mouth, so the key mechanism is unclear until the water hits."
-    },
-    {
-     "t": 27.75,
-     "serious": false,
-     "rule": "C1",
-     "what": "The old caption 'पानी आएगा कैसे?' is still fading out over the new scoop shot after the cut."
-    },
-    {
-     "t": 32.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "Water at the top of the pipe appears as detached horizontal white streaks beside the pipe, not as a flow coming out of it."
-    },
-    {
-     "t": 9.0,
-     "serious": false,
-     "rule": "P5",
-     "what": "The storm opens on a very dark shot with no character or train, only a standing hammer, so it is briefly hard to read."
-    },
-    {
-     "t": 8.25,
-     "serious": false,
-     "rule": "C2",
-     "what": "The red 'पागल' caption touches the laughing gentleman's chin in the close-up."
-    },
-    {
-     "t": 22.5,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white 'सिर्फ़' sits on the gentleman's white collar just under his chin and is hard to read."
-    },
-    {
-     "t": 18.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The water trough is already visible between the rails while the voice describes the time when engines had to stop for water."
-    },
-    {
-     "t": 24.0,
-     "serious": false,
-     "rule": "S3",
-     "what": "The only question to the viewer comes at about 24-27 s, so the first 24 s have none."
-    },
-    {
-     "t": 40.5,
-     "serious": false,
-     "rule": "P7",
-     "what": "The side view of the engine runs for over 3 s with little camera change, and the two crew are cut off at the left edge at first."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.5 LUFS, true peak -1.4 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "92% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 9.48 vs median 4.91 after 2 s"
-    },
-    "cuts": {
-     "status": "WARN",
-     "note": "20 cuts, longest shot 3.8s, cuts in first 2 s: 0"
-    },
-    "look vs references": {
-     "status": "WARN",
-     "note": "12% flat frames [94 frames]"
-    }
-   },
-   "seconds": 46.9,
-   "at": "2026-12-23T09:19:31Z"
-  },
-  "en": {
-   "score": 82,
-   "pass": true,
-   "owner_approved": true,
-   "scores": {
-    "hook": 82,
-    "story": 82,
-    "picture": 84,
-    "detail": 78,
-    "sound": 84,
-    "subtitles": 81
-   },
-   "why": [],
-   "verdict": "Publishable: a complete, clear story with a strong mechanism shot and a funny payoff, held back by small continuity and staging flaws but no confirmed hard-rule break in the sampled frames.",
-   "best": "The cutaway tender at 27.7-30.0 s shows the scoop, the pipe and the rising water at a glance, and the mockers getting drenched at 36.0 s pays it off.",
-   "improve": [
-    "Remove the trough from the 1860 water-tower shots at 15.0-19.5 s so the problem and the solution are visually distinct.",
-    "Rebuild the scoop as one riveted, worn iron spoon shape with visible metal texture, attached to the pipe.",
-    "Show a hand gripping the spoon at 23-24 s and remove the ghosted frame on the fireman at 27.75 s.",
-    "Start the hook camera slightly wider or further left so the trough is large and bright by 1.0 s.",
-    "Open the storm shot with the headlamp or a lightning flash already lighting the track.",
-    "Enlarge the small lead-in caption words and add an early question to the viewer in the first 10 s."
-   ],
-   "faults": [
-    {
-     "t": 15.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The water-filled trough already lies between the rails while the voice explains that engines had to stop to drink, which muddles the before/after logic."
-    },
-    {
-     "t": 24.7,
-     "serious": false,
-     "rule": "P4",
-     "what": "The scoop is a smooth yellow shape in two pieces that looks more like a banana than an iron scoop or giant spoon, and it is plain compared with the rest of the set."
-    },
-    {
-     "t": 1.0,
-     "serious": false,
-     "rule": "H2",
-     "what": "The trough is only partly in frame at the left edge at 1.0 s, dark and easy to miss; it reads clearly only from about 1.4 s."
-    },
-    {
-     "t": 9.0,
-     "serious": false,
-     "rule": "P5",
-     "what": "The storm scene opens on a very dark, almost empty frame with no clear subject until the train's headlamp appears by about 9.75 s."
-    },
-    {
-     "t": 12.75,
-     "serious": false,
-     "rule": "P6",
-     "what": "The engine crew are heavily motion-blurred right above the hero's head, which looks messy for a moment."
-    },
-    {
-     "t": 23.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "No hand is visible on the spoon; its handle ends at the caption, so it looks as if it floats beside him."
-    },
-    {
-     "t": 27.75,
-     "serious": false,
-     "rule": "P3",
-     "what": "The fireman's face and body are ghosted and semi-transparent in this frame, like a double exposure; brief, and clean by 28.5 s."
-    },
-    {
-     "t": 20.25,
-     "serious": false,
-     "rule": "S3",
-     "what": "The only question to the viewer comes at about 20 s, so the first 20 seconds have none."
-    },
-    {
-     "t": 2.25,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small lead-in words ('a long iron', 'But one', 'He's', 'run') are much smaller than the key words and hard to read at arm's length."
-    },
-    {
-     "t": 28.5,
-     "serious": false,
-     "rule": "P9",
-     "what": "The 'speed alone' caption sits over the pipe and splash just as the water starts to rise, partly hiding the mechanism."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.2 LUFS, true peak -1.4 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "99% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 10.25 vs median 4.94 after 2 s"
-    },
-    "cuts": {
-     "status": "WARN",
-     "note": "19 cuts, longest shot 3.5s, cuts in first 2 s: 0"
-    },
-    "look vs references": {
-     "status": "PASS",
-     "note": "at or above the reference band on all six [85 frames]"
-    }
-   },
-   "seconds": 42.6,
-   "at": "2026-12-23T09:19:31Z"
-  }
- },
  "updated": "2026-12-23T09:19:31Z",
- "made_elsewhere": true
+ "made_elsewhere": true,
+ "note": "Re-voiced 23 Dec 2026 in the Onoda style, picture re-cut to the voice"
 }
