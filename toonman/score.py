@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SK, STORIES, DASH = ROOT / "tools" / "skillscore", ROOT / "toonman" / "stories", ROOT / "toonman" / "dashboard.json"
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
 WPS = {"en": 2.75, "hi": 2.75}                    # words a second of Brian V2 / Bunty V2 with natural pauses
 BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these is rewritten, not voiced
 WEIGHT = {"hook": .35, "opening": .20, "pacing": .20, "title": .15, "human": .10}
@@ -75,6 +75,13 @@ def human(s, lang):
         r = tool("ig-human/detect.py", "-", stdin=text)
         return {"score": round(r["human_score"]), "note": r["verdict"]}
     from hinglish import SWAP
+    from english import problems, unknown
+    done = s.get("owner_approved")   # a finished video the owner accepted is not refused afterwards
+    wrong, new = ([], []) if done else (problems(text), unknown(text, s.get("sounds")))
+    if wrong or new:   # the owner's rule, so not a matter of points: the script is refused
+        return {"score": 0, "refused": True, "note": "; ".join(filter(None, [
+            "write in English letters: " + ", ".join(f"{a} -> {b}" for a, b in dict(wrong).items()) if wrong else "",
+            "add to hi.sounds how these sound in Hindi letters: " + ", ".join(new) if new else ""]))}
     bad = [w for w in SWAP if re.search(rf"(?<!\S){re.escape(w)}(?=[\s।,!?…]|$)", text)]
     return {"score": max(0, 100 - 15 * len(bad)), "note": "textbook words: " + ", ".join(bad) if bad else "everyday Hindi"}
 
@@ -88,6 +95,8 @@ def score_lang(s, lang):
     overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()))
     got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall}
     under = [f"{k} {got[k]} (needs {v})" for k, v in BAR.items() if got[k] < v]
+    if parts["human"].get("refused"):
+        under.append(parts["human"]["note"])
     return {"overall": overall, "pass": not under, "under": under, "hook": h["text"], "parts": parts,
             "hooks": sorted(({"text": x["text"], "gloss": x.get("gloss"), "score": x["score"], "yt": x["yt"], "ig": x["ig"],
                               "weakest": x["weakest"], "picked": x is h} for x in hooks), key=lambda x: -x["score"])}

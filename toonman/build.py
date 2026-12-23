@@ -119,7 +119,7 @@ def cue_times(st, lang):
 
 def cues(i):
     en, hi = CODE / f"src/videos/{i}_en", CODE / f"src/videos/{i}_hi"
-    own = {"timeline.ts", "captions.ts", "cues.ts"}
+    own = {"timeline.ts", "captions.ts", "cues.ts", "voice.key"}
     for f in en.iterdir():
         if f.is_file() and f.name not in own:
             shutil.copy2(f, hi / f.name)
@@ -147,7 +147,9 @@ def voice(s, lang):
         raise RuntimeError(f"voice tags not allowed: {bad_tags(spoken)}")
     vid, code = VOICE[lang]; key = hashlib.sha1((vid + spoken).encode()).hexdigest()[:10]
     mp3, far = pub / "voice.mp3", f"{DRIVE}/_work/{i}/voice.{lang}.{key}.mp3"
-    rclone("copyto", far, mp3, check=False)
+    if (st / "timeline.ts").exists() and (st / "voice.key").exists() and (st / "voice.key").read_text() == key:
+        return
+    mp3.unlink(missing_ok=True); rclone("copyto", far, mp3, check=False)
     if not mp3.exists():
         from aiawaaz_tts import synth_mcp
         synth_mcp(spoken, str(mp3), vid, "v2", code); rclone("copyto", mp3, far)
@@ -157,7 +159,8 @@ def voice(s, lang):
     # word times: Whisper hears the voice, the words keep the script's spelling; sentence starts lock to the real pauses
     from aiawaaz_tts import align_whisper, PUNCT
     text = " ".join(l["text"] for l in lines); toks = [w for w in text.split() if w.strip(PUNCT)]
-    W = align_whisper(str(mp3), text, lang)
+    from english import heard
+    W = align_whisper(str(mp3), heard(text, s[lang].get("sounds")) if lang == "hi" else text, lang)
     assert len(W) == len(toks), (len(W), len(toks))
     d = CODE / "data" / f"{i}_{lang}"; d.mkdir(parents=True, exist_ok=True)
     (d / "words.json").write_text(json.dumps([dict(x, w=t) for x, t in zip(W, toks)], ensure_ascii=False), encoding="utf-8")
@@ -168,6 +171,7 @@ def voice(s, lang):
         (d / "words.json").write_text(before, encoding="utf-8"); log(f"voice {lang}: pauses not matched, keeping Whisper's times")
     sh(sys.executable, CODE / "src/engine/tools/timeline.py", d / "script.txt", d / "words.json", wav, st / "timeline.ts")
     (st / "captions.ts").write_text(captions(toks, lang), encoding="utf-8")
+    (st / "voice.key").write_text(key)
     log(f"voice {lang}: {tl(st)[2] / 30:.1f} s, {len(toks)} words")
 
 
@@ -364,8 +368,7 @@ def run():
             s.setdefault("build", {"rounds": 0})["faults"] = [w for l in ("en", "hi") for w in (s.get("qa", {}).get(l) or {}).get("why", [])]
             s["build"]["fix_first"] = True; s["status"] = "building"
         for l in ("en", "hi"):
-            if not (CODE / f"src/videos/{s['id']}_{l}/timeline.ts").exists():
-                voice(s, l)
+            voice(s, l)   # does nothing while the words, tags and pauses are unchanged
         if s["status"] == "scripted":
             s["status"] = "voiced"
         save(s); pack(s["id"])

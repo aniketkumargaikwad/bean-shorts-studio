@@ -164,28 +164,28 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+    "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
     "gloss": "You'd never risk a 670 kilo satellite on two bulls. India did.",
     "screen": "670 किलो + 2 बैल",
     "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
     "sound": "bull snort and creak"
    },
    {
-    "text": "सैटेलाइट को ट्रक पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
+    "text": "satellite को truck पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
     "gloss": "Never test a satellite on a truck. India trusted 2 bulls.",
     "screen": "ट्रक नहीं!",
     "picture": "a truck spins away, two bulls run in",
     "sound": "truck horn"
    },
    {
-    "text": "भारत ने अपना सैटेलाइट बैलगाड़ी पर रख दिया!",
+    "text": "भारत ने अपना satellite बैलगाड़ी पर रख दिया!",
     "gloss": "India put its satellite on a bullock cart!",
     "screen": "बैलगाड़ी?!",
     "picture": "a cart rolls into frame",
     "sound": "wood creak"
    },
    {
-    "text": "दो बैलों के भरोसे सैटेलाइट? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
+    "text": "दो बैलों के भरोसे satellite? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
     "gloss": "You'd never risk a satellite on 2 bulls. India did. All 670 kilos of it.",
     "screen": "670 किलो + 2 बैल",
     "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
@@ -195,49 +195,49 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+    "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
     "tag": "[excited]",
     "pause": 0.4,
     "see": "same as English"
    },
    {
     "shot": "laugh",
-    "text": "फ़ोटो देखकर लोग आज भी हँसते हैं। \"ये है इनका स्पेस प्रोग्राम?\"",
+    "text": "photo देखकर लोग आज भी हँसते हैं। \"ये है इनका space program?\"",
     "tag": "[amused]",
     "pause": 0.3,
     "see": "same"
    },
    {
     "shot": "tease",
-    "text": "पर उन बैलों ने वो किया, जो कोई ट्रक नहीं कर सकता था।",
+    "text": "पर उन बैलों ने वो किया, जो कोई truck नहीं कर सकता था।",
     "tag": "[playful]",
     "pause": 0.4,
     "see": "same"
    },
    {
     "shot": "sick",
-    "text": "1981। सैटेलाइट का नाम था एप्पल। और उसका रेडियो सिग्नल गड़बड़ कर रहा था।",
+    "text": "1981। Satellite का नाम था APPLE। और उसका radio signal गड़बड़ कर रहा था।",
     "tag": "[excited]",
     "pause": 0.3,
     "see": "same"
    },
    {
     "shot": "dead",
-    "text": "स्पेस में सिग्नल टूट गया, तो उससे बात कौन करेगा?",
+    "text": "space में signal टूट गया, तो उससे बात कौन करेगा?",
     "tag": "[curious]",
     "pause": 0.5,
     "see": "same"
    },
    {
     "shot": "field",
-    "text": "तो टेस्ट करना था, खुले मैदान में।",
+    "text": "तो test करना था, खुले मैदान में।",
     "tag": "[happy]",
     "pause": 0.2,
     "see": "same"
    },
    {
     "shot": "truck",
-    "text": "पर लोहे का ट्रक तो रेडियो सिग्नल को वापस उछाल देता है!",
+    "text": "पर लोहे का truck तो radio signal को वापस उछाल देता है!",
     "tag": "[excited]",
     "pause": 0.3,
     "see": "same"
@@ -258,21 +258,21 @@
    },
    {
     "shot": "test",
-    "text": "वहाँ काम कर चुके एक साइंटिस्ट बताते हैं, टेस्ट ऐसे ही हुआ।",
+    "text": "वहाँ काम कर चुके एक scientist बताते हैं, test ऐसे ही हुआ।",
     "tag": "[happy]",
     "pause": 0.3,
     "see": "The scientist wipes his forehead; waves pass clean through the wood"
    },
    {
     "shot": "fly",
-    "text": "फिर एप्पल उड़ा, और दो साल से ज़्यादा चला!",
+    "text": "फिर APPLE उड़ा, और दो साल से ज़्यादा चला!",
     "tag": "[excited]",
     "pause": 0.4,
     "see": "The rocket climbs; the farmer and both bulls look up and wave"
    },
    {
     "shot": "end",
-    "text": "जिस फ़ोटो पर दुनिया हँसी? वही सबसे समझदार आइडिया था!",
+    "text": "जिस photo पर दुनिया हँसी? वही सबसे समझदार idea था!",
     "tag": "[playful]",
     "pause": 0,
     "see": "same"
@@ -393,7 +393,7 @@
    "overall": 84,
    "pass": true,
    "under": [],
-   "hook": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+   "hook": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
    "parts": {
     "hook": {
      "score": 68
@@ -426,7 +426,7 @@
    },
    "hooks": [
     {
-     "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+     "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
      "gloss": "You'd never risk a 670 kilo satellite on two bulls. India did.",
      "score": 68,
      "yt": 52,
@@ -435,7 +435,7 @@
      "picked": true
     },
     {
-     "text": "दो बैलों के भरोसे सैटेलाइट? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
+     "text": "दो बैलों के भरोसे satellite? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
      "gloss": "You'd never risk a satellite on 2 bulls. India did. All 670 kilos of it.",
      "score": 64,
      "yt": 55,
@@ -444,7 +444,7 @@
      "picked": false
     },
     {
-     "text": "सैटेलाइट को ट्रक पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
+     "text": "satellite को truck पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
      "gloss": "Never test a satellite on a truck. India trusted 2 bulls.",
      "score": 63,
      "yt": 42,
@@ -453,7 +453,7 @@
      "picked": false
     },
     {
-     "text": "भारत ने अपना सैटेलाइट बैलगाड़ी पर रख दिया!",
+     "text": "भारत ने अपना satellite बैलगाड़ी पर रख दिया!",
      "gloss": "India put its satellite on a bullock cart!",
      "score": 31,
      "yt": 32,

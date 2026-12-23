@@ -16,7 +16,8 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - S2: one idea; someone wants something, someone doubts it, one surprising mechanism seen from the inside, a funny payoff.
 - S3: a question to the viewer at least every 12 s. No side facts.
 - S4 hard: the whole story is told, 35 to 60 s, with an ending. Never only the opening.
-- S5: Hindi is everyday spoken Hinglish, never textbook Hindi.
+- S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
+  script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.
 
 ## 3. Picture and detail
 - P1 hard: characters are flat 2D drawings: big white head, thick dark outline, drawn clothes, thin dark limbs. Never 3D dolls.

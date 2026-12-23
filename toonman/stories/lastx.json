@@ -167,21 +167,21 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "आपकी ट्रेन के दो डिब्बे छूट गए! अब पीछे वाली ट्रेन को कौन रोकेगा?",
+    "text": "आपकी train के दो डिब्बे छूट गए! अब पीछे वाली train को कौन रोकेगा?",
     "gloss": "Your train just lost 2 coaches. But who stops the train behind?",
     "screen": "2 डिब्बे गायब!",
     "picture": "a coupling snaps with sparks right at the lens and two coaches roll away from the camera, a face in the window screams",
     "sound": "metal snap"
    },
    {
-    "text": "ये X कभी मत भूलना। हो सकता है आपकी ट्रेन के दो डिब्बे छूट गए हों!",
+    "text": "ये X कभी मत भूलना। हो सकता है आपकी train के दो डिब्बे छूट गए हों!",
     "gloss": "Never ignore this X. Your train may have lost 2 coaches.",
     "screen": "X कहाँ है?",
     "picture": "a giant yellow X races toward the lens and slams to a stop",
     "sound": "train horn"
    },
    {
-    "text": "ट्रेन के आख़िरी डिब्बे पर ये बड़ा सा X सजावट नहीं है!",
+    "text": "train के आख़िरी डिब्बे पर ये बड़ा सा X सजावट नहीं है!",
     "gloss": "That giant X on the last coach of a train is not decoration!",
     "screen": "सजावट नहीं!",
     "picture": "a giant X fills the frame",
@@ -191,49 +191,49 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "आपकी ट्रेन के दो डिब्बे छूट गए! अब पीछे वाली ट्रेन को कौन रोकेगा?",
+    "text": "आपकी train के दो डिब्बे छूट गए! अब पीछे वाली train को कौन रोकेगा?",
     "tag": "[excited]",
     "pause": 0.4,
     "see": "same as English"
    },
    {
     "shot": "brake",
-    "text": "ब्रेक तो अपने आप लग गए। बढ़िया।",
+    "text": "Brake तो अपने आप लग गए। बढ़िया।",
     "tag": "[amused]",
     "pause": 0.2,
     "see": "same"
    },
    {
     "shot": "stuck",
-    "text": "पर लोगों से भरे दो डिब्बे अब बीच पटरी पर खड़े हैं।",
+    "text": "पर लोगों से भरे दो डिब्बे अब बीच track पर खड़े हैं।",
     "tag": "[excited]",
     "pause": 0.3,
     "see": "same"
    },
    {
     "shot": "next",
-    "text": "और पीछे से दूसरी ट्रेन आ रही है!",
+    "text": "और पीछे से दूसरी train आ रही है!",
     "tag": "[excited]",
     "pause": 0.4,
     "see": "same"
    },
    {
     "shot": "how",
-    "text": "तो अगले स्टेशन को पता कैसे चलेगा?",
+    "text": "तो अगले station को पता कैसे चलेगा?",
     "tag": "[curious]",
     "pause": 0.5,
     "see": "same"
    },
    {
     "shot": "man",
-    "text": "वहाँ एक आदमी सिर्फ़ एक चीज़ देखता है। ट्रेन की पूँछ!",
+    "text": "वहाँ एक आदमी सिर्फ़ एक चीज़ देखता है। train की पूँछ!",
     "tag": "[playful]",
     "pause": 0.3,
     "see": "same"
    },
    {
     "shot": "yes",
-    "text": "X दिखा? मतलब पूरी ट्रेन आ गई। रास्ता साफ़!",
+    "text": "X दिखा? मतलब पूरी train आ गई। Line clear!",
     "tag": "[happy]",
     "pause": 0.3,
     "see": "same"
@@ -247,7 +247,7 @@
    },
    {
     "shot": "saved",
-    "text": "और दूसरी ट्रेन रुक गई। बिल्कुल आख़िरी पल में!",
+    "text": "और दूसरी train रुक गई। बिल्कुल आख़िरी पल में!",
     "tag": "[excited]",
     "pause": 0.4,
     "see": "same"
@@ -268,7 +268,7 @@
    },
    {
     "shot": "miss",
-    "text": "तो अगली बार ट्रेन छूट जाए, तो रोना मत।",
+    "text": "तो अगली बार train छूट जाए, तो रोना मत।",
     "tag": "[playful]",
     "pause": 0.2,
     "see": "The gentleman runs, misses the train"
@@ -387,7 +387,7 @@
    "overall": 88,
    "pass": true,
    "under": [],
-   "hook": "आपकी ट्रेन के दो डिब्बे छूट गए! अब पीछे वाली ट्रेन को कौन रोकेगा?",
+   "hook": "आपकी train के दो डिब्बे छूट गए! अब पीछे वाली train को कौन रोकेगा?",
    "parts": {
     "hook": {
      "score": 74
@@ -421,7 +421,7 @@
    },
    "hooks": [
     {
-     "text": "ये X कभी मत भूलना। हो सकता है आपकी ट्रेन के दो डिब्बे छूट गए हों!",
+     "text": "ये X कभी मत भूलना। हो सकता है आपकी train के दो डिब्बे छूट गए हों!",
      "gloss": "Never ignore this X. Your train may have lost 2 coaches.",
      "score": 76,
      "yt": 52,
@@ -430,7 +430,7 @@
      "picked": false
     },
     {
-     "text": "आपकी ट्रेन के दो डिब्बे छूट गए! अब पीछे वाली ट्रेन को कौन रोकेगा?",
+     "text": "आपकी train के दो डिब्बे छूट गए! अब पीछे वाली train को कौन रोकेगा?",
      "gloss": "Your train just lost 2 coaches. But who stops the train behind?",
      "score": 74,
      "yt": 65,
@@ -439,7 +439,7 @@
      "picked": true
     },
     {
-     "text": "ट्रेन के आख़िरी डिब्बे पर ये बड़ा सा X सजावट नहीं है!",
+     "text": "train के आख़िरी डिब्बे पर ये बड़ा सा X सजावट नहीं है!",
      "gloss": "That giant X on the last coach of a train is not decoration!",
      "score": 35,
      "yt": 34,

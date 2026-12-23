@@ -14,7 +14,7 @@ import argparse, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
 import video_qa as vq  # noqa: E402
 CATS, MIN_CAT, MIN_AVG = ("hook", "story", "picture", "detail", "sound", "subtitles"), 75, 80
 
@@ -46,7 +46,7 @@ def claude(prompt, cwd, timeout=900):
     raise RuntimeError("the reviewer gave no usable answer")
 
 
-def check_voice(video, text, lang):
+def check_voice(video, text, lang, sounds=None):
     """Every word of the script is really heard in the final mix. Whisper listens in 12 s windows (on a whole film it can
     silently stop half way, 23 Dec 2026) and letters are compared, because it spells Hindi loosely (भीछ for बीच)."""
     import numpy as np
@@ -55,8 +55,9 @@ def check_voice(video, text, lang):
     from aiawaaz_tts import _letters, lcs_pairs
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
                                      capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
-    if lang == "hi":   # Whisper writes "war" or "Onoda" in Hindi letters, so words spelled in Latin letters can't be compared
-        text = " ".join(w for w in text.split() if not re.search(r"[A-Za-z]", w))
+    if lang == "hi":   # Whisper writes "war" in Hindi letters: compare with how it sounds, leave out words we don't know
+        from english import heard as sounds_like
+        text = " ".join(w for w in sounds_like(text, sounds).split() if not re.search(r"[A-Za-z]", w))
     want, best = _letters(text), 0.0
     for size in ("small", "medium"):
         m = WhisperModel(size, device="cpu", compute_type="int8"); heard = []
@@ -76,12 +77,12 @@ def check_voice(video, text, lang):
     return st, f"{best:.0%} of the script heard, longest unheard stretch {gap} letters"
 
 
-def measured(video, text, lang):
+def measured(video, text, lang, sounds=None):
     dur = float(vq.probe(video)["format"]["duration"]); r = {}
     r["file"] = vq.check_spec(vq.probe(video), False)
     r["loudness"] = vq.check_loudness(video)
     r["dead air"] = vq.check_silence(video)
-    r["voice"] = check_voice(video, text, lang)
+    r["voice"] = check_voice(video, text, lang, sounds)
     r["black screens"] = vq.check_black(video)
     r["frozen picture"] = vq.check_frozen(video)
     r["first 2 s move"] = vq.check_hook_motion(video, dur)
@@ -139,7 +140,7 @@ def main():
     a = ap.parse_args()
     story = json.loads(Path(a.story).read_text(encoding="utf-8"))
     text = " ".join(l["text"] for l in story[a.lang]["lines"])
-    dur, m = measured(a.video, text, a.lang)
+    dur, m = measured(a.video, text, a.lang, story[a.lang].get("sounds"))
     if a.frames_note:
         note = Path(a.frames_note).read_text(encoding="utf-8").strip()
         m["every frame"] = {"status": "PASS" if note.endswith("none") else "FAIL", "note": note[:200]}
