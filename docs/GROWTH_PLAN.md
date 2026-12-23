@@ -19,7 +19,8 @@
    1. **Create the two YouTube channels** (brand accounts): youtube.com → profile picture → **Settings** →
       **Add or manage your channel(s)** → **Create a channel**. Names and handles: `Bach Nikle` / `@BachNikle` and `Someone Ruined It` / `@SomeoneRuinedIt`.
       Upload the avatar and banner Claude makes for them.
-   2. **Second Google Cloud project for uploads.** Bean now uses all 6 daily API uploads of the current
+   2. **WITHDRAWN 23 Dec 2026, do not do this:** Google allows one project per app, and the default limit is now 100 uploads a day (docs/STORY_CHANNELS.md, Part E).
+      ~~Second Google Cloud project for uploads.~~ Bean now uses all 6 daily API uploads of the current
       project (3 + 3), so new channels need their own. Same clicks as your first project:
       1. https://console.cloud.google.com → project picker → **New project** → name `shorts-uploads-2` → **Create**.
       2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.

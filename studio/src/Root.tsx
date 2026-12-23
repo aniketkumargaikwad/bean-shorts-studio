@@ -4,6 +4,7 @@ import {Avatar, Banner, BrandProps, Watermark} from './brand/Brand';
 import {MotionKitDemo} from './engine/Motion';
 import {Bean3DTroughEn, Bean3DTroughHi} from './engine/Bean3DPreview';
 import {FULL_FRAMES, TroughFullEn, TroughFullHi} from './engine/TroughFull';
+import {StoryAvatar, StoryBanner, StoryWatermark} from './brand/StoryBrand';
 import {EpisodeProps, EpisodeView, EpisodeModule, baseId} from './engine/Episode';
 import {FPS, Timeline} from './engine/kit';
 import {taipei101} from './episodes/taipei101';
@@ -78,6 +79,9 @@ export const RemotionRoot: React.FC = () => (
     <Still id="BrandAvatar" component={Avatar} width={800} height={800} defaultProps={BRAND_DEFAULT} />
     <Still id="BrandBanner" component={Banner} width={2560} height={1440} defaultProps={BRAND_DEFAULT} />
     <Still id="BrandWatermark" component={Watermark} width={150} height={150} defaultProps={BRAND_DEFAULT} />
+    <Still id="StoryAvatar" component={StoryAvatar} width={800} height={800} defaultProps={{lang: 'hi' as const}} />
+    <Still id="StoryBanner" component={StoryBanner} width={2560} height={1440} defaultProps={{lang: 'hi' as const}} />
+    <Still id="StoryWatermark" component={StoryWatermark} width={150} height={150} defaultProps={{lang: 'hi' as const}} />
     <Composition id="MotionKitDemo" component={MotionKitDemo} fps={FPS} width={1080} height={1920} durationInFrames={150} />
     <Composition id="Bean3DTroughHi" component={Bean3DTroughHi} fps={30} width={1080} height={1920} durationInFrames={540} />
     <Composition id="Bean3DTroughEn" component={Bean3DTroughEn} fps={30} width={1080} height={1920} durationInFrames={453} />

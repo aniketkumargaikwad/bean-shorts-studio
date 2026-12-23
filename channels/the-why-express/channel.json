@@ -1,0 +1,60 @@
+{
+  "slug": "the-why-express",
+  "name": "The Why Express",
+  "name_latin": "The Why Express",
+  "handle": "@TheWhyExpress",
+  "handle_backup": "@WhyExpressShorts",
+  "language": "en",
+  "voice": "AI Awaaz Brian V2 (AIA-64WK-HKJE-3DC3)",
+  "format": "story-3d",
+  "status": "kit ready, channel not created yet",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "posting_slot_local": "20:30",
+    "per_day_target": 1
+  },
+  "about": {
+    "description": "Why does every Indian train carry a giant X on its last coach? Why did India put a satellite on a bullock cart? How did steam trains drink water without stopping?\n\nEvery machine hides a reason, and every reason hides a story. The Why Express tells the real one, as a 45-second 3D cartoon.\n\n🚂 Trains: Indian Railways and the world's strangest lines\n🚢 Ships, bridges, tunnels and metros\n🛠️ Everyday things and how they really work\n✅ Every story checked against real sources\n\nGot a \"why?\" of your own? Leave it in the comments. It could be the next stop.\nSubscribe and get on board The Why Express.",
+    "keywords": [
+      "the why express",
+      "how it works",
+      "why trains",
+      "indian railways facts",
+      "train facts",
+      "engineering explained",
+      "how things work",
+      "ships explained",
+      "bridges explained",
+      "india facts",
+      "indian engineering",
+      "3d animation",
+      "animated stories",
+      "history of machines",
+      "science facts",
+      "did you know",
+      "shorts india"
+    ],
+    "upload_footer": "🔔 Every machine hides a reason. Subscribe to The Why Express.\n#shorts #howitworks #indianrailways",
+    "upload_tags": "how it works, trains, indian railways, engineering explained, india facts, 3d animation, the why express",
+    "playlists": [
+      {
+        "name": "Why Trains Do That",
+        "description": "The real reasons behind trains, from Indian Railways to steam."
+      },
+      {
+        "name": "Ships, Bridges & Tunnels",
+        "description": "How giant machines and structures really work."
+      },
+      {
+        "name": "Everyday Whys",
+        "description": "Ordinary things with extraordinary reasons."
+      }
+    ],
+    "pinned_comment": "Which \"why?\" should be the next stop? Tell us below 👇"
+  }
+}
