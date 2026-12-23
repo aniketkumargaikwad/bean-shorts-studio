@@ -7,6 +7,7 @@
 2. Looked-at checks: Claude looks at the first 2.4 s frame by frame and at the whole video, against toonman/QUALITY_BAR.md,
    and scores hook, story, picture, detail and subtitles. Each serious fault must name a second; those frames are then
    looked at again at full size, and only confirmed faults count.
+Two independent reviews; their scores are averaged and their confirmed faults added up.
 Pass = no measured FAIL, no confirmed serious fault, every category at 75 or more, average at 80 or more.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
@@ -142,12 +143,19 @@ def main():
         m["every frame"] = {"status": "PASS" if note.endswith("none") else "FAIL", "note": note[:200]}
     for k, v in m.items():
         print(f"{v['status']:5} {k}: {v['note']}", flush=True)
-    keep = Path(a.out).parent; keep.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        r = look(a.video, dur, story, a.lang, m, Path(tmp))
-        for f in Path(tmp).glob("*.jpg"):
-            (keep / f.name).write_bytes(f.read_bytes())
-    scores = {c: int(r.get(c, 0)) for c in CATS}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    # two reviewers who don't see each other's notes: one alone gave the same video 80 and 82, held and passed (23 Dec 2026)
+    views = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as tmp:
+            views.append(look(a.video, dur, story, a.lang, m, Path(tmp)))
+    r = min(views, key=lambda v: sum(int(v.get(c, 0)) for c in CATS))   # the stricter one speaks
+    for f in (f for v in views if v is not r for f in v.get("faults", [])):
+        near = [g for g in r["faults"] if abs(float(g["t"]) - float(f["t"])) < 1 and g.get("confirmed")]
+        if not (near and f.get("confirmed")):   # the same moment reported by both counts once
+            r["faults"].append(f)
+    r["faults"].sort(key=lambda f: float(f["t"]))
+    scores = {c: round(sum(int(v.get(c, 0)) for v in views) / len(views)) for c in CATS}
     avg = round(sum(scores.values()) / len(CATS))
     why = [f"{k}: {v['note']}" for k, v in m.items() if v["status"] == "FAIL"]
     why += [f"{f['t']} s: {f['what']}" for f in r.get("faults", []) if f.get("confirmed")]
