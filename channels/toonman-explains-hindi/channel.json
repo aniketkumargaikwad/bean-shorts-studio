@@ -1,0 +1,62 @@
+{
+  "slug": "toonman-explains-hindi",
+  "name": "ToonMan Explains Hindi",
+  "name_latin": "ToonMan Explains Hindi",
+  "handle": "@ToonManExplainsHindi",
+  "handle_backup": "@ToonManHindi",
+  "language": "hi",
+  "voice": "AI Awaaz Bunty V2 (AIA-58TP-ZDZK-V752)",
+  "format": "story-3d",
+  "status": "kit ready, channel not created yet",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "posting_slot_local": "19:30",
+    "per_day_target": 1
+  },
+  "about": {
+    "description": "आख़िरी डिब्बे पर X क्यों बना होता है? भारत ने अपना सैटेलाइट बैलगाड़ी पर क्यों रखा? चलती ट्रेन में पानी कैसे भरता था?\n\nहर मशीन के पीछे एक राज़ है, और हर राज़ के पीछे एक कहानी। यहाँ ट्रेन, जहाज़, पुल, प्लेन और रोज़ की चीज़ों के असली कारण मिलेंगे, 45 सेकंड की 3D कार्टून कहानी में।\n\n🚂 भारतीय रेल और दुनिया की ट्रेनें\n🚢 जहाज़, पुल, सुरंग और मेट्रो\n🛠️ रोज़ की चीज़ें असल में कैसे काम करती हैं\n✅ हर कहानी असली स्रोतों से जाँची हुई\n\nआपके मन में भी कोई \"क्यों?\" है? कमेंट में लिखिए, अगली कहानी उसी पर बन सकती है।\nसब्सक्राइब कीजिए ToonMan Explains Hindi, और हर चीज़ के पीछे का असली कारण जानिए।",
+    "keywords": [
+      "toonman explains hindi",
+      "toonman explains",
+      "toonman hindi",
+      "kaise kaam karta hai",
+      "kyon hota hai",
+      "train facts in hindi",
+      "indian railways facts hindi",
+      "भारतीय रेल",
+      "machine kaise kaam karti hai",
+      "engineering facts hindi",
+      "how it works hindi",
+      "science facts hindi",
+      "ship facts hindi",
+      "bridge kaise banta hai",
+      "hindi facts",
+      "3d animation hindi",
+      "rochak tathya",
+      "amazing facts hindi",
+      "hindi shorts"
+    ],
+    "upload_footer": "🔔 हर मशीन के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।\n#shorts #hindifacts #indianrailways",
+    "upload_tags": "kaise kaam karta hai, train facts hindi, indian railways, engineering hindi, hindi facts, 3d animation, toonman explains hindi",
+    "playlists": [
+      {
+        "name": "ट्रेन के राज़",
+        "description": "भारतीय रेल और दुनिया की ट्रेनों के असली कारण।"
+      },
+      {
+        "name": "जहाज़, पुल और सुरंग",
+        "description": "बड़ी मशीनें और बड़े निर्माण असल में कैसे काम करते हैं।"
+      },
+      {
+        "name": "रोज़ की चीज़ें",
+        "description": "जो रोज़ देखते हैं, उसके पीछे की कहानी।"
+      }
+    ],
+    "pinned_comment": "अगली कहानी किस पर बनाएँ? अपना \"क्यों?\" नीचे लिखिए 👇"
+  }
+}

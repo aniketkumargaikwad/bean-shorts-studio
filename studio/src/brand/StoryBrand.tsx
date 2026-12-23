@@ -1,4 +1,4 @@
-/** Profile picture, banner and watermark of the two 3D story channels (23 Dec 2026): "इसके पीछे क्या?" and "The Why Express". */
+/** Profile picture, banner and watermark of the two 3D story channels (23 Dec 2026): ToonMan Explains Hindi and ToonMan Explains. */
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont} from '@remotion/google-fonts/Poppins';
@@ -6,9 +6,9 @@ import {loadFont} from '@remotion/google-fonts/Poppins';
 const {fontFamily} = loadFont('normal', {weights: ['600', '700', '800', '900'], subsets: ['latin', 'devanagari']});
 export type StoryBrandProps = {lang: 'hi' | 'en'};
 const B = {
-  hi: {name: 'इसके पीछे क्या?', line: 'ट्रेन, जहाज़, पुल और मशीनों के असली राज़', face: 'face_hero', bg: ['#FFB02E', '#F2541B'], ring: '#7A1F06', scene: 'bg_hi.jpg', size: 168,
+  hi: {name: 'ToonMan Explains', line: 'ट्रेन, जहाज़, पुल और मशीनों के असली राज़', face: 'face_hero', bg: ['#FFB02E', '#F2541B'], ring: '#7A1F06', scene: 'bg_hi.jpg', size: 168,
     cast: ['gent_smug', 'hero_spoon']},
-  en: {name: 'The Why Express', line: 'The real reason behind trains, ships, bridges & machines', face: 'face_driver', bg: ['#FFD34D', '#F29A12'], ring: '#0F2C4D', scene: 'bg_en.jpg', size: 158,
+  en: {name: 'ToonMan Explains', line: 'The real reason behind trains, ships, bridges & machines', face: 'face_driver', bg: ['#FFD34D', '#F29A12'], ring: '#0F2C4D', scene: 'bg_en.jpg', size: 158,
     cast: ['porter_laugh', 'driver_cheer']},
 };
 const pic = (n: string) => staticFile(`storybrand/${n}`);
@@ -47,8 +47,9 @@ export const StoryBanner: React.FC<StoryBrandProps & {guide?: boolean}> = ({lang
           filter: 'drop-shadow(0 18px 22px rgba(0,0,0,.5))'}} />
       ))}
       <div style={{position: 'absolute', left: 770, width: 1020, top: 508, height: 424, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily, textAlign: 'center'}}>
-        <div style={{fontSize: b.size * (lang === 'hi' ? 0.86 : 0.7), fontWeight: 900, lineHeight: 1.12, color: '#FFD34D', whiteSpace: 'nowrap', letterSpacing: lang === 'hi' ? 0 : -3,
+        <div style={{fontSize: 106, fontWeight: 900, lineHeight: 1.12, color: '#FFD34D', whiteSpace: 'nowrap', letterSpacing: -3,
           textShadow: '0 5px 0 #140c10, 4px 0 0 #140c10, -4px 0 0 #140c10, 0 -4px 0 #140c10, 0 14px 34px rgba(0,0,0,.65)'}}>{b.name}</div>
+        {lang === 'hi' && <div style={{marginTop: 8, padding: '2px 34px 0', borderRadius: 18, background: '#E8431C', border: '5px solid #140c10', color: 'white', fontSize: 54, fontWeight: 900, lineHeight: 1.35}}>हिंदी</div>}
         <div style={{fontSize: lang === 'hi' ? 40 : 33, fontWeight: 700, color: 'white', marginTop: 14, lineHeight: 1.3, textShadow: '0 3px 14px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.8)'}}>{b.line}</div>
       </div>
       {guide && <div style={{position: 'absolute', left: 507, top: 508, width: 1546, height: 423, border: '4px dashed red', boxSizing: 'border-box'}} />}

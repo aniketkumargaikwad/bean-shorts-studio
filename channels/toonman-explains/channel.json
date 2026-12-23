@@ -1,9 +1,9 @@
 {
-  "slug": "the-why-express",
-  "name": "The Why Express",
-  "name_latin": "The Why Express",
-  "handle": "@TheWhyExpress",
-  "handle_backup": "@WhyExpressShorts",
+  "slug": "toonman-explains",
+  "name": "ToonMan Explains",
+  "name_latin": "ToonMan Explains",
+  "handle": "@ToonManExplains",
+  "handle_backup": "@ToonManExplainsWhy",
   "language": "en",
   "voice": "AI Awaaz Brian V2 (AIA-64WK-HKJE-3DC3)",
   "format": "story-3d",
@@ -19,9 +19,11 @@
     "per_day_target": 1
   },
   "about": {
-    "description": "Why does every Indian train carry a giant X on its last coach? Why did India put a satellite on a bullock cart? How did steam trains drink water without stopping?\n\nEvery machine hides a reason, and every reason hides a story. The Why Express tells the real one, as a 45-second 3D cartoon.\n\n🚂 Trains: Indian Railways and the world's strangest lines\n🚢 Ships, bridges, tunnels and metros\n🛠️ Everyday things and how they really work\n✅ Every story checked against real sources\n\nGot a \"why?\" of your own? Leave it in the comments. It could be the next stop.\nSubscribe and get on board The Why Express.",
+    "description": "Why does every Indian train carry a giant X on its last coach? Why did India put a satellite on a bullock cart? How did steam trains drink water without stopping?\n\nEvery machine hides a reason, and every reason hides a story. ToonMan tells the real one, as a 45-second 3D cartoon.\n\n🚂 Trains: Indian Railways and the world's strangest lines\n🚢 Ships, bridges, tunnels and metros\n🛠️ Everyday things and how they really work\n✅ Every story checked against real sources\n\nGot a \"why?\" of your own? Leave it in the comments. It could be the next story.\nSubscribe to ToonMan Explains.",
     "keywords": [
-      "the why express",
+      "toonman explains",
+      "toonman",
+      "toon man explains",
       "how it works",
       "why trains",
       "indian railways facts",
@@ -39,8 +41,8 @@
       "did you know",
       "shorts india"
     ],
-    "upload_footer": "🔔 Every machine hides a reason. Subscribe to The Why Express.\n#shorts #howitworks #indianrailways",
-    "upload_tags": "how it works, trains, indian railways, engineering explained, india facts, 3d animation, the why express",
+    "upload_footer": "🔔 Every machine hides a reason. Subscribe to ToonMan Explains.\n#shorts #howitworks #indianrailways",
+    "upload_tags": "how it works, trains, indian railways, engineering explained, india facts, 3d animation, toonman explains",
     "playlists": [
       {
         "name": "Why Trains Do That",
@@ -55,6 +57,6 @@
         "description": "Ordinary things with extraordinary reasons."
       }
     ],
-    "pinned_comment": "Which \"why?\" should be the next stop? Tell us below 👇"
+    "pinned_comment": "Which \"why?\" should be next? Tell us below 👇"
   }
 }

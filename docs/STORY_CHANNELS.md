@@ -2,10 +2,10 @@
 
 | | Hindi | English |
 |---|---|---|
-| Name | इसके पीछे क्या? | The Why Express |
-| Handle | `@IskePeecheKya` (backup `@IskePeecheKyaHai`) | `@TheWhyExpress` (backup `@WhyExpressShorts`) |
-| Texts to paste | [channels/iske-peeche-kya/ABOUT.md](../channels/iske-peeche-kya/ABOUT.md) | [channels/the-why-express/ABOUT.md](../channels/the-why-express/ABOUT.md) |
-| Pictures | [channels/iske-peeche-kya/brand](../channels/iske-peeche-kya/brand) | [channels/the-why-express/brand](../channels/the-why-express/brand) |
+| Name | ToonMan Explains Hindi | ToonMan Explains |
+| Handle | `@ToonManExplainsHindi` (backup `@ToonManHindi`) | `@ToonManExplains` (backup `@ToonManExplainsWhy`) |
+| Texts to paste | [channels/toonman-explains-hindi/ABOUT.md](../channels/toonman-explains-hindi/ABOUT.md) | [channels/toonman-explains/ABOUT.md](../channels/toonman-explains/ABOUT.md) |
+| Pictures | [channels/toonman-explains-hindi/brand](../channels/toonman-explains-hindi/brand) | [channels/toonman-explains/brand](../channels/toonman-explains/brand) |
 | Posting time | 7:30 pm IST | 8:30 pm IST |
 
 One idea for both: **the real reason behind trains, ships, bridges and machines, told as a 45-second cartoon story.** India first: about
@@ -41,7 +41,7 @@ show the **new** channel, not Bean.
    | Upload defaults → Basic info | Description, Tags | paste both *Default … for uploads* |
    | Upload defaults → Basic info | Visibility | **Public** |
    | Upload defaults → Advanced settings | Category | **Education** |
-   | Upload defaults → Advanced settings | Video language; title and description language | **Hindi** for इसके पीछे क्या?, **English** for The Why Express |
+   | Upload defaults → Advanced settings | Video language; title and description language | **Hindi** for ToonMan Explains Hindi, **English** for ToonMan Explains |
    | Upload defaults → Advanced settings | Shorts remixing | **Allow video and audio remixing** |
    | Community | Comments | allow all; hold potentially inappropriate ones for review |
 
