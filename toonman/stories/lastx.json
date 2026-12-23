@@ -1,7 +1,7 @@
 {
  "id": "lastx",
  "order": 5,
- "status": "scripted",
+ "status": "building",
  "series": "trains",
  "topic": "The X on the last coach of an Indian train",
  "why": "Every Indian has seen it, few know it; train stories were the reference channel's best",
@@ -398,5 +398,9 @@
    ]
   }
  },
- "updated": "2026-12-23T09:18:39Z"
+ "updated": "2026-12-23T10:04:56Z",
+ "build": {
+  "rounds": 0,
+  "faults": []
+ }
 }
