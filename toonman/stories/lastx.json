@@ -130,11 +130,18 @@
     "see": "The red tail lamp clicks on beside the X, the porter's face glows red"
    },
    {
+    "shot": "miss",
+    "text": "So next time you miss your train, don't cry.",
+    "tag": "[playful]",
+    "pause": 0.2,
+    "see": "The gentleman runs, trips over the goat and misses the train"
+   },
+   {
     "shot": "end",
-    "text": "So next time you miss your train, don't cry. Check its X, and wave.",
+    "text": "Check its X, and wave!",
     "tag": "[playful]",
     "pause": 0,
-    "see": "The gentleman runs, misses the train, sees the X, salutes it; his suitcase is still on board"
+    "see": "He sees the X and salutes it; his suitcase waves goodbye from the window"
    }
   ],
   "description": "That big X on the last coach is not decoration. It tells every station that the whole train has arrived and nobody was left behind.\n\nNo X on the last coach? Railway staff treat it as an emergency.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
@@ -313,7 +320,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 43.7,
+     "seconds": 43.9,
      "issues": []
     },
     "title": {

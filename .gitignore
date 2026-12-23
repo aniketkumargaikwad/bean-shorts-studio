@@ -44,3 +44,10 @@ ReadyVideos/
 ReversedEngineered/
 Short video references/
 .wrangler/
+
+# the 3D engine and work files of toonman/build.py (private, on Drive)
+/code/
+/engine.tgz
+/story.tgz
+/_runs.json
+.claude/launch.json

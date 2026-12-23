@@ -1,0 +1,106 @@
+# ToonMan stories, fully in the cloud: write -> score -> voice -> build -> preview + strict review + repairs -> full HD
+# render -> quality gate -> posting queue. Started by the Cloudflare Worker (STUDIO_JOBS); leaves at once while enough
+# finished videos wait. A run that ends early is continued by the next one (toonman/build.py).
+# The 3D engine and all pictures stay on the owner's Drive: this repo is public.
+name: toon
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "one story id (empty = next one)", default: ""}
+permissions: {contents: write}
+concurrency: {group: toon, cancel-in-progress: false}
+env: {PYTHONUTF8: "1", DRIVE: "gdrive:YoutubeAutomation/StudioShorts"}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}", langs: "${{ steps.b.outputs.langs }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - id: b
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
+        run: python toonman/build.py run
+      - name: Save the story, its scores and its state
+        if: always()
+        env: {PUSH_URL: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"}
+        run: |
+          git config user.name toonman-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add toonman/stories toonman/ideas.json toonman/dashboard.json; git diff --cached --quiet && exit 0
+          git commit -qm "Story: ${{ steps.b.outputs.id || 'progress' }}"
+          for n in 1 2 3 4 5; do
+            git push -q "$PUSH_URL" HEAD:main && exit 0
+            git pull -q --rebase -X theirs "$PUSH_URL" main || git rebase --abort; sleep $((n * 4))
+          done; exit 1
+  render:
+    needs: make
+    if: needs.make.outputs.render == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}
+    env: {ID: "${{ needs.make.outputs.id }}", L: "${{ matrix.c.lang }}", K: "${{ matrix.c.k }}", R: "${{ matrix.c.r }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false", whisper: "false"}
+      - name: Render these frames at double size (sharp after reducing)
+        run: |
+          mkdir code && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code && cd code
+          npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure
+          for try in 1 2; do
+            VIDEO="${ID}_$L" REMOTION_LOOK=full REMOTION_GL=swangle npx remotion render src/index.ts Video out/c.mp4 --frames="$R" --muted --codec h264 --crf 12 --scale=2 --concurrency=2 --timeout=400000 --log=error && break
+            [ $try = 2 ] && exit 1
+          done
+          rclone copyto out/c.mp4 "$DRIVE/_work/$ID/parts/$L/c$K.mp4" --retries 5
+  finish:
+    needs: [make, render]
+    if: ${{ !cancelled() && needs.make.outputs.render == 'true' && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {l: "${{ fromJSON(needs.make.outputs.langs) }}"}}
+    env: {ID: "${{ needs.make.outputs.id }}", L: "${{ matrix.l }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - name: Join, check every frame, gate, queue
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", CHUNKS: "9"}
+        run: |
+          mkdir -p code out && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code
+          rclone copy "$DRIVE/_work/$ID/parts/$L" parts --retries 5
+          N=$(sed -n 's/.*OLD_TOTAL = \([0-9]*\).*/\1/p' "code/src/videos/${ID}_$L/timeline.ts")
+          python code/tools/join_chunks.py video.mp4 1080x1920 "code/public/${ID}_$L/mix.wav" 0 $((N - 1)) parts
+          python code/tools/check_black.py video.mp4 | tee checks.txt || true
+          python toonman/gate.py video.mp4 --story "toonman/stories/$ID.json" --lang "$L" --out "out/$ID.$L.report.json" --frames-note checks.txt
+          python toonman/publish.py one "$ID" "$L" video.mp4 "out/$ID.$L.report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "report-${{ matrix.l }}", path: "out/*.report.json", retention-days: 14, if-no-files-found: ignore}
+  save:
+    needs: [make, finish]
+    if: ${{ !cancelled() && needs.make.outputs.render == 'true' }}
+    runs-on: ubuntu-latest
+    env: {ID: "${{ needs.make.outputs.id }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false", whisper: "false"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "report-*", path: reports, merge-multiple: true}
+      - run: |
+          git config user.name toonman-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for n in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 toonman/publish.py collect reports
+            git add toonman; git diff --cached --quiet && break
+            git commit -qm "Quality gate: $ID" && git push -q origin HEAD:main && break
+            sleep $((n * 4))
+          done
+          python3 toonman/publish.py finish "$ID"

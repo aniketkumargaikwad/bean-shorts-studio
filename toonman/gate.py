@@ -45,12 +45,40 @@ def claude(prompt, cwd, timeout=900):
     raise RuntimeError("the reviewer gave no usable answer")
 
 
+def check_voice(video, text, lang):
+    """Every word of the script is really heard in the final mix. Whisper listens in 12 s windows (on a whole film it can
+    silently stop half way, 23 Dec 2026) and letters are compared, because it spells Hindi loosely (भीछ for बीच)."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    sys.path.insert(0, str(ROOT / "tools" / "voices"))
+    from aiawaaz_tts import _letters, lcs_pairs
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                                     capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+    want, best = _letters(text), 0.0
+    for size in ("small", "medium"):
+        m = WhisperModel(size, device="cpu", compute_type="int8"); heard = []
+        for a in range(0, len(x), int(10.5 * 16000)):   # 1.5 s overlap, so no word is cut in two
+            part = x[a:a + 12 * 16000]
+            if len(part) > 8000:
+                heard += [s.text for s in m.transcribe(part, language=lang, beam_size=5, condition_on_previous_text=False)[0]]
+        got = _letters(" ".join(heard)); hit = {i for i, _ in lcs_pairs(want, got)}
+        # the longest stretch of script that was not heard at all: a covered or missing sentence
+        gap = run = 0
+        for i in range(len(want)):
+            run = 0 if i in hit else run + 1; gap = max(gap, run)
+        ratio = len(hit) / max(1, len(want)); best = max(best, ratio)
+        if ratio >= 0.85 and gap < 14:
+            return "PASS", f"{ratio:.0%} of the script heard, in order"
+    st = "FAIL" if best < 0.72 or gap >= 25 else "WARN"
+    return st, f"{best:.0%} of the script heard, longest unheard stretch {gap} letters"
+
+
 def measured(video, text, lang):
     dur = float(vq.probe(video)["format"]["duration"]); r = {}
     r["file"] = vq.check_spec(vq.probe(video), False)
     r["loudness"] = vq.check_loudness(video)
     r["dead air"] = vq.check_silence(video)
-    r["voice"] = vq.check_voice(video, text, lang)
+    r["voice"] = check_voice(video, text, lang)
     r["black screens"] = vq.check_black(video)
     r["frozen picture"] = vq.check_frozen(video)
     r["first 2 s move"] = vq.check_hook_motion(video, dur)
@@ -104,10 +132,14 @@ Answer with JSON only:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--story", required=True); ap.add_argument("--lang", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--frames-note", help="output of the engine's every-frame check for black patches")
     a = ap.parse_args()
     story = json.loads(Path(a.story).read_text(encoding="utf-8"))
     text = " ".join(l["text"] for l in story[a.lang]["lines"])
     dur, m = measured(a.video, text, a.lang)
+    if a.frames_note:
+        note = Path(a.frames_note).read_text(encoding="utf-8").strip()
+        m["every frame"] = {"status": "PASS" if note.endswith("none") else "FAIL", "note": note[:200]}
     for k, v in m.items():
         print(f"{v['status']:5} {k}: {v['note']}", flush=True)
     keep = Path(a.out).parent; keep.mkdir(parents=True, exist_ok=True)

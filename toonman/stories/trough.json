@@ -85,7 +85,8 @@
    "engineering explained",
    "toonman explains"
   ],
-  "thumb_at": 1.2
+  "thumb_at": 1.2,
+  "owner_approved": true
  },
  "hi": {
   "title": "चलती ट्रेन में पानी कैसे भरता था? 🚂",
@@ -165,7 +166,8 @@
    "3d animation hindi",
    "toonman explains hindi"
   ],
-  "thumb_at": 1.2
+  "thumb_at": 1.2,
+  "owner_approved": true
  },
  "scores": {
   "en": {
@@ -415,5 +417,6 @@
    "at": "2026-12-23T09:09:17Z"
   }
  },
- "updated": "2026-12-23T09:09:17Z"
+ "updated": "2026-12-23T09:09:17Z",
+ "made_elsewhere": true
 }

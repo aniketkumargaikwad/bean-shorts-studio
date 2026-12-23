@@ -2,6 +2,7 @@
 
     python toonman/publish.py one <id> <lang> <video.mp4> <report.json>   Drive: queue (pass) or held (fail)
     python toonman/publish.py collect <folder of *.report.json>           story files + toonman/dashboard.json
+    python toonman/publish.py finish <id>                                 after a pass: keep the new sets and characters, clean up
 """
 import datetime as dt, json, subprocess, sys
 from pathlib import Path
@@ -37,6 +38,8 @@ def one(i, lang, video, report):
     rclone("copyto", video, f"{dest}/{i}.mp4")
     (tmp / "post.json").write_text(json.dumps(post_json(story, lang, rep), ensure_ascii=False, indent=1), encoding="utf-8")
     rclone("copyto", tmp / "post.json", f"{dest}/{i}.post.json")   # last: it tells the posting job the video is complete
+    if rep["pass"]:   # an earlier held copy of this video is out of date now
+        subprocess.run(["rclone", "delete", f"{DRIVE}/{SLUG[lang]}/held", "--include", f"{i}.*"], check=False)
     print(f"{i} {lang}: {'queued' if rep['pass'] else 'held'}")
 
 
@@ -55,6 +58,18 @@ def collect(folder):
     rebuild()
 
 
+def finish(i):
+    """A passed story's sources become the engine for the next ones, so the library of sets and roles grows."""
+    s = json.loads(story_path(i).read_text(encoding="utf-8"))
+    if s["status"] != "queued":
+        return print(f"{i} is {s['status']}: its work stays for the next repair")
+    day = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
+    rclone("moveto", f"{DRIVE}/_engine/engine.tgz", f"{DRIVE}/_engine/old/engine-{day}-before-{i}.tgz")
+    rclone("moveto", f"{DRIVE}/_work/{i}/story.tgz", f"{DRIVE}/_engine/engine.tgz")
+    rclone("purge", f"{DRIVE}/_work/{i}/parts")   # only the render pieces this workflow made
+    print(f"{i}: engine updated")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"one": one, "collect": collect}[sys.argv[1]](*sys.argv[2:])
+    {"one": one, "collect": collect, "finish": finish}[sys.argv[1]](*sys.argv[2:])

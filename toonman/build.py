@@ -1,0 +1,397 @@
+"""Makes one ToonMan story from idea to "ready to render", in the cloud (.github/workflows/toon.yml). No laptop, no person.
+
+    python toonman/build.py run            pick the next story and take it as far as it can go
+    python toonman/build.py check <id>     cues + the engine's own checks, both languages (used by the scene builder)
+    python toonman/build.py cues <id>      (used by the scene builder) check cues.json, write cues.ts, copy shared files to the Hindi folder
+
+Stages kept in the story file: scripted -> voiced -> building -> rendering -> queued (or held -> building again).
+Each stage's work is saved on Drive (_work/<id>/), so a run that stops is continued by the next one and a voice is
+never paid for twice. The full HD render starts only after a strict reviewer has passed a full preview.
+"""
+import datetime as dt, hashlib, json, math, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TM, STORIES, CODE = ROOT / "toonman", ROOT / "toonman" / "stories", ROOT / "code"
+sys.path[:0] = [str(TM), str(ROOT / "tools"), str(ROOT / "tools" / "voices")]
+DRIVE = "gdrive:YoutubeAutomation/StudioShorts"
+SLUG = {"en": "toonman-explains", "hi": "toonman-explains-hindi"}
+VOICE = {"en": ("AIA-64WK-HKJE-3DC3", "en-US"), "hi": ("AIA-58TP-ZDZK-V752", "hi-IN")}   # locked by the owner: Brian V2, Bunty V2
+STOCK = int(os.environ.get("STOCK", "4"))           # finished videos to keep waiting per channel
+CHUNKS = int(os.environ.get("CHUNKS", "9"))         # render machines per language (2 x 9 + posting job <= 20)
+MAX_ROUNDS = 6                                      # reviews a story may need before it waits for a person
+T0, BUDGET = time.monotonic(), float(os.environ.get("BUDGET_MIN", "320")) * 60
+TOOLS = "Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(node:*),Bash(npx:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(bash tools/shots.sh:*),Bash(ls:*),Bash(cat:*),Bash(cd:*),Bash(mkdir:*),Bash(cp:*),Bash(grep:*),Bash(sed:*)"
+left = lambda: BUDGET - (time.monotonic() - T0)
+now = lambda: dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(m):
+    print(f"[{(time.monotonic() - T0) / 60:5.1f} min] {m}", flush=True)
+
+
+def sh(*a, cwd=ROOT, check=True, env=None, timeout=None):
+    p = subprocess.run([str(x) for x in a], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+                       env={**os.environ, **(env or {})})
+    if check and p.returncode:
+        raise RuntimeError(f"{' '.join(map(str, a))[:140]} -> {p.returncode}: {(p.stdout + p.stderr)[-1500:]}")
+    return p
+
+
+def rclone(*a, check=True):
+    return sh("rclone", *a, "--retries", "5", "--timeout", "300s", check=check).stdout
+
+
+def load(i):
+    return json.loads((STORIES / f"{i}.json").read_text(encoding="utf-8"))
+
+
+def save(s):
+    s["updated"] = now()
+    (STORIES / f"{s['id']}.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    from score import rebuild
+    rebuild()
+
+
+def report(status, msg):
+    """One line on the dashboard's Pipeline page (the posting job copies _studio_runs.json)."""
+    log(f"{status}: {msg}")
+    f = f"{DRIVE}/_studio_runs.json"
+    try:
+        runs = json.loads(rclone("cat", f, check=False) or "[]")
+    except ValueError:
+        runs = []
+    runs.insert(0, {"at": now(), "status": status, "message": msg[:300], "run": os.environ.get("GITHUB_RUN_ID", "")})
+    p = ROOT / "_runs.json"; p.write_text(json.dumps(runs[:40], ensure_ascii=False), encoding="utf-8")
+    rclone("copyto", p, f, check=False); p.unlink()
+
+
+class Limit(RuntimeError):
+    """Claude's usage limit or login: not the story's fault, the next run carries on."""
+
+
+def claude(prompt, minutes, tools=TOOLS, cwd=ROOT):
+    """The writer/builder. Every login is kept away from it: not in its environment, Drive's file moved aside."""
+    conf = Path.home() / ".config/rclone/rclone.conf"; away = conf.with_suffix(".away")
+    env = {k: v for k, v in os.environ.items() if not re.search(r"RCLONE|GITHUB_TOKEN|GH_TOKEN|AIAWAAZ|ELEVEN|YT_|ACTIONS_", k)}
+    blob = conf.read_bytes() if conf.exists() else None
+    if blob:
+        conf.unlink()
+    try:
+        p = subprocess.run(["claude", "-p", "--model", os.environ.get("BUILD_MODEL", "opus"), "--permission-mode", "acceptEdits", "--allowedTools", tools, "--max-turns", "400"],
+                           input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=minutes * 60, env=env)
+    except subprocess.TimeoutExpired:
+        log(f"claude stopped after {minutes:.0f} min; carrying on with what it made")
+        return ""
+    finally:
+        if blob:
+            conf.write_bytes(blob)
+    out = (p.stdout or "").strip(); log(f"claude ({p.returncode}): {out[-400:]}")
+    if p.returncode and re.search(r"limit|overloaded|authenticat|OAuth|/login", out + p.stderr, re.I):
+        raise Limit(f"Claude is not available right now ({(out or p.stderr)[-160:]})")
+    return out
+
+
+# ---------------------------------------------------------------- cues: one scene source for two voices
+norm = lambda s: re.sub(r"[\s\"'“”‘’,.?!;:।…\-—()]", "", s.lower())
+
+
+def tl(st):
+    t = (Path(st) / "timeline.ts").read_text(encoding="utf-8")
+    g = lambda k, pat: json.loads(re.search(rf"{k}[^=]*= ({pat});", t, re.S).group(1))
+    return g("SHOT_REAL", r"\{.*?\}"), g("WORDS_REAL", r"\[.*?\]"), int(re.search(r"OLD_TOTAL = (\d+)", t).group(1))
+
+
+def cue_times(st, lang):
+    shots, words, total = tl(st); order = sorted(shots.items(), key=lambda x: x[1]); out = {}
+    for name, d in json.loads((Path(st) / "cues.json").read_text(encoding="utf-8")).items():
+        shot, word = d[lang][:2]
+        if shot not in shots:
+            raise SystemExit(f"cue '{name}' ({lang}): no shot '{shot}'. Shots: {', '.join(k for k, _ in order)}")
+        a = shots[shot]; b = next((t for _, t in order if t > a), 1e9)
+        inside = [w for w in words if a - .01 <= w[1] < b - .01]
+        hit = [w[1] for w in inside if norm(w[0]) == norm(word)]
+        if not hit:
+            raise SystemExit(f"cue '{name}' ({lang}): '{word}' is not said in shot '{shot}'. Words there: {' '.join(w[0] for w in inside)}")
+        out[name] = hit[(d[lang][2] if len(d[lang]) > 2 else 1) - 1]
+    return out
+
+
+def cues(i):
+    en, hi = CODE / f"src/videos/{i}_en", CODE / f"src/videos/{i}_hi"
+    own = {"timeline.ts", "captions.ts", "cues.ts"}
+    for f in en.iterdir():
+        if f.is_file() and f.name not in own:
+            shutil.copy2(f, hi / f.name)
+    for lang, st in (("en", en), ("hi", hi)):
+        t = cue_times(st, lang)
+        (st / "cues.ts").write_text("// GENERATED by toonman/build.py cues: seconds of each named moment in this language\n"
+                                    f"export const ID = '{i}_{lang}';\nconst T: Record<string, number> = {json.dumps(t)};\n"
+                                    "export const CUE = (n: string) => { if (!(n in T)) throw new Error('unknown cue ' + n); return T[n]; };\n", encoding="utf-8")
+        shots = tl(st)[0]
+        for s, at, off, name, g, _ in json.loads((st / "sfx.json").read_text(encoding="utf-8")) if (st / "sfx.json").exists() else []:
+            from mix import SYNTH
+            if s not in shots or (at and at[1:] not in t) or not (name in SYNTH or (CODE / f"public/sfx/{name}.wav").exists()):
+                raise SystemExit(f"sfx.json: check shot '{s}', cue '{at}', sound '{name}'")
+        print(f"{i}_{lang}: {len(t)} cues ok")
+
+
+# ---------------------------------------------------------------- voice
+def voice(s, lang):
+    i, st = s["id"], CODE / f"src/videos/{s['id']}_{lang}"; pub = CODE / f"public/{s['id']}_{lang}"
+    st.mkdir(parents=True, exist_ok=True); pub.mkdir(parents=True, exist_ok=True)
+    lines = s[lang]["lines"]
+    from check_tags import bad_tags
+    spoken = " ".join(f"{l.get('tag', '[excited]')} {l['text']}" + (f' <break time="{l["pause"]}s"/>' if l.get("pause") else "") for l in lines)
+    if bad_tags(spoken):
+        raise RuntimeError(f"voice tags not allowed: {bad_tags(spoken)}")
+    vid, code = VOICE[lang]; key = hashlib.sha1((vid + spoken).encode()).hexdigest()[:10]
+    mp3, far = pub / "voice.mp3", f"{DRIVE}/_work/{i}/voice.{lang}.{key}.mp3"
+    rclone("copyto", far, mp3, check=False)
+    if not mp3.exists():
+        from aiawaaz_tts import synth_mcp
+        synth_mcp(spoken, str(mp3), vid, "v2", code); rclone("copyto", mp3, far)
+        s.setdefault("voice_characters", {})[lang] = len(spoken); log(f"voice {lang}: {len(spoken)} characters")
+    wav = pub / "voice.wav"
+    sh("ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", "loudnorm=I=-16:TP=-2:LRA=11", "-ar", 48000, "-ac", 1, "-c:a", "pcm_s16le", wav)
+    # word times: Whisper hears the voice, the words keep the script's spelling; sentence starts lock to the real pauses
+    from aiawaaz_tts import align_whisper, PUNCT
+    text = " ".join(l["text"] for l in lines); toks = [w for w in text.split() if w.strip(PUNCT)]
+    W = align_whisper(str(mp3), text, lang)
+    assert len(W) == len(toks), (len(W), len(toks))
+    d = CODE / "data" / f"{i}_{lang}"; d.mkdir(parents=True, exist_ok=True)
+    (d / "words.json").write_text(json.dumps([dict(x, w=t) for x, t in zip(W, toks)], ensure_ascii=False), encoding="utf-8")
+    (d / "script.txt").write_text(" ".join(f"[{l['shot']}] " + " ".join(w for w in l["text"].split() if w.strip(PUNCT)) for l in lines), encoding="utf-8")
+    snap = d / "snap.py"; src = (CODE / "tools/snap_words.py").read_text(encoding="utf-8").replace("[।!?]", "[।!?.…]"); snap.write_text(src, encoding="utf-8")
+    before = (d / "words.json").read_text(encoding="utf-8")
+    if sh(sys.executable, snap, wav, d / "script.txt", d / "words.json", check=False).returncode:
+        (d / "words.json").write_text(before, encoding="utf-8"); log(f"voice {lang}: pauses not matched, keeping Whisper's times")
+    sh(sys.executable, CODE / "src/engine/tools/timeline.py", d / "script.txt", d / "words.json", wav, st / "timeline.ts")
+    (st / "captions.ts").write_text(captions(toks, lang), encoding="utf-8")
+    log(f"voice {lang}: {tl(st)[2] / 30:.1f} s, {len(toks)} words")
+
+
+SMALL = set("the a an of to in on at and or but is are was it its it's that this so then with for from who you your he she they we i just very no not "
+            "का के की को से में पर है हैं था थे थी और तो ये वो ही भी ने एक जो कर हो गए गया गई रहा रही लिए अब फिर पूरी मत".split())
+
+
+def captions(toks, lang):
+    """Frames of 1-4 words, broken at punctuation; the longest meaningful word (or a number) is the big lime one."""
+    fr, cur = [], []
+    for w in toks:
+        cur.append(w)
+        if re.search(r"[,.!?।…]$", w) or len(cur) == 4 or len(" ".join(cur)) > 20:
+            fr.append(cur); cur = []
+    if cur:
+        fr.append(cur)
+    k = 1
+    while k < len(fr):   # no lonely small word at the end of a sentence
+        if len(fr[k]) == 1 and len(norm(fr[k][0])) < 4 and len(fr[k - 1]) < 4 and not re.search(r"[.!?।]$", fr[k - 1][-1]):
+            fr[k - 1] += fr.pop(k)
+        else:
+            k += 1
+    out = []
+    for f in fr:
+        key = max(range(len(f)), key=lambda j: (bool(re.search(r"\d", f[j])), norm(f[j]) not in SMALL, len(norm(f[j]))))
+        out.append(" ".join(f"*{w}*" if j == key else w for j, w in enumerate(f)))
+    return ("// GENERATED by toonman/build.py: one frame per line, spoken order. *word* = the big lime keyword.\n"
+            f"export const FRAMES = {json.dumps(out, ensure_ascii=False)};\n"
+            "export const show = (w: string) => w.replace(/[*।,.…\"\\u201c\\u201d]/g, '');\n")
+
+
+# ---------------------------------------------------------------- pictures
+def engine():
+    if not (CODE / "package.json").exists():
+        rclone("copyto", f"{DRIVE}/_engine/engine.tgz", ROOT / "engine.tgz"); CODE.mkdir(exist_ok=True)
+        sh("tar", "xzf", ROOT / "engine.tgz", "-C", CODE)
+    if not (CODE / "node_modules").exists():
+        sh("npm", "ci", "--no-audit", "--no-fund", cwd=CODE); sh("npx", "remotion", "browser", "ensure", cwd=CODE)
+
+
+def pack(i):
+    """The story's sources and new library parts, for the render machines and the next run."""
+    sh("tar", "czf", ROOT / "story.tgz", "--exclude=node_modules", "--exclude=out", "--exclude=public/07_leaking_pot", "package.json", "package-lock.json", "tsconfig.json",
+       "remotion.config.ts", "CODE_README.md", "references", "src", "tools", "public", "data", cwd=CODE)
+    rclone("copyto", ROOT / "story.tgz", f"{DRIVE}/_work/{i}/story.tgz")
+
+
+def unpack(i):
+    if rclone("lsf", f"{DRIVE}/_work/{i}/story.tgz", check=False).strip():
+        rclone("copyto", f"{DRIVE}/_work/{i}/story.tgz", ROOT / "story.tgz"); sh("tar", "xzf", ROOT / "story.tgz", "-C", CODE); return True
+
+
+def checks(i):
+    """The engine's own gates (feet on the floor, faces in frame, cuts on whole frames) for both languages."""
+    bad = []
+    for lang in ("en", "hi"):
+        for c in ("gates", "check_cuts"):
+            p = sh("npx", "tsx", "--tsconfig", f"src/videos/{i}_{lang}/tsconfig.json", f"src/engine/check/{c}.ts", cwd=CODE, check=False, env={"VIDEO": f"{i}_{lang}"})
+            if p.returncode:
+                bad.append(f"{c} {lang}: " + "\n".join([l for l in p.stdout.splitlines() if "FAIL" in l][:12] or [(p.stdout + p.stderr)[-900:]]))
+    return bad
+
+
+def preview(s, lang):
+    """The whole film small (540x960), with its real sound, looked at by the same reviewer that guards the queue."""
+    import gate
+    i = s["id"]; out = CODE / "out"; out.mkdir(exist_ok=True); raw, mp4 = out / "raw.mp4", out / f"preview_{lang}.mp4"; raw.unlink(missing_ok=True)
+    t = time.monotonic()
+    sh("npx", "remotion", "render", "src/index.ts", "Preview", raw, "--muted", "--codec", "h264", "--crf", 16, "--concurrency", os.cpu_count(), "--timeout", 400000,
+       cwd=CODE, env={"VIDEO": f"{i}_{lang}", "REMOTION_LOOK": "full", "REMOTION_GL": "swangle"}, timeout=100 * 60)
+    log(f"preview {lang} rendered in {(time.monotonic() - t) / 60:.0f} min")
+    sh(sys.executable, TM / "mix.py", CODE, i, lang)
+    sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-i", CODE / f"public/{i}_{lang}/mix.wav", "-c:v", "copy", "-c:a", "aac", "-shortest", mp4)
+    rclone("copyto", mp4, f"{DRIVE}/_work/{i}/preview_{lang}.mp4", check=False)
+    rv = CODE / "review"; shutil.rmtree(rv, ignore_errors=True); rv.mkdir()
+    dur = tl(CODE / f"src/videos/{i}_{lang}")[2] / 30
+    m = {k: {"status": a, "note": b} for k, (a, b) in {"frozen picture": gate.vq.check_frozen(str(mp4)), "black screens": gate.vq.check_black(str(mp4)),
+                                                       "first 2 s move": gate.vq.check_hook_motion(str(mp4), dur), "cuts": gate.vq.check_cuts(str(mp4), dur, True)[:2]}.items()}
+    r = gate.look(str(mp4), dur, s, lang, m, rv)
+    sc = {c: int(r.get(c, 0)) for c in gate.CATS if c != "sound"}
+    faults = [f"{k}: {v['note']}" for k, v in m.items() if v["status"] == "FAIL"]
+    faults += [f"at {f['t']} s ({f.get('rule', '')}): {f['what']}" for f in r.get("faults", []) if f.get("confirmed")]
+    faults += [f"{c} scored {v}, needs {85 if c == 'hook' else gate.MIN_CAT}" for c, v in sc.items() if v < (85 if c == "hook" else gate.MIN_CAT)]
+    return {"scores": sc, "faults": faults, "minor": [f"at {f['t']} s: {f['what']}" for f in r.get("faults", []) if not f.get("confirmed")][:8],
+            "improve": r.get("improve", []), "verdict": r.get("verdict")}
+
+
+def prompt(name, s, **kw):
+    t = (TM / "prompts" / f"{name}.md").read_text(encoding="utf-8")
+    for k, v in {"id": s["id"] if s else "", **kw}.items():
+        t = t.replace("{" + k + "}", v)
+    return t
+
+
+def desk(s):
+    """What the builder reads, next to the engine, so it works from one folder."""
+    (CODE / "story.json").write_text(json.dumps({k: s[k] for k in ("id", "topic", "facts", "en", "hi") if k in s}, ensure_ascii=False, indent=1), encoding="utf-8")
+    shutil.copy2(TM / "QUALITY_BAR.md", CODE / "QUALITY_BAR.md")
+    (CODE / "BUILD_RULES.md").write_text(prompt("build", s), encoding="utf-8")
+
+
+HERE = "\n\nYour working folder IS the engine folder that the text calls `code/`: drop that prefix (`src/videos/...`, `references/...`, `public/...`). story.json, QUALITY_BAR.md and BUILD_RULES.md are in it."
+
+
+def build(s):
+    i = s["id"]; b = s.setdefault("build", {"rounds": 0, "faults": []}); desk(s)
+    if not (CODE / f"src/videos/{i}_en/takes.ts").exists():
+        s["status"] = "building"; save(s)
+        claude(prompt("build", s) + HERE, min(150, left() / 60 - 60), cwd=CODE); pack(i)
+        if not (CODE / f"src/videos/{i}_en/takes.ts").exists():
+            raise Limit("the scene isn't finished yet, the next run carries on")
+    while True:
+        try:
+            cues(i); bad = checks(i)
+        except SystemExit as e:
+            bad = [str(e)]
+        if bad:
+            faults = ["The engine's checks fail:\n" + "\n".join(bad)]
+        elif b["faults"] and b.get("fix_first"):
+            faults = b["faults"]
+        else:
+            if left() < 45 * 60:
+                pack(i); raise Limit("no time left for a preview, the next run carries on")
+            r = preview(s, "en"); b["rounds"] += 1; b["last"] = {**r, "at": now()}; faults = r["faults"]
+            log(f"review {b['rounds']}: {r['scores']} faults: {len(faults)}: {r['verdict']}")
+            if not faults:
+                b["faults"] = []; save(s); pack(i); return
+        b["faults"], b["fix_first"] = faults, True; save(s); pack(i)
+        if b["rounds"] >= MAX_ROUNDS or b.get("fixes", 0) >= 12:
+            s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s)
+            raise RuntimeError(s["note"])
+        if left() < 70 * 60:
+            raise Limit("no time left for another repair, the next run carries on")
+        extra = b.get("last", {})
+        claude(prompt("fix", s, faults="FAULTS TO FIX:\n- " + "\n- ".join(faults) + ("\nSMALLER REMARKS:\n- " + "\n- ".join(extra.get("minor", []) + extra.get("improve", [])) if extra else "")) + HERE,
+               min(75, left() / 60 - 50), cwd=CODE)
+        b["fix_first"] = False; b["fixes"] = b.get("fixes", 0) + 1; save(s); pack(i)
+
+
+# ---------------------------------------------------------------- what to do next
+def stock():
+    return {l: sum(n.endswith(".mp4") for n in rclone("lsf", f"{DRIVE}/{v}/queue", check=False).split()) for l, v in SLUG.items()}
+
+
+def new_story():
+    have = {p.stem for p in STORIES.glob("*.json")}
+    try:
+        perf = json.loads(rclone("cat", f"{DRIVE}/_performance.json", check=False) or "{}")
+        perf = json.dumps({k: {c: x for c, x in v.items() if c.startswith("toonman")} for k, v in perf.items() if isinstance(v, dict)}, ensure_ascii=False)[:6000]
+    except ValueError:
+        perf = ""
+    claude(prompt("write", None, perf="How our posted Shorts did (YouTube Analytics; make more of what kept viewers watching): " + perf if "toonman" in perf else ""),
+           45, tools=TOOLS + ",WebSearch,WebFetch")
+    new = sorted({p.stem for p in STORIES.glob("*.json")} - have)
+    if not new:
+        raise RuntimeError("the writer left no new story")
+    return load(new[0])
+
+
+def pick():
+    S = sorted((json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")), key=lambda s: s.get("order") or 999)
+    for st in ("held", "building", "voiced", "rendering", "scripted"):
+        for s in S:
+            if s["status"] == st and s.get("en") and s.get("hi") and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and not s.get("made_elsewhere"):
+                return s
+    return None
+
+
+def out(**kw):
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.writelines(f"{k}={v}\n" for k, v in kw.items())
+    log(str(kw)[:400])
+
+
+def run():
+    want = os.environ.get("STORY", "").strip(); n = stock(); log(f"waiting to be posted: {n}, target {STOCK}")
+    if not want and min(n.values()) >= STOCK:
+        return out(render="false")
+    s = None
+    try:
+        s = load(want) if want else pick() or new_story()
+        log(f"story '{s['id']}' ({s['status']})")
+        from score import score
+        r = score(s); bad = [f"{l}: {', '.join(x['under'])}" for l, x in r.items() if not x["pass"]]
+        if bad and s["status"] == "scripted":
+            claude(f"`python toonman/score.py toonman/stories/{s['id']}.json` does not pass: {bad}. Rewrite the hook and lines (rules: toonman/prompts/write.md) until both languages pass. Change only that file.", 25)
+            s = load(s["id"]); bad = [l for l, x in score(s).items() if not x["pass"]]
+            if bad:
+                raise RuntimeError(f"script still under the bar: {bad}")
+        assert [l["shot"] for l in s["en"]["lines"]] == [l["shot"] for l in s["hi"]["lines"]], "both languages need the same shots"
+        engine(); unpack(s["id"])
+        if s["status"] == "held":   # the finished video failed the gate: its reasons are the next repair list
+            s.setdefault("build", {"rounds": 0})["faults"] = [w for l in ("en", "hi") for w in (s.get("qa", {}).get(l) or {}).get("why", [])]
+            s["build"]["fix_first"] = True; s["status"] = "building"
+        for l in ("en", "hi"):
+            if not (CODE / f"src/videos/{s['id']}_{l}/timeline.ts").exists():
+                voice(s, l)
+        if s["status"] == "scripted":
+            s["status"] = "voiced"
+        save(s); pack(s["id"])
+        if s["status"] != "rendering":
+            build(s)
+        s["status"] = "rendering"; save(s)
+        langs = [l for l in ("en", "hi") if not (s.get("qa", {}).get(l) or {}).get("pass")]
+        for l in langs:
+            sh(sys.executable, TM / "mix.py", CODE, s["id"], l)
+        pack(s["id"]); m = []
+        for l in langs:
+            tot = tl(CODE / f"src/videos/{s['id']}_{l}")[2]; step = math.ceil(tot / CHUNKS)
+            m += [{"lang": l, "k": f"{k:02d}", "r": f"{a}-{min(tot, a + step) - 1}"} for k, a in enumerate(range(0, tot, step))]
+        report("ok", f"'{s['en']['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
+        out(render="true", id=s["id"], matrix=json.dumps(m), langs=json.dumps(langs))
+    except Limit as e:
+        report("warn", f"'{s['id'] if s else 'new story'}': {e}"); out(render="false")
+    except Exception as e:  # noqa: BLE001
+        report("error", f"'{s['id'] if s else 'new story'}': {str(e)[:240]}"); out(render="false"); raise
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1] == "run":
+        run()
+    elif sys.argv[1] == "cues":
+        cues(sys.argv[2])
+    else:   # check: cues plus the engine's gates in both languages
+        cues(sys.argv[2]); bad = checks(sys.argv[2]); print("\n".join(bad) or "ALL CHECKS PASS"); sys.exit(bool(bad))
