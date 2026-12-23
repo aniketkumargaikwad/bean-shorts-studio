@@ -1,7 +1,7 @@
 {
  "id": "lastx",
  "order": 5,
- "status": "rendering",
+ "status": "held",
  "series": "trains",
  "topic": "The X on the last coach of an Indian train",
  "why": "Every Indian has seen it, few know it; train stories were the reference channel's best",
@@ -398,7 +398,7 @@
    ]
   }
  },
- "updated": "2026-12-23T21:51:50Z",
+ "updated": "2026-12-23T23:23:07Z",
  "build": {
   "rounds": 2,
   "faults": [],
@@ -433,5 +433,308 @@
   },
   "fix_first": false,
   "fixes": 1
+ },
+ "qa": {
+  "en": {
+   "score": 85,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 83,
+    "detail": 83,
+    "sound": 85,
+    "subtitles": 84
+   },
+   "why": [
+    "every frame: 1015 frames, black patches at: [828, 829, 830, 831]"
+   ],
+   "verdict": "Hold: the story, look and hook are good enough to publish, but the frame check failed on black patches at frames 828-831 (about 27.6 s), and those frames must be viewed and cleared or re-rendered first.",
+   "best": "The hook snaps the coupling in sparks with a panicked face from frame 1, then pulls the coaches apart by 0.6 s, so the danger is clear almost without sound.",
+   "improve": [
+    "Open frames 828-831 at full size. If there are black tiles or missing geometry, re-render the start of the red lamp shot. If it is only night darkness, lift the shadows slightly and run the check again.",
+    "Redraw the back of the man's head at 31.5 s with visible hair strands, ears and a neck, or keep him in three-quarter view.",
+    "Make the birds at 9.0 s recognisable with clear wings and beaks, and keep them away from the goat, or remove them.",
+    "Deepen the red of the signal arm and reduce its glow at 21.0 s so 'Stop everything' hits harder.",
+    "Show a brief glimpse of the X in the first few seconds, because the title promises it but it first appears large at about 16 s."
+   ],
+   "faults": [
+    {
+     "t": 9.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The dark birds at the left and behind the goat look like black smears, and one merges with the goat's tail. Time is the sheet stamp."
+    },
+    {
+     "t": 15.75,
+     "serious": false,
+     "rule": "P5",
+     "what": "The sky jumps from sunset to blue day for the 'X is here' example, then back to orange at 18.75 for 'No X'. Nothing explains the change, so it can look like a continuity error. Times are sheet stamps."
+    },
+    {
+     "t": 16.1,
+     "serious": false,
+     "rule": "P5",
+     "what": "The sky jumps from orange sunset to blue day for the X example, then back to orange for 'No X?', with nothing to show that it is a separate example."
+    },
+    {
+     "t": 18.0,
+     "serious": false,
+     "rule": "C2",
+     "what": "The big word 'Track' runs across the station master's body and touches the edge of the boy's chin. Time is the sheet stamp."
+    },
+    {
+     "t": 18.4,
+     "serious": false,
+     "rule": "C2",
+     "what": "The big word 'Track' lies across the station master's body and touches the edge of the boy's face."
+    },
+    {
+     "t": 18.4,
+     "serious": false,
+     "rule": "P4",
+     "what": "On 'Track clear' the signal lamp is green, but a red glow still surrounds the signal, which muddies the all-clear."
+    },
+    {
+     "t": 21.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The red signal arm is washed out to pale pink by its glow against the orange-pink sky, which weakens the 'Stop everything' moment. Time is the sheet stamp."
+    },
+    {
+     "t": 26.6,
+     "serious": false,
+     "rule": "P5",
+     "what": "The night coach is very dark just before the lamp lights. It suits the line about not seeing the X, but the coach is hard to read on a phone in daylight."
+    },
+    {
+     "t": 27.6,
+     "serious": true,
+     "rule": "P3",
+     "what": "The automatic check found black patches in 4 consecutive frames (828-831, about 0.13 s), around the change from the dark X to the red lamp. The supplied sheets do not include these exact frames, so I could not confirm whether this is a render fault or just the very dark night picture. It is serious until someone looks at the frames.",
+     "confirmed": false,
+     "check": "Not a render fault. The frame at the moment is a complete, clean night shot: the train, unlit lamp, character, track and stones are all drawn, with no black blocks or missing areas. The dark areas are the night shading on the carriage end, underframe and ground just before the red lamp lights up. A normal viewer would read it as a deliberate dark beat before the lamp comes on."
+    },
+    {
+     "t": 27.6,
+     "serious": false,
+     "rule": "P3",
+     "what": "The automatic check reports black patches on frames 828-831 (about 0.13 s) in the red-lamp night shot. The sampled frames on either side look clean, so this may be dark night areas or a real glitch. I could not confirm it from the stills; if it is a real black patch, it breaks a hard rule and must be fixed."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "Seen from behind, the man's head is a solid black shape with a white rim under the cap. For a moment it reads as a missing face, not as hair. Time is the sheet stamp."
+    },
+    {
+     "t": 31.9,
+     "serious": false,
+     "rule": "P3",
+     "what": "As the train leaves, the man in the cap is seen from behind with a solid black head and a white rim, which briefly reads as a missing face rather than hair."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 19.70 vs median 6.74 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "24 cuts, longest shot 3.8s, cuts in first 2 s: 5"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [68 frames]"
+    },
+    "every frame": {
+     "status": "FAIL",
+     "note": "1015 frames, black patches at: [828, 829, 830, 831]"
+    }
+   },
+   "seconds": 33.83,
+   "at": "2026-12-23T23:23:07Z"
+  },
+  "hi": {
+   "score": 84,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 82,
+    "detail": 82,
+    "sound": 84,
+    "subtitles": 82
+   },
+   "why": [],
+   "verdict": "Not publishable yet: the hook, story and world are strong, but in the closing payoff the hero seen from behind reads as a man with a black hole for a face for about 1.5 s; fix that shot and it can go out.",
+   "best": "The coupling snaps with sparks in the very first frames and the coaches visibly separate by 1.0 s, and the X / no X comparison at 16.5 s and 19.5 s explains the idea at a glance.",
+   "improve": [
+    "Redraw the hero's back view at 31.5-33.0 s: cap without the front brim, visible hair texture, ears and neck, or turn him three-quarters so part of his face shows.",
+    "Check 15.0-15.75 s at full size and move or remove whoever is behind the station master so only two arms are visible.",
+    "Make X the big green key word in the subtitles at 16.5, 19.5, 27.0 and 32.25 s.",
+    "Have the signal already green when 'Line clear' is spoken, and move that subtitle's background away from the cream uniform or add a stronger outline.",
+    "Start the change to night on the word 'रात'.",
+    "Renumber the front coach S6 so the break between S6 and S7 makes sense."
+   ],
+   "faults": [
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "P4",
+     "what": "The coach ahead of the break is marked S2 and the one behind it S7, so the numbers do not follow on; an attentive viewer may notice."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The goat hangs in mid-air at the right edge during its jump, and with no visible take-off in the sampled frames it can look like a floating cutout."
+    },
+    {
+     "t": 15.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "At 15.0 and 15.75 s the station master has a raised arm plus two small hands sticking out at his waist, so he seems to have three arms; probably a person hidden behind him. Judged from small sheet frames, so check at full size."
+    },
+    {
+     "t": 15.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The station master has one arm raised while two more small hands stick out at his waist until about 15.75, probably the boy hidden behind him, so he seems to have three arms. Judged from small sheet frames; check at full size."
+    },
+    {
+     "t": 18.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "'Line clear' sits over the station master's cream uniform and is hard to read in this frame."
+    },
+    {
+     "t": 18.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The signal still glows red while the words say 'Line clear'; the change to green comes too late for the line."
+    },
+    {
+     "t": 18.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words 'Line clear' start while the signal still glows red and the arm is only part-way down, so the green arrives slightly late."
+    },
+    {
+     "t": 18.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The subtitle 'Line clear' lies over the station master's cream uniform and is weak in contrast while it fades in."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The X, the key word of the whole video, is the smallest text on screen: a tiny white letter at 16.5, 19.5 and 20.25 s, while 'दिखा?' and 'नहीं' get the big green style."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The key letter X is a tiny white subtitle here and at 16.5, while less important words get the big green style."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say 'रात में' while the picture is still an orange sunset with a clearly visible X; night only shows in the 27.0 s frame."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say 'रात में' but the picture is still an orange and purple dusk; night only arrives by 27.0."
+    },
+    {
+     "t": 31.5,
+     "serious": true,
+     "rule": "P3",
+     "what": "From about 31.5 to 33.0 s the hero in the brown cap is seen from behind, but the cap keeps its front brim and the head below it is solid black with white edges, so it reads as a missing face in the final payoff shot.",
+     "confirmed": false,
+     "check": "In all three frames the hero faces the camera with a normal white face, glasses, moustache and mouth clearly visible under the cap brim (jumping, lying fallen, then sitting dejected). No back view or solid black head with white edges appears in these frames, so the reported missing face is not supported."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "From about 31.5 to 33.0 the hero is seen from behind and the back of his head is a solid black shape under the cap, which can read as a missing face until he turns around."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.2 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "88% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 18.89 vs median 6.29 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "24 cuts, longest shot 4.0s, cuts in first 2 s: 4"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [70 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1054 frames, black patches at: none"
+    }
+   },
+   "seconds": 35.13,
+   "at": "2026-12-23T23:23:07Z"
+  }
  }
 }
