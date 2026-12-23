@@ -1,0 +1,467 @@
+{
+ "id": "satellite",
+ "order": 6,
+ "status": "scripted",
+ "series": "india",
+ "topic": "Why India carried the APPLE satellite on a bullock cart",
+ "why": "A photo every Indian knows, with a clever reason almost nobody knows",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Ariane_Passenger_Payload_Experiment",
+  "https://www.indiandefensenews.in/2019/07/the-rocket-science-behind-bullock-cart.html",
+  "https://www.isro.gov.in/APPLE.html"
+ ],
+ "facts": [
+  "APPLE: about 670 kg, launched 19 June 1981 on Ariane, worked for more than two years",
+  "The cart gave a non-magnetic place for an antenna test in an open field: told by a former ISRO scientist (so the script credits them)"
+ ],
+ "en": {
+  "title": "Why Did India Put a Satellite on a Bullock Cart? 🛰️",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+    "screen": "670 KG + 2 BULLS",
+    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
+    "sound": "bull snort and creak"
+   },
+   {
+    "text": "Would you risk a 670 kilo satellite on two bulls? India had to.",
+    "screen": "WOULD YOU?",
+    "picture": "the cart tilts, the satellite slides",
+    "sound": "wood creak"
+   },
+   {
+    "text": "Never test a satellite on a truck. India trusted two bulls.",
+    "screen": "NO TRUCKS",
+    "picture": "a truck spins away, two bulls run in",
+    "sound": "truck horn"
+   },
+   {
+    "text": "Why did India risk a 670 kilo satellite on two bulls?",
+    "screen": "WHY BULLS?",
+    "picture": "two bulls run at the lens",
+    "sound": "hooves"
+   },
+   {
+    "text": "India put its satellite on a bullock cart!",
+    "screen": "A CART?!",
+    "picture": "a cart rolls into frame",
+    "sound": "wood creak"
+   },
+   {
+    "text": "You'd never trust two bulls with a satellite. India did. All 670 kilos of it.",
+    "screen": "670 KG + 2 BULLS",
+    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
+    "sound": "bull snort and creak"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "Bull jumps at the lens, the cart tilts, the gold satellite nearly slides off, a scientist hugs it"
+   },
+   {
+    "shot": "laugh",
+    "text": "People still laugh at the photo. \"THIS is your space program?\"",
+    "tag": "[amused]",
+    "pause": 0.3,
+    "see": "Flash of a camera; the gentleman in the top hat falls over laughing"
+   },
+   {
+    "shot": "tease",
+    "text": "But those bulls did something no truck could.",
+    "tag": "[playful]",
+    "pause": 0.4,
+    "see": "The bulls look at each other, one winks"
+   },
+   {
+    "shot": "sick",
+    "text": "1981. The satellite is called APPLE. And its radio link is acting up.",
+    "tag": "[excited]",
+    "pause": 0.3,
+    "see": "Lab: the satellite blinks red, scientists sweat, the dial jumps"
+   },
+   {
+    "shot": "dead",
+    "text": "If that link dies in space, who will ever talk to it again?",
+    "tag": "[curious]",
+    "pause": 0.5,
+    "see": "The satellite drifts alone in the dark, tiny speech bubble, no answer"
+   },
+   {
+    "shot": "field",
+    "text": "So they need a test, out in an open field.",
+    "tag": "[happy]",
+    "pause": 0.2,
+    "see": "Big sky, a dusty field, engineers with an aerial"
+   },
+   {
+    "shot": "truck",
+    "text": "But a metal truck bounces the radio waves right back!",
+    "tag": "[excited]",
+    "pause": 0.3,
+    "see": "Blue waves hit a truck and ping back into the scientist's face"
+   },
+   {
+    "shot": "what",
+    "text": "So what can carry 670 kilos, with almost no metal in it?",
+    "tag": "[curious]",
+    "pause": 0.6,
+    "see": "The scientist thinks; behind him a farmer slowly crosses with his cart; the scientist's eyes grow"
+   },
+   {
+    "shot": "cart",
+    "text": "A wooden bullock cart!",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "Hero shot, low, sun flare, the bulls strut in slow steps"
+   },
+   {
+    "shot": "test",
+    "text": "And that, says a scientist who was there, is how they got their test.",
+    "tag": "[happy]",
+    "pause": 0.3,
+    "see": "The scientist wipes his forehead; waves pass clean through the wood"
+   },
+   {
+    "shot": "fly",
+    "text": "APPLE flew. It kept working for more than two years!",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "The rocket climbs; the farmer and both bulls look up and wave"
+   },
+   {
+    "shot": "end",
+    "text": "The photo everyone laughed at? The smartest idea in the room.",
+    "tag": "[playful]",
+    "pause": 0,
+    "see": "The gentleman now queues for a photo with the bulls; the bull eats his hat"
+   }
+  ],
+  "description": "The famous photo of India's APPLE satellite on a bullock cart makes people laugh. The reason behind it is brilliant.\n\nA former ISRO scientist explained it: the wooden cart gave a place with almost no metal for an antenna test in an open field. APPLE flew on 19 June 1981 and worked for over two years.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#isro",
+   "#india"
+  ],
+  "tags": [
+   "isro bullock cart satellite",
+   "apple satellite",
+   "isro history",
+   "india space program",
+   "why bullock cart satellite",
+   "india facts",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0
+ },
+ "hi": {
+  "title": "भारत ने सैटेलाइट बैलगाड़ी पर क्यों रखा? 🛰️",
+  "title_gloss": "Why did India risk a 670 kilo satellite on 2 bulls?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+    "gloss": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+    "screen": "670 किलो + 2 बैल",
+    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
+    "sound": "bull snort and creak"
+   },
+   {
+    "text": "सैटेलाइट को ट्रक पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
+    "gloss": "Never test a satellite on a truck. India trusted 2 bulls.",
+    "screen": "ट्रक नहीं!",
+    "picture": "a truck spins away, two bulls run in",
+    "sound": "truck horn"
+   },
+   {
+    "text": "भारत ने अपना सैटेलाइट बैलगाड़ी पर रख दिया!",
+    "gloss": "India put its satellite on a bullock cart!",
+    "screen": "बैलगाड़ी?!",
+    "picture": "a cart rolls into frame",
+    "sound": "wood creak"
+   },
+   {
+    "text": "दो बैलों के भरोसे सैटेलाइट? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
+    "gloss": "You'd never risk a satellite on 2 bulls. India did. All 670 kilos of it.",
+    "screen": "670 किलो + 2 बैल",
+    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
+    "sound": "bull snort and creak"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "same as English"
+   },
+   {
+    "shot": "laugh",
+    "text": "फ़ोटो देखकर लोग आज भी हँसते हैं। \"ये है इनका स्पेस प्रोग्राम?\"",
+    "tag": "[amused]",
+    "pause": 0.3,
+    "see": "same"
+   },
+   {
+    "shot": "tease",
+    "text": "पर उन बैलों ने वो किया, जो कोई ट्रक नहीं कर सकता था।",
+    "tag": "[playful]",
+    "pause": 0.4,
+    "see": "same"
+   },
+   {
+    "shot": "sick",
+    "text": "1981। सैटेलाइट का नाम था एप्पल। और उसका रेडियो सिग्नल गड़बड़ कर रहा था।",
+    "tag": "[excited]",
+    "pause": 0.3,
+    "see": "same"
+   },
+   {
+    "shot": "dead",
+    "text": "स्पेस में सिग्नल टूट गया, तो उससे बात कौन करेगा?",
+    "tag": "[curious]",
+    "pause": 0.5,
+    "see": "same"
+   },
+   {
+    "shot": "field",
+    "text": "तो टेस्ट करना था, खुले मैदान में।",
+    "tag": "[happy]",
+    "pause": 0.2,
+    "see": "same"
+   },
+   {
+    "shot": "truck",
+    "text": "पर लोहे का ट्रक तो रेडियो सिग्नल को वापस उछाल देता है!",
+    "tag": "[excited]",
+    "pause": 0.3,
+    "see": "same"
+   },
+   {
+    "shot": "what",
+    "text": "तो ऐसी कौन सी गाड़ी है, जिसमें लोहा ना के बराबर हो?",
+    "tag": "[curious]",
+    "pause": 0.5,
+    "see": "same"
+   },
+   {
+    "shot": "cart",
+    "text": "लकड़ी की बैलगाड़ी!",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "same"
+   },
+   {
+    "shot": "test",
+    "text": "वहाँ काम कर चुके एक साइंटिस्ट बताते हैं, टेस्ट ऐसे ही हुआ।",
+    "tag": "[happy]",
+    "pause": 0.3,
+    "see": "The scientist wipes his forehead; waves pass clean through the wood"
+   },
+   {
+    "shot": "fly",
+    "text": "फिर एप्पल उड़ा, और दो साल से ज़्यादा चला!",
+    "tag": "[excited]",
+    "pause": 0.4,
+    "see": "The rocket climbs; the farmer and both bulls look up and wave"
+   },
+   {
+    "shot": "end",
+    "text": "जिस फ़ोटो पर दुनिया हँसी? वही सबसे समझदार आइडिया था!",
+    "tag": "[playful]",
+    "pause": 0,
+    "see": "same"
+   }
+  ],
+  "description": "बैलगाड़ी पर रखे सैटेलाइट की फ़ोटो पर लोग हँसते हैं। पर उसके पीछे का कारण कमाल का है।\n\nISRO के एक पूर्व साइंटिस्ट के मुताबिक, लकड़ी की गाड़ी में लोहा ना के बराबर था, इसलिए एंटीना का टेस्ट खुले मैदान में हो पाया। एप्पल 19 जून 1981 को उड़ा।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#isro"
+  ],
+  "tags": [
+   "isro bailgadi satellite",
+   "apple satellite hindi",
+   "isro facts hindi",
+   "bharat ka satellite bailgadi",
+   "india space hindi",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0
+ },
+ "scores": {
+  "en": {
+   "overall": 76,
+   "pass": true,
+   "under": [],
+   "hook": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+   "parts": {
+    "hook": {
+     "score": 68
+    },
+    "opening": {
+     "score": 80,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": false,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 50.6,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why Did India Put a Satellite on a...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 50,
+     "note": "FLAGGED"
+    }
+   },
+   "hooks": [
+    {
+     "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+     "gloss": null,
+     "score": 68,
+     "yt": 52,
+     "ig": 83,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
+     "text": "Would you risk a 670 kilo satellite on two bulls? India had to.",
+     "gloss": null,
+     "score": 65,
+     "yt": 48,
+     "ig": 82,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Never test a satellite on a truck. India trusted two bulls.",
+     "gloss": null,
+     "score": 61,
+     "yt": 38,
+     "ig": 83,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "You'd never trust two bulls with a satellite. India did. All 670 kilos of it.",
+     "gloss": null,
+     "score": 59,
+     "yt": 49,
+     "ig": 69,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Why did India risk a 670 kilo satellite on two bulls?",
+     "gloss": null,
+     "score": 55,
+     "yt": 47,
+     "ig": 63,
+     "weakest": "address",
+     "picked": false
+    },
+    {
+     "text": "India put its satellite on a bullock cart!",
+     "gloss": null,
+     "score": 31,
+     "yt": 32,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  },
+  "hi": {
+   "overall": 84,
+   "pass": true,
+   "under": [],
+   "hook": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+   "parts": {
+    "hook": {
+     "score": 68
+    },
+    "opening": {
+     "score": 80,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": false,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 50.2,
+     "issues": []
+    },
+    "title": {
+     "score": 98,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why did India risk a 670 kilo satellite...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    }
+   },
+   "hooks": [
+    {
+     "text": "आप 670 किलो का सैटेलाइट दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा!",
+     "gloss": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+     "score": 68,
+     "yt": 52,
+     "ig": 83,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
+     "text": "दो बैलों के भरोसे सैटेलाइट? भारत ने छोड़ा! वो भी पूरे 670 किलो का।",
+     "gloss": "You'd never risk a satellite on 2 bulls. India did. All 670 kilos of it.",
+     "score": 64,
+     "yt": 55,
+     "ig": 73,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "सैटेलाइट को ट्रक पर कभी मत रखना! भारत ने दो बैलों पर भरोसा किया।",
+     "gloss": "Never test a satellite on a truck. India trusted 2 bulls.",
+     "score": 63,
+     "yt": 42,
+     "ig": 83,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "भारत ने अपना सैटेलाइट बैलगाड़ी पर रख दिया!",
+     "gloss": "India put its satellite on a bullock cart!",
+     "score": 31,
+     "yt": 32,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}

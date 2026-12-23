@@ -1,0 +1,46 @@
+# The quality bar for every ToonMan video
+
+Every correction the owner has ever given is a permanent check here. A video that breaks a **hard** rule is not posted.
+When the owner gives a new note, add it here the same day; the reviewer (`toonman/gate.py`) and the builder read this file.
+
+## 1. Hook (first 2 seconds)
+- H1 hard: frame 1 is already moving and shows a face or an action mid-way. Never a still picture, a logo, an empty set or a fade-in.
+- H2 hard: the odd thing the first sentence names is visible and large by 1.0 s.
+- H3 hard: the voice starts within 0.3 s, excited or amused, never calm, slow or like a newsreader.
+- H4: something changes on screen at least twice in the first 2 s (expression, camera, object, cut).
+- H5: a sound hits in the first 0.3 s.
+- H6: the first words are about the viewer or a danger; never a year, a definition, "did you know" or a greeting.
+
+## 2. Story and script
+- S1 hard: every fact matches the sources in the story file. Legends are told as "the story goes".
+- S2: one idea; someone wants something, someone doubts it, one surprising mechanism seen from the inside, a funny payoff.
+- S3: a question to the viewer at least every 12 s. No side facts.
+- S4 hard: the whole story is told, 35 to 60 s, with an ending. Never only the opening.
+- S5: Hindi is everyday spoken Hinglish, never textbook Hindi.
+
+## 3. Picture and detail
+- P1 hard: characters are flat 2D drawings: big white head, thick dark outline, drawn clothes, thin dark limbs. Never 3D dolls.
+- P2 hard: the world is a real 3D set with textured surfaces, ground, sky or ceiling, and foreground clutter. Never plain, plastic or empty.
+- P3 hard: no broken picture: black or white flashes, missing body parts, floating props, objects through bodies, frozen frames, a spinning camera, smears.
+- P4 hard: the picture shows what the words say, at that moment.
+- P5: directed light (sun, lamp, fire) with shadows. Never flat, grey or washed out. Night stays readable.
+- P6: sharp. No blurry characters, no blurry main object.
+- P7: a cut or a real camera move every 3.5 s. At most a third of the shots push in; moves have a reason.
+- P8: faces change with the emotion. At least 4 different expressions in the video.
+- P9: the subject is not cut off, hidden behind an object or tiny.
+
+## 4. Voice and sound
+- A1 hard: the locked voices only: Hindi Bunty V2, English Brian V2. Upbeat tags only.
+- A2 hard: every word of the script is heard, none repeated, none covered by effects or music.
+- A3: natural pauses. Pauses are never cut shorter and speech is never sped up.
+- A4: an effect on the exact moment of the action; ambience that fits the place under the whole video; soft music.
+- A5 hard: -14 LUFS (within 1.5), true peak under -1 dB (within 0.3).
+
+## 5. Subtitles
+- C1 hard: spelling is right and matches the voice; words appear when they are spoken.
+- C2 hard: always in the same place, about 70 % from the top, inside x 65-960, never over a face.
+- C3: big and readable at arm's length on a phone; one key word stands out.
+- C4 hard: Hindi letters are drawn correctly (no broken matras or empty boxes).
+
+## 6. File
+- F1 hard: 1080x1920, 30 fps, H.264, yuv420p, BT.709, AAC 48 kHz, faststart.

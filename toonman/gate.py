@@ -1,0 +1,135 @@
+"""The quality gate: no ToonMan video reaches the posting queue without passing it (runs in the cloud, toon_gate.yml).
+
+    python toonman/gate.py <video.mp4> --story toonman/stories/<id>.json --lang hi --out report.json
+
+1. Measured checks (exact, on every frame): file, loudness, voice re-heard word by word against the script, dead air,
+   black patches, frozen frames, cuts, movement in the first 2 s, picture detail/contrast/light against the 1M+ references.
+2. Looked-at checks: Claude looks at the first 2.4 s frame by frame and at the whole video, against toonman/QUALITY_BAR.md,
+   and scores hook, story, picture, detail and subtitles. Each serious fault must name a second; those frames are then
+   looked at again at full size, and only confirmed faults count.
+Pass = no measured FAIL, no confirmed serious fault, every category at 75 or more, average at 80 or more.
+"""
+import argparse, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import video_qa as vq  # noqa: E402
+CATS, MIN_CAT, MIN_AVG = ("hook", "story", "picture", "detail", "sound", "subtitles"), 75, 80
+
+
+def ff(*a):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
+
+
+def tiles(video, out, start, step, n, cols, w=360):
+    """n frames from `start`, one every `step` s, each stamped with its second."""
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    ff("-ss", start, "-i", video, "-vf", f"fps={1 / step:.5f}:round=down,trim=end_frame={n},scale={w}:-2,drawtext=fontfile={font}:"
+       f"text='%{{pts\\:hms\\:{start}}}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile={cols}x{-(-n // cols)}",
+       "-frames:v", 1, "-q:v", 3, out)
+
+
+def claude(prompt, cwd, timeout=900):
+    env = {k: v for k, v in os.environ.items() if not re.search(r"RCLONE|GITHUB_TOKEN|GH_TOKEN|AIAWAAZ|ELEVEN|YT_", k)}
+    for attempt in range(2):
+        p = subprocess.run(["claude", "-p", "--model", os.environ.get("REVIEW_MODEL", "opus"), "--allowedTools", "Read", "--max-turns", "40"],
+                           input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout, env=env)
+        m = re.search(r"\{.*\}", p.stdout, re.S)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except ValueError:
+                pass
+        print(f"reviewer answer {attempt + 1} not usable (exit {p.returncode}): {(p.stdout + p.stderr)[-300:]}", flush=True)
+    raise RuntimeError("the reviewer gave no usable answer")
+
+
+def measured(video, text, lang):
+    dur = float(vq.probe(video)["format"]["duration"]); r = {}
+    r["file"] = vq.check_spec(vq.probe(video), False)
+    r["loudness"] = vq.check_loudness(video)
+    r["dead air"] = vq.check_silence(video)
+    r["voice"] = vq.check_voice(video, text, lang)
+    r["black screens"] = vq.check_black(video)
+    r["frozen picture"] = vq.check_frozen(video)
+    r["first 2 s move"] = vq.check_hook_motion(video, dur)
+    st, note, _ = vq.check_cuts(video, dur, hook_moves=r["first 2 s move"][0] == "PASS"); r["cuts"] = (st, note)
+    from qa_look import check_look
+    st, note, _ = check_look(video); r["look vs references"] = (st, note)
+    return dur, {k: {"status": s, "note": n} for k, (s, n) in r.items()}
+
+
+def look(video, dur, story, lang, m, d):
+    tiles(video, d / "hook.jpg", 0, 0.2, 12, 4)
+    sheets, t = [], 0.0
+    while t < dur - 0.3:
+        n = min(12, max(1, int((dur - t) / 0.75)))
+        tiles(video, d / f"sheet{len(sheets) + 1}.jpg", round(t, 2), 0.75, n, 4); sheets.append(f"sheet{len(sheets) + 1}.jpg"); t += 9.0
+    s = story[lang]
+    script = "\n".join(l["text"] for l in s["lines"])
+    r = claude(f"""You are the strict final reviewer of a cartoon Shorts channel. Decide if this video may be published.
+Look at every image with Read: hook.jpg (first 2.4 seconds, one frame every 0.2 s), then {', '.join(sheets)} (the whole video, one frame every 0.75 s; the time is stamped on each frame).
+
+THE QUALITY BAR:
+{(ROOT / 'toonman' / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
+
+TITLE: {s['title']}
+LANGUAGE: {lang}. SPOKEN WORDS (for checking what the picture should show and the subtitle spelling; subtitles may be in Roman letters or show numbers as digits):
+{script}
+
+MEASURED ALREADY (you cannot hear the audio; use these for the sound score): {json.dumps(m, ensure_ascii=False)}
+
+Score each category 0-100: 90+ outstanding, 80 good enough for a channel with millions of views, 70 has visible weaknesses, under 60 not publishable. Be honest: no politeness, no invented faults. Caption style may differ from the bar as long as it is readable, correct and steady; words appear one after another, so a frame can show half a phrase.
+A "serious" fault is one that breaks a hard rule or that a normal viewer would notice and dislike. Give its exact second.
+Answer with JSON only:
+{{"hook":0,"story":0,"picture":0,"detail":0,"sound":0,"subtitles":0,"verdict":"one sentence","best":"one sentence","faults":[{{"t":0.0,"serious":true,"rule":"P3","what":"..."}}],"improve":["what would raise the weakest score"]}}""", d)
+    serious = [f for f in r.get("faults", []) if f.get("serious")][:6]
+    if serious:  # look again, at full size, at the moment named
+        for i, f in enumerate(serious):
+            t = min(max(0.0, float(f["t"])), dur - 0.2)
+            for j, off in enumerate((-0.3, 0, 0.3)):
+                ff("-ss", max(0, t + off), "-i", video, "-frames:v", 1, "-vf", "scale=720:-2", "-q:v", 3, d / f"f{i}_{j}.jpg")
+        v = claude("A first reviewer saw small frames of a cartoon Short and reported the faults below. For each, Read its three larger frames "
+                   "(f<number>_0.jpg just before, _1 at the moment, _2 just after) and decide if the fault is really there and a normal viewer would notice it. "
+                   "Deliberate style (motion blur on a fast move, a hand partly out of frame, words appearing one by one) is not a fault.\n"
+                   + "\n".join(f"{i}: at {f['t']} s: {f['what']}" for i, f in enumerate(serious))
+                   + '\nAnswer with JSON only: {"confirmed":[numbers],"why":{"0":"..."}}', d)
+        ok = {int(x) for x in v.get("confirmed", [])}
+        for i, f in enumerate(serious):
+            f["confirmed"], f["check"] = i in ok, (v.get("why") or {}).get(str(i))
+    return r
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video"); ap.add_argument("--story", required=True); ap.add_argument("--lang", required=True); ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    story = json.loads(Path(a.story).read_text(encoding="utf-8"))
+    text = " ".join(l["text"] for l in story[a.lang]["lines"])
+    dur, m = measured(a.video, text, a.lang)
+    for k, v in m.items():
+        print(f"{v['status']:5} {k}: {v['note']}", flush=True)
+    keep = Path(a.out).parent; keep.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        r = look(a.video, dur, story, a.lang, m, Path(tmp))
+        for f in Path(tmp).glob("*.jpg"):
+            (keep / f.name).write_bytes(f.read_bytes())
+    scores = {c: int(r.get(c, 0)) for c in CATS}
+    avg = round(sum(scores.values()) / len(CATS))
+    why = [f"{k}: {v['note']}" for k, v in m.items() if v["status"] == "FAIL"]
+    why += [f"{f['t']} s: {f['what']}" for f in r.get("faults", []) if f.get("confirmed")]
+    why += [f"{c} scored {s}, needs {MIN_CAT}" for c, s in scores.items() if s < MIN_CAT]
+    if avg < MIN_AVG:
+        why.append(f"average {avg}, needs {MIN_AVG}")
+    owner = bool(story[a.lang].get("owner_approved"))   # the owner watched it and said it can go live
+    blocking = [w for w in why if w.startswith(("file:", "loudness:", "voice:", "black screens:"))] if owner else why
+    out = {"score": avg, "pass": not blocking, "owner_approved": owner, "scores": scores, "why": why, "verdict": r.get("verdict"),
+           "best": r.get("best"), "improve": r.get("improve", []), "faults": r.get("faults", []), "measured": m, "seconds": round(dur, 2)}
+    Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n{'PASS' if out['pass'] else 'HELD'}  average {avg}  {scores}\n{r.get('verdict')}\n" + "\n".join("  - " + w for w in why))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

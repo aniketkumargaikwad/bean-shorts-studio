@@ -1,0 +1,286 @@
+{
+ "id": "trough",
+ "order": 4,
+ "status": "ready",
+ "series": "trains",
+ "topic": "How steam trains filled water without stopping",
+ "why": "Made here, finished 23 Dec",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Track_pan",
+  "https://en.wikipedia.org/wiki/John_Ramsbottom_(engineer)"
+ ],
+ "en": {
+  "title": "How Did Trains Drink Water Without Stopping? 🚂",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "All winter… this man hammered a long iron trough between the rails.",
+    "screen": "WHY?",
+    "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
+    "sound": "hammer clang"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "All winter… this man hammered a long iron trough between the rails.",
+    "tag": "[excited]",
+    "pause": 0.4
+   },
+   {
+    "shot": "laugh",
+    "text": "People laughed… \"He's mad!\"",
+    "tag": "[amused]",
+    "pause": 0.3
+   },
+   {
+    "shot": "storm",
+    "text": "But one stormy night… that trough did what the fastest train couldn't.",
+    "tag": "[playful]",
+    "pause": 0.5
+   },
+   {
+    "shot": "stop",
+    "text": "1860. Steam engines had to stop every few miles… just to drink.",
+    "tag": "[excited]",
+    "pause": 0.3
+   },
+   {
+    "shot": "think",
+    "text": "So how do you fill a train… without stopping it?",
+    "tag": "[curious]",
+    "pause": 0.6
+   },
+   {
+    "shot": "scoop",
+    "text": "A scoop, like a giant spoon, drops under the engine… and speed alone pushes the water up.",
+    "tag": "[happy]",
+    "pause": 0.3
+   },
+   {
+    "shot": "cheer",
+    "text": "Thousands of litres in seconds… and the train never slowed.",
+    "tag": "[excited]",
+    "pause": 0.5
+   },
+   {
+    "shot": "away",
+    "text": "The \"mad\" man's trough let the Irish Mail run 84 miles without a single stop.",
+    "tag": "[excited]",
+    "pause": 0.4
+   }
+  ],
+  "description": "In 1860 steam trains had to stop again and again, just for water. Then one engineer laid a trough between the rails.\n\nA scoop under the engine, and speed did the rest: the Irish Mail ran 84 miles without a stop.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#trains",
+   "#howitworks"
+  ],
+  "tags": [
+   "steam train water trough",
+   "track pan",
+   "how steam trains work",
+   "train facts",
+   "railway history",
+   "engineering explained",
+   "toonman explains"
+  ],
+  "thumb_at": 1.2
+ },
+ "hi": {
+  "title": "चलती ट्रेन में पानी कैसे भरता था? 🚂",
+  "title_gloss": "How did they fill water in a moving train?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+    "gloss": "All winter this man hammered a long iron trough between the rails.",
+    "screen": "पागल है?",
+    "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
+    "sound": "hammer clang"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+    "tag": "[excited]",
+    "pause": 0.4
+   },
+   {
+    "shot": "laugh",
+    "text": "लोग हँसते थे… \"पागल है!\"",
+    "tag": "[amused]",
+    "pause": 0.3
+   },
+   {
+    "shot": "storm",
+    "text": "पर एक तूफ़ानी रात… इसी नाली ने वो कर दिखाया, जो सबसे तेज़ ट्रेन भी नहीं कर पाई।",
+    "tag": "[playful]",
+    "pause": 0.5
+   },
+   {
+    "shot": "stop",
+    "text": "1860। भाप के इंजन को हर थोड़ी दूर पर रुकना पड़ता था… सिर्फ़ पानी भरने के लिए।",
+    "tag": "[excited]",
+    "pause": 0.3
+   },
+   {
+    "shot": "think",
+    "text": "पर बिना रुके… चलती ट्रेन में पानी आएगा कैसे?",
+    "tag": "[curious]",
+    "pause": 0.6
+   },
+   {
+    "shot": "scoop",
+    "text": "इंजन के नीचे एक चम्मच जैसा स्कूप नीचे गिरता है… और रफ़्तार ही पानी को ऊपर धकेल देती है।",
+    "tag": "[happy]",
+    "pause": 0.3
+   },
+   {
+    "shot": "cheer",
+    "text": "कुछ ही सेकंड में हज़ारों लीटर… और ट्रेन रुकी तक नहीं।",
+    "tag": "[excited]",
+    "pause": 0.5
+   },
+   {
+    "shot": "away",
+    "text": "जिसे सब पागल कह रहे थे… उसी की नाली पर आयरिश मेल 135 किलोमीटर बिना रुके दौड़ी।",
+    "tag": "[excited]",
+    "pause": 0.4
+   }
+  ],
+  "description": "1860 में भाप के इंजन को हर थोड़ी दूर पर पानी के लिए रुकना पड़ता था। फिर एक इंजीनियर ने पटरियों के बीच लोहे की नाली बिछा दी।\n\nइंजन के नीचे एक स्कूप, और बाकी काम रफ़्तार ने किया।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#train"
+  ],
+  "tags": [
+   "chalti train me pani kaise bharta tha",
+   "steam engine hindi",
+   "train facts hindi",
+   "भारतीय रेल",
+   "engineering hindi",
+   "3d animation hindi",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.2
+ },
+ "scores": {
+  "en": {
+   "overall": 56,
+   "pass": false,
+   "under": [
+    "hook 31 (needs 65)",
+    "overall 56 (needs 75)"
+   ],
+   "hook": "All winter… this man hammered a long iron trough between the rails.",
+   "parts": {
+    "hook": {
+     "score": 31
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 52,
+     "seconds": 36.8,
+     "issues": [
+      "no question to the viewer for 16 s (at 16 s)",
+      "'scoop' runs 6.5 s: split it",
+      "'away' runs 5.9 s: split it",
+      "no question to the viewer for 16 s (at 37 s)"
+     ]
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"How Did Trains Drink Water Without...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 31,
+     "note": "FLAGGED"
+    }
+   },
+   "hooks": [
+    {
+     "text": "All winter… this man hammered a long iron trough between the rails.",
+     "gloss": null,
+     "score": 31,
+     "yt": 34,
+     "ig": 29,
+     "weakest": "stakes",
+     "picked": true
+    }
+   ]
+  },
+  "hi": {
+   "overall": 58,
+   "pass": false,
+   "under": [
+    "hook 31 (needs 65)",
+    "overall 58 (needs 75)"
+   ],
+   "hook": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+   "parts": {
+    "hook": {
+     "score": 31
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 28,
+     "seconds": 43.3,
+     "issues": [
+      "'storm' runs 7.0 s: split it",
+      "no question to the viewer for 15 s (at 15 s)",
+      "'stop' runs 6.5 s: split it",
+      "'scoop' runs 7.2 s: split it",
+      "'away' runs 6.6 s: split it",
+      "no question to the viewer for 18 s (at 43 s)"
+     ]
+    },
+    "title": {
+     "score": 80,
+     "issues": [
+      "mobile: a mobile feed shows about \"How did they fill water in a moving...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    }
+   },
+   "hooks": [
+    {
+     "text": "पूरी सर्दी… ये आदमी पटरियों के बीच, लोहे की एक लंबी नाली ठोकता रहा।",
+     "gloss": "All winter this man hammered a long iron trough between the rails.",
+     "score": 31,
+     "yt": 34,
+     "ig": 29,
+     "weakest": "stakes",
+     "picked": true
+    }
+   ]
+  }
+ }
+}

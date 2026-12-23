@@ -38,3 +38,9 @@ studio/public/3d/
 studio3d/assets/cc0/
 studio3d/voice_samples/*.wav
 studio3d/voice_samples/*.raw.json
+
+# finished videos and downloaded references stay off this public repo
+ReadyVideos/
+ReversedEngineered/
+Short video references/
+.wrangler/

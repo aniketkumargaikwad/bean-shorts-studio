@@ -1,0 +1,192 @@
+{
+ "id": "ashtray",
+ "order": 1,
+ "status": "ready",
+ "series": "everyday",
+ "topic": "Why planes still have ashtrays when smoking is banned",
+ "why": "Owner's finished video (ReadyVideos)",
+ "sources": [
+  "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/section-25.853"
+ ],
+ "en": {
+  "title": "Why Do Planes Still Have Ashtrays? ✈️",
+  "owner_approved": true,
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Nobody tells you plane bathrooms need ashtrays.",
+    "screen": "NO SMOKING?",
+    "picture": "Hank grins, lifts a lit cigarette, his face drops, the camera whips to an ashtray on the door",
+    "sound": "lighter click"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "l0",
+    "text": "Nobody tells you plane bathrooms need ashtrays.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l1",
+    "text": "Smoking's banned since 2000.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l2",
+    "text": "Blame guys like Hank, row 23.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l3",
+    "text": "The second the seatbelt sign goes off, he's in the bathroom with the door locked, and he lights up anyway.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l4",
+    "text": "Then somebody knocks. Panic.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l5",
+    "text": "Where do you hide a lit cigarette at 35,000 feet?",
+    "pause": 0.4
+   },
+   {
+    "shot": "l6",
+    "text": "The trash bin. Full of paper towels.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l7",
+    "text": "Ten minutes later, the bin's on fire.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l8",
+    "text": "The crew empties two extinguishers while Hank acts surprised.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l9",
+    "text": "Bin fires like this have brought planes down before. So the rules get tougher.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l10",
+    "text": "Bigger signs. Smoke detectors. A $2,000 fine just for touching one.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l11",
+    "text": "Hank smokes anyway. There's always a Hank.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l12",
+    "text": "Then a quiet engineer, Dot, says the crazy part.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l13",
+    "text": "Put an ashtray in every bathroom.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l14",
+    "text": "An ashtray. On a plane where smoking's illegal.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l15",
+    "text": "Because Hank's going to smoke no matter what, and you'd rather he drops it in a metal box than a bin full of paper.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l16",
+    "text": "So the law still says every plane bathroom needs one.",
+    "pause": 0.4
+   },
+   {
+    "shot": "l17",
+    "text": "The ashtray's not for Hank. It's for everyone else on the plane.",
+    "pause": 0.4
+   }
+  ],
+  "description": "Smoking has been banned on flights for years, so why does every plane bathroom still have an ashtray? Because of guys like Hank.\n\nThe rule is real: US airworthiness law (14 CFR 25.853) still asks for ashtrays at the lavatory door, even on a no-smoking plane.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#aviation",
+   "#howitworks"
+  ],
+  "tags": [
+   "why planes have ashtrays",
+   "airplane facts",
+   "aviation",
+   "airplane bathroom",
+   "how it works",
+   "3d animation",
+   "toonman explains"
+  ],
+  "thumb_at": 1.9
+ },
+ "scores": {
+  "en": {
+   "overall": 60,
+   "pass": false,
+   "under": [
+    "hook 46 (needs 65)",
+    "overall 60 (needs 75)"
+   ],
+   "hook": "Nobody tells you plane bathrooms need ashtrays.",
+   "parts": {
+    "hook": {
+     "score": 46
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 16,
+     "seconds": 70.8,
+     "issues": [
+      "'l3' runs 7.7 s: split it",
+      "no question to the viewer for 15 s (at 15 s)",
+      "no question to the viewer for 15 s (at 36 s)",
+      "no question to the viewer for 17 s (at 53 s)",
+      "'l15' runs 9.1 s: split it",
+      "no question to the viewer for 18 s (at 71 s)",
+      "71 s long, aim 35 to 58"
+     ]
+    },
+    "title": {
+     "score": 90,
+     "issues": [
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 77,
+     "note": "PASS"
+    }
+   },
+   "hooks": [
+    {
+     "text": "Nobody tells you plane bathrooms need ashtrays.",
+     "gloss": null,
+     "score": 46,
+     "yt": 39,
+     "ig": 52,
+     "weakest": "stakes",
+     "picked": true
+    }
+   ]
+  }
+ }
+}

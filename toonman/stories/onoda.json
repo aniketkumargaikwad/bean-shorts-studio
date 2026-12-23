@@ -1,0 +1,178 @@
+{
+ "id": "onoda",
+ "order": 3,
+ "status": "ready",
+ "series": "true-stories",
+ "topic": "Hiroo Onoda, the soldier who kept fighting for 29 years",
+ "why": "Owner's finished video (ReadyVideos)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hiroo_Onoda",
+  "https://en.wikipedia.org/wiki/Norio_Suzuki_(explorer)"
+ ],
+ "hi": {
+  "title": "29 साल तक वो जंगल में क्यों लड़ता रहा? 🪖",
+  "title_gloss": "Why did he keep fighting in the jungle for 29 years?",
+  "owner_approved": true,
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "दुनिया की सबसे बड़ी war ख़त्म हो चुकी थी... लेकिन एक soldier अगले उनतीस साल तक jungle में लड़ता रहा।",
+    "gloss": "The world's biggest war was over. But one soldier kept fighting in the jungle for 29 years.",
+    "screen": "WAR OVER",
+    "picture": "soldiers scream and fire under planes, then drop their guns and laugh as confetti falls",
+    "sound": "gunfire and explosion"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "l0",
+    "text": "दुनिया की सबसे बड़ी war ख़त्म हो चुकी थी... लेकिन एक soldier अगले उनतीस साल तक jungle में लड़ता रहा।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l1",
+    "text": "नाम था Hiroo Onoda. Japan की army का एक officer.",
+    "pause": 0.3
+   },
+   {
+    "shot": "l2",
+    "text": "उसे Philippines के एक छोटे से island, Lubang, पर भेजा गया। Order साफ़ था। Surrender नहीं करना है, और जान भी नहीं देनी है। हम तुम्हें लेने वापस आएँगे।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l3",
+    "text": "कुछ ही महीनों बाद, Japan ने surrender कर दिया।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l4",
+    "text": "आसमान से पर्चे गिराए गए। War ख़त्म हो चुकी है। Onoda ने पढ़ा... और माना ही नहीं। उसे लगा ये दुश्मन की चाल है।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l5",
+    "text": "फिर उसके घरवालों की चिट्ठियाँ और photos गिराई गईं। उसे वो भी fake लगीं।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l6",
+    "text": "साल बीतते गए। उसके तीन साथी थे। एक ने surrender कर दिया। एक मारा गया। फिर आख़िरी भी।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l7",
+    "text": "Onoda अकेला रह गया, फिर भी लड़ता रहा। इन सालों में उसकी raids में करीब तीस local लोगों की जान गई।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l8",
+    "text": "फिर एक दिन jungle में एक Japanese नौजवान पहुँचा। Norio Suzuki. उसकी list में तीन चीज़ें थीं। Onoda, एक panda... और Yeti.",
+    "pause": 0.3
+   },
+   {
+    "shot": "l9",
+    "text": "उसे Onoda मिल गया। लेकिन Onoda ने कहा, जब तक मेरा commander order नहीं देगा, मैं surrender नहीं करूँगा।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l10",
+    "text": "तो Japan ने उसका पुराना commander ढूँढ निकाला। वो jungle आया, और order पढ़ा। Mission ख़त्म।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l11",
+    "text": "Onoda ने अपनी rifle सौंप दी, जो उनतीस साल बाद भी चालू थी।",
+    "pause": 0.3
+   },
+   {
+    "shot": "l12",
+    "text": "और जिस commander के order का वो उनतीस साल से इंतज़ार कर रहा था... वो तब तक एक किताबों की दुकान चला रहा था।",
+    "pause": 0.3
+   }
+  ],
+  "description": "दूसरा विश्व युद्ध ख़त्म हो चुका था, पर जापान के लेफ़्टिनेंट हीरू ओनोदा 29 साल तक फिलीपींस के जंगल में लड़ते रहे। एक सच्ची कहानी।\n\nइन सालों में लुबांग द्वीप के करीब 30 लोगों की जान गई।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#truestory"
+  ],
+  "tags": [
+   "hiroo onoda",
+   "hiroo onoda story in hindi",
+   "japan soldier 29 years",
+   "world war 2 hindi",
+   "true story hindi",
+   "history facts hindi",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 5.0
+ },
+ "scores": {
+  "hi": {
+   "overall": 57,
+   "pass": false,
+   "under": [
+    "hook 46 (needs 65)",
+    "overall 57 (needs 75)"
+   ],
+   "hook": "दुनिया की सबसे बड़ी war ख़त्म हो चुकी थी... लेकिन एक soldier अगले उनतीस साल तक jungle में लड़ता रहा।",
+   "parts": {
+    "hook": {
+     "score": 46
+    },
+    "opening": {
+     "score": 80,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": false,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 0,
+     "seconds": 90.8,
+     "issues": [
+      "'l0' runs 7.6 s: split it",
+      "'l2' runs 10.8 s: split it",
+      "no question to the viewer for 22 s (at 22 s)",
+      "'l4' runs 9.0 s: split it",
+      "no question to the viewer for 18 s (at 40 s)",
+      "'l6' runs 6.8 s: split it",
+      "'l7' runs 7.9 s: split it",
+      "no question to the viewer for 15 s (at 55 s)",
+      "'l8' runs 8.3 s: split it",
+      "'l9' runs 7.2 s: split it",
+      "no question to the viewer for 16 s (at 71 s)",
+      "'l10' runs 6.1 s: split it",
+      "'l12' runs 9.0 s: split it",
+      "no question to the viewer for 20 s (at 91 s)",
+      "91 s long, aim 35 to 58"
+     ]
+    },
+    "title": {
+     "score": 98,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why did he keep fighting in the jungle...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    }
+   },
+   "hooks": [
+    {
+     "text": "दुनिया की सबसे बड़ी war ख़त्म हो चुकी थी... लेकिन एक soldier अगले उनतीस साल तक jungle में लड़ता रहा।",
+     "gloss": "The world's biggest war was over. But one soldier kept fighting in the jungle for 29 years.",
+     "score": 46,
+     "yt": 42,
+     "ig": 50,
+     "weakest": "address",
+     "picked": true
+    }
+   ]
+  }
+ }
+}

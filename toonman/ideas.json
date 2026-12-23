@@ -1,0 +1,44 @@
+[
+ {
+  "id": "trainbrake",
+  "series": "trains",
+  "topic": "Why a train stops by itself when it breaks in two",
+  "hook": "Your train just broke in 2. So why didn't you crash?",
+  "status": "idea"
+ },
+ {
+  "id": "pamban",
+  "series": "india",
+  "topic": "How the Pamban sea bridge opens for ships",
+  "hook": "Never stop your train here. This bridge flies up 17 metres.",
+  "status": "idea"
+ },
+ {
+  "id": "planetyre",
+  "series": "everyday",
+  "topic": "Why plane tyres are filled with nitrogen, not air",
+  "hook": "Never pump your plane's tyres with air. They'd explode.",
+  "status": "idea"
+ },
+ {
+  "id": "shiplaunch",
+  "series": "ships",
+  "topic": "Why some ships are launched sideways",
+  "hook": "",
+  "status": "idea"
+ },
+ {
+  "id": "rivermetro",
+  "series": "india",
+  "topic": "How Kolkata's metro went under a river",
+  "hook": "",
+  "status": "idea"
+ },
+ {
+  "id": "toiletletter",
+  "series": "trains",
+  "topic": "How one angry letter of 1909 got toilets on Indian trains",
+  "hook": "",
+  "status": "idea"
+ }
+]

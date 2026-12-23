@@ -1,0 +1,53 @@
+# Quality gate for finished ToonMan videos. Takes <id>.<lang>.mp4 from Drive StudioShorts/_gate/, checks it with
+# toonman/gate.py and moves it to the channel's posting queue (pass) or to its held folder (fail).
+name: toon gate
+on:
+  workflow_dispatch:
+    inputs:
+      videos: {description: 'comma list of id.lang, e.g. "ashtray.en,matka.hi"', required: true}
+permissions: {contents: write}
+env: {PYTHONUTF8: "1"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - id: p
+        env: {V: "${{ inputs.videos }}"}
+        run: python3 -c "import json,os,re;v=[x.strip() for x in os.environ['V'].split(',')];assert all(re.fullmatch(r'[a-z0-9_]+\.(en|hi)',x) for x in v);print('m='+json.dumps(v))" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {v: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - name: Check and queue
+        env: {V: "${{ matrix.v }}", CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+        run: |
+          I=${V%.*}; L=${V#*.}; mkdir -p out
+          rclone copyto "gdrive:YoutubeAutomation/StudioShorts/_gate/$V.mp4" video.mp4 --retries 5
+          python toonman/gate.py video.mp4 --story "toonman/stories/$I.json" --lang "$L" --out "out/$V.report.json"
+          python toonman/publish.py one "$I" "$L" video.mp4 "out/$V.report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "report-${{ matrix.v }}", path: "out/*.report.json", retention-days: 14, if-no-files-found: ignore}
+  save:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "report-*", path: reports, merge-multiple: true}
+      - run: |
+          git config user.name toonman-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for n in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 toonman/publish.py collect reports
+            git add toonman && git diff --cached --quiet && exit 0
+            git commit -qm "Quality gate: $(ls reports | sed 's/.report.json//' | tr '\n' ' ')" && git push -q origin HEAD:main && exit 0
+            sleep $((n * 4))
+          done; exit 1

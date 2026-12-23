@@ -1,0 +1,179 @@
+{
+ "id": "matka",
+ "order": 2,
+ "status": "ready",
+ "series": "everyday",
+ "topic": "How a leaking clay pot keeps water cold",
+ "why": "Owner's finished video (ReadyVideos)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator",
+  "https://en.wikipedia.org/wiki/Evaporative_cooler"
+ ],
+ "hi": {
+  "title": "टपकता मटका पानी ठंडा कैसे रखता है? 🏺",
+  "title_gloss": "How does a leaking pot keep your water cold?",
+  "owner_approved": true,
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "पैंतालीस डिग्री की गर्मी में, सिर्फ़ टपकता मटका पानी ठंडा रखता है!",
+    "gloss": "In 45 degree heat, only a leaking pot keeps your water cold!",
+    "screen": "45°",
+    "picture": "big drops run and drip off a clay pot, the camera pulls to Bholu who winks",
+    "sound": "water drop"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "पैंतालीस डिग्री की गर्मी में, सिर्फ़ टपकता मटका पानी ठंडा रखता है!",
+    "pause": 0.35
+   },
+   {
+    "shot": "bholu",
+    "text": "भोलू कुम्हार के मटके हमेशा बाहर से गीले रहते थे।",
+    "pause": 0.35
+   },
+   {
+    "shot": "seth",
+    "text": "सामने वाला सेठ हँसा, \"तेरे मटके टपकते हैं! मेरे पेंट वाले देख,",
+    "pause": 0.35
+   },
+   {
+    "shot": "nodrop",
+    "text": "एक बूँद नहीं टपकती!\"",
+    "pause": 0.35
+   },
+   {
+    "shot": "qyou",
+    "text": "आप भी सेठ वाला ही खरीदते, है ना?",
+    "pause": 0.35
+   },
+   {
+    "shot": "sold",
+    "text": "सेठ के सौ मटके बिक गए, और भोलू का एक भी नहीं।",
+    "pause": 0.35
+   },
+   {
+    "shot": "power",
+    "text": "फिर एक रात बिजली चली गई,",
+    "pause": 0.35
+   },
+   {
+    "shot": "qfridge",
+    "text": "और सबके फ्रिज बंद!",
+    "pause": 0.35
+   },
+   {
+    "shot": "hot",
+    "text": "सेठ के मटके का पानी गरम निकला।",
+    "pause": 0.35
+   },
+   {
+    "shot": "cold",
+    "text": "लेकिन भोलू के मटके का पानी, एकदम ठंडा!",
+    "pause": 0.35
+   },
+   {
+    "shot": "sweat",
+    "text": "ऐसा क्यों? देखिए, पसीना सूखता है, तो आपका शरीर ठंडा होता है।",
+    "pause": 0.35
+   },
+   {
+    "shot": "potsweat",
+    "text": "मटका भी पसीना बहाता है।",
+    "pause": 0.35
+   },
+   {
+    "shot": "pores",
+    "text": "पानी बारीक छेदों से बाहर आकर सूखता है, और अंदर की गर्मी ले जाता है।",
+    "pause": 0.35
+   },
+   {
+    "shot": "end",
+    "text": "सेठ के पेंट ने वही छेद बंद कर दिए थे।",
+    "pause": 0.35
+   },
+   {
+    "shot": "line",
+    "text": "अगले दिन भोलू की दुकान पर लाइन लगी थी। और सबसे पीछे खड़ा था, वही सेठ!",
+    "pause": 0.35
+   }
+  ],
+  "description": "45 डिग्री की गर्मी, बिजली गुल, फ्रिज बंद... फिर भी मटके का पानी ठंडा! राज़ है मटके के बारीक छेदों में।\n\nपानी छेदों से बाहर आकर सूखता है और अंदर की गर्मी साथ ले जाता है, ठीक पसीने की तरह।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#matka"
+  ],
+  "tags": [
+   "matka pani thanda kaise karta hai",
+   "मटका",
+   "clay pot cooling",
+   "science facts hindi",
+   "rochak tathya",
+   "3d animation hindi",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 8.2
+ },
+ "scores": {
+  "hi": {
+   "overall": 67,
+   "pass": false,
+   "under": [
+    "hook 61 (needs 65)",
+    "overall 67 (needs 75)"
+   ],
+   "hook": "पैंतालीस डिग्री की गर्मी में, सिर्फ़ टपकता मटका पानी ठंडा रखता है!",
+   "parts": {
+    "hook": {
+     "score": 61
+    },
+    "opening": {
+     "score": 80,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": false,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 40,
+     "seconds": 56.5,
+     "issues": [
+      "no question to the viewer for 15 s (at 15 s)",
+      "no question to the viewer for 15 s (at 34 s)",
+      "'pores' runs 5.8 s: split it",
+      "'line' runs 6.2 s: split it",
+      "no question to the viewer for 18 s (at 57 s)"
+     ]
+    },
+    "title": {
+     "score": 80,
+     "issues": [
+      "mobile: a mobile feed shows about \"How does a leaking pot keep your water...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    }
+   },
+   "hooks": [
+    {
+     "text": "पैंतालीस डिग्री की गर्मी में, सिर्फ़ टपकता मटका पानी ठंडा रखता है!",
+     "gloss": "In 45 degree heat, only a leaking pot keeps your water cold!",
+     "score": 61,
+     "yt": 41,
+     "ig": 81,
+     "weakest": "curiosity",
+     "picked": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# Everything a ToonMan cloud job needs: ffmpeg, fonts, Python packages, Whisper model cache, Claude Code, Drive.
+name: toon-setup
+inputs:
+  rclone_conf: {required: true, description: Google Drive login}
+  claude: {default: "true", description: install Claude Code}
+  whisper: {default: "true", description: install faster-whisper}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.11"}
+    - shell: bash
+      env: {RCLONE_CONF: "${{ inputs.rclone_conf }}", C: "${{ inputs.claude }}", W: "${{ inputs.whisper }}"}
+      run: |
+        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-noto-core >/dev/null
+        curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+        mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+        pip install -q numpy scipy pillow $([ "$W" = true ] && echo faster-whisper)
+        [ "$C" = true ] && npm install -g --silent @anthropic-ai/claude-code || true
+    - if: inputs.whisper == 'true'
+      uses: actions/cache@v4
+      with: {path: ~/.cache/huggingface, key: whisper-small-medium-v2}
