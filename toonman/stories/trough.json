@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "ready",
+ "status": "held",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -282,5 +282,138 @@
     }
    ]
   }
- }
+ },
+ "qa": {
+  "hi": {
+   "score": 80,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 82,
+    "story": 83,
+    "picture": 82,
+    "detail": 77,
+    "sound": 74,
+    "subtitles": 81
+   },
+   "why": [
+    "voice: 63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)",
+    "sound scored 74, needs 75"
+   ],
+   "verdict": "Publishable: the story is complete, the scoop mechanism is clear and the ending is funny, with no hard-rule break visible in the frames, but the voice check failed at 63% and someone should listen once before posting.",
+   "best": "The cutaway at 30-33 s shows the scoop dropping, water climbing the pipe and the tank filling exactly as the words say it, and the mocker then gets soaked and tips his hat.",
+   "improve": [
+    "Sound: listen to the full voice track against the script, and re-record or lower effects and music wherever a word is unclear, especially in the storm and splash scenes.",
+    "Detail: give the scoop and elbow worn metal textures with rivets and a clean joint to the pipe, and remove or rework the blue puddle discs.",
+    "Hold the soaked, shocked faces for about half a second after the splash clears at 40 s.",
+    "Open the storm scene on a lightning flash or the oncoming train instead of the dark empty set.",
+    "Hide the trough in the 18-21 s shots, and show it clearly under the train at 13 s.",
+    "Break up the 40-44 s engine shot with a cut to the trough or the wheels.",
+    "Move the 'पागल' caption slightly lower or frame the face higher."
+   ],
+   "faults": [
+    {
+     "t": 9.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm scene opens on a very dark, empty set with only a hammer standing at the bottom right; no character or clear subject until the train shot at about 9.7 s."
+    },
+    {
+     "t": 8.2,
+     "serious": false,
+     "rule": "C2",
+     "what": "The red word 'पागल' sits right under the laughing man's mouth and touches his chin and collar; it is very close to covering the face."
+    },
+    {
+     "t": 12.7,
+     "serious": false,
+     "rule": "P3",
+     "what": "Flat blue ovals (puddles) on the snow in front of the train look like stray discs, not water."
+    },
+    {
+     "t": 13.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words credit the trough ('इसी नाली ने'), but the shot shows only the train and spray; the trough is not visible."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The water-filled trough is already visible between the rails while the voice explains that trains had to stop for water, which weakens the problem."
+    },
+    {
+     "t": 22.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small word 'सिर्फ़' lies over the man's collar and pocket watch and is hard to read."
+    },
+    {
+     "t": 28.0,
+     "serious": false,
+     "rule": "P2",
+     "what": "The scoop and its elbow pipe are smooth yellow shapes that look like plastic, and the elbow ends in a dome inside the clear pipe, so the connection looks odd before the water arrives."
+    },
+    {
+     "t": 39.7,
+     "serious": false,
+     "rule": "P9",
+     "what": "The splash almost completely hides both mockers' faces, so their shocked reaction, the main joke, is barely readable before the cut."
+    },
+    {
+     "t": 42.0,
+     "serious": false,
+     "rule": "P7",
+     "what": "The side view of the engine runs about 3.8 s with little change, and the bottom third is empty blurred snow."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "A2",
+     "what": "Whole video: only 63% of the script words were recognised in order. This may be Hindi spelling noise, but it cannot be confirmed from pictures, so a listen is needed."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.5 LUFS, true peak -1.4 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "FAIL",
+     "note": "63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 9.48 vs median 4.91 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "20 cuts, longest shot 3.8s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "WARN",
+     "note": "12% flat frames [94 frames]"
+    }
+   },
+   "seconds": 46.9,
+   "at": "2026-12-23T09:09:17Z"
+  }
+ },
+ "updated": "2026-12-23T09:09:17Z"
 }

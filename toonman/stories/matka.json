@@ -1,7 +1,7 @@
 {
  "id": "matka",
  "order": 2,
- "status": "ready",
+ "status": "queued",
  "series": "everyday",
  "topic": "How a leaking clay pot keeps water cold",
  "why": "Owner's finished video (ReadyVideos)",
@@ -175,5 +175,151 @@
     }
    ]
   }
- }
+ },
+ "qa": {
+  "hi": {
+   "score": 74,
+   "pass": true,
+   "owner_approved": true,
+   "scores": {
+    "hook": 66,
+    "story": 85,
+    "picture": 70,
+    "detail": 64,
+    "sound": 80,
+    "subtitles": 77
+   },
+   "why": [
+    "cuts: 24 cuts, longest shot 5.8s, cuts in first 2 s: 0",
+    "25.5 s: A wooden ladle hangs in the air against the Seth's cheek at 25.5-26.25 s. No hand holds it and both his arms stay down, so it reads as a floating prop stuck to his face.",
+    "28.5 s: The boy's metal cup floats on his chest at 28.5 s and again at 31.5-33.75 s, while his arm passes behind it and ends in empty space. At 29.25 s the cup covers the side of his head with no visible hand.",
+    "27.0 s: White vapour puffs rise from Bholu's pot at 27.0-27.75 s and 34.5-36.0 s while the voice says its water is cold. They look like the steam used for the Seth's hot water at 25.5 s, so the cold pot reads as boiling.",
+    "hook scored 66, needs 75",
+    "picture scored 70, needs 75",
+    "detail scored 64, needs 75",
+    "average 74, needs 80"
+   ],
+   "verdict": "Do not publish yet: the story is complete and the sets are rich, but a ladle and a cup float without hands, the cold pot steams like a hot one, and the hook is a slow, uncut shot with the potter's face sliced by the frame edge.",
+   "best": "The painted pot cracking open to show bare clay, followed by the sheepish Seth at the back of the queue, gives a clear mechanism and a funny payoff in a richly textured 3D street.",
+   "improve": [
+    "Hook: open on a full, sweating face in harsh sun beside the dripping pot, then cut to a macro of a falling drop before 1.0 s and add a reaction or second cut before 2.0 s.",
+    "Detail: attach the ladle, cup and Seth's pot to visible hands in every pose, and check each pose change frame by frame.",
+    "Picture: remove the vapour from Bholu's pot, or replace it with a clearly cold cue such as blue mist, frost sparkle or a shiver, and keep white steam only for the Seth's hot water.",
+    "Mechanism: keep the water and gauge in frame through 'takes the inside heat away' and show the reading fall clearly while red heat dots leave through the pores.",
+    "Pacing: split the 28.5-33.75 s boy shot with a close-up of sweat drying on skin.",
+    "Subtitles: add line spacing above the green key word so matras never collide, and enlarge the white words."
+   ],
+   "faults": [
+    {
+     "t": 25.5,
+     "serious": true,
+     "rule": "P3",
+     "what": "A wooden ladle hangs in the air against the Seth's cheek at 25.5-26.25 s. No hand holds it and both his arms stay down, so it reads as a floating prop stuck to his face.",
+     "confirmed": true,
+     "check": "Not visible in its own frames (f0 shows the Seth calmly holding a lidded pot), but it is clear in the f2 frames, slightly later than reported. The object is the pot's orange lid, not a ladle. It hangs at a tilt against his cheek in almost the same spot in all three frames, with no hand on it and both arms down, so it reads as stuck to his face."
+    },
+    {
+     "t": 28.5,
+     "serious": true,
+     "rule": "P3",
+     "what": "The boy's metal cup floats on his chest at 28.5 s and again at 31.5-33.75 s, while his arm passes behind it and ends in empty space. At 29.25 s the cup covers the side of his head with no visible hand.",
+     "confirmed": true,
+     "check": "In all three frames the metal cup sits on the boy's chest with no hand gripping it. His arm passes behind it and ends in empty space to the right, so the cup looks pasted on. The 29.25 s and 31.5-33.75 s moments are not covered by these frames."
+    },
+    {
+     "t": 27.0,
+     "serious": true,
+     "rule": "P4",
+     "what": "White vapour puffs rise from Bholu's pot at 27.0-27.75 s and 34.5-36.0 s while the voice says its water is cold. They look like the steam used for the Seth's hot water at 25.5 s, so the cold pot reads as boiling.",
+     "confirmed": true,
+     "check": "The f2 frames show the Seth's hot pot instead, but the f1 frames clearly show pale puffs rising above Bholu's closed pot as the caption begins the line about his pot's water. They have the same shape and motion as the Seth's steam just before, only slightly bluer, so the cold pot reads as steaming."
+    },
+    {
+     "t": 0.0,
+     "serious": true,
+     "rule": "H4",
+     "what": "The first 2 s are one slow push on a pot with no cut (measured hook motion 1.60 against a median of 4.13 afterwards). Only the eye opening, small drips and captions change.",
+     "confirmed": false,
+     "check": "Not confirmed. The frames show a clean, readable opening: a large pot with water beads, Bholu beside it, a bold 45° caption and a gentle push in. A slow push without a cut is a pacing choice, not a visible fault. These frames cover only the very start, so they cannot verify the full 2 s or the motion figures."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The potter's face is cut in half by the left frame edge for the whole opening shot, so the hook has no full face or readable emotion."
+    },
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "P4",
+     "what": "The voice says 45 degree heat, but the picture is a dim, shaded shop with no sun glare, sweating person or thermometer."
+    },
+    {
+     "t": 39.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "On 'takes the inside heat away' the camera has drifted off the water and the 42°C gauge, leaving about half the frame as empty beige. The temperature drop, which is the point of the explanation, is not seen in the sampled frames."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "P7",
+     "what": "The boy stays in nearly the same framing from about 28.5 to 33.75 s. The measured longest shot is 5.8 s, over the 3.5 s limit unless there is a real camera move."
+    },
+    {
+     "t": 9.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The Seth's turquoise pot sits in front of his belly with no hands on it at 8.25-15.75 s, and again at 24.0-26.25 s and 48.75 s, so it looks pasted on."
+    },
+    {
+     "t": 32.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white line touches or overlaps the upper matras of the green key word at 12.0 s (पेंट), 12.75 s (बूँद), 32.25 s (पसीना), 39.0 s (गर्मी) and 40.5 s (पेंट). The white words are also small for a phone."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.1 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "WARN",
+     "note": "77% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "WARN",
+     "note": "hook motion 1.60 vs median 4.13 after 2 s"
+    },
+    "cuts": {
+     "status": "FAIL",
+     "note": "24 cuts, longest shot 5.8s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [100 frames]"
+    }
+   },
+   "seconds": 49.97,
+   "at": "2026-12-23T09:09:17Z"
+  }
+ },
+ "updated": "2026-12-23T09:09:17Z"
 }
