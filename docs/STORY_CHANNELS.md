@@ -6,7 +6,7 @@
 | Handle | `@ToonManExplainsHindi` (backup `@ToonManHindi`) | `@ToonManExplains` (backup `@ToonManExplainsWhy`) |
 | Texts to paste | [channels/toonman-explains-hindi/ABOUT.md](../channels/toonman-explains-hindi/ABOUT.md) | [channels/toonman-explains/ABOUT.md](../channels/toonman-explains/ABOUT.md) |
 | Pictures | [channels/toonman-explains-hindi/brand](../channels/toonman-explains-hindi/brand) | [channels/toonman-explains/brand](../channels/toonman-explains/brand) |
-| Posting time | 7:30 pm IST | 8:30 pm IST |
+| Posting time | 7:45 pm IST | 8:45 pm IST |
 
 One idea for both: **the real reason behind trains, ships, bridges and machines, told as a 45-second cartoon story.** India first: about
 7 of every 12 stories are Indian; the rest are world stories that Indian viewers already watch in huge numbers.
@@ -48,8 +48,8 @@ show the **new** channel, not Bean.
    *Not made for kids* matters most: the cartoon look could be mistaken for a children's channel, and that switches off comments and
    notifications. *Automatic dubbing off* keeps YouTube's robot voice from competing with our own Hindi and English versions.
 7. **Playlists.** Studio → **Content → Playlists → New playlist**: make the three listed in ABOUT.md.
-8. **Do not upload anything yet.** Send Claude the two channel links. Claude then connects both to the scheduler and gives you one
-   sign-in command per channel, the same kind you ran for Bean.
+8. Channels are connected (23 Dec 2026). Sign in once per channel, in `Short3DVideo/YTAutomation`:
+   `python tools/yt_auth.py toonmanexplainshindi --push` and `python tools/yt_auth.py toonmanexplains --push`.
 
 ## Part B. Topic rules (what earned views, 23 Dec research)
 
@@ -86,11 +86,8 @@ must not look like the new channel's first idea.
 
 ## Part D. How often
 
-- **Weeks 1 and 2:** 3 to 4 stories a week, the same story on both channels. Quality is checked by Claude, story by story.
-- **Then 1 a day per channel.** That is the pace of the channels that won: the reference posted 50 Shorts in 56 days, the Hindi engineering
-  channel 151 in about 230 days. Neither needed 2 or 3 a day.
-- **2 a day only after a story passes 100,000 views**, and only with follow-ups to that story.
-- Same day, same story, two languages: the picture is shared, so the second language costs little.
+**One upload a day on each channel** (owner, 23 Dec 2026): Hindi 7:45 pm IST, English 8:45 pm IST. Right after each upload the channel posts
+its own first comment: *Which "why?" should be next? Tell us below 👇* (both channels). YouTube's API can't pin a comment; pin it by hand if wanted.
 
 ## Part E. Limits, with numbers
 
@@ -112,19 +109,27 @@ GROWTH_PLAN.md is withdrawn: do not create it.
 So even 2 or 3 stories a day would fit in one account. More free accounts to get more machines are against GitHub's rules, and the posting
 job lives on this account: not worth the risk.
 
-## Part F. Does it run by itself?
+## Part F. How it runs by itself (since 23 Dec 2026)
 
-| Step | Today | To make it run alone |
+Everything is in `toonman/` and `.github/workflows/toon.yml`. The Cloudflare timer starts it four times a day; it leaves at once while four
+finished videos wait per channel.
+
+| Step | Who | File |
 |---|---|---|
-| Rendering in the cloud, retries, joining | ✅ runs alone | |
-| Uploading at the right time | ✅ runs alone (proven 22 Dec) | connect the new channels |
-| Voice, sounds, captions, final export | on the laptop | move to the cloud, as the Bean videos already do |
-| Quality checks | partly automatic, Claude looks at every shot | keep the automatic gate; anything that fails waits for review |
-| Story, script, voice order | Claude, with your approval | the cloud writer that made Bean stories, with the new rules |
-| Building each scene in 3D | made by hand for this story | a kit: ready sets (railway, harbour, bridge, workshop, airport), the cast, props and shot types |
+| Topic, facts, 8+ hooks, script in both languages | Claude (cloud) | `toonman/prompts/write.md` |
+| Script scores: hook 65+, first 2 s 80+, overall 75+, or rewrite | ig-reel, yt-script, yt-package, ig-human scorers | `toonman/score.py` |
+| Voice: Bunty V2, Brian V2 (about 1,700 AI Awaaz characters a story) | AI Awaaz | `toonman/build.py` |
+| Characters, sets, camera, sounds | Claude (cloud) in the Three.js engine | `toonman/prompts/build.md` |
+| Full small preview, strict review, repairs (up to 6 reviews) | a second Claude | `toonman/gate.py`, `toonman/QUALITY_BAR.md` |
+| Full HD render on 18 machines | GitHub | `toon.yml` |
+| Quality gate on the finished file; under the bar = held, never posted | measured + looked at | `toonman/gate.py` |
+| Posting, first comment, statistics | YTAutomation, hourly | `engine/tick.py` |
 
-The scene kit is the big piece. Until it exists, every new story needs Claude's work in a session. The switch to fully automatic comes after
-**three stories in a row pass every check without a manual fix**.
+- The engine (sets, characters, tools) is private: Drive `StudioShorts/_engine/engine.tgz`, never in this public repo. Each story that passes
+  adds its sets and roles to it.
+- **New owner note about quality? Add it to `toonman/QUALITY_BAR.md` the same day.** Builder and reviewer both read it.
+- Check a video made anywhere else: put it on Drive as `StudioShorts/_gate/<id>.<en|hi>.mp4`, add `toonman/stories/<id>.json`, run *toon gate*.
+- Dashboard: *Scripts* shows every hook option with its scores, *Quality* every gate report.
 
 ## Part G. Bean Explains and Bean Samjhaye
 
