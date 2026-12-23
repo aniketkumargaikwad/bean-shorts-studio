@@ -112,6 +112,7 @@ jobs:
           /tmp/draw/bin/python studio3d/cast2d/$ANIM --lang ${{ inputs.lang }} --range $A $B --step $STEP --out out/cast      # the 2D characters
           eval $RUN --python studio3d/blender/$SCENE -- out --cast out/cast --fast --lang ${{ inputs.lang }} --range $A $B --step $STEP $EXTRA ${{ inputs.extra }} > render.log 2>&1 || true
           grep -E "^CAMERA" render.log || true
+          grep -E "Time:|Rendering frame|Fra:" render.log | grep -E "Saving|Time:" | tail -3 || true; echo "scene+render took $SECONDS s"
           grep -E "Saved|Traceback" render.log | tail -3
           GOT=$(ls out/frames 2>/dev/null | wc -l); echo "rendered $GOT of $WANT"
           [ "$GOT" -eq "$WANT" ] || { tail -40 render.log; exit 1; }

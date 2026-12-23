@@ -1565,6 +1565,14 @@ if "--try" in ARGS:             # one suspect switched off at a time, to find wh
     what = ARGS[ARGS.index("--try") + 1].split("+")
     if "bounces" in what:
         sc.cycles.transparent_max_bounces = 64
+    for w_ in what:             # s10 = ten samples a frame, r540 = 540 px wide: how much quality does speed cost?
+        if w_[0] == "s" and w_[1:].isdigit():
+            for fc_ in all_curves(sc):
+                if fc_.data_path == "cycles.samples":
+                    fc_.keyframe_points.clear()
+            sc.cycles.samples = int(w_[1:])
+        if w_[0] == "r" and w_[1:].isdigit():
+            sc.render.resolution_x, sc.render.resolution_y = int(w_[1:]), int(w_[1:]) * 16 // 9
     if "nofog" in what:
         for o in sc.objects:
             if o.type == "MESH" and fog_m.name in [m_.name for m_ in o.data.materials if m_]:
