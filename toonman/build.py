@@ -137,14 +137,35 @@ def cues(i):
 
 
 # ---------------------------------------------------------------- voice
+def plain(lines):
+    """The owner's favourite voice (Onoda, 23 Dec 2026) was sent as plain sentences, one per line: no emotion tags, no
+    <break> codes, no exclamation marks. Tags and "!" made the same speaker sound forced (188 Hz, 14 semitones of swing
+    against 138 Hz and 12). Pauses come from full stops, commas and "..." only."""
+    t = "\n".join(re.sub(r"\s*\[[a-z ]+\]\s*|<[^>]*>", " ", l["text"]).replace("…", "...").strip() for l in lines)
+    t = re.sub(r"(?<=[\u0900-\u097f])!", "।", t).replace("!", ".")
+    return re.sub(r"[ \t]+", " ", t)
+
+
+def swing(mp3):
+    """How theatrical a voice is: pitch range (10-90 %) in semitones. Onoda 12.0, the rejected train voices 14.0 to 16.3."""
+    import numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout, np.int16).astype(float) / 32768
+    f = []
+    for i in range(0, len(x) - 800, 320):
+        w = x[i:i + 800] - x[i:i + 800].mean()
+        if np.sqrt((w ** 2).mean()) < .02:
+            continue
+        a = np.correlate(w, w, "full")[799:]; k = 40 + int(np.argmax(a[40:230]))
+        if a[k] > .45 * a[0]:
+            f.append(16000 / k)
+    s = 12 * np.log2(np.array(f)); return float(np.percentile(s, 90) - np.percentile(s, 10))
+
+
 def voice(s, lang):
     i, st = s["id"], CODE / f"src/videos/{s['id']}_{lang}"; pub = CODE / f"public/{s['id']}_{lang}"
     st.mkdir(parents=True, exist_ok=True); pub.mkdir(parents=True, exist_ok=True)
     lines = s[lang]["lines"]
-    from check_tags import bad_tags
-    spoken = " ".join(f"{l.get('tag', '[excited]')} {l['text']}" + (f' <break time="{l["pause"]}s"/>' if l.get("pause") else "") for l in lines)
-    if bad_tags(spoken):
-        raise RuntimeError(f"voice tags not allowed: {bad_tags(spoken)}")
+    spoken = plain(lines)
     vid, code = VOICE[lang]; key = hashlib.sha1((vid + spoken).encode()).hexdigest()[:10]
     mp3, far = pub / "voice.mp3", f"{DRIVE}/_work/{i}/voice.{lang}.{key}.mp3"
     if (st / "timeline.ts").exists() and (st / "voice.key").exists() and (st / "voice.key").read_text() == key:
@@ -152,8 +173,16 @@ def voice(s, lang):
     mp3.unlink(missing_ok=True); rclone("copyto", far, mp3, check=False)
     if not mp3.exists():
         from aiawaaz_tts import synth_mcp
-        synth_mcp(spoken, str(mp3), vid, "v2", code); rclone("copyto", mp3, far)
-        s.setdefault("voice_characters", {})[lang] = len(spoken); log(f"voice {lang}: {len(spoken)} characters")
+        takes = []
+        for n in (1, 2):   # a take that still sounds acted gets one more try, the calmer of the two is kept
+            t = mp3.with_suffix(f".{n}.mp3"); synth_mcp(spoken, str(t), vid, "v2", code); takes.append((swing(t), t))
+            log(f"voice {lang}: {len(spoken)} characters, take {n} swings {takes[-1][0]:.1f} semitones")
+            if takes[-1][0] <= 13.2:
+                break
+        shutil.copy2(min(takes)[1], mp3); rclone("copyto", mp3, far)
+        for _, t in takes:
+            t.unlink()
+        s.setdefault("voice_characters", {})[lang] = len(spoken) * len(takes)
     wav = pub / "voice.wav"
     sh("ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", "loudnorm=I=-16:TP=-2:LRA=11", "-ar", 48000, "-ac", 1, "-c:a", "pcm_s16le", wav)
     # word times: Whisper hears the voice, the words keep the script's spelling; sentence starts lock to the real pauses

@@ -131,11 +131,11 @@
  },
  "scores": {
   "en": {
-   "overall": 60,
+   "overall": 58,
    "pass": false,
    "under": [
     "hook 46 (needs 65)",
-    "overall 60 (needs 75)"
+    "overall 58 (needs 75)"
    ],
    "hook": "Nobody tells you plane bathrooms need ashtrays.",
    "parts": {
@@ -153,16 +153,17 @@
      }
     },
     "pacing": {
-     "score": 16,
-     "seconds": 70.8,
+     "score": 4,
+     "seconds": 69.9,
      "issues": [
-      "'l3' runs 7.7 s: split it",
+      "'l3' runs 7.6 s: split it",
       "no question to the viewer for 15 s (at 15 s)",
       "no question to the viewer for 15 s (at 36 s)",
-      "no question to the viewer for 17 s (at 53 s)",
+      "no question to the viewer for 17 s (at 52 s)",
       "'l15' runs 9.1 s: split it",
-      "no question to the viewer for 18 s (at 71 s)",
-      "71 s long, aim 35 to 58"
+      "no question to the viewer for 18 s (at 70 s)",
+      "voice text must be plain: no [tags], no <break>, no exclamation marks",
+      "70 s long, aim 32 to 55"
      ]
     },
     "title": {

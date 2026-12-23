@@ -119,11 +119,11 @@
  },
  "scores": {
   "hi": {
-   "overall": 67,
+   "overall": 65,
    "pass": false,
    "under": [
     "hook 61 (needs 65)",
-    "overall 67 (needs 75)"
+    "overall 65 (needs 75)"
    ],
    "hook": "पैंतालीस डिग्री की गर्मी में, सिर्फ़ टपकता मटका पानी ठंडा रखता है!",
    "parts": {
@@ -141,14 +141,15 @@
      }
     },
     "pacing": {
-     "score": 40,
+     "score": 28,
      "seconds": 56.5,
      "issues": [
       "no question to the viewer for 15 s (at 15 s)",
       "no question to the viewer for 15 s (at 34 s)",
       "'pores' runs 5.8 s: split it",
       "'line' runs 6.2 s: split it",
-      "no question to the viewer for 18 s (at 57 s)"
+      "no question to the viewer for 18 s (at 57 s)",
+      "voice text must be plain: no [tags], no <break>, no exclamation marks"
      ]
     },
     "title": {

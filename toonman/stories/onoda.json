@@ -132,23 +132,24 @@
     },
     "pacing": {
      "score": 0,
-     "seconds": 90.8,
+     "seconds": 91.5,
      "issues": [
       "'l0' runs 7.6 s: split it",
-      "'l2' runs 10.8 s: split it",
-      "no question to the viewer for 22 s (at 22 s)",
-      "'l4' runs 9.0 s: split it",
-      "no question to the viewer for 18 s (at 40 s)",
-      "'l6' runs 6.8 s: split it",
-      "'l7' runs 7.9 s: split it",
-      "no question to the viewer for 15 s (at 55 s)",
+      "'l2' runs 10.9 s: split it",
+      "no question to the viewer for 23 s (at 23 s)",
+      "'l4' runs 9.1 s: split it",
+      "no question to the viewer for 18 s (at 41 s)",
+      "'l6' runs 6.9 s: split it",
+      "'l7' runs 8.0 s: split it",
+      "no question to the viewer for 15 s (at 56 s)",
       "'l8' runs 8.3 s: split it",
-      "'l9' runs 7.2 s: split it",
+      "'l9' runs 7.3 s: split it",
       "no question to the viewer for 16 s (at 71 s)",
-      "'l10' runs 6.1 s: split it",
-      "'l12' runs 9.0 s: split it",
+      "'l10' runs 6.2 s: split it",
+      "'l12' runs 9.1 s: split it",
       "no question to the viewer for 20 s (at 91 s)",
-      "91 s long, aim 35 to 58"
+      "voice text must be plain: no [tags], no <break>, no exclamation marks",
+      "91 s long, aim 32 to 55"
      ]
     },
     "title": {

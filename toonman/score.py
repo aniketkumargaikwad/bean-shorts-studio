@@ -54,7 +54,7 @@ def opening(h, lang):
 
 
 def pacing(lines, lang):
-    d = [secs(l["text"], lang) + float(l.get("pause", 0)) for l in lines]
+    d = [secs(l["text"], lang) + .35 for l in lines]   # .35 s: the voice's own breath between lines
     total, issues, gap, t = sum(d), [], 0, 0
     for l, x in zip(lines, d):
         t += x
@@ -64,8 +64,10 @@ def pacing(lines, lang):
         if gap > 14:
             issues.append(f"no question to the viewer for {gap:.0f} s (at {t:.0f} s)")
             gap = 0
-    if not 33 <= total <= 60:
-        issues.append(f"{total:.0f} s long, aim 35 to 58")
+    if any(re.search(r"\[[a-z ]+\]|<|!", l["text"]) or l.get("tag") or l.get("pause") for l in lines):
+        issues.append("voice text must be plain: no [tags], no <break>, no exclamation marks")
+    if not 30 <= total <= 60:
+        issues.append(f"{total:.0f} s long, aim 32 to 55")
     return {"score": max(0, 100 - 12 * len(issues)), "seconds": round(total, 1), "issues": issues}
 
 

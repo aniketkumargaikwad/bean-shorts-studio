@@ -6,7 +6,7 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 ## 1. Hook (first 2 seconds)
 - H1 hard: frame 1 is already moving and shows a face or an action mid-way. Never a still picture, a logo, an empty set or a fade-in.
 - H2 hard: the odd thing the first sentence names is visible and large by 1.0 s.
-- H3 hard: the voice starts within 0.3 s, excited or amused, never calm, slow or like a newsreader.
+- H3 hard: the voice starts within 0.3 s, natural and sure, like a person telling a friend. Never acted, never like a newsreader.
 - H4: something changes on screen at least twice in the first 2 s (expression, camera, object, cut).
 - H5: a sound hits in the first 0.3 s.
 - H6: the first words are about the viewer or a danger; never a year, a definition, "did you know" or a greeting.
@@ -15,7 +15,7 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - S1 hard: every fact matches the sources in the story file. Legends are told as "the story goes".
 - S2: one idea; someone wants something, someone doubts it, one surprising mechanism seen from the inside, a funny payoff.
 - S3: a question to the viewer at least every 12 s. No side facts.
-- S4 hard: the whole story is told, 35 to 60 s, with an ending. Never only the opening.
+- S4 hard: the whole story is told, 30 to 60 s, with an ending. Never only the opening.
 - S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
   script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.
 
@@ -31,7 +31,8 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - P9: the subject is not cut off, hidden behind an object or tiny.
 
 ## 4. Voice and sound
-- A1 hard: the locked voices only: Hindi Bunty V2, English Brian V2. Upbeat tags only.
+- A1 hard: the locked voices only: Hindi Bunty V2, English Brian V2, told naturally as in the Onoda video: no emotion tags, laughs, chuckles,
+  gasps or forced excitement (owner, 23 Dec 2026).
 - A2 hard: every word of the script is heard, none repeated, none covered by effects or music.
 - A3: natural pauses. Pauses are never cut shorter and speech is never sped up.
 - A4: an effect on the exact moment of the action; ambience that fits the place under the whole video; soft music.
