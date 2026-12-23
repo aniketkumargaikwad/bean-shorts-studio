@@ -1,7 +1,7 @@
 {
  "id": "lastx",
  "order": 5,
- "status": "building",
+ "status": "rendering",
  "series": "trains",
  "topic": "The X on the last coach of an Indian train",
  "why": "Every Indian has seen it, few know it; train stories were the reference channel's best",
@@ -398,9 +398,40 @@
    ]
   }
  },
- "updated": "2026-12-23T13:16:30Z",
+ "updated": "2026-12-23T21:51:50Z",
  "build": {
-  "rounds": 0,
-  "faults": []
+  "rounds": 2,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 84,
+    "detail": 83,
+    "subtitles": 83
+   },
+   "faults": [],
+   "minor": [
+    "at 11.3 s: The arriving engine's round grey buffer looks detached, hanging in front of the red cowcatcher (also at 12.0 s).",
+    "at 4.5 s: The seated passenger's leg lies flat on the bench while feet also show below the seat, so the legs look disconnected.",
+    "at 18.0 s: The big word 'Track' covers the station master's torso and touches the edge of the boy's face.",
+    "at 15.8 s: The sky jumps from orange sunset to pale blue day at the X shot, then back to orange at 18.8 s; it separates the two cases but can read as a continuity error.",
+    "at 26.3 s: The night shot before the lamp lights is very dark; the coach nearly merges with the sky, though this is deliberate for the line.",
+    "at 31.5 s: The track beside the passenger is empty at 30.8 s, but the last coach is back at the platform in the next shot.",
+    "at 0.8 s: After the strong close-up, the wide shot makes the characters small and the yellow flowers fill much of the lower frame."
+   ],
+   "improve": [
+    "Sound (lowest score): supply the measured loudness, true peak and a word-by-word transcript check, since none of these could be confirmed here.",
+    "Attach the engine buffer properly and fix the seated passenger's legs.",
+    "Move the boy at 18.0 s to the right, clear of the caption.",
+    "Keep the departing train visible at the edge of the frame at 30.8 s so the final X shot follows on.",
+    "Frame the separating coaches tighter at 0.6-1.8 s so the faces and the growing gap fill more of the screen.",
+    "Add a little moonlight rim on the coach at 26.3 s."
+   ],
+   "verdict": "Publishable: the hook is violent and clear, the X mechanism is easy to follow, the world is rich and the ending is funny, with only small visual slips and no hard-rule break visible in the sampled frames; the sound score is provisional because no audio measurements were supplied.",
+   "at": "2026-12-23T21:51:42Z"
+  },
+  "fix_first": false,
+  "fixes": 1
  }
 }
