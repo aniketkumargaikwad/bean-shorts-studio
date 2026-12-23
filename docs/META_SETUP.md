@@ -1,361 +1,199 @@
-# Facebook Page + Instagram for Bean Explains and Bean Samjhaye (one-time, about 60 minutes)
+# Instagram + Facebook for ToonMan Explains and ToonMan Explains Hindi
 
-This is the only Meta guide. It replaces `channels/INSTAGRAM_SETUP.md` and the old section 7 of
-`GROWTH_PLAN.md`. Every label below was checked against Meta's own help pages on 12 Dec 2026. Meta
-renames things now and then. If a label doesn't match, use the **search box** at the top of the settings
-screen and type the label shown here. On Facebook that's "Search settings"; on Instagram it's the search
-bar at the top of "Settings and activity".
+One-time, about 45 minutes for both brands. This is the only current Meta guide. Labels were checked on Meta's help pages on 23 Dec 2026;
+the few I could not check are marked **(label may differ)**. When a label doesn't match, type it in the search box of that settings screen.
 
-**When you're done:** each Short also goes out as an Instagram Reel from @beanexplains07 / @beansamjhaye,
-Instagram shares each Reel to the brand's Facebook Page, and the dashboard's Instagram tab shows the numbers.
+**When you're done:** every new video also goes out by itself as an Instagram Reel and as a Facebook Reel on the brand's Page, once a day:
+Hindi 8:45 pm, English 9:45 pm IST. You never open Meta to post.
+
+**What you don't have to do again:** the Meta app (*Bean Shorts Publisher*), its permissions and its publishing are finished since 13 Dec
+and serve every Page you own. No new app, no App Review, no business verification, no ad account, no card.
 
 ---
 
-## 0. Before you start (2 minutes)
+## 1. How Meta's pieces fit together (read this once, 2 minutes)
 
-**You need**
-- The laptop (Parts 1, 2, 4, 6, 7) and your phone with the Instagram app (Parts 3 and 5).
-- The Facebook profile you already use to manage your other Pages. Use that same profile for everything here.
-- **Two-factor authentication** on that Facebook profile. Meta can block Page admin tools without it.
-  Facebook → your photo (top right) → **Settings and privacy** → **Settings** → **Accounts Centre** →
-  **Password and security** → **Two-factor authentication**.
+```
+YOUR FACEBOOK PROFILE  (you, the person; owns nothing itself, it only has access)
+   │
+   ├── Business portfolio "Client A" ── Page A ↔ Instagram A        leave alone
+   ├── Business portfolio "beanexplains07" ── Page Bean ↔ Instagram  leave alone
+   │
+   └── Business portfolio "ToonMan"   ← NEW, one box for both brands
+          ├── Page "ToonMan Explains"        ↔ Instagram @toonmanexplains
+          └── Page "ToonMan Explains Hindi"  ↔ Instagram @toonmanexplainshindi
 
-**The rule that prevents most mix-ups.** You manage several Pages, and Facebook lets you "switch into" a
-Page. Each part below says which profile must be active. Check the small photo at the **top right** of Facebook:
-- **"Your personal profile active"**: the top-right photo is **your own photo**. If it shows a Page,
-  click it → **See all profiles** → click **your own name**.
-- **"Bean Explains Page active"**: click the top-right photo → **See all profiles** → click **Bean Explains**.
+META APP "Bean Shorts Publisher" ──(token)──> only the Pages you tick may be posted to
+```
 
-**Files on the laptop** (send the two avatars to your phone too, for Part 3):
+| Word | What it is |
+|---|---|
+| **Business portfolio** | A box that owns Pages, Instagram accounts and ad accounts. Keeps brands apart. |
+| **Meta Business Suite** | The website where you see one box at a time: https://business.facebook.com |
+| **Page** | The brand on Facebook. |
+| **Professional Instagram account** | The only kind that can be posted to by API. |
+| **Token** | The key our scheduler uses. It covers exactly the Pages and accounts ticked when it was made. |
 
-| | Bean Explains | Bean Samjhaye |
+**Four rules that explain most of the mess**
+1. A Page or an Instagram account can be in **only one** portfolio.
+2. An Instagram account must be in the **same portfolio as its Page**, or they can't be connected.
+3. If you connect Instagram to Facebook during Instagram's own sign-up, Meta quietly makes an extra portfolio named after the account. That
+   is where your `beanexplains07` and `beansamjhaye` boxes came from. This guide avoids that: **skip** the Facebook step there.
+4. You can **create** at most **two** portfolios yourself (you may belong to any number).
+
+---
+
+## 2. Values and files
+
+| Field | ToonMan Explains | ToonMan Explains Hindi |
 |---|---|---|
-| Profile picture (both apps) | `3DShortClips\channels\bean-explains\brand\avatar.png` | `3DShortClips\channels\bean-samjhaye\brand\avatar.png` |
-| Facebook cover photo | `3DShortClips\channels\bean-explains\brand\facebook_cover.png` | `3DShortClips\channels\bean-samjhaye\brand\facebook_cover.png` |
-
-**Every value you'll type** (copy from here):
-
-| Field | Bean Explains | Bean Samjhaye |
-|---|---|---|
-| Facebook **Page name** | `Bean Explains` | `Bean Samjhaye` |
+| Facebook **Page name** | `ToonMan Explains` | `ToonMan Explains Hindi` |
 | Facebook **Category** | `Education` | `Education` |
-| Facebook **Bio** (optional field, fill it) | `Weird true stories and how things really work, explained in 60 seconds. New Short every day.` | `अजीब लेकिन सच, आसान हिंदी में। रोज़ एक नया Short, 60 सेकंड में समझिए।` |
-| Facebook **Website** | `https://www.youtube.com/@BeanExplains` | `https://www.youtube.com/@BeanSamjhaye` |
-| Facebook Page **username** | `beanexplains` | `beansamjhaye` |
-| Instagram **Username** (as created) | `beanexplains07` | `beansamjhaye` |
-| Instagram **Name** (max 30 characters) | `Bean Explains · True Facts` | `Bean Samjhaye · Hindi Facts` |
-| Instagram **Category** | `Education` | `Education` |
-| Instagram **Links → URL** | `https://www.youtube.com/@BeanExplains` | `https://www.youtube.com/@BeanSamjhaye` |
-| Instagram **Links → Title** | `YouTube` | `YouTube` |
+| Facebook **Bio** | `The real reason behind trains, ships, bridges and machines. A new cartoon story every day.` | `Train, जहाज़, पुल और machines के पीछे का असली कारण। रोज़ एक नई cartoon कहानी।` |
+| Facebook **Website** | `https://www.youtube.com/@ToonManExplains` | `https://www.youtube.com/@ToonManExplainsHindi` |
+| Instagram **username** | `toonmanexplains` | `toonmanexplainshindi` |
+| Username **if taken** | `toonman.explains` | `toonman.explains.hindi` |
+| Instagram **Name** (max 30) | `ToonMan Explains \| How & Why` | `ToonMan Explains Hindi \| Facts` |
+| Instagram **link** (title `YouTube`) | `https://www.youtube.com/@ToonManExplains` | `https://www.youtube.com/@ToonManExplainsHindi` |
+| **Profile picture** | `channels\toonman-explains\brand\avatar.png` | `channels\toonman-explains-hindi\brand\avatar.png` |
+| **Facebook cover** | `channels\toonman-explains\brand\facebook_cover.png` | `channels\toonman-explains-hindi\brand\facebook_cover.png` |
 
-Instagram **Bio**, Bean Explains:
+Instagram bio, English:
 ```
-🫘 Weird true stories & how things really work
-🎬 One new Reel every day, explained in 60 sec
-▶ Full channel on YouTube 👇
+🚂 The real reason behind trains, ships & machines
+🎬 One new cartoon story every day
+👇 Tell us your "why?" in the comments
 ```
-Instagram **Bio**, Bean Samjhaye:
+Instagram bio, Hindi:
 ```
-🫘 अजीब लेकिन सच, आसान हिंदी में
-🎬 रोज़ एक नई Reel, 60 सेकंड में समझिए
-▶ YouTube पर और देखें 👇
+🚂 Train, जहाज़ और machines के असली राज़
+🎬 रोज़ एक नई cartoon कहानी
+👇 अपना "क्यों?" comment में लिखिए
 ```
+
+Pictures are in `C:\Users\Aniket\Personal projects\3DShortClips\`. Send the two `avatar.png` files to your phone (Part 5 needs them).
+
+**The rule against mix-ups.** Before every part, look at the small photo at the **top right** of Facebook: it must be **your own face**, not a
+Page. If it is a Page: click it → **See all profiles** → your own name.
 
 ---
 
-## Part 1. Create the two Facebook Pages (laptop, 5 min each)
+## 3. Part 1: make the box (laptop, 5 min, once)
 
-Active: **your personal profile**. Do this once for Bean Explains, then again for Bean Samjhaye.
+1. Open https://business.facebook.com and log in with your Facebook profile.
+2. Click the **drop-down menu below Home**, top left. This list is your "mess": every portfolio you belong to. Change nothing in the others.
+3. Click **Create a business portfolio**.
+4. Name: `ToonMan` (no special characters). Your first name, surname and email. Click **Create**.
+5. Open the email Meta sends and **confirm the address**. Some buttons stay blocked until you do.
 
-1. Open https://www.facebook.com. In the **left column** click **Pages**. (Don't see it? Click **See more**.)
-2. Click **Create page** (or **+ Create new Page**).
-3. Select **Public page** → **Next** → **Get started**.
-4. **Page name**: the table value. **Category**: type `Education` and click **Education** in the list.
-   **Bio**: the table value. Click **Create Page**.
-5. **Contact / location / hours** screen:
-   - **Website**: the table value.
-   - Leave **Phone**, **Email**, **Address**, **City**, **ZIP** and **Hours** empty.
-   - Click **Next**.
-6. **Profile and cover** screen:
-   - **Add profile picture** → choose `avatar.png` for this brand.
-   - **Add cover photo** → choose `facebook_cover.png` for this brand.
-   - Leave the action button as it is. Click **Next**.
-7. **Connect WhatsApp to your Page** → **Skip**.
-8. **Invite friends** → don't select anyone → **Next**. Friends who never watch would lower the Page's early engagement.
-9. **Notifications** → leave as is → **Done**.
+**Meta says you've reached the limit?** (Rule 4.) Don't delete anything. Use your own `beanexplains07` portfolio instead: pick it in the
+drop-down and read "ToonMan portfolio" as `beanexplains07` in the rest of this guide. Never use a client's portfolio: the client would own your Pages.
 
-**Check:** the new Page opens with the name, picture and cover. Facebook usually switches you into the new
-Page now. Switch back to **your personal profile** before you create the second Page.
+**Check:** the drop-down now shows **ToonMan** as the selected portfolio.
 
-## Part 2. Page username and Reels settings (laptop, 2 min per Page)
+## 4. Part 2: the two Facebook Pages (laptop, 5 min each)
 
-Active: **the Bean Explains Page** (then repeat with **the Bean Samjhaye Page** active).
+Top-right photo: **your own**. Do 1 to 5 for ToonMan Explains, then again for ToonMan Explains Hindi.
 
-1. Click the top-right photo (now the Page's) → **Settings and privacy** → **Settings**.
-2. Left menu: **Page setup** → **Name** → **Edit** next to the username → type the table value
-   (`beanexplains` / `beansamjhaye`) → **Save changes**.
-   - "Not available": brand-new Pages sometimes have to wait a day. Skip this step and do it tomorrow;
-     nothing else depends on it.
-3. Still in Settings, left menu **Privacy** → **Followers and public content**. Set:
-   - **Who can follow me**: **Public**.
-   - **Who can comment on your public posts**: **Public**.
+1. https://www.facebook.com → **Pages** in the left column → **Create new Page**.
+2. **Page name**, **Category** and **Bio** from the table → **Create Page**.
+3. Website from the table; leave phone, address and hours empty. Add the **profile picture** and the **cover**.
+4. WhatsApp: **Skip**. Invite friends: nobody (friends who don't watch hold the Page back).
+5. Switch back to **your own profile** (top-right photo → **See all profiles** → your name).
 
-## Part 3. Create the two Instagram accounts (phone, 8 min each)
+Now put both into the box:
 
-Do this for Bean Explains, then again for Bean Samjhaye.
+6. https://business.facebook.com → drop-down: **ToonMan** → **Settings** (gear, bottom left).
+7. Left menu, under **Accounts**: **Pages** → **+ Add** → **Add an existing Facebook Page**.
+8. Type the Page's name or paste its web address → **Next** → tick the agreement → **Add Page** → **Done**.
+9. Repeat 7 and 8 for the other Page.
 
-**A. Create the account**
-1. Instagram app → tap your **profile picture** (bottom right) → tap **your username at the top** →
-   **Add Instagram account** → **Create new account**.
-2. **Username**: the table value. If Instagram says it's taken, use the backup from the table and tell
-   Claude the handle you used. The scheduler finds accounts by username.
-3. Password / login: if asked, choose to **use the same login info** as your main account (Accounts Centre).
-   Finish the sign-up and skip "find friends" and "follow people".
+**Check:** **Settings → Pages** lists exactly **ToonMan Explains** and **ToonMan Explains Hindi**. Click each one: your own name must be among
+the people with access, with full control. Not there? **Assign people** → you → full control **(label may differ)**.
 
-**B. Fill the profile.** Make sure the new account is the active one: its username shows at the top of the profile.
-1. Tap **Edit profile**:
-   - **Change picture** → the brand's `avatar.png`.
-   - **Name**: the table value.
-   - **Bio**: paste the bio for this brand.
-   - **Add links** → **Add external link** → **URL** and **Title** from the table → **Done** / ✓.
-   - Tap **Done** / ✓ to save.
+## 5. Part 3: the two Instagram accounts (phone, 8 min each)
 
-**C. Switch to a professional account**
-1. Profile → **☰** (top right) → **Settings and activity**.
-2. Under **For professionals**, tap **Account type and tools** → **Switch to professional account**.
-3. Tap **Continue** through the intro screens.
-4. **Category**: search `Education` → select it. If you see **Display on profile**, turn it **off**: it
-   only takes a line under the name. Tap **Done** / **Next**.
-5. Choose **Business** (not Creator) → **Next**. Business works with every publishing feature the scheduler uses.
-6. **Contact details**: tap **Don't use my contact info**.
-7. **Connect to Facebook**: tap **Login to Facebook** (or **Connect**). If Facebook asks which profile,
-   choose **your personal profile**. Then **pick the Page for THIS brand**: `Bean Explains` for
-   @beanexplains07, `Bean Samjhaye` for @beansamjhaye. Don't pick any of your other Pages, and don't choose
-   "Create a new Page".
-   - If you don't get this screen, or tap **Skip** by mistake, Part 4 does the same from the laptop.
-8. Close any remaining tips with **X**.
+Do all of it for `toonmanexplains`, then again for `toonmanexplainshindi`.
 
-## Part 4. Check each Instagram account is linked to the right Page (laptop, 1 min per Page)
+1. Instagram app → your profile → tap **your username at the top** → **Add Instagram account** → **Create new account**.
+2. Username from the table. Taken? Use the backup name and remember it for Part 5.
+3. Finish the sign-up. Skip "find friends" and "follow people".
+4. **Edit profile**: picture, **Name**, **Bio**, and **Add links → Add external link**.
+5. **☰ → Settings and activity → Account type and tools → Switch to professional account** → category `Education` (don't show it on the profile)
+   → choose **Business**, not Creator.
+6. Contact details: **Don't use my contact info**.
+7. **Connect to Facebook? → Skip.** This is the step that makes the extra portfolios (Rule 3).
 
-Active: **the Bean Explains Page** (then **the Bean Samjhaye Page**).
+**Check:** the profile shows **Professional dashboard**.
 
-1. Top-right photo → **Settings and privacy** → **Settings**.
-2. Left menu, under **Permissions**: **Linked accounts** → **Instagram**.
-3. You should see **@beanexplains07** (or @beansamjhaye) as the connected account.
-   - **Not connected**: click **Connect account**, log in as this brand's Instagram account, allow
-     everything it lists → **Confirm**.
-   - **The wrong account is connected** (for example one of your other businesses): click
-     **Disconnect account** → **Yes, disconnect**, then **Connect account** with the right one.
+## 6. Part 4: Instagram into the box, then connected to its Page (10 min)
 
-## Part 5. Instagram shares Reels to its Page (phone, 2 min per account)
+**On the laptop**, once per account:
+1. https://business.facebook.com → drop-down: **ToonMan** → **Settings** → **Instagram accounts** (under **Accounts**) → **Add** → **Add Instagram account**.
+2. A window opens: log in as **this brand's** Instagram account → **Confirm**. If the window is already logged in as another account, log out in
+   that window first.
 
-**What this does, and doesn't do (checked 13 Dec 2026).** This setting shares Reels **you post by hand
-in the Instagram app** to the Page. Reels the scheduler posts through the API are **not** shared by it:
-after this was switched on, none of the four scheduled Reels appeared on the Pages, and Meta's API has no
-way to link an app-posted Reel to a Page. Set it anyway: it costs nothing and covers anything you post
-yourself. Scheduled Reels reach Facebook only through the separate Page upload (ask Claude).
+**On the phone**, once per account (top of the profile shows which account is active):
+3. Profile → **Edit profile** → under **Public business information** tap **Page** → **Connect or create** → **Continue** → **Log in to Facebook**.
+4. Choose the Page with the **same name** → **Connect**. Never "Create a new Facebook Page".
 
-1. Switch Instagram to **@beanexplains07** (tap your username at the top of the profile → pick it).
-2. **☰** → **Accounts Centre** (newer phones may say **Meta Account settings**) → **Connected experiences** →
-   **Sharing across profiles** → **Share from**: **beanexplains07**.
-3. Under **Share to** you'll see only your **personal Facebook profile** and WhatsApp, **not the Page**.
-   Leave all of those switches **off** (a personal-profile share would put your own name under every Reel).
-4. Scroll to the bottom and tap the blue link **Manage Page sharing on Instagram settings**. This opens
-   **Sharing across apps**.
-5. **Share to** must show **Bean Explains · Facebook Page**. If it shows another Page, tap **Change** and
-   pick **Bean Explains**. Never tap **Share to Facebook profile instead**.
-6. Switches: **Your story** off, **Posts** on, **Reels** on.
-7. Repeat for **@beansamjhaye** → **Bean Samjhaye** Page.
+**Check:** Edit profile → **Page** shows *ToonMan Explains* for @toonmanexplains and *ToonMan Explains Hindi* for @toonmanexplainshindi.
 
-**Instagram settings that bring free reach** (same account, **☰** → **Settings and activity**):
-- **Sharing and reuse**: **Allow remixing** of Reels **on**, **Allow downloads** **on** (downloads get
-  forwarded on WhatsApp), and sharing Reels to Stories **on**.
-- **Comments** → **Allow comments from**: **Everyone**.
-- **Hidden words** → **Hide comments**: **on**.
-
-## Part 6. The Meta app the scheduler posts through (laptop, 10 min, once for both brands)
-
-Log in at https://developers.facebook.com with the **same Facebook profile**. If it asks you to
-**register as a developer**, do it (it verifies your phone or email).
-
-1. Open https://developers.facebook.com/apps/creation/ .
-2. **App details**: **App name** `Bean Shorts Publisher`, **App contact email** = your email → **Next**.
-3. **Use cases**: select **Manage messaging & content on Instagram** (the description starts "Publish
-   posts, share stories…"). Select nothing else → **Next**.
-4. **Business**: choose **I don't want to connect a business portfolio yet.** → **Next**.
-5. **Requirements**: just **Next**.
-6. **Overview** → **Go to dashboard**.
-7. In the app's left menu: **Use cases** → **Customize** next to **Manage messaging & content on Instagram**.
-   - Choose **API setup with Facebook login** (not "with Instagram login").
-   - Open its **Permissions** list. These six must each show **Ready for testing**; for any that
-     doesn't, click **Add**. Check `instagram_manage_insights` especially: without it Reels post, but the
-     dashboard can't read their views.
-     `instagram_basic` · `instagram_content_publish` · `instagram_manage_insights` ·
-     `pages_show_list` · `pages_read_engagement` · `business_management`
-8. **Leave the app unpublished.** In the left menu, **Publish** shows **Unpublished**. That is what Meta
-   used to call Development mode; there's no separate switch any more. Don't click Publish.
-   - You are the app's admin and only your own Pages use it, so no App Review or business verification is needed.
-   - Instagram Reels posted by the unpublished app are public (checked 12 Dec 2026). Facebook Page Reels
-     are checked after the first one (Part 9).
-9. Left menu **App settings** → **Basic**. Leave this tab open. Part 7 needs the **App ID** and the
-   **App secret** (click **Show**; Facebook asks for your password).
-
-## Part 7. Hand the access to the scheduler (laptop, 3 min)
+## 7. Part 5: hand the access to the scheduler (laptop, 5 min, once for both)
 
 1. PowerShell:
    ```powershell
-   cd "$env:USERPROFILE\Personal projects\Short3DVideo\YTAutomation"
+   python "C:\Users\Aniket\Personal projects\Short3DVideo\YTAutomation\tools\ig_auth.py" --push
    ```
+   Had to use a backup username? Then this one, with your name(s) in it:
    ```powershell
-   python tools/ig_auth.py --push
+   python "C:\Users\Aniket\Personal projects\Short3DVideo\YTAutomation\tools\ig_auth.py" --push --username toonmanexplains_ig=toonman.explains
    ```
-2. It asks for two values from Part 6, step 9 (**App settings** → **Basic**):
-   - **App ID**: only digits, e.g. `1172073832350122`.
-   - **App secret**: click **Show** next to it, then copy it. It is exactly **32 characters** (digits and
-     letters a–f). It is **not** the long Access Token from the Explorer; that comes later, in step 5.
-   - The secret stays invisible while you paste: paste once and press Enter. The script checks both with
-     Meta and asks again if they're wrong. Both are saved in `secrets\`, which is never committed.
-3. A browser tab opens the **Graph API Explorer**. Everything is in the **right-hand panel**:
-   1. **Meta App**: **Bean Shorts Publisher**.
-   2. **User or Page**: it shows **User Token**. That's right: it names the kind of token you have.
-      Choosing **Get User Access Token** from that list starts the pop-ups, and afterwards it shows
-      **User Token** again. That's normal: it doesn't "stay selected".
-   3. Click the **Permissions** tab (next to **Configurations**). The list must contain exactly these eight
-      (`pages_manage_posts` needs Part 9 and `read_insights` Part 10 first):
-      `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_basic` ·
-      `instagram_content_publish` · `instagram_manage_insights` · `pages_manage_posts` · `read_insights`
-      - Remove anything else with the **×** in front of it. Careful: `instagram_manage_messages` is **not**
-        `instagram_manage_insights`. Remove it if it's there.
-      - Add a missing one: click **Add a Permission**, type its name, click it.
-   4. Click the blue **Generate Access Token** button.
-4. Facebook opens pop-ups. This is where having several Pages matters:
-   1. **Continue as <your name>**. If you've done this before, Facebook shows only this one button.
-      Click the small link under or next to it, **Edit previous settings** (some screens say **Edit access**),
-      to reach the Page and Instagram choices below. Don't see such a link? Click **Continue as <your name>**:
-      step 6 tells you which Pages the token reached, and the fix if a Bean account is missing.
-   2. **Pages**: choose **Opt in to current Pages only**, then tick **only Bean Explains and Bean Samjhaye**.
-      Untick every other Page.
-   3. **Instagram accounts**: tick **only @beanexplains07 and @beansamjhaye**.
-   4. **Businesses**: Facebook won't let you continue with none ticked. Choose **Opt in to current
-      Businesses only** and tick **only beanexplains07 and beansamjhaye**. Untick Doreva Studio, wedeal_india,
-      avenuekart and any other business.
-   5. Leave every permission switch on → **Save** → **OK** / **Got it**.
-   - No pop-up at all? You allowed this app before. Click **Generate Access Token** again; if still nothing,
-     see "The pop-ups never showed the Page list" in the table at the end.
-5. The **Access Token** box at the top of the right-hand panel now holds a new long text that starts
-   with `EAA`. Click the **copy** icon to its right, go back to PowerShell where it says
-   **Paste the User token (hidden)**, paste once and press Enter. Nothing shows while you paste; that's normal.
-6. The script first prints **Instagram accounts reachable: …**. It must list **@beanexplains07 (Page 'Bean
-   Explains')** and **@beansamjhaye (Page 'Bean Samjhaye')**. Other accounts in that list are ignored.
-   If a Bean account is missing, see "The pop-ups never showed the Page list" in the table at the end.
-   Then it prints one line per account, for example
-   `beanexplains_ig: @beanexplains07 -> IG user … via Page 'Bean Explains', token never expires`.
-   It then switches both accounts on and pushes the settings.
+2. A browser tab opens Meta's **Graph API Explorer**. In the right-hand panel:
+   - **Meta App**: `Bean Shorts Publisher`. **User or Page**: `User Token`.
+   - **Permissions** tab, exactly these eight: `pages_show_list` · `pages_read_engagement` · `pages_manage_posts` · `read_insights` ·
+     `business_management` · `instagram_basic` · `instagram_content_publish` · `instagram_manage_insights`
+   - Click **Generate Access Token**.
+3. In the Facebook pop-up click **Edit previous settings** (not just "Continue"), then:
 
-## Part 8. Check, then tell Claude
+   | Screen | Tick exactly |
+   |---|---|
+   | **Pages** → *Opt in to current Pages only* | Bean Explains, Bean Samjhaye, **ToonMan Explains, ToonMan Explains Hindi** |
+   | **Instagram accounts** | beanexplains07, beansamjhaye, **toonmanexplains, toonmanexplainshindi** |
+   | **Businesses** → *Opt in to current Businesses only* | beanexplains07, beansamjhaye, **ToonMan** |
 
-1. Run:
-   ```powershell
-   python tools/ig_auth.py --check
-   ```
-   Both lines must say **OK @beanexplains07** / **OK @beansamjhaye**. If the connect step printed
-   **WARNING … lacks instagram_manage_insights**, fix Part 6 step 7, generate a new token in the Explorer and
-   run `python tools/ig_auth.py --push` again.
-2. Open the dashboard (https://ytautomation-tick-cron.iambrianjohnson68.workers.dev) → **Instagram** tab.
-   Both accounts should show **● live** with their next slot:
-   - Bean Explains: 20:00 and 23:00 IST.
-   - Bean Samjhaye: 19:00 and 22:00 IST.
-3. Tell Claude **"Meta done"**. Claude then:
-   - checks from a logged-out browser that the first Reel is public and that it shows on the Facebook Page;
-   - sends you the 2-minute "switch to Live" steps if either check fails;
-   - adds the combined Instagram + Facebook view counts to the dashboard.
+   Keep the Bean ones ticked: an account you untick **loses** its access at once, and Bean still has Reels to post. Untick everything else (clients!).
+4. **Save** → **Got it**. Copy the long text in the **Access Token** box (starts with `EAA`), paste it in PowerShell (it stays invisible), Enter.
 
-## Part 9. Facebook Page Reels (laptop, 5 min, once for both brands)
+**Check:** PowerShell prints one line for each ToonMan account ending in `token never expires`, no `WARNING`, and `IG_TOKENS updated in both repos`.
 
-Each Instagram Reel then also goes to the brand's Facebook Page as **its own Facebook Reel**: the same
-video file, posted at the same time, with its own views, likes and comments. Instagram's share setting
-(Part 5) can't do this for Reels the scheduler posts. The dashboard's Instagram tab shows the Facebook
-views next to the Instagram ones.
+## 8. Part 6: tell Claude "Meta done"
 
-**A. Add the Page use case to the app**
-1. https://developers.facebook.com/apps → **Bean Shorts Publisher** → **Dashboard**.
-2. Top right: **Add use cases**.
-3. Select **Manage everything on your Page** ("Publish content and videos, moderate posts…") → click
-   **Add** / **Next** / **Save**, whichever the dialog shows. If it's greyed out, stop and send Claude a screenshot.
-4. Left menu **Use cases** → **Customize** next to **Manage everything on your Page** → **Permissions**.
-   Find **`pages_manage_posts`** and click **Add**. It must then show **Ready for testing**.
-   (`pages_show_list`, `pages_read_engagement` and `business_management` may already be there; leave them.)
+Claude then checks both connections, the next Reel on Instagram, and that the Facebook Reel is visible to someone who isn't logged in. The
+dashboard's Instagram and Facebook tabs fill up by themselves.
 
-**B. New token with the extra permission**
-1. Open the Graph API Explorer: https://developers.facebook.com/tools/explorer/
-2. Right-hand panel: **Meta App** = **Bean Shorts Publisher**, **User or Page** = **User Token**.
-3. **Permissions** tab → **Add a Permission** → `pages_manage_posts`. The list is now the seven from Part 7, step 3.
-4. **Generate Access Token** → **Edit previous settings** → same choices as before: Pages only
-   **Bean Explains + Bean Samjhaye**, Instagram only **@beanexplains07 + @beansamjhaye**, Businesses only
-   the two Bean ones → **Save**.
-5. PowerShell (in `YTAutomation`):
-   ```powershell
-   python tools/ig_auth.py --push
-   ```
-   Paste the new Access Token. Both lines must list `pages_manage_posts` in their scopes and show **no WARNING**.
-   If GitHub times out at the end: `python tools/ig_auth.py --push-saved`.
-6. Tell Claude **"Facebook done"**. Claude then sends the next Reel to Facebook and checks from a
-   logged-out browser that the public can see it. Only if they can't, the app needs publishing (Claude
-   sends those steps).
+---
 
-## Part 10. Publish the app, so Facebook Reels are public (laptop, 10 min, once)
-
-**Why (checked 13 Dec 2026):** the first four Facebook Reels posted fine, but logged out each one says
-*"This content isn't available at the moment"*, while the Pages themselves are public. Meta's rule:
-whatever an **unpublished** app posts on Facebook is visible only to the app's admins. Instagram Reels
-aren't affected. Once the app is published, those four Facebook Reels become public too (Meta's docs).
-
-**A. One more permission (Facebook view counts)**
-1. https://developers.facebook.com/apps → **Bean Shorts Publisher** → left menu **Use cases** →
-   **Customize** next to **Manage everything on your Page** → **Permissions**.
-2. Find **`read_insights`** → **Add**. It must show **Ready for testing**.
-
-**B. App details Meta needs before publishing.** Left menu **App settings** → **Basic**. Fill exactly:
-
-| Field | Value |
-|---|---|
-| **App icon (1024 x 1024)** | upload `3DShortClips\channels\_shared\meta_app_icon_1024.png` |
-| **Privacy Policy URL** | `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/privacy.html` |
-| **Terms of Service URL** | `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/terms.html` |
-| **User data deletion** | choose **Data deletion instructions URL** → `https://aniketkumargaikwad.github.io/YTAutomation-dashboard/privacy.html#data-deletion` |
-| **Category** | **Business and pages** |
-| **App domains**, **Display name**, **Contact email** | leave as they are |
-
-Click **Save changes** at the bottom.
-
-**C. Publish**
-1. Left menu **Publish** (it says **Unpublished**). Meta lists what's still missing; each item has a
-   link that opens the right field. Fix anything listed, using the table above.
-2. When nothing is missing, click **Publish**.
-3. **Stop and send Claude a screenshot** if it asks for **App Review**, **Business verification**,
-   **Data Use Checkup** or to **become a Tech Provider**. Don't start any of those: as the app's admin,
-   posting to your own Pages shouldn't need them.
-
-**D. New token with the extra permission** (same as Part 9 B):
-1. Graph API Explorer → **Permissions** tab → **Add a Permission** → `read_insights` (now eight in total).
-2. **Generate Access Token** → **Edit previous settings** → same Pages, Instagram accounts and Businesses → **Save**.
-3. In `YTAutomation`:
-   ```powershell
-   python tools/ig_auth.py --push
-   ```
-   Paste the token. No WARNING lines.
-4. Tell Claude **"published"**. Claude checks, logged out, that the Facebook Reels are now public.
-
-## If something goes wrong
+## 9. If something goes wrong
 
 | What you see | What to do |
 |---|---|
-| `Error validating client secret` | The App secret was wrong (often the Access Token pasted in its place). Run `python tools/ig_auth.py --push` again: it now asks for the App ID and App secret again (Part 7, step 2). |
-| `@beanexplains07 not found` from the script | The account isn't Business (Part 3C) or isn't linked to its Page (Part 4), or it wasn't ticked in the pop-ups (Part 7, step 4). Fix that and run `python tools/ig_auth.py --push` again. |
-| The script finds an account via the wrong Page | Part 4: disconnect it and connect the right Page, then run the script again. |
-| The pop-ups never showed the Page list | Your profile once allowed this app for "all Pages". Go to https://www.facebook.com/settings?tab=business_tools, remove **Bean Shorts Publisher**, then repeat Part 7. |
-| A permission is missing in the Explorer list | It isn't on the use case yet: Part 6, step 7. |
-| "Not available" for the Page username | Normal for new Pages: try again after a day (Part 2). |
-| Instagram "Name" won't save | More than 30 characters, or the name was changed twice in 14 days. Use the table value exactly. |
-| Instagram asks to verify the new account | Follow its steps (phone or email code). That is between you and Instagram; nothing here depends on it. |
-| The dashboard later says *token expired* | It happens after a Facebook password change or a security checkpoint. Repeat Part 7 (3 minutes). |
+| "This Page is owned by another business" when adding it | It was already put in another portfolio. That portfolio: **Settings → Pages** → the Page → **Remove**, then add it to ToonMan. |
+| Instagram "is already linked to another business portfolio" | Step 7 of Part 3 wasn't skipped, so Meta made a box for it. Open that box in the drop-down → **Settings → Instagram accounts** → the account → **Remove**, then Part 4 again. |
+| Instagram shows no matching Page to connect | The two are in different portfolios (Rule 2), or you are logged in to Facebook as someone else. |
+| `@toonmanexplains not found` from the script | It isn't a Business account (Part 3, step 5), isn't connected to its Page (Part 4), or wasn't ticked (Part 5, step 3). |
+| The pop-up never offers the Page list | https://www.facebook.com/settings?tab=business_tools → **Bean Shorts Publisher** → **Remove**, then Part 5 again with all four Pages. |
+| The script connects, but posting later fails with *code 200* or *code 10* | Tell Claude. For some portfolio-owned Pages Meta also wants `ads_read` and `ads_management`; the Bean Pages work without them. |
+| Meta asks for App Review, business verification or a card | Stop and send Claude a screenshot. None is needed for posting to your own Pages. |
+| *token expired* on the dashboard | Happens after a Facebook password change. Repeat Part 5. |
+
+## 10. The next Page you add, for any brand (5 minutes to read, same order)
+
+1. Decide the owner: your own brand → your own portfolio; a client's → the client's portfolio, where they give you access.
+2. Page → into the portfolio (Part 2). 3. Instagram account, Business, **skip Facebook** (Part 3). 4. Instagram into the same portfolio, then
+connect (Part 4). 5. Ask Claude to add the account to the scheduler. 6. New token with **all** Pages ticked, old and new (Part 5).
+
+Sources: [create a portfolio](https://www.facebook.com/business/help/1710077379203657) · [add a Page](https://www.facebook.com/business/help/720478807965744) ·
+[create a Page](https://www.facebook.com/business/help/1199464373557428) · [add Instagram](https://www.facebook.com/business/help/620548115562686) ·
+[connect Instagram and a Page](https://www.facebook.com/business/help/898752960195806) · [add Instagram profiles](https://help.instagram.com/1696686240613595/) ·
+[publishing API](https://developers.facebook.com/docs/instagram-platform/content-publishing/)

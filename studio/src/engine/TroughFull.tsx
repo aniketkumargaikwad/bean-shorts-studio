@@ -7,8 +7,9 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {TROUGH_EN, TROUGH_EN_PHRASES, TROUGH_HI, TROUGH_HI_PHRASES} from './Bean3DPreview';
 import {CapPhrase, CapWord, KineticCaptions} from './KineticCaptions';
-import en from './trough_full_en.json';
-import hi from './trough_full_hi.json';
+// 23 Dec 2026: natural voices; tools/trough_retime.py re-cut the picture to them
+import en from './trough_nat_en.json';
+import hi from './trough_nat_hi.json';
 
 const FPS = 30;
 const RED = '#FF5A4E';
@@ -58,8 +59,8 @@ const HI_REST: Cap[] = [
 type Cal = typeof en;
 type Spec = {lang: 'hi' | 'en'; cal: Cal; open: typeof TROUGH_EN; phrases: CapPhrase[]; video: string; vo: string};
 const SPECS: Record<'en' | 'hi', Spec> = {
-  en: {lang: 'en', cal: en, open: TROUGH_EN, phrases: [...TROUGH_EN_PHRASES, ...rest(28, EN_REST)], video: '3d/trough_full_en.mp4', vo: '3d/trough_full_en_vo.mp3'},
-  hi: {lang: 'hi', cal: hi as Cal, open: TROUGH_HI, phrases: [...TROUGH_HI_PHRASES, ...rest(37, HI_REST)], video: '3d/trough_full_hi.mp4', vo: '3d/trough_full_hi_vo.mp3'},
+  en: {lang: 'en', cal: en, open: TROUGH_EN, phrases: [...TROUGH_EN_PHRASES, ...rest(28, EN_REST)], video: '3d/trough_nat_en.mp4', vo: '3d/trough_nat_en.wav'},
+  hi: {lang: 'hi', cal: hi as Cal, open: TROUGH_HI, phrases: [...TROUGH_HI_PHRASES, ...rest(37, HI_REST)], video: '3d/trough_nat_hi.mp4', vo: '3d/trough_nat_hi.wav'},
 };
 export const FULL_FRAMES = {en: en.frames, hi: hi.frames};
 
@@ -71,9 +72,9 @@ const duck = (words: CapWord[], f: number, depth: number) => {
 };
 type Snd = {key: string; t: number; src: string; vol: number; until?: number; loop?: boolean; depth?: number; fadeIn?: number; fadeOut?: number};
 
-const Story: React.FC<{s: Spec}> = ({s: {lang, cal, open: o, phrases, video, vo}}) => {
-  const words = cal.words as CapWord[];
-  const gain = lang === 'en' ? 0.8 : 1;                 // Brian's recording is about 2 dB quieter
+const Story: React.FC<{s: Spec}> = ({s: {lang, cal, phrases, video, vo}}) => {
+  const words = cal.words as CapWord[], o = cal.open;
+  const gain = 0.8;                                      // the voice comes first (it is louder than any effect)
   const S = cal.start, cut = cal.f0 / FPS, end = cal.frames / FPS;
   const strikes = [Math.round(o.storm * FPS) + 6, Math.round(o.end * FPS) - 10].map((f) => f / FPS);
   const sounds: Snd[] = [
