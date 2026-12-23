@@ -1,7 +1,7 @@
 {
  "id": "onoda",
  "order": 3,
- "status": "ready",
+ "status": "held",
  "series": "true-stories",
  "topic": "Hiroo Onoda, the soldier who kept fighting for 29 years",
  "why": "Owner's finished video (ReadyVideos)",
@@ -175,5 +175,175 @@
    ]
   }
  },
- "made_elsewhere": true
+ "made_elsewhere": true,
+ "qa": {
+  "hi": {
+   "score": 74,
+   "pass": false,
+   "owner_approved": true,
+   "scores": {
+    "hook": 84,
+    "story": 73,
+    "picture": 80,
+    "detail": 76,
+    "sound": 70,
+    "subtitles": 64
+   },
+   "why": [
+    "voice: 63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)",
+    "cuts: 36 cuts, longest shot 8.0s, cuts in first 2 s: 1",
+    "9.0 s: The caption 'Use Philippines' runs across the seasick soldier's face, and 'ke ek' covers his eye and forehead at 9.75 s.",
+    "28.5 s: The caption 'gharwalon ki' sits on Onoda's mouth and hides his expression.",
+    "story scored 73, needs 75",
+    "sound scored 70, needs 75",
+    "subtitles scored 64, needs 75",
+    "average 74, needs 80"
+   ],
+   "verdict": "Do not publish yet: the art and story are strong, but the video runs about 73 s against the hard 60 s limit, captions cover faces at 9-10 s and 28.5 s, and only 63% of the script words were confirmed as heard.",
+   "best": "The opening goes from a charging battlefield to a WAR OVER banner, flying helmets and a lone soldier still shooting under a spinning year counter, which sells the premise in under 4 seconds without needing sound.",
+   "improve": [
+    "Cut about 14 s to get under 60 s: tighten the order scene (12.75-17.25 s), the leaflet scene (22.5-27.75 s) and the list scene (47-52 s). Trim script lines and do not speed up the voice.",
+    "Keep captions off faces and printed props: reframe the shots at 9-10 s, 19.5 s, 22.5-27 s and 28.5 s so the caption band falls on bodies or ground. The captions now sit at about 62% of the height, so moving them to the required 70% would also help.",
+    "Highlight one key word per caption in colour and make the text larger.",
+    "Listen to the full mix against the script, and re-record or lower the effects wherever a word is lost.",
+    "Add two or three short questions to the viewer, for example before Onoda rejects the leaflets and before the bookshop reveal.",
+    "Tone down the flash at 53.25 s and show the camera, repair the boat at 16.5 s, and replace the flying-legs gag at 37.5 s with a quieter image."
+   ],
+   "faults": [
+    {
+     "t": 73.0,
+     "serious": true,
+     "rule": "S4",
+     "what": "The video runs about 73 s, well over the hard 35-60 s limit. The story is complete but too long.",
+     "confirmed": false,
+     "check": "Not confirmed as a viewer-visible fault. The length is real: the contact sheets run to at least 72.75 s, so it does break a 35-60 s limit if that limit is a hard rule. But the frames show a normal, clean ending in the bookshop, and a viewer would not see a defect. Handle this as a spec check, not a visual fault."
+    },
+    {
+     "t": 9.0,
+     "serious": true,
+     "rule": "C2",
+     "what": "The caption 'Use Philippines' runs across the seasick soldier's face, and 'ke ek' covers his eye and forehead at 9.75 s.",
+     "confirmed": true,
+     "check": "Confirmed from the contact sheet, because the three larger frames fall just before this shot and show only 'army ka' and 'ek officer' on the officer's chest. At 9.0 s 'Use Philippines' runs across the seasick soldier's face and covers one eye. At 9.75 s 'ke ek' sits on his forehead and the top of his eye."
+    },
+    {
+     "t": 28.5,
+     "serious": true,
+     "rule": "C2",
+     "what": "The caption 'gharwalon ki' sits on Onoda's mouth and hides his expression.",
+     "confirmed": true,
+     "check": "Confirmed. In the 28.5 s contact sheet frame, 'gharwalon ki' lies across Onoda's open mouth and hides most of it. The larger 'just after' frame shows the same problem with the caption before it: 'Phir uske' runs across his face, touching the bottom of his eyes and the top of his mouth."
+    },
+    {
+     "t": 0.0,
+     "serious": true,
+     "rule": "A2",
+     "what": "Only 63% of the script words were matched in order by the speech check, which is marked FAIL. Whisper's Hindi spelling noise explains part of this, but I cannot hear the audio, so a person must confirm that every word is audible.",
+     "confirmed": false,
+     "check": "Not confirmed. This is an audio and speech-recognition result that still frames cannot prove or disprove. The frames show normal captions and no visible fault. A person needs to listen to check that every word is audible."
+    },
+    {
+     "t": 23.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "From about 22.5 to 27 s the white captions land on the printed text of the NOTICE sheet ('COME HOME', 'IS OVER', 'THE WAR'), so both are hard to read."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The caption 'surrender kar' overlaps the red 'THE WAR IS OVER' line on the newspaper, putting text on text."
+    },
+    {
+     "t": 53.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "A white glow wipes out Suzuki's face and washes out the frame on 'mil gaya', the moment the two men meet. It reads as a camera flash, but no camera is clearly visible in the sampled frames."
+    },
+    {
+     "t": 16.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The commander's boat has an open, cut-off near end with its floor exposed, so it looks like a broken model and not a boat that floats."
+    },
+    {
+     "t": 37.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The last comrade's death is shown as legs flying out of frame, a slapstick gag that clashes with the line and with the mourning shot right after it."
+    },
+    {
+     "t": 48.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The TO FIND list covers the lower half of Suzuki's face and stays blank for about 1.5 s in close-up, so the shot shows little."
+    },
+    {
+     "t": 30.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The family photo hides almost all of Onoda's face just as he decides the photos are fake, so his reaction is lost."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "S3",
+     "what": "The script never asks the viewer a question, although the bar wants one at least every 12 s."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P7",
+     "what": "The longest shot is 8.0 s, and the cut check is marked FAIL. The bar asks for a cut or a real camera move every 3.5 s. The exact time of this shot is not given in the measurements."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "All captions are plain white with no key word highlighted, and they are fairly small for a phone."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "WARN",
+     "note": "-14.7 LUFS, true peak -0.8 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "FAIL",
+     "note": "63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 21.93 vs median 10.23 after 2 s"
+    },
+    "cuts": {
+     "status": "FAIL",
+     "note": "36 cuts, longest shot 8.0s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [148 frames]"
+    }
+   },
+   "seconds": 74.2,
+   "at": "2026-12-23T09:15:02Z"
+  }
+ },
+ "updated": "2026-12-23T09:15:02Z"
 }

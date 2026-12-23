@@ -415,8 +415,147 @@
    },
    "seconds": 46.9,
    "at": "2026-12-23T09:09:17Z"
+  },
+  "en": {
+   "score": 80,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 82,
+    "story": 81,
+    "picture": 77,
+    "detail": 72,
+    "sound": 84,
+    "subtitles": 85
+   },
+   "why": [
+    "24.75 s: The scoop is two smooth yellow pieces that look like a banana. They barely touch each other and do not visibly join the glass pipe above, so the main object seems to float under the engine until about 26.9 s.",
+    "detail scored 72, needs 75"
+   ],
+   "verdict": "Not ready to publish yet: the characters, lighting and story are strong, but the key scoop shot at 24.7-26.9 s looks like two loose yellow banana pieces, so the mechanism is unclear just when it is explained.",
+   "best": "The cutaway tender at 27.7-30 s, with water climbing the pipe and bursting into the tank while the fireman cheers, explains the idea at a glance, and the soaked doubters at 36 s are a funny payoff.",
+   "improve": [
+    "Rebuild the scoop as one riveted iron or brass scoop bolted to the pipe, with a visible hinge or lever, and match it in the cutaway shot.",
+    "Show the scoop swinging down from above the trough and hitting the water with a splash exactly on the word 'drops'.",
+    "Remove the trough from the 1860 water-tower shot at 15-17 s.",
+    "Show the water-filled trough between the rails in the storm sequence, ideally as a low shot with the train rushing over it on 'that trough'.",
+    "Brighten the first storm frame with lightning or the train's headlamp so there is a subject at once.",
+    "Replace the stamped smoke discs at 35-39 s with a continuous plume, and turn off motion blur on the first frames after the 27.7 s cut.",
+    "Add a question to the viewer in the first 12 s, and open with a line that addresses the viewer or names a danger.",
+    "Start the camera slightly wider so the trough is large in frame by 1.0 s."
+   ],
+   "faults": [
+    {
+     "t": 24.75,
+     "serious": true,
+     "rule": "P3",
+     "what": "The scoop is two smooth yellow pieces that look like a banana. They barely touch each other and do not visibly join the glass pipe above, so the main object seems to float under the engine until about 26.9 s.",
+     "confirmed": true,
+     "check": "The fault shows in the just-after frame (the first two frames are still the previous shot of the character with a spoon). The scoop is two smooth yellow pieces, a short capsule and a banana-shaped blade, that meet only at a tip with a visible gap and no hinge or joint. The upper piece ends in a rounded cap inside a very faint glass pipe, held only by a thin brown ring, so it does not read as connected. The object is large and central, so a normal viewer would notice a broken, floating banana-like shape instead of a scoop. I could not check from these frames that it lasts until 26.9 s."
+    },
+    {
+     "t": 25.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The scoop hangs in almost the same position from 24.75 to 26.25 s. The sampled frames show no clear drop, and it is only in the water at 27.0 s."
+    },
+    {
+     "t": 15.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "A blue water trough already lies between the rails from 15.0 to 17.25 s, while the voice says engines had to stop to drink. This contradicts the problem being set up."
+    },
+    {
+     "t": 11.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The voice says 'that trough', but no trough can be seen. The track at 9.75-10.5 s shows bare sleepers, and the side view at 11.25-12.0 s hides the space between the rails."
+    },
+    {
+     "t": 9.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm opens on a nearly black frame with no clear subject. Only a small lit window and a pole can be read before the train appears."
+    },
+    {
+     "t": 37.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The chimney smoke breaks into a row of separate, evenly spaced blurry discs from 36.75 to 39.0 s, so it looks like a rendering error. Similar blobs show in the sky at 35.25 s."
+    },
+    {
+     "t": 27.75,
+     "serious": false,
+     "rule": "P6",
+     "what": "The fireman is a see-through double image with a smeared face just after the cut to the cutaway."
+    },
+    {
+     "t": 21.0,
+     "serious": false,
+     "rule": "S3",
+     "what": "The first and only spoken question comes at about 20-24 s, well past the 12 s limit, and no question follows it."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "H6",
+     "what": "The opening words 'All winter' set the scene instead of addressing the viewer or naming a danger."
+    },
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "H2",
+     "what": "The trough is only a cropped strip at the left edge in the first second. It becomes clear and large at about 1.4 s."
+    },
+    {
+     "t": 3.75,
+     "serious": false,
+     "rule": "C2",
+     "what": "'between the rails' ends at about x 980, slightly past the 960 limit. 'pushes the water up' at 30.0 s also runs slightly over."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.2 LUFS, true peak -1.4 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "99% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 10.25 vs median 4.94 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "19 cuts, longest shot 3.5s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [85 frames]"
+    }
+   },
+   "seconds": 42.6,
+   "at": "2026-12-23T09:15:02Z"
   }
  },
- "updated": "2026-12-23T09:09:17Z",
+ "updated": "2026-12-23T09:15:02Z",
  "made_elsewhere": true
 }
