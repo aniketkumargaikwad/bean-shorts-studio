@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "held",
+ "status": "queued",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -287,92 +287,82 @@
  },
  "qa": {
   "hi": {
-   "score": 80,
-   "pass": false,
-   "owner_approved": false,
+   "score": 81,
+   "pass": true,
+   "owner_approved": true,
    "scores": {
-    "hook": 82,
-    "story": 83,
+    "hook": 84,
+    "story": 80,
     "picture": 82,
     "detail": 77,
-    "sound": 74,
+    "sound": 82,
     "subtitles": 81
    },
-   "why": [
-    "voice: 63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)",
-    "sound scored 74, needs 75"
-   ],
-   "verdict": "Publishable: the story is complete, the scoop mechanism is clear and the ending is funny, with no hard-rule break visible in the frames, but the voice check failed at 63% and someone should listen once before posting.",
-   "best": "The cutaway at 30-33 s shows the scoop dropping, water climbing the pipe and the tank filling exactly as the words say it, and the mocker then gets soaked and tips his hat.",
+   "why": [],
+   "verdict": "Publishable: the story is complete, the characters are consistent and the ending pays off, with only minor flaws, mainly an awkward-looking scoop in the key mechanism shot.",
+   "best": "The cutaway at 31-33 s shows the scoop, the pipe and the filling tank in one picture, and the mockers getting drenched at 39.75 s is a funny payoff.",
    "improve": [
-    "Sound: listen to the full voice track against the script, and re-record or lower effects and music wherever a word is unclear, especially in the storm and splash scenes.",
-    "Detail: give the scoop and elbow worn metal textures with rivets and a clean joint to the pipe, and remove or rework the blue puddle discs.",
-    "Hold the soaked, shocked faces for about half a second after the splash clears at 40 s.",
-    "Open the storm scene on a lightning flash or the oncoming train instead of the dark empty set.",
-    "Hide the trough in the 18-21 s shots, and show it clearly under the train at 13 s.",
-    "Break up the 40-44 s engine shot with a cut to the trough or the wheels.",
-    "Move the 'पागल' caption slightly lower or frame the face higher."
+    "Rebuild the scoop as one connected piece: a metal spoon joined to an open pipe by a visible hinge, with no ball in the pipe mouth.",
+    "Make the water leave the top of the pipe as one continuous gush into the tank.",
+    "Brighten the 9.0 s storm opening with a lightning flash or put the inventor or the train in the frame.",
+    "Clear each caption before the cut, and keep the small lead-in words off faces and white clothing.",
+    "Add a short viewer question in the first 12 s.",
+    "Remove the trough from the 1860 water-stop shots so the before and after are clear."
    ],
    "faults": [
+    {
+     "t": 27.75,
+     "serious": false,
+     "rule": "P3",
+     "what": "Until about 29.5 s the raised scoop looks like two separate yellow, banana-like pieces touching only at a tip, with a solid ball plugging the pipe mouth, so the key mechanism is unclear until the water hits."
+    },
+    {
+     "t": 27.75,
+     "serious": false,
+     "rule": "C1",
+     "what": "The old caption 'पानी आएगा कैसे?' is still fading out over the new scoop shot after the cut."
+    },
+    {
+     "t": 32.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "Water at the top of the pipe appears as detached horizontal white streaks beside the pipe, not as a flow coming out of it."
+    },
     {
      "t": 9.0,
      "serious": false,
      "rule": "P5",
-     "what": "The storm scene opens on a very dark, empty set with only a hammer standing at the bottom right; no character or clear subject until the train shot at about 9.7 s."
+     "what": "The storm opens on a very dark shot with no character or train, only a standing hammer, so it is briefly hard to read."
     },
     {
-     "t": 8.2,
+     "t": 8.25,
      "serious": false,
      "rule": "C2",
-     "what": "The red word 'पागल' sits right under the laughing man's mouth and touches his chin and collar; it is very close to covering the face."
-    },
-    {
-     "t": 12.7,
-     "serious": false,
-     "rule": "P3",
-     "what": "Flat blue ovals (puddles) on the snow in front of the train look like stray discs, not water."
-    },
-    {
-     "t": 13.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "The words credit the trough ('इसी नाली ने'), but the shot shows only the train and spray; the trough is not visible."
-    },
-    {
-     "t": 19.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "The water-filled trough is already visible between the rails while the voice explains that trains had to stop for water, which weakens the problem."
+     "what": "The red 'पागल' caption touches the laughing gentleman's chin in the close-up."
     },
     {
      "t": 22.5,
      "serious": false,
      "rule": "C3",
-     "what": "The small word 'सिर्फ़' lies over the man's collar and pocket watch and is hard to read."
+     "what": "The small white 'सिर्फ़' sits on the gentleman's white collar just under his chin and is hard to read."
     },
     {
-     "t": 28.0,
+     "t": 18.0,
      "serious": false,
-     "rule": "P2",
-     "what": "The scoop and its elbow pipe are smooth yellow shapes that look like plastic, and the elbow ends in a dome inside the clear pipe, so the connection looks odd before the water arrives."
+     "rule": "P4",
+     "what": "The water trough is already visible between the rails while the voice describes the time when engines had to stop for water."
     },
     {
-     "t": 39.7,
+     "t": 24.0,
      "serious": false,
-     "rule": "P9",
-     "what": "The splash almost completely hides both mockers' faces, so their shocked reaction, the main joke, is barely readable before the cut."
+     "rule": "S3",
+     "what": "The only question to the viewer comes at about 24-27 s, so the first 24 s have none."
     },
     {
-     "t": 42.0,
+     "t": 40.5,
      "serious": false,
      "rule": "P7",
-     "what": "The side view of the engine runs about 3.8 s with little change, and the bottom third is empty blurred snow."
-    },
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "A2",
-     "what": "Whole video: only 63% of the script words were recognised in order. This may be Hindi spelling noise, but it cannot be confirmed from pictures, so a listen is needed."
+     "what": "The side view of the engine runs for over 3 s with little camera change, and the two crew are cut off at the left edge at first."
     }
    ],
    "measured": {
@@ -389,8 +379,8 @@
      "note": "no dead air > 0.8 s"
     },
     "voice": {
-     "status": "FAIL",
-     "note": "63% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+     "status": "PASS",
+     "note": "92% of the script heard, in order"
     },
     "black screens": {
      "status": "PASS",
@@ -414,104 +404,91 @@
     }
    },
    "seconds": 46.9,
-   "at": "2026-12-23T09:09:17Z"
+   "at": "2026-12-23T09:19:31Z"
   },
   "en": {
-   "score": 80,
-   "pass": false,
-   "owner_approved": false,
+   "score": 82,
+   "pass": true,
+   "owner_approved": true,
    "scores": {
     "hook": 82,
-    "story": 81,
-    "picture": 77,
-    "detail": 72,
+    "story": 82,
+    "picture": 84,
+    "detail": 78,
     "sound": 84,
-    "subtitles": 85
+    "subtitles": 81
    },
-   "why": [
-    "24.75 s: The scoop is two smooth yellow pieces that look like a banana. They barely touch each other and do not visibly join the glass pipe above, so the main object seems to float under the engine until about 26.9 s.",
-    "detail scored 72, needs 75"
-   ],
-   "verdict": "Not ready to publish yet: the characters, lighting and story are strong, but the key scoop shot at 24.7-26.9 s looks like two loose yellow banana pieces, so the mechanism is unclear just when it is explained.",
-   "best": "The cutaway tender at 27.7-30 s, with water climbing the pipe and bursting into the tank while the fireman cheers, explains the idea at a glance, and the soaked doubters at 36 s are a funny payoff.",
+   "why": [],
+   "verdict": "Publishable: a complete, clear story with a strong mechanism shot and a funny payoff, held back by small continuity and staging flaws but no confirmed hard-rule break in the sampled frames.",
+   "best": "The cutaway tender at 27.7-30.0 s shows the scoop, the pipe and the rising water at a glance, and the mockers getting drenched at 36.0 s pays it off.",
    "improve": [
-    "Rebuild the scoop as one riveted iron or brass scoop bolted to the pipe, with a visible hinge or lever, and match it in the cutaway shot.",
-    "Show the scoop swinging down from above the trough and hitting the water with a splash exactly on the word 'drops'.",
-    "Remove the trough from the 1860 water-tower shot at 15-17 s.",
-    "Show the water-filled trough between the rails in the storm sequence, ideally as a low shot with the train rushing over it on 'that trough'.",
-    "Brighten the first storm frame with lightning or the train's headlamp so there is a subject at once.",
-    "Replace the stamped smoke discs at 35-39 s with a continuous plume, and turn off motion blur on the first frames after the 27.7 s cut.",
-    "Add a question to the viewer in the first 12 s, and open with a line that addresses the viewer or names a danger.",
-    "Start the camera slightly wider so the trough is large in frame by 1.0 s."
+    "Remove the trough from the 1860 water-tower shots at 15.0-19.5 s so the problem and the solution are visually distinct.",
+    "Rebuild the scoop as one riveted, worn iron spoon shape with visible metal texture, attached to the pipe.",
+    "Show a hand gripping the spoon at 23-24 s and remove the ghosted frame on the fireman at 27.75 s.",
+    "Start the hook camera slightly wider or further left so the trough is large and bright by 1.0 s.",
+    "Open the storm shot with the headlamp or a lightning flash already lighting the track.",
+    "Enlarge the small lead-in caption words and add an early question to the viewer in the first 10 s."
    ],
    "faults": [
-    {
-     "t": 24.75,
-     "serious": true,
-     "rule": "P3",
-     "what": "The scoop is two smooth yellow pieces that look like a banana. They barely touch each other and do not visibly join the glass pipe above, so the main object seems to float under the engine until about 26.9 s.",
-     "confirmed": true,
-     "check": "The fault shows in the just-after frame (the first two frames are still the previous shot of the character with a spoon). The scoop is two smooth yellow pieces, a short capsule and a banana-shaped blade, that meet only at a tip with a visible gap and no hinge or joint. The upper piece ends in a rounded cap inside a very faint glass pipe, held only by a thin brown ring, so it does not read as connected. The object is large and central, so a normal viewer would notice a broken, floating banana-like shape instead of a scoop. I could not check from these frames that it lasts until 26.9 s."
-    },
-    {
-     "t": 25.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "The scoop hangs in almost the same position from 24.75 to 26.25 s. The sampled frames show no clear drop, and it is only in the water at 27.0 s."
-    },
     {
      "t": 15.0,
      "serious": false,
      "rule": "P4",
-     "what": "A blue water trough already lies between the rails from 15.0 to 17.25 s, while the voice says engines had to stop to drink. This contradicts the problem being set up."
+     "what": "The water-filled trough already lies between the rails while the voice explains that engines had to stop to drink, which muddles the before/after logic."
     },
     {
-     "t": 11.25,
+     "t": 24.7,
      "serious": false,
      "rule": "P4",
-     "what": "The voice says 'that trough', but no trough can be seen. The track at 9.75-10.5 s shows bare sleepers, and the side view at 11.25-12.0 s hides the space between the rails."
+     "what": "The scoop is a smooth yellow shape in two pieces that looks more like a banana than an iron scoop or giant spoon, and it is plain compared with the rest of the set."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "H2",
+     "what": "The trough is only partly in frame at the left edge at 1.0 s, dark and easy to miss; it reads clearly only from about 1.4 s."
     },
     {
      "t": 9.0,
      "serious": false,
      "rule": "P5",
-     "what": "The storm opens on a nearly black frame with no clear subject. Only a small lit window and a pole can be read before the train appears."
+     "what": "The storm scene opens on a very dark, almost empty frame with no clear subject until the train's headlamp appears by about 9.75 s."
     },
     {
-     "t": 37.5,
+     "t": 12.75,
+     "serious": false,
+     "rule": "P6",
+     "what": "The engine crew are heavily motion-blurred right above the hero's head, which looks messy for a moment."
+    },
+    {
+     "t": 23.25,
      "serious": false,
      "rule": "P3",
-     "what": "The chimney smoke breaks into a row of separate, evenly spaced blurry discs from 36.75 to 39.0 s, so it looks like a rendering error. Similar blobs show in the sky at 35.25 s."
+     "what": "No hand is visible on the spoon; its handle ends at the caption, so it looks as if it floats beside him."
     },
     {
      "t": 27.75,
      "serious": false,
-     "rule": "P6",
-     "what": "The fireman is a see-through double image with a smeared face just after the cut to the cutaway."
+     "rule": "P3",
+     "what": "The fireman's face and body are ghosted and semi-transparent in this frame, like a double exposure; brief, and clean by 28.5 s."
     },
     {
-     "t": 21.0,
+     "t": 20.25,
      "serious": false,
      "rule": "S3",
-     "what": "The first and only spoken question comes at about 20-24 s, well past the 12 s limit, and no question follows it."
+     "what": "The only question to the viewer comes at about 20 s, so the first 20 seconds have none."
     },
     {
-     "t": 0.0,
+     "t": 2.25,
      "serious": false,
-     "rule": "H6",
-     "what": "The opening words 'All winter' set the scene instead of addressing the viewer or naming a danger."
+     "rule": "C3",
+     "what": "The small lead-in words ('a long iron', 'But one', 'He's', 'run') are much smaller than the key words and hard to read at arm's length."
     },
     {
-     "t": 0.4,
+     "t": 28.5,
      "serious": false,
-     "rule": "H2",
-     "what": "The trough is only a cropped strip at the left edge in the first second. It becomes clear and large at about 1.4 s."
-    },
-    {
-     "t": 3.75,
-     "serious": false,
-     "rule": "C2",
-     "what": "'between the rails' ends at about x 980, slightly past the 960 limit. 'pushes the water up' at 30.0 s also runs slightly over."
+     "rule": "P9",
+     "what": "The 'speed alone' caption sits over the pipe and splash just as the water starts to rise, partly hiding the mechanism."
     }
    ],
    "measured": {
@@ -529,7 +506,7 @@
     },
     "voice": {
      "status": "PASS",
-     "note": "99% of script words heard in order (Whisper small; Hindi spelling noise lowers the score a little)"
+     "note": "99% of the script heard, in order"
     },
     "black screens": {
      "status": "PASS",
@@ -553,9 +530,9 @@
     }
    },
    "seconds": 42.6,
-   "at": "2026-12-23T09:15:02Z"
+   "at": "2026-12-23T09:19:31Z"
   }
  },
- "updated": "2026-12-23T09:15:02Z",
+ "updated": "2026-12-23T09:19:31Z",
  "made_elsewhere": true
 }

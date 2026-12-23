@@ -1,7 +1,7 @@
 {
  "id": "ashtray",
  "order": 1,
- "status": "ready",
+ "status": "queued",
  "series": "everyday",
  "topic": "Why planes still have ashtrays when smoking is banned",
  "why": "Owner's finished video (ReadyVideos)",
@@ -189,5 +189,188 @@
    ]
   }
  },
- "made_elsewhere": true
+ "made_elsewhere": true,
+ "qa": {
+  "en": {
+   "score": 70,
+   "pass": true,
+   "owner_approved": true,
+   "scores": {
+    "hook": 76,
+    "story": 80,
+    "picture": 60,
+    "detail": 62,
+    "sound": 82,
+    "subtitles": 58
+   },
+   "why": [
+    "look vs references: detail 0.015 (refs p25 0.018); haze 0.224 (refs p75 0.196); 45% flat frames [131 frames]",
+    "13.5 s: The caption 'knocks.' is printed between and over Hank's eyes during the key shock expression; 'anyway.' at 12.0 s also touches his eyes.",
+    "44.25 s: The captions 'Dot,' and 'crazy part.' run across Dot's glasses and cheeks from 43.5 to 45.0 s, spoiling the introduction of a key character.",
+    "48.75 s: The caption 'An ashtray.' covers the shocked man's mouth and moustache, hiding the reaction.",
+    "52.5 s: The captions 'to smoke' and 'what,' cover Hank's eyes at 52.5-53.25 s.",
+    "36.0 s: The federal-law placard is the only subject from 35.25 to 37.5 s, but its lettering is smeared and doubled, the caption touches its last line, and the rest of the frame is empty beige wall.",
+    "picture scored 60, needs 75",
+    "detail scored 62, needs 75",
+    "subtitles scored 58, needs 75",
+    "average 70, needs 80"
+   ],
+   "verdict": "Do not publish yet: the story and characters are strong, but captions repeatedly cover faces, the $2,000 fine placard and the closing law shot are blurry, the fire set-up shot shows a broken open set, and the video runs about 65 s against a 60 s limit.",
+   "best": "Hank is a funny, instantly readable character with clear expression changes, and the smoking, knock, panic, bin fire, ashtray logic is easy to follow and pays off well.",
+   "improve": [
+    "Move captions to about 70 % from the top and reframe close-ups so no face or key prop sits behind them.",
+    "Re-render the fine placard with sharp, flat, high-contrast text, a clear margin above the caption, and the smoke detector or a reaching hand in frame.",
+    "Replace the 57.75-59.25 s pull-back with one that starts on a sharp, fully framed ashtray and sign.",
+    "Rebuild the 22.5 s shot inside a closed bathroom with the smoking bin large and lit, and show two crew members with two extinguishers.",
+    "Trim shots or script lines to get under 60 s without speeding up the voice.",
+    "Add texture, stickers, scratches and props to the beige walls and ceiling to fix the flat frames and low detail score.",
+    "Open with the ashtray large and unobstructed by 1.0 s, and remove the music notes."
+   ],
+   "faults": [
+    {
+     "t": 0.8,
+     "serious": true,
+     "rule": "C2",
+     "what": "The caption 'you plane' sits across Hank's cheek and eye in the hook; 'need' and 'ashtrays.' also touch his face at 1.6-1.8 s.",
+     "confirmed": false,
+     "check": "Not confirmed. 'you plane' only clips the lower edge of one eye and the cheek for a moment. At the first frame it is on his collar, and his eyes, open mouth and shocked look stay readable. 'need' and 'ashtrays.' only touch the side of his face."
+    },
+    {
+     "t": 13.5,
+     "serious": true,
+     "rule": "C2",
+     "what": "The caption 'knocks.' is printed between and over Hank's eyes during the key shock expression; 'anyway.' at 12.0 s also touches his eyes.",
+     "confirmed": true,
+     "check": "Real. 'Then somebody' runs across Hank's brow and upper eyelids in the large frame. In the contact sheet, 'knocks.' sits between his wide eyes and covers part of one during the shock close-up. 'anyway.' also touches his eyelids."
+    },
+    {
+     "t": 44.25,
+     "serious": true,
+     "rule": "C2",
+     "what": "The captions 'Dot,' and 'crazy part.' run across Dot's glasses and cheeks from 43.5 to 45.0 s, spoiling the introduction of a key character.",
+     "confirmed": true,
+     "check": "Real. 'Dot,' covers her mouth, 'says the' overlaps the bottom of her glasses, and 'crazy part.' crosses both lenses in the contact sheet. Her face is the only subject of this introduction, so it is noticeable."
+    },
+    {
+     "t": 48.75,
+     "serious": true,
+     "rule": "C2",
+     "what": "The caption 'An ashtray.' covers the shocked man's mouth and moustache, hiding the reaction.",
+     "confirmed": true,
+     "check": "Real, though partly overstated. 'An ashtray.' covers the lower half of his open mouth, and the middle of it at 48.75 s, which weakens the shocked reaction. The moustache and eyes stay mostly visible."
+    },
+    {
+     "t": 52.5,
+     "serious": true,
+     "rule": "C2",
+     "what": "The captions 'to smoke' and 'what,' cover Hank's eyes at 52.5-53.25 s.",
+     "confirmed": true,
+     "check": "Real. 'Hank's going' covers the lower half of his eyes in the large frame. In the contact sheet, 'to smoke' hides both eyes and 'what,' hides one, so his expression is lost."
+    },
+    {
+     "t": 36.0,
+     "serious": true,
+     "rule": "P6",
+     "what": "The federal-law placard is the only subject from 35.25 to 37.5 s, but its lettering is smeared and doubled, the caption touches its last line, and the rest of the frame is empty beige wall.",
+     "confirmed": true,
+     "check": "Real. The placard lettering is visibly smeared and doubled, with the zeros in $2,000 filled in, while it is the main subject for about two seconds. The caption crowds and then touches the last line, and most of the rest is blank beige wall."
+    },
+    {
+     "t": 58.5,
+     "serious": true,
+     "rule": "P6",
+     "what": "The pull-back on 'the law still says every plane' starts too close, with a cropped sign and ashtray, then shows a blurry no-smoking sign on blank wall with the ashtray out of frame."
+    },
+    {
+     "t": 22.5,
+     "serious": true,
+     "rule": "P3",
+     "what": "The '10 minutes later' shot looks through a missing bathroom wall, with night sky and open floor visible at the right, a dark bar across the frame and the bin almost lost in darkness."
+    },
+    {
+     "t": 64.5,
+     "serious": true,
+     "rule": "S4",
+     "what": "The video runs to about 65 s, over the hard 60 s limit."
+    },
+    {
+     "t": 21.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The cigarette stands upright on its filter on the paper with no visible burning contact, and the paper towels look like faceted low-poly rocks; the same shot returns at 56.25 s."
+    },
+    {
+     "t": 24.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say the crew empties two extinguishers, but the sampled frames show one attendant and at most one extinguisher, cut off at the right edge, with the fire tucked in the left corner."
+    },
+    {
+     "t": 9.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The seatbelt icon still looks lit on the word 'off', so the sign going off does not read."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "H2",
+     "what": "At 1.0 s the ashtray is small, partly hidden by Hank and has its label covered by the caption; it only becomes large at about 2.0 s, and the music notes are an unrelated distraction."
+    },
+    {
+     "t": 52.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "A dark horizontal bar cuts across Hank's body, and a small flame appears over the sink with no clear cause."
+    },
+    {
+     "t": 34.5,
+     "serious": false,
+     "rule": "P2",
+     "what": "The smoke detector is a plain disc on an empty beige ceiling, a flat and plastic-looking frame."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.1 LUFS, true peak -1.4 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "99% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 16.25 vs median 4.32 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "46 cuts, longest shot 3.4s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "FAIL",
+     "note": "detail 0.015 (refs p25 0.018); haze 0.224 (refs p75 0.196); 45% flat frames [131 frames]"
+    }
+   },
+   "seconds": 65.57,
+   "at": "2026-12-23T09:19:31Z"
+  }
+ },
+ "updated": "2026-12-23T09:19:31Z"
 }
