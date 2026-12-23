@@ -1573,6 +1573,11 @@ if "--try" in ARGS:             # one suspect switched off at a time, to find wh
             sc.cycles.samples = int(w_[1:])
         if w_[0] == "r" and w_[1:].isdigit():
             sc.render.resolution_x, sc.render.resolution_y = int(w_[1:]), int(w_[1:]) * 16 // 9
+    if "wide" in what:         # a banner picture of the set, 16:9
+        sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+    if "nocards" in what:      # the set without the drawn cast
+        for o in [o for o in sc.objects if o.name.endswith("_card")]:
+            bpy.data.objects.remove(o)
     if "nofog" in what:
         for o in sc.objects:
             if o.type == "MESH" and fog_m.name in [m_.name for m_ in o.data.materials if m_]:
