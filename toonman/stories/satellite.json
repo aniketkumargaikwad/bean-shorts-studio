@@ -1,7 +1,7 @@
 {
  "id": "satellite",
  "order": 6,
- "status": "rendering",
+ "status": "held",
  "series": "india",
  "topic": "Why India carried the APPLE satellite on a bullock cart",
  "why": "A photo every Indian knows, with a clever reason almost nobody knows",
@@ -462,7 +462,7 @@
   "en": 634,
   "hi": 583
  },
- "updated": "2026-12-24T07:10:41Z",
+ "updated": "2026-12-24T08:47:02Z",
  "build": {
   "rounds": 2,
   "faults": [],
@@ -495,5 +495,306 @@
   },
   "fix_first": false,
   "fixes": 1
+ },
+ "qa": {
+  "en": {
+   "score": 83,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 86,
+    "story": 84,
+    "picture": 80,
+    "detail": 80,
+    "sound": 85,
+    "subtitles": 85
+   },
+   "why": [],
+   "verdict": "Not ready to publish yet: the look, hook and story are strong, but the key 'waves bounce right back' shot does not visibly show a bounce, and the rope in the closing shot floats across his body; both are quick fixes.",
+   "best": "The deadpan bulls with the gold APPLE satellite towering behind them make the odd idea clear by 0.8 s, and the empty-tank gag explains the echo in one funny picture.",
+   "improve": [
+    "Truck shot, 15.75 to 18.0 s: send blue rings from the satellite's horn to the metal door, flash on impact, then send red rings back into the satellite on the word 'bounce', using the same colours as the tank shot.",
+    "Closing shot, 33.0 to 34.5 s: put the rope in his hands, or loop it properly over his shoulder, and have him start pulling the knot so the end runs into frame 1.",
+    "At 30 s, cut to APPLE in orbit with its light turned green and a calendar flipping from 1981 to 1983.",
+    "Start the old scientist's shot with his face visible above the photo.",
+    "Put a darker outline or shadow behind the small white caption words, or move the knot away from the caption area in the first 0.6 s.",
+    "Replace the blue disc on the grille with a recognisable badge, or remove it."
+   ],
+   "faults": [
+    {
+     "t": 0.2,
+     "serious": false,
+     "rule": "C3",
+     "what": "The first words, 'He ties a', are small white letters on top of the pale rope knot, so they are hard to read on a phone."
+    },
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "P3",
+     "what": "The dust puff from the rope pull leaves a blurry beige smudge over his mouth and chin for a few frames."
+    },
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white 'He ties a' sits on the pale rope knot and is hard to read in the first second."
+    },
+    {
+     "t": 3.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "A plain flat blue disc sits on the truck grille in every front view (2.25 to 5.25 s, and again at 31.5 and 33.0 s). It looks like a stray object, not a badge or horn."
+    },
+    {
+     "t": 15.75,
+     "serious": true,
+     "rule": "P4",
+     "what": "From 15.75 to 18.0 s, all four sampled frames show the same thin blue ring at the same spot on the truck wall. No wave is seen leaving the satellite or returning to it, even on the word 'back', so the bounce is not shown. Judged from frames 0.75 s apart, so check the motion between them.",
+     "confirmed": false,
+     "check": "Not confirmed. The three frames do not show the reported moment: _0 and _1 show the satellite in space with the caption 'who will fix it?', and _2 shows the truck bed just as the caption 'On the' begins. No blue ring is visible on the truck wall in any of them, and the word 'back' does not appear. The frames therefore give no evidence of a static ring or a missing bounce. The claim about 15.75 to 18.0 s can't be checked from these frames, so it is unverified rather than disproved."
+    },
+    {
+     "t": 15.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The satellite is cut off by the left frame edge through the whole truck shot, so the source of the waves is half missing."
+    },
+    {
+     "t": 17.2,
+     "serious": true,
+     "rule": "P4",
+     "what": "From 15.75 to 18.0 s, all four sampled frames show the same single blue ring at nearly the same size and place on the metal door. No wave is seen leaving the satellite or returning to it while the voice says 'hit the metal and bounce right back'. This is the central mechanism of the film. Stills are 0.75 s apart, so motion between them could be missed, but no returning wave appears in any of them.",
+     "confirmed": false,
+     "check": "Not a fault. The larger frames show a blue ring crossing from the dish to the metal door, a white impact flash with ripples where it hits, and a red ring travelling back to the dish. The outgoing wave and the bounce are both clearly shown."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The old scientist's shot opens with his face cropped by the top of the frame and hidden behind the photo, so for a moment it is unclear who is speaking. It is fixed by 27.0 s."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "As the photo shot opens, the old scientist's head is cut by the top of the frame and the photo hides most of the face, just as the words introduce this person."
+    },
+    {
+     "t": 30.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white 'than two' runs over the bulls' pale legs and is weak to read."
+    },
+    {
+     "t": 30.4,
+     "serious": false,
+     "rule": "P4",
+     "what": "'Worked for more than two years' is spoken over the rocket still climbing and the bulls watching. The satellite is never shown working in orbit, and no passing of time is shown."
+    },
+    {
+     "t": 33.0,
+     "serious": true,
+     "rule": "P3",
+     "what": "From 33.0 to 34.5 s the rope lies diagonally across his chest with cut-off ends and a loop hanging in the air. Both arms hang at his sides and neither hand grips it, so it reads as a pasted-on floating prop in the closing shot.",
+     "confirmed": false,
+     "check": "Not visible in these frames. No rope lies across his chest and there is no floating loop. One arm holds the steel lunch tin by its handle and the other hangs naturally at his side. The only rope is a small ring on the cart yoke behind the bullock."
+    },
+    {
+     "t": 33.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "In the closing shot (33.0-34.5 s) the thick rope lies across the scientist's chest and its upper end stops in front of the coat instead of going over the shoulder, so it looks pasted on."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "99% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 14.19 vs median 5.64 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "27 cuts, longest shot 2.5s, cuts in first 2 s: 3"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [72 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1080 frames, black patches at: none"
+    }
+   },
+   "seconds": 36.02,
+   "at": "2026-12-24T08:47:02Z"
+  },
+  "hi": {
+   "score": 84,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 86,
+    "detail": 87,
+    "sound": 84,
+    "subtitles": 76
+   },
+   "why": [
+    "21.0 s: When 'वैसे ही' appears under the key word, it sits on the ु matra of 'बिल्कुल', which then reads as 'बिल्कल'. The matra is visible at 20.25 s, before the second line appears."
+   ],
+   "verdict": "A strong, funny and clearly told film with a rich picture, but hold it for a quick subtitle fix: at 21.0 s the lower caption line appears to cover the ु of बिल्कुल, so it reads as बिल्कल. I judged this from the contact sheets, not full-size frames, and I had no source file to check the facts.",
+   "best": "The echo is explained visually: red rings bounce off the truck's metal wall, the driver's shout blows his cap off, then blue rings pass freely through the wooden cart.",
+   "improve": [
+    "Increase the gap between the key word and the line below it so ु, ू and similar matras are never covered, then recheck every two-line and three-line Hindi caption at full size.",
+    "Make the small white caption words larger or give them a heavier outline, especially over the bulls and the rope.",
+    "Start the old scientist's shot with his whole face in frame.",
+    "Bring the scientist closer to the camera at 23 s so the waves arriving through the wood get a clear reaction.",
+    "Check the 1981 test, the 'more than two years' lifetime and the scientist's account against the story sources before posting."
+   ],
+   "faults": [
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "H6",
+     "what": "The first words, 'इसने नया-नया satellite', are about a third person, not the viewer or a danger. The odd image makes up for most of this."
+    },
+    {
+     "t": 6.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small lines sit tight against the key word, and 'और बैल चुन लिए' lies over the bull's pale legs and beads, so the small white words are hard to read on a phone."
+    },
+    {
+     "t": 12.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The highlighted key word is the filler verb 'रहा' instead of 'radio' or 'गड़बड़', so the emphasis misses the problem being explained."
+    },
+    {
+     "t": 21.0,
+     "serious": true,
+     "rule": "C4",
+     "what": "When 'वैसे ही' appears under the key word, it sits on the ु matra of 'बिल्कुल', which then reads as 'बिल्कल'. The matra is visible at 20.25 s, before the second line appears.",
+     "confirmed": true,
+     "check": "Confirmed by inference, not seen directly: none of the three frames shows 'वैसे ही' on screen. They show only 'बिल्कुल' with its ु matra intact, hanging down to about y=965 at x≈365-415. In the previous caption, the small second line ('हो?') is centred at x≈360 and spans about y=940-985. If 'वैसे ही' uses the same position, being wider it would cover the matra. That matches the reported 'बिल्कल' misreading, which would be noticeable on the large key word. A frame with the second line visible would settle it."
+    },
+    {
+     "t": 21.0,
+     "serious": false,
+     "rule": "C4",
+     "what": "In 'बिल्कुल वैसे ही' the small second line sits so close under the big word that the ु matra under क seems hidden, so it reads like 'बिल्कल'; it is clear at 20.25 s before the second line appears. Seen at sheet size only, so check it at full resolution."
+    },
+    {
+     "t": 23.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The scientist receiving the waves is tiny at the right edge, so his reaction to the key moment is easy to miss."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "C4",
+     "what": "The ू matra of 'गूँज' is crowded by 'नहीं' directly below, and 'तो' touches the chandrabindu above. This is the same line-spacing problem on the key word of the explanation."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The three stacked lines 'तो / गूँज / नहीं' are packed so tightly that the marks above and below गूँज crowd the small words."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The old scientist's shot opens with the top of his head cut off and the photo covering his face below the glasses. It is corrected by 27.0 s."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The scientist's shot opens with the photo filling the frame and the head cropped at the top edge; the face is only readable by 27.0 s."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The large red toolbox in the foreground covers the ox's lower body and pulls the eye away from the tiffin joke, still in the way at 32.25 s."
+    },
+    {
+     "t": 33.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The rope lies across the scientist's body like a pasted strip and is not clearly held by either hand, through 34.5 s."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.7 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "91% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 14.52 vs median 5.26 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "28 cuts, longest shot 2.6s, cuts in first 2 s: 3"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [72 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1085 frames, black patches at: none"
+    }
+   },
+   "seconds": 36.19,
+   "at": "2026-12-24T08:47:02Z"
+  }
  }
 }
