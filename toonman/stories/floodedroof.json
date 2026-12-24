@@ -1,7 +1,7 @@
 {
  "id": "floodedroof",
  "order": 7,
- "status": "rendering",
+ "status": "queued",
  "series": "india",
  "topic": "Why people flood a brand-new concrete roof for a week",
  "why": "Almost every Indian family has seen a new roof kept under water (तराई), few know why; 'it drinks, it doesn't dry' turns what they believe upside down, and flooding your own roof looks stupid in the first second",
@@ -303,7 +303,7 @@
   "en": 709,
   "hi": 688
  },
- "updated": "2026-12-24T20:14:10Z",
+ "updated": "2026-12-24T21:51:59Z",
  "build": {
   "rounds": 2,
   "faults": [],
@@ -721,115 +721,99 @@
    "at": "2026-12-24T17:24:07Z"
   },
   "hi": {
-   "score": 84,
-   "pass": false,
+   "score": 86,
+   "pass": true,
    "owner_approved": false,
    "scores": {
-    "hook": 88,
-    "story": 86,
-    "picture": 83,
-    "detail": 84,
-    "sound": 83,
+    "hook": 89,
+    "story": 88,
+    "picture": 86,
+    "detail": 86,
+    "sound": 84,
     "subtitles": 80
    },
-   "why": [
-    "25.5 s: The voice says the water is finished and the needles stop growing, but from 24.75 to 26.25 s the needles visibly grow from stubs to long spikes on dry grains, and the stones keep smiling. The picture shows the opposite of the key point until the sad stone at 27.0 s."
-   ],
-   "verdict": "A strong, clear and good-looking film with a full story and a good loop, but fix the 24.7-26.3 s shot before publishing, because the needles keep growing while the voice says their growth stops.",
-   "best": "The water splash at the lens opens the film with the odd act at once, and the dough comparison, needle close-up and DRY/WET press make the reason easy to see.",
+   "why": [],
+   "verdict": "Publishable: no confirmed hard-rule break in the sampled frames, with a strong water hook, a clear inside-the-concrete mechanism and a funny looping payoff; the main weakness is crowded subtitle lines. Sound is scored from the measurements only, and the subtitle overlaps were judged at contact-sheet size.",
+   "best": "The inside-the-concrete sequence (20-27 s), where water makes the cement grains grow spikes that lock the worried stones together and then stop when the water runs out, explains the idea at a glance.",
    "improve": [
-    "At 24.7-26.3 s, start with half-grown needles, let the last drop vanish on 'पानी खत्म', then have them stop dead or droop, with the stones worried from the start of the line.",
-    "Make the small subtitle words about 30-40 % larger and add a stronger dark outline or soft shadow behind them.",
-    "Move the code book up or to the side so that no lettering sits behind the subtitle at 30.75 s.",
-    "Put a puddle on the sofa seat, or sit the duck on the sofa, when 'Sofa पर' is spoken.",
-    "Ground the foreground plant with a ripple and a contact shadow, and shrink the star glints at 5.25 s."
+    "Add space between the small upper line and the big key word so that no matra or chandrabindu is touched.",
+    "Put a stronger outline or soft dark backing behind the small white words over pale chairs, cracks and water.",
+    "Raise the water to the sofa seat or float the duck onto the cushion exactly on 'Sofa पर'.",
+    "Keep 'छत पर' together in one caption group.",
+    "Attach the glass firmly to the hand in the pouring shot at 19.5 s."
    ],
    "faults": [
+    {
+     "t": 0.8,
+     "serious": false,
+     "rule": "C3",
+     "what": "'छत' and 'पर' are split across two caption groups, so the second one reads 'पर पानी भर दिया', which can briefly be read as 'but filled water'."
+    },
     {
      "t": 3.75,
      "serious": false,
      "rule": "P4",
-     "what": "The neighbour polishes the floor beside a glossy blue egg-shaped object that is hard to identify. The picture does not clearly say that his roof was built the same day."
-    },
-    {
-     "t": 5.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "Large white star glints cover the cloth and the neighbour's foot and look like a pasted-on effect."
+     "what": "The line says the neighbour's roof was built the same day, but the picture shows him wiping up a small puddle, so 'same day' is not shown."
     },
     {
      "t": 8.25,
      "serious": false,
-     "rule": "P3",
-     "what": "The foreground potted plant seems to hover over the water, with no ripple or clear contact with the floor (7.5-9.0 s)."
+     "rule": "C3",
+     "what": "The big green key word is often a weak one ('रहा' here, 'जाता' at 16.5, 'बनाते' at 22.5, 'लेते' at 24.0, 'निकला' at 30.0) instead of the word that carries the meaning."
     },
     {
      "t": 14.25,
      "serious": false,
+     "rule": "P3",
+     "what": "The steel lid stands beside the dough pot with no hand clearly holding it, through about 15.0 s."
+    },
+    {
+     "t": 14.3,
+     "serious": false,
      "rule": "C4",
-     "what": "The small upper word 'खुला' sits on the top matra of 'छोड़ा', which looks partly covered and can read as 'छाड़ा'. It is the same at 15.0 s. This was judged from reduced-size frames, so check it at full resolution."
+     "what": "The small upper word 'खुला' sits on the top matra of the big word 'छोड़ा', so at sheet size it reads almost like 'छाड़ा' until about 15.0 s; check at full resolution."
+    },
+    {
+     "t": 16.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small 'है' under 'जाता' is white on the white chair and cracked floor and is hard to read; 'है?' at 15.0 s has the same problem."
     },
     {
      "t": 19.5,
      "serious": false,
      "rule": "P3",
-     "what": "The tipped glass looks slightly detached from the hand while he pours the water."
+     "what": "The tipped glass looks slightly detached from the hand while the water is poured."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The tipped glass looks slightly detached from the hand while he pours, so it seems to float for a moment."
     },
     {
      "t": 23.25,
      "serious": false,
      "rule": "C3",
-     "what": "The small white words 'जो सब कुछ' sit on pale, busy needles with little contrast. The secondary subtitle words are small for a phone throughout."
+     "what": "The small white line 'जो सब कुछ' is hard to read over the dense pale spikes."
     },
     {
-     "t": 24.0,
+     "t": 26.3,
      "serious": false,
-     "rule": "C3",
-     "what": "The small lower word 'हैं' is tucked against 'लेते' over busy white needles and is hard to read. 'है' under 'जाता' at 16.5 s is similarly cramped."
-    },
-    {
-     "t": 25.5,
-     "serious": true,
-     "rule": "P4",
-     "what": "The voice says the water is finished and the needles stop growing, but from 24.75 to 26.25 s the needles visibly grow from stubs to long spikes on dry grains, and the stones keep smiling. The picture shows the opposite of the key point until the sad stone at 27.0 s.",
-     "confirmed": true,
-     "check": "Across the three frames the water drop shrinks and vanishes while the caption reads 'पानी खत्म?' (water finished?), yet the needles on every grey grain clearly lengthen from tiny stubs to long spikes, and are longest once the water is gone. Both visible stone faces keep smiling. The growth covers the whole frame, so a normal viewer would see needles growing as the water runs out, the opposite of the stated point that growth stops. The narration itself is taken from the first reviewer's report, as the frames carry no audio."
-    },
-    {
-     "t": 25.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "The voice says the water is finished and the needles stop growing, but between 24.75 and 26.25 s the needles visibly get longer. They only look stopped at about 27 s."
-    },
-    {
-     "t": 30.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white subtitle 'इसीलिए India' runs across the picture and lettering on the blue code book and is hard to read."
-    },
-    {
-     "t": 30.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white caption 'इसीलिए India' runs across the code book's picture, just above its own printed 'INDIA', so the two texts compete."
+     "rule": "C4",
+     "what": "The small 'तो' touches the chandrabindu and top marks of 'काँटों'; the same tight spacing shows at 13.5 s ('कभी' over 'गूँथा') and 33.8 s ('दिन' over 'गीला')."
     },
     {
      "t": 37.5,
      "serious": false,
      "rule": "P4",
-     "what": "The line says the pond is on the sofa, but the water and the duck are on the floor in front of it and the sofa seat looks dry, so the joke lands only partly."
+     "what": "The voice says the pond is on the sofa, but the water and duck are on the floor in front of it and the seat looks dry, so the punchline is only partly shown."
     },
     {
      "t": 37.5,
      "serious": false,
      "rule": "P4",
-     "what": "The punchline says the pond is on the sofa, but the water and the duck are on the floor in front of it and the sofa seat looks dry."
-    },
-    {
-     "t": 39.75,
-     "serious": false,
-     "rule": "P9",
-     "what": "The red bucket, the main prop of the closing action, is cut off by the right edge of the frame."
+     "what": "The joke says the pond is on the sofa, but the water and the duck are on the floor in front of it, which softens the punchline."
     }
    ],
    "measured": {
@@ -847,7 +831,7 @@
     },
     "voice": {
      "status": "PASS",
-     "note": "89% of the script heard, in order"
+     "note": "96% of the script heard, in order"
     },
     "black screens": {
      "status": "PASS",
@@ -859,11 +843,11 @@
     },
     "first 2 s move": {
      "status": "PASS",
-     "note": "hook motion 11.33 vs median 5.27 after 2 s"
+     "note": "hook motion 11.33 vs median 5.34 after 2 s"
     },
     "cuts": {
      "status": "PASS",
-     "note": "26 cuts, longest shot 3.2s, cuts in first 2 s: 1"
+     "note": "27 cuts, longest shot 3.2s, cuts in first 2 s: 1"
     },
     "look vs references": {
      "status": "PASS",
@@ -875,7 +859,7 @@
     }
    },
    "seconds": 41.53,
-   "at": "2026-12-24T17:24:07Z"
+   "at": "2026-12-24T21:51:59Z"
   }
  }
 }
