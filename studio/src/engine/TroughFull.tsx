@@ -137,7 +137,7 @@ const Story: React.FC<{s: Spec}> = ({s: {lang, cal, phrases, video, vo}}) => {
           </Sequence>
         );
       })}
-      <KineticCaptions words={words} phrases={phrases} lang={lang} />
+      <KineticCaptions words={words} phrases={phrases} lang={lang} y={lang === 'hi' ? 0.748 : undefined} />{/* lower in Hindi: 'पागल' touched the chin (gate, 24 Dec) */}
     </AbsoluteFill>
   );
 };
