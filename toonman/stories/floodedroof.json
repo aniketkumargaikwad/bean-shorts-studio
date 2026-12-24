@@ -1,7 +1,7 @@
 {
  "id": "floodedroof",
  "order": 7,
- "status": "held",
+ "status": "rendering",
  "series": "india",
  "topic": "Why people flood a brand-new concrete roof for a week",
  "why": "Almost every Indian family has seen a new roof kept under water (तराई), few know why; 'it drinks, it doesn't dry' turns what they believe upside down, and flooding your own roof looks stupid in the first second",
@@ -303,36 +303,38 @@
   "en": 709,
   "hi": 688
  },
- "updated": "2026-12-24T17:24:07Z",
+ "updated": "2026-12-24T20:14:10Z",
  "build": {
-  "rounds": 1,
+  "rounds": 2,
   "faults": [],
   "last": {
    "scores": {
     "hook": 90,
     "story": 88,
     "picture": 84,
-    "detail": 76,
-    "subtitles": 82
+    "detail": 85,
+    "subtitles": 86
    },
    "faults": [],
    "minor": [
-    "at 14.25 s: The steel lid seems to float beside the neighbour's elbow at 14.25 s and still at 15.0 s, while both hands are on the pot. Judged from stills 0.75 s apart, so a slow toss cannot be fully ruled out.",
-    "at 10.5 s: From 10.5 to 12.0 s the framing and pose are almost identical, and the lower half is empty grey floor until the crack appears around 12.75 s. This is the weakest stretch for retention.",
-    "at 32.25 s: The small white 'So India's' sits on the book's picture and the word INDIA, so it is hard to read. At 33.0 s 'says' also overlaps the bottom edge of the book.",
-    "at 3.75 s: The puddle he is wiping looks like a glossy blue ball or egg next to the cloth, so the drying action is not clear at once.",
-    "at 22.5 s: The subtitle 'water and cement' runs over bright water blobs and busy stones, which lowers contrast while the word fades in."
+    "at 20.2 s: While he pours, the glass is pale against the background and one black hand appears as a loose dot beside it, not clearly joined to an arm; his turban also touches the top of the frame.",
+    "at 21.0 s: As the camera drops into the slab, a sliver of his cut-off face and hand stays at the top edge of the frame.",
+    "at 12.7 s: When the neighbour throws his arms up, his cap goes into the umbrella canopy and is partly hidden by it.",
+    "at 33.0 s: The IS 456 book covers part of the engineer's open mouth while he presents the code.",
+    "at 3.8 s: The neighbour's crouch while mopping reads awkwardly: his legs are splayed, his hands barely meet the cloth, and the subtitle sits right at the cloth and puddle.",
+    "at 36.7 s: The subtitle 'And the neighbour?' lies over his body and the busy red sofa and cushions, so it separates less cleanly than elsewhere."
    ],
    "improve": [
-    "Detail: put the lid in his hand, rest it on the table, or make it fly out of frame quickly between 14.0 and 15.3 s.",
-    "Picture: start small cracks or heat shimmer at about 11 s, or frame tighter, so the floor is not empty before 'crack'.",
-    "Subtitles: raise or shrink the IS 456 book so it clears the caption area, or add a stronger shadow behind the small white words.",
-    "Detail: flatten the puddle at 3.75 s and let it smear under the cloth.",
-    "Sound: the score is provisional, because the measurements supplied contain no loudness, true peak, voice or effect timing data. Confirm A1 to A5 before posting."
+    "Sound is scored cautiously because the audio could not be heard and no loudness, true-peak or word-match measurement was supplied; add those to the measured data.",
+    "Redo the pour at 20 s with a clearly outlined glass, a hand visibly attached to the arm and more headroom.",
+    "Raise the umbrella at 12.7 s so the cap does not go into the canopy, and lower the code book at 33 s so the engineer's mouth stays visible.",
+    "Bring his hands firmly onto the cloth in the mopping shot at 3.8 s so the action reads at once."
    ],
-   "verdict": "Strong, clear and funny Short with an excellent hook and mechanism, but hold it for one fix: the pot lid appears to hang in mid-air during the roti dough shot.",
-   "at": "2026-12-24T15:22:23Z"
-  }
+   "verdict": "Publishable: a strong splash hook, a clear mechanism seen from inside the concrete, a believable strength test and a funny looping ending, with only small staging blemishes and no hard-rule break visible in the sampled frames.",
+   "at": "2026-12-24T20:14:00Z"
+  },
+  "fix_first": false,
+  "fixes": 1
  },
  "scores": {
   "en": {
