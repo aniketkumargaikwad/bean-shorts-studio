@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "ready",
+ "status": "held",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -250,7 +250,371 @@
    ]
   }
  },
- "updated": "2026-12-23T09:19:31Z",
+ "updated": "2026-12-24T04:28:35Z",
  "made_elsewhere": true,
- "note": "Re-voiced 23 Dec 2026 in the Onoda style, picture re-cut to the voice"
+ "note": "Re-voiced 23 Dec 2026 in the Onoda style, picture re-cut to the voice",
+ "qa": {
+  "en": {
+   "score": 81,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 82,
+    "story": 82,
+    "picture": 80,
+    "detail": 77,
+    "sound": 84,
+    "subtitles": 82
+   },
+   "why": [],
+   "verdict": "Publishable: a clear, lively story with a readable inside view of the mechanism and a satisfying payoff, held back by small visual slips but no hard-rule break that a normal viewer would clearly notice.",
+   "best": "The cutaway at 21-23 s shows the scoop, the rising water in the pipe and the filling tank in one glance, with the fireman's reaction selling the surprise.",
+   "improve": [
+    "Detail: remove the ghost hammers at 0.0 and 1.0 s, and replace the dotted smoke at 28.5-30 s with a continuous plume.",
+    "Detail: keep the trough empty while it is being built, and hide the water between the rails in the 1860 'had to stop' shots.",
+    "Picture: start the storm shot with the headlight already visible, or add a lightning flash that reveals the track.",
+    "Story: add a short viewer question before 12 s and open with a line that speaks to the viewer or names a danger.",
+    "Picture: join the scoop and pipe into one clear part and make the drop a bigger movement exactly on the word 'drops'.",
+    "Subtitles: add a darker outline or shadow to the small white words over snow and spray."
+   ],
+   "faults": [
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Two transparent ghost copies of the hammer hang in the sky beside the real one on the first frame, and again at 1.0 s; it is brief, but it looks like a render error if paused or used as the thumbnail."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "H6",
+     "what": "The opening words 'All winter, this man...' are not about the viewer or a danger, so the curiosity rests on the picture alone."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Two faint ghost copies of the hammer hang in the sky on the opening frame, and again around 1.0 s; it looks like a motion-blur artefact but passes quickly."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The trough already looks finished and full of water, reflecting the sky, while the man is still hammering it together."
+    },
+    {
+     "t": 6.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm shot opens almost black, with no clear subject and only dark shapes in the foreground, until the train's headlight appears at about 6.75 s."
+    },
+    {
+     "t": 6.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm shot opens almost black, with no readable subject until the train's headlight appears around 6.75 s."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P6",
+     "what": "The passing engine and its crew are heavily smeared, and the crew read as blurred figures floating above the hero's head."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P6",
+     "what": "The passing engine and its crew are smeared by heavy motion blur; the inventor in front stays sharp, so it reads as speed."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "Blue trough water seems to be visible between the rails while the voice explains that engines still had to stop to drink, which weakens the before/after contrast."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "Blue trough water already seems to lie between the rails in the 1860 'had to stop' shot, which slightly undercuts the problem being explained."
+    },
+    {
+     "t": 15.0,
+     "serious": false,
+     "rule": "S3",
+     "what": "The first question to the viewer comes only at about 15 s, later than the 12 s limit, and it is the only one in the script."
+    },
+    {
+     "t": 18.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The scoop hangs almost still through 'a scoop, like a giant spoon' and only tips into the water around 'drops'; the yellow pipe and bowl look like two separate pieces barely touching, so the part is hard to understand at first."
+    },
+    {
+     "t": 18.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The scoop is already hanging under the engine when it is introduced and only tilts into the water around 20 s, so 'drops' is weakly shown. The pipe joint above it also looks loosely connected."
+    },
+    {
+     "t": 23.25,
+     "serious": false,
+     "rule": "C2",
+     "what": "'Thousands' pops to roughly x 50-1030, briefly outside the 65-960 safe area, before settling smaller."
+    },
+    {
+     "t": 27.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white words 'The' and 'man's' sit over white spray and pale snow and are harder to read than the other captions."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The engine's smoke is a row of separate, evenly spaced grey puffs that look detached from the chimney, unlike the full plume in the daytime shots."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The driver and fireman are cut by the left edge at the start of the Irish Mail shot and come fully into view only by about 30 s."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The chimney smoke is a row of separate, evenly spaced blobs instead of a continuous plume, and looks artificial."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 10.36 vs median 5.19 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "19 cuts, longest shot 3.0s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "WARN",
+     "note": "12% flat frames [67 frames]"
+    }
+   },
+   "seconds": 33.5,
+   "at": "2026-12-24T04:28:35Z"
+  },
+  "hi": {
+   "score": 80,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 85,
+    "story": 81,
+    "picture": 80,
+    "detail": 77,
+    "sound": 83,
+    "subtitles": 74
+   },
+   "why": [
+    "subtitles scored 74, needs 75"
+   ],
+   "verdict": "Not publishable yet: it is a strong, clear and good-looking short, but the red 'पागल' caption sits on the gentleman's chin and mouth edge in his close-up, which breaks hard rule C2; fix that shot and it can go out.",
+   "best": "The cutaway from 20 to 25 s, where the scoop drops into the trough and speed drives the water up the pipe into the tank, makes the mechanism clear at a glance.",
+   "improve": [
+    "Reframe the 5.0-6.3 s close-up so the face sits higher, or pull the camera back, so 'पागल' lands on his chest and clear of the chin.",
+    "Shift the gentleman up or left at 15.75 s so 'सिर्फ़' clears his beard.",
+    "Remove the trough from the 1860 stopping shots so it appears only as the solution.",
+    "Show the arm gripping the hammer on the raised poses in the first second.",
+    "Cut the rain and motion blur on the engine at 8-9 s and frame it larger so the storm reveal is sharp.",
+    "Give the scoop a worn iron or brass texture and a visible joint to the pipe.",
+    "Remove or soften the blue stripes on the snow at 27-28.5 s.",
+    "Frame the 31.5 s engine shot with the crew fully in view and less empty snow, and add a stronger visual gag to the hat-off ending."
+   ],
+   "faults": [
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "S3",
+     "what": "The first question to the viewer comes only at about 17-19 s, later than the 12 s limit, and it is the only one in the video."
+    },
+    {
+     "t": 0.6,
+     "serious": false,
+     "rule": "P3",
+     "what": "On the raised-hammer poses (0.6-1.0 s) no arm is visible, so the hammer seems to stick out from behind his cap."
+    },
+    {
+     "t": 5.25,
+     "serious": true,
+     "rule": "C2",
+     "what": "The large red 'पागल' caption covers the laughing gentleman's chin and the lower edge of his mouth, and stays there through 6.0 s.",
+     "confirmed": false,
+     "check": "Not seen in any of the three frames. There is no red 'पागल' caption; the only text is the white 'लोग हँसते थे' caption, low in the frame at coat-hem and leg level. The gentleman's chin and laughing mouth are fully visible. These frames do not appear to reach the later part of the reported range (up to 6.0 s), so a red caption appearing after them cannot be ruled out, but nothing here supports the fault."
+    },
+    {
+     "t": 5.25,
+     "serious": true,
+     "rule": "C2",
+     "what": "The large red 'पागल' caption lies over the gentleman's chin, right under his open mouth, and is still touching the chin at 6.0 s. Captions must never be over a face.",
+     "confirmed": false,
+     "check": "Not visible in any of the three frames. There is no red 'पागल' caption; the only caption is white 'लोग हँसते थे', building word by word at about y=890, level with the gentleman's lower coat and well below his chin (about y=710). Both faces are fully clear. These frames do not show the later moment (6.0 s) the report also mentions, so that part could not be checked."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P6",
+     "what": "The engine and crew are soft and partly hidden by rain, spray and motion blur in the big storm reveal; the crew are tiny."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P6",
+     "what": "The engine is soft and smeared in its first big reveal (8.25-9.0 s), and the two crew members are small, dark and overlapping."
+    },
+    {
+     "t": 9.75,
+     "serious": false,
+     "rule": "P3",
+     "what": "Steam and spray smear across most of the background as the train passes, so for a moment the train is hard to read."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The water-filled trough already lies between the rails in the 1860 shot, while the voice says engines had to stop for water; this undercuts the problem being set up."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The shot about engines having to stop for water already shows the water-filled trough between the rails (12.0-13.5 s), which contradicts the problem being explained."
+    },
+    {
+     "t": 14.25,
+     "serious": false,
+     "rule": "P2",
+     "what": "The green tender side has a blotchy, cloudy noise texture that looks like a cheap material and fills much of the frame until 16.5 s. It shows again on the tender at 25.5-26.25 s."
+    },
+    {
+     "t": 15.75,
+     "serious": false,
+     "rule": "C2",
+     "what": "The small word 'सिर्फ़' touches the gentleman's chin and beard and is hard to read against his collar and watch."
+    },
+    {
+     "t": 15.75,
+     "serious": false,
+     "rule": "C2",
+     "what": "The small 'सिर्फ़' sits at the gentleman's chin and collar, and the caption block covers part of his pocket watch, the prop that shows the waiting. Same at 16.5 s."
+    },
+    {
+     "t": 20.25,
+     "serious": false,
+     "rule": "P2",
+     "what": "The scoop is a smooth yellow, banana-like shape in two pieces under a see-through pipe; it looks like plastic, not iron, and its link to the pipe is unclear until the water arrives."
+    },
+    {
+     "t": 20.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "The scoop reads as two yellow banana-like pieces that barely touch, with no clear link to the engine or pipe, so the key object is hard to understand until the water hits at 22.5 s."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "Saturated blue parallel stripes run down the snow on the left and look like a render error rather than natural shadows."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The telegraph wire shadows show as thick, saturated blue stripes on the snow on the left until 28.5 s. They look like a render error or stray pipes."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The crew are cut by the left edge as the Irish Mail shot opens, and the lower third is empty blurred snow, which weakens the payoff."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The crew is cut off by the left edge at the start of the Irish Mail shot, while the lower third of the frame is empty blurred snow."
+    },
+    {
+     "t": 33.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words 'बिना रुके दौड़ी' play over two men standing on an empty track with no train running. The hat-tip is a good payoff, but the picture does not match the words."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.2 LUFS, true peak -1.8 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "87% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 9.96 vs median 4.94 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "19 cuts, longest shot 2.9s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "WARN",
+     "note": "haze 0.196 (refs p75 0.196); 11% flat frames [72 frames]"
+    }
+   },
+   "seconds": 35.9,
+   "at": "2026-12-24T04:28:35Z"
+  }
+ }
 }
