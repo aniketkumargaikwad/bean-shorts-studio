@@ -1,0 +1,579 @@
+{
+ "id": "floodedroof",
+ "order": 7,
+ "status": "rendering",
+ "series": "india",
+ "topic": "Why people flood a brand-new concrete roof for a week",
+ "why": "Almost every Indian family has seen a new roof kept under water (तराई), few know why; 'it drinks, it doesn't dry' turns what they believe upside down, and flooding your own roof looks stupid in the first second",
+ "sources": [
+  "https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf",
+  "https://www.houseyog.com/blog/concrete-curing-methods-period/",
+  "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html",
+  "https://cement.org/Learn/concrete-technology/concrete-construction/curing-in-construction",
+  "https://www.nbmcw.com/product-technology/construction-chemicals-waterproofing/concrete-admixtures/significance-of-curing-of-concrete-for-durability-of-structures.html",
+  "https://www.ce.memphis.edu/1101/notes/concrete/everything_about_concrete/04_hydration.html",
+  "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/cracking/plasticshrinkage/plasticshrinkage.html"
+ ],
+ "facts": [
+  "Concrete hardens by a chemical reaction between cement and water (hydration), not by drying; it goes on only while water is present (Penn State, cement.org)",
+  "The growing products cover each cement grain with spines that interlock with those of its neighbours (University of Memphis); the film shows a simplified picture of this",
+  "Concrete left to dry in air reaches about 50 % of the strength of concrete kept moist all the time (Penn State, citing the Portland Cement Association); another comparison gives 40 % (NBM&CW)",
+  "IS 456:2000, India's concrete code: keep exposed surfaces continuously wet, by ponding or wet covers, for at least 7 days with ordinary Portland cement; 10 days for blended cements or hot, dry weather",
+  "A surface that dries too fast in sun and wind can crack, and cracks can let water in. The neighbour is an example of what can happen, not a real event",
+  "The flooding starts only after the slab has set, usually about a day after casting"
+ ],
+ "en": {
+  "title": "Why He Floods His Brand-New Roof for 7 Days 💧",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "He floods his own brand-new roof. \"Are you mad? It just dried.\"",
+    "screen": "ROOF OR POOL?",
+    "picture": "the house owner throws a full bucket straight at the lens, water splashes over dry grey concrete, his calm face behind it, a neighbour runs in with both arms up",
+    "sound": "water splash"
+   },
+   {
+    "text": "He sprays water on his brand-new roof all day. \"It's not a garden.\"",
+    "screen": "WATERING A ROOF?",
+    "picture": "a hose jumps in the owner's hand and sprays the lens, he grins, the neighbour grabs for the tap",
+    "sound": "hose hiss"
+   },
+   {
+    "text": "He turns his brand-new roof into a pond. \"You'll drown the house.\"",
+    "screen": "POND UPSTAIRS",
+    "picture": "the owner runs through ankle-deep water on the roof, the neighbour leans over the wall with his mouth open",
+    "sound": "water splash"
+   },
+   {
+    "text": "He builds a tiny dam on his brand-new roof. \"Sir, water should go down.\"",
+    "screen": "A DAM? HERE?",
+    "picture": "the owner slams down the last bit of a little mud wall as water rushes at the lens, the mason points in horror",
+    "sound": "wet slap"
+   },
+   {
+    "text": "He throws water where the mason just swept. \"I just dried that.\"",
+    "screen": "NOT AGAIN",
+    "picture": "the owner throws water at the lens, right across the mason's broom, the mason's face drops",
+    "sound": "water splash"
+   },
+   {
+    "text": "He sails a paper boat on his brand-new roof. \"It will leak on us.\"",
+    "screen": "SHIP ON ROOF",
+    "picture": "a paper boat races at the lens across a flooded roof, the owner's face drops in behind it",
+    "sound": "water splash"
+   },
+   {
+    "text": "He empties his whole water tank onto his new roof. \"We bathe with that.\"",
+    "screen": "TANK: EMPTY",
+    "picture": "the owner pulls the plug, the roof tank bursts out over the concrete, the neighbour jumps onto a chair",
+    "sound": "water burst"
+   },
+   {
+    "text": "Never let your brand-new roof dry. It could end up half as strong.",
+    "screen": "KEEP IT WET",
+    "picture": "the owner wipes his forehead, then throws a bucket of water at the lens",
+    "sound": "water splash"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "He floods his own brand-new roof. \"Are you mad? It just dried.\"",
+    "see": "The owner throws a full bucket right at the lens; water races across dry grey concrete between low mud walls; the neighbour on the next roof throws up both arms"
+   },
+   {
+    "shot": "rival",
+    "text": "Next door, same roof, same day. He keeps his nice and dry.",
+    "see": "On the next terrace the neighbour mops up one single drop with his own towel, then sits down proudly on a chair in the middle of his dry roof"
+   },
+   {
+    "shot": "smart",
+    "text": "He looks like the smart one, right? Wait for the afternoon.",
+    "see": "Both roofs over the shared wall: the owner stands in ankle-deep water, the neighbour sips tea under an umbrella; the sun slides up behind him and his smile starts to sweat"
+   },
+   {
+    "shot": "crack",
+    "text": "In that sun, a new roof like his can start to crack.",
+    "see": "Low on the dry concrete: a thin crack runs toward the lens, passes under the chair and splits left and right; the neighbour slowly lifts both feet"
+   },
+   {
+    "shot": "dough",
+    "text": "Ever left roti dough uncovered? The top dries, and it splits.",
+    "see": "The neighbour opens his lunch box on the chair: a ball of dough, its skin turns pale and splits in the same pattern as the floor; he looks from one to the other"
+   },
+   {
+    "shot": "drink",
+    "text": "See, concrete doesn't get hard by drying. It gets hard by drinking.",
+    "see": "The owner pours a glass of water on his roof; the concrete sucks it in and the camera dives down with the water, into the slab"
+   },
+   {
+    "shot": "spikes",
+    "text": "Inside, water and cement grow tiny spikes that lock everything together.",
+    "see": "Inside the slab: water flows around grey cement grains, spikes shoot out of every grain, mesh like fingers and clamp the sand and stones tight"
+   },
+   {
+    "shot": "stop",
+    "text": "No water? The spikes stop growing.",
+    "see": "Same view in the dry roof: the last drop vanishes, the spikes stop just short of each other and a stone wobbles loose in the gap"
+   },
+   {
+    "shot": "test",
+    "text": "In tests, concrete left dry came out about half as strong.",
+    "see": "On a bench on the owner's roof an engineer cranks a press on two blocks: the dry one crumbles with the needle at half, the wet one holds until the needle is at full"
+   },
+   {
+    "shot": "rule",
+    "text": "So India's building code says, keep it wet. At least seven days.",
+    "see": "A wall calendar beside the water: seven pages flip, each day the owner pours again; on day seven a duck has moved in"
+   },
+   {
+    "shot": "sofa",
+    "text": "And the neighbour? Come the rains, he may get a pond too. Indoors.",
+    "see": "Rainy night in the neighbour's living room: drips fall from the cracked ceiling, he sits on the sofa in a puddle under his umbrella; the same duck floats past"
+   },
+   {
+    "shot": "loop",
+    "text": "So the day his new roof finally looks dry...",
+    "see": "Morning, before the flood: the owner taps his hard, dry, grey roof, nods, and swings a full bucket back, straight into the first picture"
+   }
+  ],
+  "description": "Flooding a brand-new roof looks like madness. It is what makes the roof strong.\n\nConcrete doesn't harden by drying. Cement reacts with water, and the reaction stops when the water runs out. Left dry, concrete can end up about half as strong. India's concrete code (IS 456) asks for at least 7 days of wet curing, and 10 for blended cement or hot, dry weather.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#construction",
+   "#india"
+  ],
+  "tags": [
+   "why water on new roof",
+   "concrete curing",
+   "roof slab curing",
+   "why concrete needs water",
+   "house construction india",
+   "how concrete hardens",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "drink",
+   "compare": "dough",
+   "joke": "sofa"
+  }
+ },
+ "hi": {
+  "title": "नई छत पर 7 दिन पानी क्यों भरते हैं? 💧",
+  "title_gloss": "Why do people flood a new roof for 7 days?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "इसने अपनी नई-नई छत पर पानी भर दिया। \"पागल हो? अभी तो सूखी थी।\"",
+    "gloss": "He flooded his own brand-new roof. \"Are you mad? It had only just dried.\"",
+    "screen": "छत या pool?",
+    "picture": "the house owner throws a full bucket straight at the lens, water splashes over dry grey concrete, his calm face behind it, a neighbour runs in with both arms up",
+    "sound": "water splash"
+   },
+   {
+    "text": "ये अपनी नई छत को दिन भर पानी दे रहा है। \"भाई, ये बगीचा नहीं है।\"",
+    "gloss": "He is watering his new roof all day. \"Brother, this is not a garden.\"",
+    "screen": "छत को पानी?",
+    "picture": "a hose jumps in the owner's hand and sprays the lens, he grins, the neighbour grabs for the tap",
+    "sound": "hose hiss"
+   },
+   {
+    "text": "इसने नई छत को तालाब बना दिया। \"पूरा घर डुबाओगे क्या?\"",
+    "gloss": "He turned his new roof into a pond. \"Will you drown the whole house?\"",
+    "screen": "ऊपर तालाब",
+    "picture": "the owner runs through ankle-deep water on the roof, the neighbour leans over the wall with his mouth open",
+    "sound": "water splash"
+   },
+   {
+    "text": "ये नई छत पर छोटा सा dam बना रहा है। \"पानी तो नीचे जाना चाहिए।\"",
+    "gloss": "He is building a small dam on his new roof. \"The water should go down.\"",
+    "screen": "यहाँ दीवार?",
+    "picture": "the owner slams down the last bit of a little mud wall as water rushes at the lens, the mason points in horror",
+    "sound": "wet slap"
+   },
+   {
+    "text": "जहाँ अभी झाड़ू लगी, इसने वहीं पानी डाल दिया। \"अभी तो सुखाया था।\"",
+    "gloss": "He threw water right where it was just swept. \"I only just dried it.\"",
+    "screen": "फिर से?",
+    "picture": "the owner throws water at the lens, right across the mason's broom, the mason's face drops",
+    "sound": "water splash"
+   },
+   {
+    "text": "ये अपनी नई छत पर काग़ज़ की नाव चला रहा है। \"नीचे टपकेगा।\"",
+    "gloss": "He is sailing a paper boat on his new roof. \"It will drip downstairs.\"",
+    "screen": "ऊपर समुद्र?",
+    "picture": "a paper boat races at the lens across a flooded roof, the owner's face drops in behind it",
+    "sound": "water splash"
+   },
+   {
+    "text": "इसने पूरी टंकी नई छत पर खाली कर दी। \"अब नहाएँगे किससे?\"",
+    "gloss": "He emptied the whole tank onto the new roof. \"What will we bathe with now?\"",
+    "screen": "सारा पानी गया",
+    "picture": "the owner pulls the plug, the roof tank bursts out over the concrete, the neighbour jumps onto a chair",
+    "sound": "water burst"
+   },
+   {
+    "text": "अपनी नई छत को कभी सूखने मत देना। वो आधी ही मज़बूत रह सकती है।",
+    "gloss": "Never let your new roof dry. It could end up only half as strong.",
+    "screen": "गीली रखो",
+    "picture": "the owner wipes his forehead, then throws a bucket of water at the lens",
+    "sound": "water splash"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "इसने अपनी नई-नई छत पर पानी भर दिया। \"पागल हो? अभी तो सूखी थी।\""
+   },
+   {
+    "shot": "rival",
+    "text": "पड़ोसी की छत भी उसी दिन बनी। पर उसने अपनी बिल्कुल सूखी रखी।"
+   },
+   {
+    "shot": "smart",
+    "text": "समझदार तो पड़ोसी लग रहा है, है ना? ज़रा दोपहर होने दो।"
+   },
+   {
+    "shot": "crack",
+    "text": "इतनी धूप में, ऐसी नई छत में दरारें पड़ सकती हैं।"
+   },
+   {
+    "shot": "dough",
+    "text": "कभी गूँथा हुआ आटा खुला छोड़ा है? ऊपर से सूखकर फट जाता है।"
+   },
+   {
+    "shot": "drink",
+    "text": "असल में concrete सूखकर पक्का नहीं होता। पानी पीकर होता है।"
+   },
+   {
+    "shot": "spikes",
+    "text": "अंदर पानी और cement मिलकर छोटे-छोटे काँटे बनाते हैं, जो सब कुछ जकड़ लेते हैं।"
+   },
+   {
+    "shot": "stop",
+    "text": "पानी खत्म? तो काँटों का बढ़ना भी बंद।"
+   },
+   {
+    "shot": "test",
+    "text": "Test में, सूखा छोड़ा हुआ concrete करीब आधा ही मज़बूत निकला।"
+   },
+   {
+    "shot": "rule",
+    "text": "इसीलिए India का building code कहता है, कम से कम सात दिन गीला रखो।"
+   },
+   {
+    "shot": "sofa",
+    "text": "और पड़ोसी? बारिश आई, तो तालाब उसके यहाँ भी बन सकता है। Sofa पर।"
+   },
+   {
+    "shot": "loop",
+    "text": "तो जिस दिन नई छत सूखी दिखी, उसी दिन..."
+   }
+  ],
+  "description": "नई छत पर पानी भरना पागलपन लगता है। पर छत मज़बूत उसी से होती है। इसी को तराई कहते हैं।\n\nकंक्रीट सूखकर पक्का नहीं होता। सीमेंट पानी के साथ मिलकर पक्का होता है, और पानी खत्म तो काम बंद। सूखा छोड़ दो, तो मज़बूती करीब आधी रह सकती है। भारत का कोड (IS 456) कम से कम 7 दिन की तराई कहता है, और PPC जैसे सीमेंट या गर्म, सूखे मौसम में 10 दिन।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#construction"
+  ],
+  "tags": [
+   "nayi chhat par pani kyu bharte hain",
+   "chhat ki tarai",
+   "concrete curing hindi",
+   "ghar construction hindi",
+   "slab ki tarai kitne din",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "drink",
+   "compare": "dough",
+   "joke": "sofa"
+  },
+  "sounds": {
+   "concrete": "कंक्रीट",
+   "India": "इंडिया",
+   "code": "कोड",
+   "sofa": "सोफ़ा"
+  }
+ },
+ "voice_characters": {
+  "en": 709,
+  "hi": 688
+ },
+ "updated": "2026-12-24T15:22:35Z",
+ "build": {
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 90,
+    "story": 88,
+    "picture": 84,
+    "detail": 76,
+    "subtitles": 82
+   },
+   "faults": [],
+   "minor": [
+    "at 14.25 s: The steel lid seems to float beside the neighbour's elbow at 14.25 s and still at 15.0 s, while both hands are on the pot. Judged from stills 0.75 s apart, so a slow toss cannot be fully ruled out.",
+    "at 10.5 s: From 10.5 to 12.0 s the framing and pose are almost identical, and the lower half is empty grey floor until the crack appears around 12.75 s. This is the weakest stretch for retention.",
+    "at 32.25 s: The small white 'So India's' sits on the book's picture and the word INDIA, so it is hard to read. At 33.0 s 'says' also overlaps the bottom edge of the book.",
+    "at 3.75 s: The puddle he is wiping looks like a glossy blue ball or egg next to the cloth, so the drying action is not clear at once.",
+    "at 22.5 s: The subtitle 'water and cement' runs over bright water blobs and busy stones, which lowers contrast while the word fades in."
+   ],
+   "improve": [
+    "Detail: put the lid in his hand, rest it on the table, or make it fly out of frame quickly between 14.0 and 15.3 s.",
+    "Picture: start small cracks or heat shimmer at about 11 s, or frame tighter, so the floor is not empty before 'crack'.",
+    "Subtitles: raise or shrink the IS 456 book so it clears the caption area, or add a stronger shadow behind the small white words.",
+    "Detail: flatten the puddle at 3.75 s and let it smear under the cloth.",
+    "Sound: the score is provisional, because the measurements supplied contain no loudness, true peak, voice or effect timing data. Confirm A1 to A5 before posting."
+   ],
+   "verdict": "Strong, clear and funny Short with an excellent hook and mechanism, but hold it for one fix: the pot lid appears to hang in mid-air during the roti dough shot.",
+   "at": "2026-12-24T15:22:23Z"
+  }
+ },
+ "scores": {
+  "en": {
+   "overall": 82,
+   "pass": true,
+   "under": [],
+   "hook": "He floods his own brand-new roof. \"Are you mad? It just dried.\"",
+   "parts": {
+    "hook": {
+     "score": 41
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 44.2,
+     "issues": []
+    },
+    "title": {
+     "score": 94,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why He Floods His Brand-New Roof for 7...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 44,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    }
+   },
+   "hooks": [
+    {
+     "text": "Never let your brand-new roof dry. It could end up half as strong.",
+     "gloss": null,
+     "score": 61,
+     "yt": 44,
+     "ig": 79,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "He floods his own brand-new roof. \"Are you mad? It just dried.\"",
+     "gloss": null,
+     "score": 41,
+     "yt": 36,
+     "ig": 46,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "He turns his brand-new roof into a pond. \"You'll drown the house.\"",
+     "gloss": null,
+     "score": 41,
+     "yt": 36,
+     "ig": 46,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He builds a tiny dam on his brand-new roof. \"Sir, water should go down.\"",
+     "gloss": null,
+     "score": 41,
+     "yt": 34,
+     "ig": 48,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He sprays water on his brand-new roof all day. \"It's not a garden.\"",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He throws water where the mason just swept. \"I just dried that.\"",
+     "gloss": null,
+     "score": 32,
+     "yt": 32,
+     "ig": 33,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He empties his whole water tank onto his new roof. \"We bathe with that.\"",
+     "gloss": null,
+     "score": 32,
+     "yt": 34,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He sails a paper boat on his brand-new roof. \"It will leak on us.\"",
+     "gloss": null,
+     "score": 30,
+     "yt": 34,
+     "ig": 26,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  },
+  "hi": {
+   "overall": 89,
+   "pass": true,
+   "under": [],
+   "hook": "इसने अपनी नई-नई छत पर पानी भर दिया। \"पागल हो? अभी तो सूखी थी।\"",
+   "parts": {
+    "hook": {
+     "score": 47
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 44.5,
+     "issues": []
+    },
+    "title": {
+     "score": 98,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why do people flood a new roof for 7...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    }
+   },
+   "hooks": [
+    {
+     "text": "अपनी नई छत को कभी सूखने मत देना। वो आधी ही मज़बूत रह सकती है।",
+     "gloss": "Never let your new roof dry. It could end up only half as strong.",
+     "score": 62,
+     "yt": 44,
+     "ig": 79,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "इसने अपनी नई-नई छत पर पानी भर दिया। \"पागल हो? अभी तो सूखी थी।\"",
+     "gloss": "He flooded his own brand-new roof. \"Are you mad? It had only just dried.\"",
+     "score": 47,
+     "yt": 36,
+     "ig": 58,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "ये अपनी नई छत को दिन भर पानी दे रहा है। \"भाई, ये बगीचा नहीं है।\"",
+     "gloss": "He is watering his new roof all day. \"Brother, this is not a garden.\"",
+     "score": 41,
+     "yt": 34,
+     "ig": 48,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "ये नई छत पर छोटा सा dam बना रहा है। \"पानी तो नीचे जाना चाहिए।\"",
+     "gloss": "He is building a small dam on his new roof. \"The water should go down.\"",
+     "score": 40,
+     "yt": 34,
+     "ig": 47,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "इसने नई छत को तालाब बना दिया। \"पूरा घर डुबाओगे क्या?\"",
+     "gloss": "He turned his new roof into a pond. \"Will you drown the whole house?\"",
+     "score": 39,
+     "yt": 36,
+     "ig": 43,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "इसने पूरी टंकी नई छत पर खाली कर दी। \"अब नहाएँगे किससे?\"",
+     "gloss": "He emptied the whole tank onto the new roof. \"What will we bathe with now?\"",
+     "score": 37,
+     "yt": 36,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "जहाँ अभी झाड़ू लगी, इसने वहीं पानी डाल दिया। \"अभी तो सुखाया था।\"",
+     "gloss": "He threw water right where it was just swept. \"I only just dried it.\"",
+     "score": 35,
+     "yt": 32,
+     "ig": 37,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "ये अपनी नई छत पर काग़ज़ की नाव चला रहा है। \"नीचे टपकेगा।\"",
+     "gloss": "He is sailing a paper boat on his new roof. \"It will drip downstairs.\"",
+     "score": 30,
+     "yt": 34,
+     "ig": 26,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
