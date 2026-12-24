@@ -109,11 +109,11 @@
  },
  "scores": {
   "hi": {
-   "overall": 57,
+   "overall": 65,
    "pass": false,
    "under": [
     "hook 46 (needs 65)",
-    "overall 57 (needs 75)"
+    "overall 65 (needs 75)"
    ],
    "hook": "दुनिया की सबसे बड़ी war ख़त्म हो चुकी थी... लेकिन एक soldier अगले उनतीस साल तक jungle में लड़ता रहा।",
    "parts": {
@@ -121,9 +121,9 @@
      "score": 46
     },
     "opening": {
-     "score": 80,
+     "score": 100,
      "checks": {
-      "first sentence spoken in 2.8 s or less": false,
+      "first sentence spoken in 2.8 s or less": true,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -132,24 +132,19 @@
     },
     "pacing": {
      "score": 0,
-     "seconds": 91.5,
+     "seconds": 70.9,
      "issues": [
-      "'l0' runs 7.6 s: split it",
-      "'l2' runs 10.9 s: split it",
-      "no question to the viewer for 23 s (at 23 s)",
-      "'l4' runs 9.1 s: split it",
-      "no question to the viewer for 18 s (at 41 s)",
-      "'l6' runs 6.9 s: split it",
-      "'l7' runs 8.0 s: split it",
-      "no question to the viewer for 15 s (at 56 s)",
-      "'l8' runs 8.3 s: split it",
-      "'l9' runs 7.3 s: split it",
-      "no question to the viewer for 16 s (at 71 s)",
-      "'l10' runs 6.2 s: split it",
-      "'l12' runs 9.1 s: split it",
-      "no question to the viewer for 20 s (at 91 s)",
+      "'l0' runs 5.9 s: split it",
+      "'l2' runs 8.4 s: split it",
+      "'l4' runs 7.0 s: split it",
+      "no question to the viewer for 27 s (at 27 s)",
+      "'l7' runs 6.2 s: split it",
+      "'l8' runs 6.5 s: split it",
+      "'l9' runs 5.6 s: split it",
+      "no question to the viewer for 28 s (at 55 s)",
+      "'l12' runs 7.0 s: split it",
       "voice text must be plain: no [tags], no <break>, no exclamation marks",
-      "91 s long, aim 32 to 55"
+      "71 s long, aim 30 to 45"
      ]
     },
     "title": {

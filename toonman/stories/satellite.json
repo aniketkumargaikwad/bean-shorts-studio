@@ -15,9 +15,15 @@
   "The cart gave a non-magnetic place for an antenna test in an open field: told by a former ISRO scientist (so the script credits them)"
  ],
  "en": {
-  "title": "Why Did India Put a Satellite on a Bullock Cart? 🛰️",
+  "title": "Why He Put India's Satellite on a Bullock Cart 🛰️",
   "pick": 0,
   "hooks": [
+   {
+    "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
+    "screen": "WRONG VEHICLE?",
+    "picture": "a scientist yanks a knot tight at the lens, a gold satellite wobbles on a bullock cart, a driver points at his truck",
+    "sound": "wood creak"
+   },
    {
     "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
     "screen": "670 KG + 2 BULLS",
@@ -58,63 +64,58 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
-    "see": "Bull jumps at the lens, the cart tilts, the gold satellite nearly slides off, a scientist hugs it"
+    "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
+    "see": "A scientist in a lab coat yanks the last knot tight right at the lens; the gold satellite wobbles on the cart; a proud driver polishes a shiny new truck and points at it"
    },
    {
-    "shot": "laugh",
-    "text": "People still laugh at the photo. \"THIS is your space program?\"",
-    "see": "Flash of a camera; the gentleman in the top hat falls over laughing"
+    "shot": "pick",
+    "text": "He looks at the truck. He looks at the bulls. He picks the bulls.",
+    "see": "Three quick looks: the truck gleams, a bull chews and burps, the scientist climbs on the cart; the driver's jaw drops"
    },
    {
-    "shot": "tease",
-    "text": "But those bulls did something no truck could.",
-    "see": "The bulls look at each other, one winks"
+    "shot": "who",
+    "text": "This is India, 1981. The satellite is called APPLE.",
+    "see": "Wide: dusty ISRO yard, small crowd, a paper calendar says 1981, the cart axle groans under the satellite"
    },
    {
     "shot": "sick",
-    "text": "1981. The satellite is called APPLE. And its radio link is acting up.",
-    "see": "Lab: the satellite blinks red, scientists sweat, the dial jumps"
-   },
-   {
-    "shot": "dead",
-    "text": "If that link dies in space, who will ever talk to it again?",
-    "see": "The satellite drifts alone in the dark, tiny speech bubble, no answer"
-   },
-   {
-    "shot": "field",
-    "text": "So they need a test, out in an open field.",
-    "see": "Big sky, a dusty field, engineers with an aerial"
+    "text": "And its radio is acting up. If it breaks in space, who will fix it?",
+    "see": "The satellite blinks red and spits a spark; quick cut: it drifts alone in space with a tiny spanner floating past"
    },
    {
     "shot": "truck",
-    "text": "But a metal truck bounces the radio waves right back.",
-    "see": "Blue waves hit a truck and ping back into the scientist's face"
+    "text": "On the truck, radio waves hit the metal and bounce right back.",
+    "see": "What would happen: satellite on the truck, blue rings leave the aerial, hit the steel body and slap back into the driver's face"
    },
    {
-    "shot": "what",
-    "text": "So what can carry 670 kilos, with almost no metal in it?",
-    "see": "The scientist thinks; behind him a farmer slowly crosses with his cart; the scientist's eyes grow"
+    "shot": "echo",
+    "text": "Ever shouted into an empty tank? Same thing.",
+    "see": "The driver shouts into an empty water tank; the echo blows his cap off"
    },
    {
-    "shot": "cart",
-    "text": "A wooden bullock cart.",
-    "see": "Hero shot, low, sun flare, the bulls strut in slow steps"
+    "shot": "wood",
+    "text": "But wood lets them pass. No metal, no echo, a clean test.",
+    "see": "Back on the cart: the same blue rings glide through the wooden slats and away over the field; the needle settles on green"
    },
    {
-    "shot": "test",
-    "text": "And that, says a scientist who was there, is how they got their test.",
-    "see": "The scientist wipes his forehead; waves pass clean through the wood"
+    "shot": "src",
+    "text": "A scientist who was there tells it exactly this way.",
+    "see": "The crowd freezes into the famous photograph, black and white, held up by an old scientist who nods"
    },
    {
     "shot": "fly",
-    "text": "APPLE flew. It kept working for more than two years.",
-    "see": "The rocket climbs; the farmer and both bulls look up and wave"
+    "text": "APPLE flew, and worked for more than two years.",
+    "see": "The rocket climbs; both bulls look up at the same time"
    },
    {
-    "shot": "end",
-    "text": "The photo everyone laughed at? The smartest idea in the room.",
-    "see": "The gentleman now queues for a photo with the bulls; the bull eats his hat"
+    "shot": "lunch",
+    "text": "And the truck? It brought the lunch.",
+    "see": "The driver arrives with forty steel tiffin boxes on his shiny truck; a bull eats one"
+   },
+   {
+    "shot": "loop",
+    "text": "And that's why, with a truck standing right there...",
+    "see": "The scientist walks past the gleaming truck with a rope in his hand, back to the first picture"
    }
   ],
   "description": "The famous photo of India's APPLE satellite on a bullock cart makes people laugh. The reason behind it is brilliant.\n\nA former ISRO scientist explained it: the wooden cart gave a place with almost no metal for an antenna test in an open field. APPLE flew on 19 June 1981 and worked for over two years.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
@@ -132,13 +133,25 @@
    "india facts",
    "toonman explains"
   ],
-  "thumb_at": 1.0
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "truck",
+   "compare": "echo",
+   "joke": "lunch"
+  }
  },
  "hi": {
   "title": "भारत ने सैटेलाइट बैलगाड़ी पर क्यों रखा? 🛰️",
   "title_gloss": "Why did India risk a 670 kilo satellite on 2 bulls?",
   "pick": 0,
   "hooks": [
+   {
+    "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
+    "screen": "ये क्या है?",
+    "picture": "a scientist yanks a knot tight at the lens, a gold satellite wobbles on a bullock cart, a driver points at his truck",
+    "sound": "wood creak",
+    "gloss": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\""
+   },
    {
     "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा।",
     "gloss": "You'd never risk a 670 kilo satellite on two bulls. India did.",
@@ -171,63 +184,47 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा।",
-    "see": "same as English"
+    "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\""
    },
    {
-    "shot": "laugh",
-    "text": "photo देखकर लोग आज भी हँसते हैं। \"ये है इनका space program?\"",
-    "see": "same"
+    "shot": "pick",
+    "text": "उसने truck को देखा। बैलों को देखा। और बैल चुन लिए।"
    },
    {
-    "shot": "tease",
-    "text": "पर उन बैलों ने वो किया, जो कोई truck नहीं कर सकता था।",
-    "see": "same"
+    "shot": "who",
+    "text": "ये है 1981 का भारत। Satellite का नाम, APPLE।"
    },
    {
     "shot": "sick",
-    "text": "1981। Satellite का नाम था APPLE। और उसका radio signal गड़बड़ कर रहा था।",
-    "see": "same"
-   },
-   {
-    "shot": "dead",
-    "text": "space में signal टूट गया, तो उससे बात कौन करेगा?",
-    "see": "same"
-   },
-   {
-    "shot": "field",
-    "text": "तो test करना था, खुले मैदान में।",
-    "see": "same"
+    "text": "और उसका radio गड़बड़ कर रहा है। Space में ख़राब हुआ, तो ठीक कौन करेगा?"
    },
    {
     "shot": "truck",
-    "text": "पर लोहे का truck तो radio signal को वापस उछाल देता है।",
-    "see": "same"
+    "text": "Truck पर radio की waves लोहे से टकराकर वापस आ जाती हैं।"
    },
    {
-    "shot": "what",
-    "text": "तो ऐसी कौन सी गाड़ी है, जिसमें लोहा ना के बराबर हो?",
-    "see": "same"
+    "shot": "echo",
+    "text": "कभी खाली टंकी में चिल्लाए हो? बिल्कुल वैसे ही।"
    },
    {
-    "shot": "cart",
-    "text": "लकड़ी की बैलगाड़ी।",
-    "see": "same"
+    "shot": "wood",
+    "text": "पर लकड़ी उन्हें जाने देती है। लोहा नहीं, तो गूँज नहीं। Test साफ़।"
    },
    {
-    "shot": "test",
-    "text": "वहाँ काम कर चुके एक scientist बताते हैं, test ऐसे ही हुआ।",
-    "see": "The scientist wipes his forehead; waves pass clean through the wood"
+    "shot": "src",
+    "text": "वहाँ काम कर चुके एक scientist यही कहानी सुनाते हैं।"
    },
    {
     "shot": "fly",
-    "text": "फिर APPLE उड़ा, और दो साल से ज़्यादा चला।",
-    "see": "The rocket climbs; the farmer and both bulls look up and wave"
+    "text": "APPLE उड़ा, और दो साल से ज़्यादा चला।"
    },
    {
-    "shot": "end",
-    "text": "जिस photo पर दुनिया हँसी? वही सबसे समझदार idea था।",
-    "see": "same"
+    "shot": "lunch",
+    "text": "और वो truck? वो सबका lunch लेकर आया।"
+   },
+   {
+    "shot": "loop",
+    "text": "इसीलिए, truck सामने खड़ा था, फिर भी..."
    }
   ],
   "description": "बैलगाड़ी पर रखे सैटेलाइट की फ़ोटो पर लोग हँसते हैं। पर उसके पीछे का कारण कमाल का है।\n\nISRO के एक पूर्व साइंटिस्ट के मुताबिक, लकड़ी की गाड़ी में लोहा ना के बराबर था, इसलिए एंटीना का टेस्ट खुले मैदान में हो पाया। एप्पल 19 जून 1981 को उड़ा।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
@@ -245,22 +242,27 @@
    "rochak tathya",
    "toonman explains hindi"
   ],
-  "thumb_at": 1.0
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "truck",
+   "compare": "echo",
+   "joke": "lunch"
+  }
  },
  "scores": {
   "en": {
-   "overall": 76,
+   "overall": 81,
    "pass": true,
    "under": [],
-   "hook": "You'd never risk a 670 kilo satellite on two bulls. India did.",
+   "hook": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
    "parts": {
     "hook": {
-     "score": 68
+     "score": 48
     },
     "opening": {
-     "score": 80,
+     "score": 100,
      "checks": {
-      "first sentence spoken in 2.8 s or less": false,
+      "first sentence spoken in 2.8 s or less": true,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -268,20 +270,32 @@
      }
     },
     "pacing": {
-     "score": 100,
-     "seconds": 50.7,
-     "issues": []
+     "score": 88,
+     "seconds": 40.8,
+     "issues": [
+      "'hook' runs 5.5 s: split it"
+     ]
     },
     "title": {
      "score": 76,
      "issues": [
-      "mobile: a mobile feed shows about \"Why Did India Put a Satellite on a...\" - check the subject survives",
+      "mobile: a mobile feed shows about \"Why He Put India's Satellite on a...\" - check the subject survives",
       "no-number: no number, date or name - the most reliable single fix"
      ]
     },
     "human": {
-     "score": 50,
-     "note": "FLAGGED"
+     "score": 53,
+     "note": "REVIEW"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
     }
    },
    "hooks": [
@@ -292,7 +306,7 @@
      "yt": 52,
      "ig": 83,
      "weakest": "curiosity",
-     "picked": true
+     "picked": false
     },
     {
      "text": "Would you risk a 670 kilo satellite on two bulls? India had to.",
@@ -331,6 +345,15 @@
      "picked": false
     },
     {
+     "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
+     "gloss": null,
+     "score": 48,
+     "yt": 41,
+     "ig": 54,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
      "text": "India put its satellite on a bullock cart.",
      "gloss": null,
      "score": 31,
@@ -342,18 +365,18 @@
    ]
   },
   "hi": {
-   "overall": 84,
+   "overall": 89,
    "pass": true,
    "under": [],
-   "hook": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा।",
+   "hook": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
    "parts": {
     "hook": {
-     "score": 68
+     "score": 48
     },
     "opening": {
-     "score": 80,
+     "score": 100,
      "checks": {
-      "first sentence spoken in 2.8 s or less": false,
+      "first sentence spoken in 2.8 s or less": true,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -362,7 +385,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 50.4,
+     "seconds": 36.1,
      "issues": []
     },
     "title": {
@@ -374,6 +397,16 @@
     "human": {
      "score": 100,
      "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
     }
    },
    "hooks": [
@@ -384,7 +417,7 @@
      "yt": 52,
      "ig": 83,
      "weakest": "curiosity",
-     "picked": true
+     "picked": false
     },
     {
      "text": "दो बैलों के भरोसे satellite? भारत ने छोड़ा। वो भी पूरे 670 किलो का।",
@@ -403,6 +436,15 @@
      "ig": 83,
      "weakest": "curiosity",
      "picked": false
+    },
+    {
+     "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
+     "gloss": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
+     "score": 48,
+     "yt": 41,
+     "ig": 54,
+     "weakest": "curiosity",
+     "picked": true
     },
     {
      "text": "भारत ने अपना satellite बैलगाड़ी पर रख दिया।",

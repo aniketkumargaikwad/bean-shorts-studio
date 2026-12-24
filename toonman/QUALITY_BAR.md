@@ -15,7 +15,10 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - S1 hard: every fact matches the sources in the story file. Legends are told as "the story goes".
 - S2: one idea; someone wants something, someone doubts it, one surprising mechanism seen from the inside, a funny payoff.
 - S3: a question to the viewer at least every 12 s. No side facts.
-- S4 hard: the whole story is told, 30 to 60 s, with an ending. Never only the opening.
+- S6: the reason starts by the middle of the film. Viewers left the matka video at 30 s, where its set-up ended (24 Dec 2026).
+- S7: one short beat proves it is real (a test, a cut-away, a source). A viewer asked "Is it even real?".
+- S8: the last seconds hold a new surprise or joke, and the last line runs into the first, so the film loops.
+- S4 hard: the whole story is told, about 30 to 45 s, with an ending. Never only the opening.
 - S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
   script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.
 

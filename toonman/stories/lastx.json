@@ -248,7 +248,7 @@
  },
  "scores": {
   "en": {
-   "overall": 79,
+   "overall": 80,
    "pass": true,
    "under": [],
    "hook": "Your train just lost two coaches. But who stops the train behind?",
@@ -268,7 +268,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 44.5,
+     "seconds": 37.9,
      "issues": []
     },
     "title": {
@@ -332,7 +332,7 @@
    ]
   },
   "hi": {
-   "overall": 88,
+   "overall": 90,
    "pass": true,
    "under": [],
    "hook": "आपकी train के दो डिब्बे छूट गए। अब पीछे वाली train को कौन रोकेगा?",
@@ -352,7 +352,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 48.2,
+     "seconds": 37.9,
      "issues": []
     },
     "title": {

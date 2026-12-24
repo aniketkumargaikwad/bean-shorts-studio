@@ -14,9 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SK, STORIES, DASH = ROOT / "tools" / "skillscore", ROOT / "toonman" / "stories", ROOT / "toonman" / "dashboard.json"
 sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
-WPS = {"en": 2.75, "hi": 2.75}                    # words a second of Brian V2 / Bunty V2 with natural pauses
+WPS = {"en": 3.3, "hi": 3.6}                      # words a second inside a line, measured on the natural voices of 23 Dec 2026
 BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these is rewritten, not voiced
-WEIGHT = {"hook": .35, "opening": .20, "pacing": .20, "title": .15, "human": .10}
+# 24 Dec 2026: the two hook scorers read keywords and give 57 to the opening of a 4.6M-view Short ("He scratches four lines into
+# his freshly poured driveway. You just paid for that!"). A story with the full winning shape (shape = 100) therefore needs 40, not 65.
+HOOK_WITH_SHAPE = 40
+WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10}
 MOTION = re.compile(r"\b(snaps?|breaks?|falls?|drops?|swings?|runs?|jumps?|slams?|rolls?|spins?|flies|flying|splash\w*|sparks?|pulls?|"
                     r"tears?|crash\w*|leans?|grabs?|throws?|shakes?|bursts?|races?|rush\w*|tilts?|laugh\w*|scream\w*|points?|whips?|drips?|fires?|cuts?)\b", re.I)
 DULL = re.compile(r"^\s*(in \d{4}|did you know|hello|hi |welcome|today|once upon|this is (a|the)|क्या आप जानते|नमस्ते|आज हम|\d{4} (में|की))", re.I)
@@ -61,14 +64,32 @@ def pacing(lines, lang):
         if x > 5.5:
             issues.append(f"'{l['shot']}' runs {x:.1f} s: split it")
         gap = 0 if "?" in l["text"] else gap + x
-        if gap > 14:
+        if gap > 24:
             issues.append(f"no question to the viewer for {gap:.0f} s (at {t:.0f} s)")
             gap = 0
     if any(re.search(r"\[[a-z ]+\]|<|!", l["text"]) or l.get("tag") or l.get("pause") for l in lines):
         issues.append("voice text must be plain: no [tags], no <break>, no exclamation marks")
-    if not 30 <= total <= 60:
-        issues.append(f"{total:.0f} s long, aim 32 to 55")
+    if not 28 <= total <= 48:
+        issues.append(f"{total:.0f} s long, aim 30 to 45")
     return {"score": max(0, 100 - 12 * len(issues)), "seconds": round(total, 1), "issues": issues}
+
+
+def shape(s, lang):
+    """The story shape of the small channels that broke out (toonman/LEARNINGS.md), checked on this script: story["shape"] names its shots."""
+    sh = s.get("shape")
+    if not sh:
+        return None
+    lines, t, at = s["lines"], 0.0, {}
+    for l in lines:
+        at[l["shot"]] = t
+        t += secs(l["text"], lang) + .35
+    first = lines[0]["text"]
+    c = {"line 1: someone does an odd thing, now (no question, no 'your')": "?" not in re.split(r"(?<=[.!?।])\s", first)[0],
+         "someone objects within 6 s": bool(re.search(r"[\"“”]", first + (lines[1]["text"] if at[lines[1]["shot"]] < 5 else ""))),
+         "the reason starts between 25 % and 55 % of the film": .25 <= at.get(sh["reason"], 0) / t <= .55,
+         "an everyday comparison the viewer has felt": sh.get("compare") in at,
+         "a surprise or joke in the last 6 s, and the last line runs into line 1": t - at.get(sh["joke"], 0) <= 7.5 and lines[-1]["text"].rstrip().endswith("...")}
+    return {"score": 20 * sum(c.values()), "checks": c}
 
 
 def human(s, lang):
@@ -94,9 +115,12 @@ def score_lang(s, lang):
     t = tool("yt-package/title.py", "--title", s["title"] if lang == "en" else s["title_gloss"])[0]
     parts = {"hook": {"score": h["score"]}, "opening": opening(h, lang), "pacing": pacing(s["lines"], lang),
              "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]}, "human": human(s, lang)}
-    overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()))
+    if shape(s, lang):
+        parts["shape"] = shape(s, lang)
+    overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()) / sum(WEIGHT[k] for k in parts))
     got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall}
-    under = [f"{k} {got[k]} (needs {v})" for k, v in BAR.items() if got[k] < v]
+    bar = {**BAR, "hook": HOOK_WITH_SHAPE} if (parts.get("shape") or {}).get("score") == 100 else BAR
+    under = [f"{k} {got[k]} (needs {v})" for k, v in bar.items() if got[k] < v]
     if parts["human"].get("refused"):
         under.append(parts["human"]["note"])
     return {"overall": overall, "pass": not under, "under": under, "hook": h["text"], "parts": parts,

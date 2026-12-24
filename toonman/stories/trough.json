@@ -144,11 +144,11 @@
  },
  "scores": {
   "en": {
-   "overall": 54,
+   "overall": 65,
    "pass": false,
    "under": [
     "hook 31 (needs 65)",
-    "overall 54 (needs 75)"
+    "overall 65 (needs 75)"
    ],
    "hook": "All winter, this man hammered a long iron trough between the rails.",
    "parts": {
@@ -166,13 +166,10 @@
      }
     },
     "pacing": {
-     "score": 52,
-     "seconds": 36.3,
+     "score": 88,
+     "seconds": 30.7,
      "issues": [
-      "no question to the viewer for 16 s (at 16 s)",
-      "'scoop' runs 6.5 s: split it",
-      "'away' runs 5.8 s: split it",
-      "no question to the viewer for 16 s (at 36 s)"
+      "'scoop' runs 5.5 s: split it"
      ]
     },
     "title": {
@@ -200,11 +197,11 @@
    ]
   },
   "hi": {
-   "overall": 54,
+   "overall": 71,
    "pass": false,
    "under": [
     "hook 31 (needs 65)",
-    "overall 54 (needs 75)"
+    "overall 71 (needs 75)"
    ],
    "hook": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
    "parts": {
@@ -222,15 +219,10 @@
      }
     },
     "pacing": {
-     "score": 28,
-     "seconds": 42.8,
+     "score": 88,
+     "seconds": 33.4,
      "issues": [
-      "'storm' runs 6.9 s: split it",
-      "no question to the viewer for 15 s (at 15 s)",
-      "'stop' runs 6.5 s: split it",
-      "'scoop' runs 7.3 s: split it",
-      "'away' runs 6.5 s: split it",
-      "no question to the viewer for 18 s (at 43 s)"
+      "'scoop' runs 5.6 s: split it"
      ]
     },
     "title": {
