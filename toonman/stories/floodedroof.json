@@ -1,7 +1,7 @@
 {
  "id": "floodedroof",
  "order": 7,
- "status": "rendering",
+ "status": "held",
  "series": "india",
  "topic": "Why people flood a brand-new concrete roof for a week",
  "why": "Almost every Indian family has seen a new roof kept under water (तराई), few know why; 'it drinks, it doesn't dry' turns what they believe upside down, and flooding your own roof looks stupid in the first second",
@@ -303,7 +303,7 @@
   "en": 709,
   "hi": 688
  },
- "updated": "2026-12-24T15:22:35Z",
+ "updated": "2026-12-24T17:24:07Z",
  "build": {
   "rounds": 1,
   "faults": [],
@@ -574,6 +574,306 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 88,
+    "picture": 84,
+    "detail": 83,
+    "sound": 85,
+    "subtitles": 82
+   },
+   "why": [],
+   "verdict": "Publishable: a clear, funny and well-paced story with a strong water-throw hook, a readable inside-the-concrete mechanism and a clean loop; only small visual weaknesses and no broken hard rule seen in the sampled frames.",
+   "best": "The inside view at 21-28 s, where water makes the cement grains grow interlocking spikes between stones with faces, then stall when dry, explains the idea at a glance.",
+   "improve": [
+    "Raise the IS 456 book or move it to the side so the subtitle never sits on its printed text.",
+    "Fill the 10.5-12.0 s hold with a build-up: heat shimmer, a first hairline crack creeping towards the chair, or a slow move down to the floor.",
+    "Replace the blue egg shape at 3.75 s with an obvious small puddle or drop that he wipes away.",
+    "Let the neighbour look worried at 13.5 s and pull the dough pot from the side table, so the comparison follows from the crack.",
+    "Keep the whole head in frame during the pour at 20.25 s before the camera goes down into the concrete."
+   ],
+   "faults": [
+    {
+     "t": 3.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "A shiny blue egg-shaped object sits by the cloth while the neighbour wipes his roof; it does not read clearly as a water drop and is briefly confusing."
+    },
+    {
+     "t": 3.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "A shiny blue egg-like blob beside the cloth is hard to identify as water being wiped up, and it is gone by 5.25 s."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P7",
+     "what": "From about 10.5 to 12.0 s the framing and the neighbour's pose and expression barely change, and the lower half is empty grey floor, so energy dips just before the crack."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P7",
+     "what": "From about 10.5 to 12.0 s the neighbour holds almost the same pose and framing, with the lower half of the picture just empty grey floor, so energy dips before the crack."
+    },
+    {
+     "t": 12.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "As he jumps up on 'crack', the umbrella covers the top of his cap, so the reaction is slightly hidden."
+    },
+    {
+     "t": 13.5,
+     "serious": false,
+     "rule": "P8",
+     "what": "The neighbour smiles happily with a dough pot right after his roof has cracked; the mood jumps and the pot appears with no set-up."
+    },
+    {
+     "t": 20.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The top of the red headscarf is cut by the frame during the pour, and by 21.0 s only a sliver of the face is left at the top edge as the camera moves down."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The spikes look longer at 27.0 s than at 26.25 s, while the voice says they stop growing, which slightly weakens the contrast with the wet version."
+    },
+    {
+     "t": 32.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white 'So India's' lies over the picture and lettering on the blue code book, so it is hard to read; at 33.0 s 'says' also overlaps the bottom of the book."
+    },
+    {
+     "t": 32.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white caption \"So India's\" sits on top of the code book's picture and its printed word INDIA, so it is hard to read for a moment; at 33.0 s \"says\" also overlaps the book's bottom edge."
+    },
+    {
+     "t": 33.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The raised code book covers the engineer's mouth and lower face while he presents it."
+    },
+    {
+     "t": 41.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The red bucket is cut off by the right edge of the frame in the last shot, just as it sets up the loop."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.4 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 12.47 vs median 5.37 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "25 cuts, longest shot 3.2s, cuts in first 2 s: 2"
+    },
+    "look vs references": {
+     "status": "WARN",
+     "note": "haze 0.198 (refs p75 0.196) [87 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1305 frames, black patches at: none"
+    }
+   },
+   "seconds": 43.5,
+   "at": "2026-12-24T17:24:07Z"
+  },
+  "hi": {
+   "score": 84,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 83,
+    "detail": 84,
+    "sound": 83,
+    "subtitles": 80
+   },
+   "why": [
+    "25.5 s: The voice says the water is finished and the needles stop growing, but from 24.75 to 26.25 s the needles visibly grow from stubs to long spikes on dry grains, and the stones keep smiling. The picture shows the opposite of the key point until the sad stone at 27.0 s."
+   ],
+   "verdict": "A strong, clear and good-looking film with a full story and a good loop, but fix the 24.7-26.3 s shot before publishing, because the needles keep growing while the voice says their growth stops.",
+   "best": "The water splash at the lens opens the film with the odd act at once, and the dough comparison, needle close-up and DRY/WET press make the reason easy to see.",
+   "improve": [
+    "At 24.7-26.3 s, start with half-grown needles, let the last drop vanish on 'पानी खत्म', then have them stop dead or droop, with the stones worried from the start of the line.",
+    "Make the small subtitle words about 30-40 % larger and add a stronger dark outline or soft shadow behind them.",
+    "Move the code book up or to the side so that no lettering sits behind the subtitle at 30.75 s.",
+    "Put a puddle on the sofa seat, or sit the duck on the sofa, when 'Sofa पर' is spoken.",
+    "Ground the foreground plant with a ripple and a contact shadow, and shrink the star glints at 5.25 s."
+   ],
+   "faults": [
+    {
+     "t": 3.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The neighbour polishes the floor beside a glossy blue egg-shaped object that is hard to identify. The picture does not clearly say that his roof was built the same day."
+    },
+    {
+     "t": 5.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "Large white star glints cover the cloth and the neighbour's foot and look like a pasted-on effect."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "The foreground potted plant seems to hover over the water, with no ripple or clear contact with the floor (7.5-9.0 s)."
+    },
+    {
+     "t": 14.25,
+     "serious": false,
+     "rule": "C4",
+     "what": "The small upper word 'खुला' sits on the top matra of 'छोड़ा', which looks partly covered and can read as 'छाड़ा'. It is the same at 15.0 s. This was judged from reduced-size frames, so check it at full resolution."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The tipped glass looks slightly detached from the hand while he pours the water."
+    },
+    {
+     "t": 23.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white words 'जो सब कुछ' sit on pale, busy needles with little contrast. The secondary subtitle words are small for a phone throughout."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small lower word 'हैं' is tucked against 'लेते' over busy white needles and is hard to read. 'है' under 'जाता' at 16.5 s is similarly cramped."
+    },
+    {
+     "t": 25.5,
+     "serious": true,
+     "rule": "P4",
+     "what": "The voice says the water is finished and the needles stop growing, but from 24.75 to 26.25 s the needles visibly grow from stubs to long spikes on dry grains, and the stones keep smiling. The picture shows the opposite of the key point until the sad stone at 27.0 s.",
+     "confirmed": true,
+     "check": "Across the three frames the water drop shrinks and vanishes while the caption reads 'पानी खत्म?' (water finished?), yet the needles on every grey grain clearly lengthen from tiny stubs to long spikes, and are longest once the water is gone. Both visible stone faces keep smiling. The growth covers the whole frame, so a normal viewer would see needles growing as the water runs out, the opposite of the stated point that growth stops. The narration itself is taken from the first reviewer's report, as the frames carry no audio."
+    },
+    {
+     "t": 25.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The voice says the water is finished and the needles stop growing, but between 24.75 and 26.25 s the needles visibly get longer. They only look stopped at about 27 s."
+    },
+    {
+     "t": 30.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white subtitle 'इसीलिए India' runs across the picture and lettering on the blue code book and is hard to read."
+    },
+    {
+     "t": 30.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white caption 'इसीलिए India' runs across the code book's picture, just above its own printed 'INDIA', so the two texts compete."
+    },
+    {
+     "t": 37.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The line says the pond is on the sofa, but the water and the duck are on the floor in front of it and the sofa seat looks dry, so the joke lands only partly."
+    },
+    {
+     "t": 37.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The punchline says the pond is on the sofa, but the water and the duck are on the floor in front of it and the sofa seat looks dry."
+    },
+    {
+     "t": 39.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The red bucket, the main prop of the closing action, is cut off by the right edge of the frame."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "89% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 11.33 vs median 5.27 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "26 cuts, longest shot 3.2s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [83 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1246 frames, black patches at: none"
+    }
+   },
+   "seconds": 41.53,
+   "at": "2026-12-24T17:24:07Z"
   }
  }
 }
