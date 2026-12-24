@@ -1,7 +1,7 @@
 {
  "id": "satellite",
  "order": 6,
- "status": "scripted",
+ "status": "rendering",
  "series": "india",
  "topic": "Why India carried the APPLE satellite on a bullock cart",
  "why": "A photo every Indian knows, with a clever reason almost nobody knows",
@@ -457,5 +457,43 @@
     }
    ]
   }
+ },
+ "voice_characters": {
+  "en": 634,
+  "hi": 583
+ },
+ "updated": "2026-12-24T07:10:41Z",
+ "build": {
+  "rounds": 2,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 86,
+    "story": 85,
+    "picture": 82,
+    "detail": 84,
+    "subtitles": 87
+   },
+   "faults": [],
+   "minor": [
+    "at 15.8 s: From 15.75 to 18.0 s all four sampled frames show one blue ring at almost the same spot on the metal wall. No wave is seen leaving the satellite, hitting the metal or returning, even on the word 'back', so the main mechanism is not shown. The frames are 0.75 s apart, so check the motion in the video.",
+    "at 0.0 s: The big rope knot sits in front of his chest and his hands do not clearly grip it, so the rope looks pasted on, not tied by him.",
+    "at 26.2 s: The old scientist's head is cut off at the top of the frame as the photo shot opens; the face is only properly visible by 27.0 s.",
+    "at 29.3 s: 'Worked for more than two years' is shown only by the rocket climbing behind the bulls until 30.75 s; nothing shows the satellite working in orbit or time passing.",
+    "at 13.5 s: The space shot is plainer than the rest: the Earth is a soft, blurry blue and green shape with little surface detail.",
+    "at 32.3 s: 'It brought the lunch' is spoken as a plain fact. It works as a joke, but the story file should support it or the picture should make the joke obvious."
+   ],
+   "improve": [
+    "Truck shot, 15.75-18 s: send several blue rings from the satellite's antenna to the metal wall, flash on impact, then send red rings back into the antenna on the word 'back', matching the red echo at 21 s.",
+    "Sound: the supplied measurements contain no loudness, true peak, voice or effects data, so the sound score is a cautious estimate; confirm -14 LUFS, true peak under -1 dB and that every word is heard.",
+    "Show APPLE working in orbit with a quick 1981 to 1983 calendar flip on 'more than two years'.",
+    "Put his hands visibly on the rope in the first frame and pull the knot tight.",
+    "Add clouds, coastlines and sharper texture to the Earth in the space shot."
+   ],
+   "verdict": "A lively, well-built and clear short, but the key moment, radio waves bouncing off the truck's metal, is not visible in the sampled frames and should be fixed or checked in motion before publishing.",
+   "at": "2026-12-24T07:10:31Z"
+  },
+  "fix_first": false,
+  "fixes": 1
  }
 }
