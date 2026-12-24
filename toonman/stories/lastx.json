@@ -1,7 +1,7 @@
 {
  "id": "lastx",
  "order": 5,
- "status": "held",
+ "status": "rendering",
  "series": "trains",
  "topic": "The X on the last coach of an Indian train",
  "why": "Every Indian has seen it, few know it; train stories were the reference channel's best",
@@ -398,41 +398,38 @@
    ]
   }
  },
- "updated": "2026-12-23T23:23:07Z",
+ "updated": "2026-12-24T02:26:08Z",
  "build": {
-  "rounds": 2,
+  "rounds": 3,
   "faults": [],
   "last": {
    "scores": {
-    "hook": 88,
-    "story": 86,
+    "hook": 87,
+    "story": 87,
     "picture": 84,
-    "detail": 83,
-    "subtitles": 83
+    "detail": 82,
+    "subtitles": 85
    },
    "faults": [],
    "minor": [
-    "at 11.3 s: The arriving engine's round grey buffer looks detached, hanging in front of the red cowcatcher (also at 12.0 s).",
-    "at 4.5 s: The seated passenger's leg lies flat on the bench while feet also show below the seat, so the legs look disconnected.",
-    "at 18.0 s: The big word 'Track' covers the station master's torso and touches the edge of the boy's face.",
-    "at 15.8 s: The sky jumps from orange sunset to pale blue day at the X shot, then back to orange at 18.8 s; it separates the two cases but can read as a continuity error.",
-    "at 26.3 s: The night shot before the lamp lights is very dark; the coach nearly merges with the sky, though this is deliberate for the line.",
-    "at 31.5 s: The track beside the passenger is empty at 30.8 s, but the last coach is back at the platform in the next shot.",
-    "at 0.8 s: After the strong close-up, the wide shot makes the characters small and the yellow flowers fill much of the lower frame."
+    "at 26.2 s: At night the X fades away completely and leaves a bare door, so it looks removed rather than hidden by darkness.",
+    "at 21.0 s: The red glow washes the semaphore arm and lamp out to pale pink, so the 'Stop everything' signal is weaker than it should be.",
+    "at 9.7 s: The goat's leap puts it high against the sky with no motion cue in the sampled frame, so for a moment it looks like a floating cutout.",
+    "at 16.5 s: The train register starts small in the middle of a large dark table, so its text is hard to read on a phone until the camera moves in.",
+    "at 29.2 s: The running man overlaps the goat, so his legs are hidden and the pose is confusing for a moment.",
+    "at 18.0 s: The word 'Track' runs over the station master's body and the signal base, which makes the frame crowded; no face is covered."
    ],
    "improve": [
-    "Sound (lowest score): supply the measured loudness, true peak and a word-by-word transcript check, since none of these could be confirmed here.",
-    "Attach the engine buffer properly and fix the seated passenger's legs.",
-    "Move the boy at 18.0 s to the right, clear of the caption.",
-    "Keep the departing train visible at the edge of the frame at 30.8 s so the final X shot follows on.",
-    "Frame the separating coaches tighter at 0.6-1.8 s so the faces and the growing gap fill more of the screen.",
-    "Add a little moonlight rim on the coach at 26.3 s."
+    "Sound: the audio could not be heard and no loudness, true peak or voice-timing measurements were supplied, so 80 is a provisional score; add those measurements to the review data.",
+    "Detail: keep a faint dark outline of the X at night so it reads as 'hard to see' instead of gone.",
+    "Picture: reduce the bloom on the red signal so the arm and lamp stay saturated red.",
+    "Detail: open the register shot closer, and separate the man and the goat at 29 s."
    ],
-   "verdict": "Publishable: the hook is violent and clear, the X mechanism is easy to follow, the world is rich and the ending is funny, with only small visual slips and no hard-rule break visible in the sampled frames; the sound score is provisional because no audio measurements were supplied.",
-   "at": "2026-12-23T21:51:42Z"
+   "verdict": "Publishable: a fast, clear story with a strong coupling-snap hook, rich sets and a picture that follows the words, with only small visual weaknesses and no hard-rule break visible in the sampled frames.",
+   "at": "2026-12-24T02:26:00Z"
   },
   "fix_first": false,
-  "fixes": 1
+  "fixes": 2
  },
  "qa": {
   "en": {
