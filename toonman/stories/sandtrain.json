@@ -1,0 +1,302 @@
+{
+ "id": "sandtrain",
+ "order": 8,
+ "status": "scripted",
+ "series": "trains",
+ "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
+ "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
+ "sources": [
+  "https://artsandculture.google.com/story/5gUhwHBKgPprIQ",
+  "https://www.dodho.com/?p=24521",
+  "https://www.outlookindia.com/amp/story/travel/show-and-tell-a-slow-ride-to-darjeeling-on-the-toy-train-news-200119",
+  "https://en.wikipedia.org/wiki/Adhesion_railway",
+  "https://www.railwayage.com/freight/timeout-for-tech-wheel-rail-contact-and-wheel-load-attenuation/?RAchannel=freight",
+  "https://www.mdpi.com/2075-4442/13/7/314/htm",
+  "https://eprints.whiterose.ac.uk/id/eprint/218001/1/s40571-024-00816-w.pdf",
+  "https://en.wikipedia.org/wiki/Sandbox_(locomotive)"
+ ],
+ "facts": [
+  "The usual crew of five on a Darjeeling steam engine includes two sandmen at the front who put sand on the rails when grip is needed (DHR story on Google Arts & Culture; a photographer's report on dodho.com also describes the two sandmen)",
+  "A 1923 account by the Earl of Ronaldshay already describes a man perched over the front buffers who scatters sand when the wheels slip (quoted by Outlook)",
+  "Wheel and rail touch on about 1 cm2, roughly 15 mm across (Wikipedia, Adhesion railway); about the size of a US dime (Railway Age)",
+  "Wet rails lower the grip, and sand is used when driving wheels start to slip (Wikipedia, Adhesion railway and Sandbox)",
+  "Rail sand breaks up under the load of the wheel and clusters of its fragments dent the hard steel; in wet laboratory tests it raised the grip, by an amount that depends on the sand (two papers, 2024 and 2025). On dry rails sand can even lower the grip, so the film shows rain. The view inside the gap is simplified",
+  "Most locomotives carry a sandbox that drops sand on the rail ahead of the driving wheels (Wikipedia, Sandbox); the script says only 'many big engines'",
+  "The cleaner and his shiny rail are invented to show what could happen, not a real event"
+ ],
+ "en": {
+  "title": "Why 2 Men Throw Sand Under Their Own Train 🚂",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "He throws sand under his own moving train. \"Stop. I just swept that.\"",
+    "screen": "WHOSE SIDE?",
+    "picture": "a man perched on the front of a steam engine throws a fistful of sand straight at the lens, his calm face behind it, a cleaner with a broom runs alongside waving",
+    "sound": "sand hiss and steam chuff"
+   },
+   {
+    "text": "He rides on the nose of a steam engine. \"Sir, we have seats.\"",
+    "screen": "WRONG SEAT?",
+    "picture": "the engine rushes at the lens with a man sitting on its front beam, he grabs a bucket, the guard points at the empty coach",
+    "sound": "steam whistle"
+   },
+   {
+    "text": "He empties a bucket of sand onto a clean railway line. \"You'll break the train.\"",
+    "screen": "CLEAN NO MORE",
+    "picture": "a bucket tilts over the lens and sand rushes out onto a shining rail, the driver screams from his window",
+    "sound": "sand pour"
+   },
+   {
+    "text": "He puts dirt right where the wheels will go. \"Are you with us or not?\"",
+    "screen": "SABOTAGE?",
+    "picture": "a hand throws dirt on the rail as a huge wheel rolls at the lens, the driver leans out with his mouth open",
+    "sound": "wheel squeal"
+   },
+   {
+    "text": "He steals sand from the builders for his train. \"That was our wall.\"",
+    "screen": "SAND THIEF",
+    "picture": "a man runs at the lens with a dripping sack of sand, two builders race after him, the engine whistles",
+    "sound": "running feet"
+   },
+   {
+    "text": "He feeds his train a bucket of sand. \"It eats coal, sir.\"",
+    "screen": "WRONG FOOD",
+    "picture": "a man throws sand at the front wheels, the fireman points at his shovel of coal",
+    "sound": "shovel scrape"
+   },
+   {
+    "text": "He dries sand on a hot engine like papad. \"That's not a roof.\"",
+    "screen": "LUNCH?",
+    "picture": "a man spreads sand on a hot plate and steam bursts at the lens, the driver grabs the tray",
+    "sound": "sizzle"
+   },
+   {
+    "text": "Two men throw sand under your train. Without it, you may never reach the top.",
+    "screen": "DON'T STOP THEM",
+    "picture": "two men on the front of an engine throw sand left and right past the lens",
+    "sound": "sand hiss"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "He throws sand under his own moving train. \"Stop. I just swept that.\"",
+    "see": "The sandman, in a wool cap and scarf, sits on the front beam of a small steam engine climbing a green hill and throws a fistful of sand past the lens onto the rail; a neat cleaner with a broom trots beside the engine and points at his shining rail"
+   },
+   {
+    "shot": "rival",
+    "text": "The cleaner likes his rails shiny. Looks smarter, doesn't it?",
+    "see": "The cleaner sweeps off the last grain, breathes on the rail, wipes it with his sleeve and fixes his moustache in the reflection; the sandman scratches his head"
+   },
+   {
+    "shot": "rain",
+    "text": "But this hill is steep. And here comes the rain.",
+    "see": "A fat drop lands on the polished rail, then the sky opens; the cleaner holds a tiny umbrella over the rail, not over himself"
+   },
+   {
+    "shot": "spin",
+    "text": "On his wet rail, the wheels could just spin.",
+    "see": "What could happen on the cleaner's rail: the engine puffs hard, the wheels whirl and it stays in the same place; a snail on the sleeper beside it overtakes the train"
+   },
+   {
+    "shot": "coin",
+    "text": "See, a wheel touches the rail on a spot the size of a coin.",
+    "see": "Dive down to where the huge wheel meets the rail: a small spot glows between them, the cleaner's hand slides a coin beside it and it is the same size"
+   },
+   {
+    "shot": "floor",
+    "text": "Now wet it. Ever run on a wet bathroom floor?",
+    "see": "Water creeps into the glowing spot; quick cut: the cleaner in his uniform runs on wet tiles with a bucket, his legs whirl exactly like the wheels and he gets nowhere"
+   },
+   {
+    "shot": "bite",
+    "text": "Throw in sand. The wheel crushes it, and the bits bite into the steel.",
+    "see": "Inside the gap: sand grains roll in, the wheel cracks them into sharp crumbs, the crumbs wedge between wheel and rail and press little dents into both, like teeth"
+   },
+   {
+    "shot": "climb",
+    "text": "The wheels grip. The train climbs.",
+    "see": "The wheels stop whirling and catch with a jerk; the engine pulls away uphill past the snail, the sandman holds on to his cap"
+   },
+   {
+    "shot": "where",
+    "text": "Think I made him up? Darjeeling's steam train has two of him.",
+    "see": "The toy train rounds a bend on the green hill above the clouds; two sandmen on the front beam, one on each side, throw sand in perfect rhythm"
+   },
+   {
+    "shot": "box",
+    "text": "And many big engines carry a box of sand.",
+    "see": "A big modern engine at the hill station platform: its side turns see-through, a box full of sand, a pipe blows a thin stream right in front of the wheel"
+   },
+   {
+    "shot": "joke",
+    "text": "The cleaner? He slipped on his own clean platform. He wants sand.",
+    "see": "The cleaner's shoes skid on his gleaming wet platform, he lands on his back, broom in the air; he holds out an open hand and the sandman pours sand into it"
+   },
+   {
+    "shot": "loop",
+    "text": "So when the wheels start to slip...",
+    "see": "Back on the hill in fresh rain: a wheel starts to whirl, the sandman's hand goes deep into the bucket and swings back, straight into the first picture"
+   }
+  ],
+  "description": "Throwing sand under your own train looks like sabotage. It is how the train gets up the hill.\n\nA steel wheel touches the rail on a spot about as small as a coin. Make that spot wet and the wheels can slip. Sand gets crushed under the wheel, and the bits help steel hold on to steel. On the steam engines of the Darjeeling Himalayan Railway, two sandmen ride at the front and do it by hand. Many bigger locomotives carry a sandbox for the same job.\n\nThe cleaner is our joke. The sandmen are real.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#indianrailways",
+   "#darjeeling"
+  ],
+  "tags": [
+   "why trains use sand",
+   "darjeeling toy train",
+   "darjeeling himalayan railway",
+   "train sandbox",
+   "wheel slip",
+   "indian railways facts",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "coin",
+   "compare": "floor",
+   "joke": "joke"
+  }
+ },
+ "hi": {
+  "title": "2 आदमी अपनी ही ट्रेन के नीचे रेत क्यों फेंकते हैं? 🚂",
+  "title_gloss": "Why do 2 men throw sand under their own train?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "ये अपनी ही train के नीचे रेत फेंक रहा है। \"रुको। अभी तो झाड़ू लगाई है।\"",
+    "gloss": "He is throwing sand under his own train. \"Stop. I only just swept.\"",
+    "screen": "किसकी तरफ़ है?",
+    "picture": "a man perched on the front of a steam engine throws a fistful of sand straight at the lens, his calm face behind it, a cleaner with a broom runs alongside waving",
+    "sound": "sand hiss and steam chuff"
+   },
+   {
+    "text": "ये train के अंदर नहीं, engine की नाक पर बैठा है। \"भाई, अंदर seat खाली है।\"",
+    "gloss": "He is sitting not inside the train but on the nose of the engine. \"Brother, there is an empty seat inside.\"",
+    "screen": "ये कैसी seat?",
+    "picture": "the engine rushes at the lens with a man sitting on its front beam, he grabs a bucket, the guard points at the empty coach",
+    "sound": "steam whistle"
+   },
+   {
+    "text": "इसने साफ़ पटरी पर बाल्टी भर रेत डाल दी। \"Train ख़राब करोगे क्या?\"",
+    "gloss": "He dumped a bucketful of sand on the clean track. \"Do you want to ruin the train?\"",
+    "screen": "साफ़ पटरी गई",
+    "picture": "a bucket tilts over the lens and sand rushes out onto a shining rail, the driver screams from his window",
+    "sound": "sand pour"
+   },
+   {
+    "text": "जहाँ पहिया आने वाला है, ये वहीं मिट्टी डाल रहा है। \"तुम हमारी तरफ़ हो ना?\"",
+    "gloss": "He is putting dirt right where the wheel is about to come. \"You are on our side, right?\"",
+    "screen": "दुश्मन है क्या?",
+    "picture": "a hand throws dirt on the rail as a huge wheel rolls at the lens, the driver leans out with his mouth open",
+    "sound": "wheel squeal"
+   },
+   {
+    "text": "ये अपनी train के लिए मिस्त्री की रेत उठा ले गया। \"वो हमारी दीवार थी।\"",
+    "gloss": "He took the mason's sand away for his train. \"That was our wall.\"",
+    "screen": "रेत चोर",
+    "picture": "a man runs at the lens with a dripping sack of sand, two builders race after him, the engine whistles",
+    "sound": "running feet"
+   },
+   {
+    "text": "ये अपनी train को रेत खिला रहा है। \"भाई, ये कोयला खाती है।\"",
+    "gloss": "He is feeding his train sand. \"Brother, it eats coal.\"",
+    "screen": "ग़लत खाना",
+    "picture": "a man throws sand at the front wheels, the fireman points at his shovel of coal",
+    "sound": "shovel scrape"
+   },
+   {
+    "text": "ये गरम engine पर पापड़ की तरह रेत सुखा रहा है। \"ये छत नहीं है।\"",
+    "gloss": "He is drying sand on a hot engine like papad. \"This is not a roof.\"",
+    "screen": "रेत के पापड़",
+    "picture": "a man spreads sand on a hot plate and steam bursts at the lens, the driver grabs the tray",
+    "sound": "sizzle"
+   },
+   {
+    "text": "दो आदमी आपकी train के नीचे रेत फेंकते हैं। वरना आप शायद ऊपर पहुँचो ही ना।",
+    "gloss": "Two men throw sand under your train. Otherwise you may never reach the top.",
+    "screen": "इन्हें मत रोको",
+    "picture": "two men on the front of an engine throw sand left and right past the lens",
+    "sound": "sand hiss"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "ये अपनी ही train के नीचे रेत फेंक रहा है। \"रुको। अभी तो झाड़ू लगाई है।\""
+   },
+   {
+    "shot": "rival",
+    "text": "Cleaner को चमकती पटरी पसंद है। समझदार तो वही लगता है, है ना?"
+   },
+   {
+    "shot": "rain",
+    "text": "पर ये खड़ी चढ़ाई है। और लो, बारिश भी आ गई।"
+   },
+   {
+    "shot": "spin",
+    "text": "उसकी चमकती, गीली पटरी पर पहिये वहीं के वहीं घूमते रह सकते हैं।"
+   },
+   {
+    "shot": "coin",
+    "text": "क्योंकि हर पहिया पटरी को बस एक सिक्के जितनी जगह पर छूता है।"
+   },
+   {
+    "shot": "floor",
+    "text": "अब वो जगह गीली कर दो। कभी गीले bathroom में भागे हो?"
+   },
+   {
+    "shot": "bite",
+    "text": "अब रेत डालो। पहिया उसे पीस देता है, और टुकड़े लोहे में गड़ जाते हैं।"
+   },
+   {
+    "shot": "climb",
+    "text": "पहियों को पकड़ मिली। और train चढ़ने लगी।"
+   },
+   {
+    "shot": "where",
+    "text": "लगता है कहानी बना रहा हूँ? दार्जिलिंग की steam train में दो आदमी यही करते हैं।"
+   },
+   {
+    "shot": "box",
+    "text": "और कई बड़े engine तो रेत का डिब्बा साथ लेकर चलते हैं।"
+   },
+   {
+    "shot": "joke",
+    "text": "और वो cleaner? अपने ही साफ़ platform पर फिसल गया। अब रेत माँग रहा है।"
+   },
+   {
+    "shot": "loop",
+    "text": "तो जब चढ़ाई गीली हो, और पहिये फिसलने लगें..."
+   }
+  ],
+  "description": "अपनी ही ट्रेन के नीचे रेत फेंकना पागलपन लगता है। पर ट्रेन पहाड़ पर इसी से चढ़ पाती है।\n\nलोहे का पहिया पटरी को बस एक सिक्के जितनी जगह पर छूता है। वो जगह गीली हुई, तो पहिया फिसल सकता है। रेत पहिये के नीचे पिसती है और पकड़ बढ़ाती है। दार्जिलिंग की स्टीम ट्रेन में दो आदमी आगे बैठकर ये काम हाथ से करते हैं। कई बड़े इंजनों में इसके लिए रेत का डिब्बा होता है।\n\nक्लीनर हमारा मज़ाक है। रेत फेंकने वाले असली हैं।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#indianrailways"
+  ],
+  "tags": [
+   "train ke niche ret kyu dalte hain",
+   "darjeeling toy train hindi",
+   "train me ret ka dibba",
+   "indian railways facts hindi",
+   "भारतीय रेल",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "coin",
+   "compare": "floor",
+   "joke": "joke"
+  },
+  "sounds": {
+   "cleaner": "क्लीनर",
+   "bathroom": "बाथरूम"
+  }
+ }
+}
