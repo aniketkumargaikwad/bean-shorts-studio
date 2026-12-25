@@ -1,4 +1,4 @@
-The strict reviewer looked at the full preview of story `{id}` and did not pass it. Fix it in `code/src/videos/{id}_en/` (rules in `BUILD_RULES.md`; quality bar in `QUALITY_BAR.md`; story in `story.json`). Reviewer's frames are in `review/` with the second stamped on each: hook.jpg and sheet1.jpg, sheet2.jpg, ... Look at them first.
+The strict reviewer looked at the full preview of story `{id}` and did not pass it. Fix it in `code/src/videos/{id}_{L}/` (rules in `BUILD_RULES.md`; quality bar in `QUALITY_BAR.md`; story in `story.json`). Reviewer's frames are in `review/` with the second stamped on each: hook.jpg and sheet1.jpg, sheet2.jpg, ... Look at them first (there are none yet when the fault is that the story's words changed).
 
 {faults}
 

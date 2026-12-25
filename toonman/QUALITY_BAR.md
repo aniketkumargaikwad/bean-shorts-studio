@@ -9,15 +9,20 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - H3 hard: the voice starts within 0.3 s, natural and sure, like a person telling a friend. Never acted, never like a newsreader.
 - H4: something changes on screen at least twice in the first 2 s (expression, camera, object, cut).
 - H5: a sound hits in the first 0.3 s.
-- H6: the first words are about the viewer or a danger; never a year, a definition, "did you know" or a greeting.
+- H6: the first words are a named person's odd act, the viewer or a danger; never a year, a definition, "did you know" or a greeting.
 
 ## 2. Story and script
 - S1 hard: every fact matches the sources in the story file. Legends are told as "the story goes".
 - S2: one idea; someone wants something, someone doubts it, one surprising mechanism seen from the inside, a funny payoff.
-- S3: a question to the viewer at least every 12 s. No side facts.
+- S3: the storyteller asks the viewer something once, twice at most. No side facts.
 - S6: the reason starts by the middle of the film. Viewers left the matka video at 30 s, where its set-up ended (24 Dec 2026).
 - S7: one short beat proves it is real (a test, a cut-away, a source). A viewer asked "Is it even real?".
 - S8: the last seconds hold a new surprise or joke, and the last line runs into the first, so the film loops.
+- S9 hard: one storyteller tells everything in the third person (owner, 25 Dec 2026). No character speaks, no quote marks, no I or we, no loose shouts;
+  one voice reads it all, so a character's words sound like a second person cutting in. The lines follow on from each other like one told story.
+- S10 hard: the people have names from the first line, an easy pair that rhymes or belongs together (रमेश और सुरेश, करण और अर्जुन, Tim and Jim). Never
+  "इसने...", "He..." or "This man..." for someone who has no name yet. True stories keep the real names.
+- S11: English gets subjects known worldwide, Hindi gets subjects from Indian life (owner, 25 Dec 2026).
 - S4 hard: the whole story is told, about 30 to 45 s, with an ending. Never only the opening.
 - S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
   script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.

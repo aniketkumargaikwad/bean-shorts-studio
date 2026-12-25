@@ -1,0 +1,39 @@
+[
+ {
+  "id": "buriedpot",
+  "series": "india",
+  "topic": "A farmer buries a perfectly good water pot in his field",
+  "hook": "He buries a brand-new matka in his own field. \"We drink from that.\"",
+  "why": "Clay-pot (olla) irrigation; follows our matka video",
+  "status": "idea"
+ },
+ {
+  "id": "hottyre",
+  "series": "india",
+  "topic": "A blacksmith puts red-hot iron on a brand-new wooden wheel",
+  "hook": "He drops red-hot iron on a brand-new wooden wheel. \"It's burning.\"",
+  "why": "Iron tyre shrinks as it cools and locks the wheel",
+  "status": "idea"
+ },
+ {
+  "id": "pamban",
+  "series": "india",
+  "topic": "How the Pamban sea bridge opens for ships",
+  "hook": "Never stop your train here. This bridge flies up 17 metres.",
+  "status": "idea"
+ },
+ {
+  "id": "rivermetro",
+  "series": "india",
+  "topic": "How Kolkata's metro went under a river",
+  "hook": "",
+  "status": "idea"
+ },
+ {
+  "id": "toiletletter",
+  "series": "trains",
+  "topic": "How one angry letter of 1909 got toilets on Indian trains",
+  "hook": "",
+  "status": "idea"
+ }
+]

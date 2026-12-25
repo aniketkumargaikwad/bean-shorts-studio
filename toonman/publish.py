@@ -44,14 +44,14 @@ def one(i, lang, video, report):
 
 
 def collect(folder):
-    from score import rebuild
+    from score import langs, rebuild
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for f in sorted(Path(folder).rglob("*.report.json")):
         i, lang = f.name.split(".")[:2]
         s, r = json.loads(story_path(i).read_text(encoding="utf-8")), json.loads(f.read_text(encoding="utf-8"))
         r["at"] = now
         s.setdefault("qa", {})[lang] = r
-        done = [s["qa"][l]["pass"] for l in ("en", "hi") if s.get(l) and l in s["qa"]]
+        done = [s["qa"][l]["pass"] for l in langs(s) if l in s["qa"]]
         s["status"], s["updated"] = "queued" if all(done) else "held", now
         story_path(i).write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(i, lang, r["score"], "pass" if r["pass"] else "held")
@@ -63,9 +63,12 @@ def finish(i):
     s = json.loads(story_path(i).read_text(encoding="utf-8"))
     if s["status"] != "queued":
         return print(f"{i} is {s['status']}: its work stays for the next repair")
-    day = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
-    rclone("moveto", f"{DRIVE}/_engine/engine.tgz", f"{DRIVE}/_engine/old/engine-{day}-before-{i}.tgz")
-    rclone("moveto", f"{DRIVE}/_work/{i}/story.tgz", f"{DRIVE}/_engine/engine.tgz")
+    from score import langs
+    # each channel has its own engine file: both are made at the same time, and one must not overwrite the other's new sets
+    day, mine = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d"), f"{DRIVE}/_engine/engine.{langs(s)[0]}.tgz"
+    if subprocess.run(["rclone", "lsf", mine], capture_output=True, text=True).stdout.strip():
+        rclone("moveto", mine, f"{DRIVE}/_engine/old/engine.{langs(s)[0]}-{day}-before-{i}.tgz")
+    rclone("moveto", f"{DRIVE}/_work/{i}/story.tgz", mine)
     rclone("purge", f"{DRIVE}/_work/{i}/parts")   # only the render pieces this workflow made
     print(f"{i}: engine updated")
 

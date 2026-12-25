@@ -17,12 +17,48 @@ sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
 WPS = {"en": 3.3, "hi": 3.6}                      # words a second inside a line, measured on the natural voices of 23 Dec 2026
 BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these is rewritten, not voiced
 # 24 Dec 2026: the two hook scorers read keywords and give 57 to the opening of a 4.6M-view Short ("He scratches four lines into
-# his freshly poured driveway. You just paid for that!"). A story with the full winning shape (shape = 100) therefore needs 40, not 65.
-HOOK_WITH_SHAPE = 40
-WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10}
+# his freshly poured driveway. You just paid for that!"). A story with the full winning shape (shape = 100) therefore needs less than 65.
+# 25 Dec 2026: they reward "you" and a speaker in quotes, which the owner's storyteller rule forbids. Nine told openings with names scored 25 to 42
+# (weak ones without danger or number 25, good ones 32 to 42), so 30 is the line for them.
+HOOK_WITH_SHAPE = 30
+WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10, "narrator": 0}   # narrator: pass or refuse
 MOTION = re.compile(r"\b(snaps?|breaks?|falls?|drops?|swings?|runs?|jumps?|slams?|rolls?|spins?|flies|flying|splash\w*|sparks?|pulls?|"
                     r"tears?|crash\w*|leans?|grabs?|throws?|shakes?|bursts?|races?|rush\w*|tilts?|laugh\w*|scream\w*|points?|whips?|drips?|fires?|cuts?)\b", re.I)
 DULL = re.compile(r"^\s*(in \d{4}|did you know|hello|hi |welcome|today|once upon|this is (a|the)|क्या आप जानते|नमस्ते|आज हम|\d{4} (में|की))", re.I)
+
+
+def langs(story):
+    """Since 25 Dec 2026 each channel has its own stories (owner): a new story has one language block, "en" or "hi"."""
+    return [l for l in ("en", "hi") if story.get(l)]
+
+
+QUOTE = re.compile(r"[\"“”„«»‹›]|(?<!\w)['‘][^'’]{2,}['’](?!\w)")
+SELF = {"en": re.compile(r"\b(I|I'm|I'll|I've|me|my|mine|we|we're|we'll|us|our)\b"),
+        "hi": re.compile(r"(?<!\S)(मैं|मैंने|मेरा|मेरी|मेरे|मुझे|मुझको|हम|हमने|हमें|हमारा|हमारी|हमारे)(?=[\s।,?.…]|$)")}
+NOBODY = {"en": re.compile(r"^\W*(he|she|they|this|that|these|someone|a|an|the)\b", re.I),
+          "hi": re.compile(r"^\W*(इसने|उसने|ये|यह|वो|वह|इस|उस|किसी|एक)(?=\s)")}
+
+
+def narrator(s, lang):
+    """Owner, 25 Dec 2026: one storyteller tells the whole film in the third person, about people with easy rhyming names.
+    A character's own words ("Are you mad?") sound like a second speaker, because one voice reads everything."""
+    cast, lines, out = s.get("cast") or [], s["lines"], []
+    for l in [{"shot": "the picked hook", "text": s["hooks"][s.get("pick", 0)]["text"]}, *lines]:
+        if QUOTE.search(l["text"]):
+            out.append(f"'{l['shot']}': a character speaks in quotes, let the storyteller say it")
+        if SELF[lang].search(l["text"]):
+            out.append(f"'{l['shot']}': '{SELF[lang].search(l['text']).group(1)}' sounds like a character speaking")
+    if len(cast) != 2:
+        return {"score": 0, "issues": out + ['"cast" must name the two people of the story, spelled as in the lines']}
+    said = lambda n, t: re.search(rf"(?<!\w){re.escape(n)}(?![\w\u0900-\u097f])", t)
+    if NOBODY[lang].search(lines[0]["text"]) or not said(cast[0], re.split(r"(?<=[.!?।])\s", lines[0]["text"])[0]):
+        out.append(f"line 1 must name {cast[0]} in its first sentence, not 'he', 'this man' or इसने")
+    if not said(cast[1], " ".join(l["text"] for l in lines[:2])):
+        out.append(f"{cast[1]} must be named in the first two lines")
+    you = [l["shot"] for l in lines if "?" in l["text"]]
+    if len(you) > 2:
+        out.append(f"{len(you)} lines ask a question ({', '.join(you)}): at most 2, the rest is told")
+    return {"score": 0 if out else 100, "issues": out}
 
 
 def tool(rel, *args, stdin=None):
@@ -58,15 +94,12 @@ def opening(h, lang):
 
 def pacing(lines, lang):
     d = [secs(l["text"], lang) + .35 for l in lines]   # .35 s: the voice's own breath between lines
-    total, issues, gap, t = sum(d), [], 0, 0
+    total, issues = sum(d), []
     for l, x in zip(lines, d):
-        t += x
         if x > 5.5:
             issues.append(f"'{l['shot']}' runs {x:.1f} s: split it")
-        gap = 0 if "?" in l["text"] else gap + x
-        if gap > 24:
-            issues.append(f"no question to the viewer for {gap:.0f} s (at {t:.0f} s)")
-            gap = 0
+    if not any("?" in l["text"] for l in lines):
+        issues.append("no line asks the viewer something")
     if any(re.search(r"\[[a-z ]+\]|<|!", l["text"]) or l.get("tag") or l.get("pause") for l in lines):
         issues.append("voice text must be plain: no [tags], no <break>, no exclamation marks")
     if not 28 <= total <= 48:
@@ -84,8 +117,9 @@ def shape(s, lang):
         at[l["shot"]] = t
         t += secs(l["text"], lang) + .35
     first = lines[0]["text"]
+    two = first + " " + (lines[1]["text"] if at[lines[1]["shot"]] < 5 else "")
     c = {"line 1: someone does an odd thing, now (no question, no 'your')": "?" not in re.split(r"(?<=[.!?।])\s", first)[0],
-         "someone objects within 6 s": bool(re.search(r"[\"“”]", first + (lines[1]["text"] if at[lines[1]["shot"]] < 5 else ""))),
+         "someone doubts it within 6 s": s["cast"][1] in two if len(s.get("cast") or []) == 2 else bool(re.search(r"[\"“”]", two)),
          "the reason starts between 25 % and 55 % of the film": .25 <= at.get(sh["reason"], 0) / t <= .55,
          "an everyday comparison the viewer has felt": sh.get("compare") in at,
          "a surprise or joke in the last 6 s, and the last line runs into line 1": t - at.get(sh["joke"], 0) <= 7.5 and lines[-1]["text"].rstrip().endswith("...")}
@@ -109,7 +143,7 @@ def human(s, lang):
     return {"score": max(0, 100 - 15 * len(bad)), "note": "textbook words: " + ", ".join(bad) if bad else "everyday Hindi"}
 
 
-def score_lang(s, lang):
+def score_lang(s, lang, strict=False):
     hooks = [dict(h, **hook_score(h["text"] if lang == "en" else h["gloss"])) for h in s["hooks"]]
     h = hooks[s.get("pick", 0)]
     t = tool("yt-package/title.py", "--title", s["title"] if lang == "en" else s["title_gloss"])[0]
@@ -117,19 +151,23 @@ def score_lang(s, lang):
              "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]}, "human": human(s, lang)}
     if shape(s, lang):
         parts["shape"] = shape(s, lang)
+    if strict:
+        parts["narrator"] = narrator(s, lang)
     overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()) / sum(WEIGHT[k] for k in parts))
     got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall}
     bar = {**BAR, "hook": HOOK_WITH_SHAPE} if (parts.get("shape") or {}).get("score") == 100 else BAR
     under = [f"{k} {got[k]} (needs {v})" for k, v in bar.items() if got[k] < v]
     if parts["human"].get("refused"):
         under.append(parts["human"]["note"])
+    under += parts.get("narrator", {}).get("issues", [])
     return {"overall": overall, "pass": not under, "under": under, "hook": h["text"], "parts": parts,
             "hooks": sorted(({"text": x["text"], "gloss": x.get("gloss"), "score": x["score"], "yt": x["yt"], "ig": x["ig"],
                               "weakest": x["weakest"], "picked": x is h} for x in hooks), key=lambda x: -x["score"])}
 
 
 def score(story):
-    return {l: score_lang(story[l], l) for l in ("en", "hi") if story.get(l)}
+    strict = story.get("status") != "queued" and not story.get("made_elsewhere")   # films finished before the rule keep their scores
+    return {l: score_lang(story[l], l, strict) for l in langs(story)}
 
 
 def panel(story, r):
@@ -150,10 +188,12 @@ def rebuild():
         s["scores"] = score(s)
         p.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         rows.append({k: s.get(k) for k in ("id", "status", "topic", "why", "series", "sources", "scores", "qa", "note", "updated", "order")}
-                    | {l: {k: s[l].get(k) for k in ("title", "lines")} for l in ("en", "hi") if s.get(l)})
+                    | {l: {k: s[l].get(k) for k in ("title", "lines")} for l in langs(s)})
     rows.sort(key=lambda r: r.get("order") or 999)
+    have = {r["id"] for r in rows}
+    ideas = [dict(x, lang=l) for l in ("hi", "en") for x in json.loads((STORIES.parent / f"ideas.{l}.json").read_text(encoding="utf-8")) if x["id"] not in have]
     DASH.write_text(json.dumps({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "bar": BAR,
-                                "stories": rows}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+                                "stories": rows, "ideas": ideas}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     return rows
 
 

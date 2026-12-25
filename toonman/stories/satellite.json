@@ -1,7 +1,7 @@
 {
  "id": "satellite",
  "order": 6,
- "status": "queued",
+ "status": "scripted",
  "series": "india",
  "topic": "Why India carried the APPLE satellite on a bullock cart",
  "why": "A photo every Indian knows, with a clever reason almost nobody knows",
@@ -14,143 +14,17 @@
   "APPLE: about 670 kg, launched 19 June 1981 on Ariane, worked for more than two years",
   "The cart gave a non-magnetic place for an antenna test in an open field: told by a former ISRO scientist (so the script credits them)"
  ],
- "en": {
-  "title": "Why He Put India's Satellite on a Bullock Cart 🛰️",
-  "pick": 0,
-  "hooks": [
-   {
-    "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
-    "screen": "WRONG VEHICLE?",
-    "picture": "a scientist yanks a knot tight at the lens, a gold satellite wobbles on a bullock cart, a driver points at his truck",
-    "sound": "wood creak"
-   },
-   {
-    "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
-    "screen": "670 KG + 2 BULLS",
-    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
-    "sound": "bull snort and creak"
-   },
-   {
-    "text": "Would you risk a 670 kilo satellite on two bulls? India had to.",
-    "screen": "WOULD YOU?",
-    "picture": "the cart tilts, the satellite slides",
-    "sound": "wood creak"
-   },
-   {
-    "text": "Never test a satellite on a truck. India trusted two bulls.",
-    "screen": "NO TRUCKS",
-    "picture": "a truck spins away, two bulls run in",
-    "sound": "truck horn"
-   },
-   {
-    "text": "Why did India risk a 670 kilo satellite on two bulls?",
-    "screen": "WHY BULLS?",
-    "picture": "two bulls run at the lens",
-    "sound": "hooves"
-   },
-   {
-    "text": "India put its satellite on a bullock cart.",
-    "screen": "A CART?!",
-    "picture": "a cart rolls into frame",
-    "sound": "wood creak"
-   },
-   {
-    "text": "You'd never trust two bulls with a satellite. India did. All 670 kilos of it.",
-    "screen": "670 KG + 2 BULLS",
-    "picture": "a bull snorts and jumps at the lens, the cart tilts and a gold satellite almost slides off",
-    "sound": "bull snort and creak"
-   }
-  ],
-  "lines": [
-   {
-    "shot": "hook",
-    "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
-    "see": "A scientist in a lab coat yanks the last knot tight right at the lens; the gold satellite wobbles on the cart; a proud driver polishes a shiny new truck and points at it"
-   },
-   {
-    "shot": "pick",
-    "text": "He looks at the truck. He looks at the bulls. He picks the bulls.",
-    "see": "Three quick looks: the truck gleams, a bull chews and burps, the scientist climbs on the cart; the driver's jaw drops"
-   },
-   {
-    "shot": "who",
-    "text": "This is India, 1981. The satellite is called APPLE.",
-    "see": "Wide: dusty ISRO yard, small crowd, a paper calendar says 1981, the cart axle groans under the satellite"
-   },
-   {
-    "shot": "sick",
-    "text": "And its radio is acting up. If it breaks in space, who will fix it?",
-    "see": "The satellite blinks red and spits a spark; quick cut: it drifts alone in space with a tiny spanner floating past"
-   },
-   {
-    "shot": "truck",
-    "text": "On the truck, radio waves hit the metal and bounce right back.",
-    "see": "What would happen: satellite on the truck, blue rings leave the aerial, hit the steel body and slap back into the driver's face"
-   },
-   {
-    "shot": "echo",
-    "text": "Ever shouted into an empty tank? Same thing.",
-    "see": "The driver shouts into an empty water tank; the echo blows his cap off"
-   },
-   {
-    "shot": "wood",
-    "text": "But wood lets them pass. No metal, no echo, a clean test.",
-    "see": "Back on the cart: the same blue rings glide through the wooden slats and away over the field; the needle settles on green"
-   },
-   {
-    "shot": "src",
-    "text": "A scientist who was there tells it exactly this way.",
-    "see": "The crowd freezes into the famous photograph, black and white, held up by an old scientist who nods"
-   },
-   {
-    "shot": "fly",
-    "text": "APPLE flew, and worked for more than two years.",
-    "see": "The rocket climbs; both bulls look up at the same time"
-   },
-   {
-    "shot": "lunch",
-    "text": "And the truck? It brought the lunch.",
-    "see": "The driver arrives with forty steel tiffin boxes on his shiny truck; a bull eats one"
-   },
-   {
-    "shot": "loop",
-    "text": "And that's why, with a truck standing right there...",
-    "see": "The scientist walks past the gleaming truck with a rope in his hand, back to the first picture"
-   }
-  ],
-  "description": "The famous photo of India's APPLE satellite on a bullock cart makes people laugh. The reason behind it is brilliant.\n\nA former ISRO scientist explained it: the wooden cart gave a place with almost no metal for an antenna test in an open field. APPLE flew on 19 June 1981 and worked for over two years.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
-  "hashtags": [
-   "#shorts",
-   "#isro",
-   "#india"
-  ],
-  "tags": [
-   "isro bullock cart satellite",
-   "apple satellite",
-   "isro history",
-   "india space program",
-   "why bullock cart satellite",
-   "india facts",
-   "toonman explains"
-  ],
-  "thumb_at": 1.0,
-  "shape": {
-   "reason": "truck",
-   "compare": "echo",
-   "joke": "lunch"
-  }
- },
  "hi": {
   "title": "भारत ने सैटेलाइट बैलगाड़ी पर क्यों रखा? 🛰️",
   "title_gloss": "Why did India risk a 670 kilo satellite on 2 bulls?",
   "pick": 0,
   "hooks": [
    {
-    "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
+    "text": "करण ने 670 किलो का satellite बैलगाड़ी पर बाँध दिया। अर्जुन को लगा, ये तो पक्का गिरेगा।",
     "screen": "ये क्या है?",
-    "picture": "a scientist yanks a knot tight at the lens, a gold satellite wobbles on a bullock cart, a driver points at his truck",
+    "picture": "a scientist yanks a knot tight at the lens, a gold satellite wobbles on a bullock cart, a driver points at his truck; the driver covers his eyes because it is about to fall",
     "sound": "wood creak",
-    "gloss": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\""
+    "gloss": "Karan ties India's 670 kilo satellite to a bullock cart. Arjun is sure it will fall."
    },
    {
     "text": "आप 670 किलो का satellite दो बैलों के भरोसे छोड़ोगे? भारत ने छोड़ा।",
@@ -184,50 +58,61 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\""
+    "text": "करण ने 670 किलो का satellite बैलगाड़ी पर बाँध दिया। अर्जुन को लगा, ये तो पक्का गिरेगा।",
+    "see": "A scientist in a lab coat yanks the last knot tight right at the lens; the gold satellite wobbles on the cart; a proud driver polishes a shiny new truck and points at it"
    },
    {
     "shot": "pick",
-    "text": "उसने truck को देखा। बैलों को देखा। और बैल चुन लिए।"
+    "text": "पास में ही अर्जुन का नया truck खड़ा था, लेकिन करण ने बैल ही चुने।",
+    "see": "The truck gleams, a bull chews and burps, the scientist climbs on the cart; the driver, sure of his truck, drops his jaw"
    },
    {
     "shot": "who",
-    "text": "ये है 1981 का भारत। Satellite का नाम, APPLE।"
+    "text": "ये बात 1981 की है, और उस satellite का नाम था APPLE।",
+    "see": "Wide: dusty ISRO yard, small crowd, a paper calendar says 1981, the cart axle groans under the satellite"
    },
    {
     "shot": "sick",
-    "text": "और उसका radio गड़बड़ कर रहा है। Space में ख़राब हुआ, तो ठीक कौन करेगा?"
+    "text": "लेकिन उसके radio में गड़बड़ थी, और space में जाकर उसे कोई ठीक नहीं कर सकता था।",
+    "see": "The satellite blinks red and spits a spark; quick cut: it drifts alone in space with a tiny spanner floating past"
    },
    {
     "shot": "truck",
-    "text": "Truck पर radio की waves लोहे से टकराकर वापस आ जाती हैं।"
+    "text": "अगर करण उसे truck पर रखता, तो radio की waves लोहे से टकराकर वापस आ जातीं।",
+    "see": "What would happen: satellite on the truck, blue rings leave the aerial, hit the steel body and slap back into the driver's face"
    },
    {
     "shot": "echo",
-    "text": "कभी खाली टंकी में चिल्लाए हो? बिल्कुल वैसे ही।"
+    "text": "कभी खाली टंकी में चिल्लाए हो? आवाज़ बिल्कुल ऐसे ही लौटकर आती है।",
+    "see": "The driver shouts into an empty water tank; the echo blows his cap off"
    },
    {
     "shot": "wood",
-    "text": "पर लकड़ी उन्हें जाने देती है। लोहा नहीं, तो गूँज नहीं। Test साफ़।"
+    "text": "लेकिन बैलगाड़ी लकड़ी की थी, इसलिए waves आराम से निकल गईं, और test साफ़ हो गया।",
+    "see": "Back on the cart: the same blue rings glide through the wooden slats and away over the field; the needle settles on green"
    },
    {
     "shot": "src",
-    "text": "वहाँ काम कर चुके एक scientist यही कहानी सुनाते हैं।"
+    "text": "ये वजह वहाँ काम कर चुके एक scientist ने ही बताई है।",
+    "see": "The crowd freezes into the famous photograph, black and white, held up by an old scientist who nods"
    },
    {
     "shot": "fly",
-    "text": "APPLE उड़ा, और दो साल से ज़्यादा चला।"
+    "text": "फिर APPLE उड़ा, और दो साल से ज़्यादा चला।",
+    "see": "The rocket climbs; both bulls look up at the same time"
    },
    {
     "shot": "lunch",
-    "text": "और वो truck? वो सबका lunch लेकर आया।"
+    "text": "और अर्जुन का truck भी काम आया, क्योंकि सबका lunch उसी में आया।",
+    "see": "The driver arrives with forty steel tiffin boxes on his shiny truck; a bull eats one"
    },
    {
     "shot": "loop",
-    "text": "इसीलिए, truck सामने खड़ा था, फिर भी..."
+    "text": "इसीलिए, truck सामने खड़ा था, फिर भी...",
+    "see": "The scientist walks past the gleaming truck with a rope in his hand, back to the first picture"
    }
   ],
-  "description": "बैलगाड़ी पर रखे सैटेलाइट की फ़ोटो पर लोग हँसते हैं। पर उसके पीछे का कारण कमाल का है।\n\nISRO के एक पूर्व साइंटिस्ट के मुताबिक, लकड़ी की गाड़ी में लोहा ना के बराबर था, इसलिए एंटीना का टेस्ट खुले मैदान में हो पाया। एप्पल 19 जून 1981 को उड़ा।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "description": "बैलगाड़ी पर रखे सैटेलाइट की फ़ोटो पर लोग हँसते हैं। पर उसके पीछे का कारण कमाल का है।\n\nISRO के एक पूर्व साइंटिस्ट के मुताबिक, लकड़ी की गाड़ी में लोहा ना के बराबर था, इसलिए एंटीना का टेस्ट खुले मैदान में हो पाया। एप्पल 19 जून 1981 को उड़ा।\n\nकरण और अर्जुन हमारी कहानी के किरदार हैं। बैलगाड़ी और satellite असली हैं।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
   "hashtags": [
    "#shorts",
    "#hindifacts",
@@ -247,131 +132,61 @@
    "reason": "truck",
    "compare": "echo",
    "joke": "lunch"
+  },
+  "cast": [
+   "करण",
+   "अर्जुन"
+  ],
+  "roles": {
+   "करण": "the scientist in the lab coat",
+   "अर्जुन": "the proud truck driver"
   }
  },
- "scores": {
-  "en": {
-   "overall": 81,
-   "pass": true,
-   "under": [],
-   "hook": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
-   "parts": {
-    "hook": {
-     "score": 48
-    },
-    "opening": {
-     "score": 100,
-     "checks": {
-      "first sentence spoken in 2.8 s or less": true,
-      "no slow opener (year, definition, greeting)": true,
-      "picture starts in the middle of an action": true,
-      "on-screen words: 1 to 5, not the spoken line": true,
-      "a sound hits at 0.0 s": true
-     }
-    },
-    "pacing": {
-     "score": 88,
-     "seconds": 40.8,
-     "issues": [
-      "'hook' runs 5.5 s: split it"
-     ]
-    },
-    "title": {
-     "score": 76,
-     "issues": [
-      "mobile: a mobile feed shows about \"Why He Put India's Satellite on a...\" - check the subject survives",
-      "no-number: no number, date or name - the most reliable single fix"
-     ]
-    },
-    "human": {
-     "score": 53,
-     "note": "REVIEW"
-    },
-    "shape": {
-     "score": 100,
-     "checks": {
-      "line 1: someone does an odd thing, now (no question, no 'your')": true,
-      "someone objects within 6 s": true,
-      "the reason starts between 25 % and 55 % of the film": true,
-      "an everyday comparison the viewer has felt": true,
-      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
-     }
-    }
+ "updated": "2026-12-24T10:25:06Z",
+ "build": {
+  "rounds": 0,
+  "faults": [
+   "The story was rewritten and gets a new voice (owner: one storyteller, named people, nobody speaks). story.json has the new lines, the shot names are the same. Move cues.json and sfx.json to the new words, re-time every action to the new voice, and make each picture show what its new line says. No character talks to another in the pictures as if we should hear it."
+  ],
+  "fix_first": true,
+  "last": {
+   "scores": {
+    "hook": 86,
+    "story": 85,
+    "picture": 82,
+    "detail": 84,
+    "subtitles": 87
    },
-   "hooks": [
-    {
-     "text": "You'd never risk a 670 kilo satellite on two bulls. India did.",
-     "gloss": null,
-     "score": 68,
-     "yt": 52,
-     "ig": 83,
-     "weakest": "curiosity",
-     "picked": false
-    },
-    {
-     "text": "Would you risk a 670 kilo satellite on two bulls? India had to.",
-     "gloss": null,
-     "score": 65,
-     "yt": 48,
-     "ig": 82,
-     "weakest": "curiosity",
-     "picked": false
-    },
-    {
-     "text": "Never test a satellite on a truck. India trusted two bulls.",
-     "gloss": null,
-     "score": 61,
-     "yt": 38,
-     "ig": 83,
-     "weakest": "curiosity",
-     "picked": false
-    },
-    {
-     "text": "You'd never trust two bulls with a satellite. India did. All 670 kilos of it.",
-     "gloss": null,
-     "score": 59,
-     "yt": 49,
-     "ig": 69,
-     "weakest": "curiosity",
-     "picked": false
-    },
-    {
-     "text": "Why did India risk a 670 kilo satellite on two bulls?",
-     "gloss": null,
-     "score": 55,
-     "yt": 47,
-     "ig": 63,
-     "weakest": "address",
-     "picked": false
-    },
-    {
-     "text": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
-     "gloss": null,
-     "score": 48,
-     "yt": 41,
-     "ig": 54,
-     "weakest": "curiosity",
-     "picked": true
-    },
-    {
-     "text": "India put its satellite on a bullock cart.",
-     "gloss": null,
-     "score": 31,
-     "yt": 32,
-     "ig": 30,
-     "weakest": "stakes",
-     "picked": false
-    }
-   ]
-  },
+   "faults": [],
+   "minor": [
+    "at 15.8 s: From 15.75 to 18.0 s all four sampled frames show one blue ring at almost the same spot on the metal wall. No wave is seen leaving the satellite, hitting the metal or returning, even on the word 'back', so the main mechanism is not shown. The frames are 0.75 s apart, so check the motion in the video.",
+    "at 0.0 s: The big rope knot sits in front of his chest and his hands do not clearly grip it, so the rope looks pasted on, not tied by him.",
+    "at 26.2 s: The old scientist's head is cut off at the top of the frame as the photo shot opens; the face is only properly visible by 27.0 s.",
+    "at 29.3 s: 'Worked for more than two years' is shown only by the rocket climbing behind the bulls until 30.75 s; nothing shows the satellite working in orbit or time passing.",
+    "at 13.5 s: The space shot is plainer than the rest: the Earth is a soft, blurry blue and green shape with little surface detail.",
+    "at 32.3 s: 'It brought the lunch' is spoken as a plain fact. It works as a joke, but the story file should support it or the picture should make the joke obvious."
+   ],
+   "improve": [
+    "Truck shot, 15.75-18 s: send several blue rings from the satellite's antenna to the metal wall, flash on impact, then send red rings back into the antenna on the word 'back', matching the red echo at 21 s.",
+    "Sound: the supplied measurements contain no loudness, true peak, voice or effects data, so the sound score is a cautious estimate; confirm -14 LUFS, true peak under -1 dB and that every word is heard.",
+    "Show APPLE working in orbit with a quick 1981 to 1983 calendar flip on 'more than two years'.",
+    "Put his hands visibly on the rope in the first frame and pull the knot tight.",
+    "Add clouds, coastlines and sharper texture to the Earth in the space shot."
+   ],
+   "verdict": "A lively, well-built and clear short, but the key moment, radio waves bouncing off the truck's metal, is not visible in the sampled frames and should be fixed or checked in motion before publishing.",
+   "at": "2026-12-24T07:10:31Z"
+  }
+ },
+ "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); Hindi only",
+ "scores": {
   "hi": {
-   "overall": 89,
+   "overall": 88,
    "pass": true,
    "under": [],
-   "hook": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
+   "hook": "करण ने 670 किलो का satellite बैलगाड़ी पर बाँध दिया। अर्जुन को लगा, ये तो पक्का गिरेगा।",
    "parts": {
     "hook": {
-     "score": 48
+     "score": 42
     },
     "opening": {
      "score": 100,
@@ -385,7 +200,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 36.1,
+     "seconds": 44.7,
      "issues": []
     },
     "title": {
@@ -402,11 +217,15 @@
      "score": 100,
      "checks": {
       "line 1: someone does an odd thing, now (no question, no 'your')": true,
-      "someone objects within 6 s": true,
+      "someone doubts it within 6 s": true,
       "the reason starts between 25 % and 55 % of the film": true,
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
     }
    },
    "hooks": [
@@ -438,11 +257,11 @@
      "picked": false
     },
     {
-     "text": "इसने नया-नया satellite बैलगाड़ी पर बाँध दिया। \"गिर जाएगा। Truck तो यहीं खड़ा है।\"",
-     "gloss": "He ties a brand-new satellite to a bullock cart. \"You'll lose it. The truck is right here.\"",
-     "score": 48,
-     "yt": 41,
-     "ig": 54,
+     "text": "करण ने 670 किलो का satellite बैलगाड़ी पर बाँध दिया। अर्जुन को लगा, ये तो पक्का गिरेगा।",
+     "gloss": "Karan ties India's 670 kilo satellite to a bullock cart. Arjun is sure it will fall.",
+     "score": 42,
+     "yt": 40,
+     "ig": 44,
      "weakest": "curiosity",
      "picked": true
     },
@@ -456,340 +275,6 @@
      "picked": false
     }
    ]
-  }
- },
- "voice_characters": {
-  "en": 634,
-  "hi": 583
- },
- "updated": "2026-12-24T10:25:06Z",
- "build": {
-  "rounds": 2,
-  "faults": [],
-  "last": {
-   "scores": {
-    "hook": 86,
-    "story": 85,
-    "picture": 82,
-    "detail": 84,
-    "subtitles": 87
-   },
-   "faults": [],
-   "minor": [
-    "at 15.8 s: From 15.75 to 18.0 s all four sampled frames show one blue ring at almost the same spot on the metal wall. No wave is seen leaving the satellite, hitting the metal or returning, even on the word 'back', so the main mechanism is not shown. The frames are 0.75 s apart, so check the motion in the video.",
-    "at 0.0 s: The big rope knot sits in front of his chest and his hands do not clearly grip it, so the rope looks pasted on, not tied by him.",
-    "at 26.2 s: The old scientist's head is cut off at the top of the frame as the photo shot opens; the face is only properly visible by 27.0 s.",
-    "at 29.3 s: 'Worked for more than two years' is shown only by the rocket climbing behind the bulls until 30.75 s; nothing shows the satellite working in orbit or time passing.",
-    "at 13.5 s: The space shot is plainer than the rest: the Earth is a soft, blurry blue and green shape with little surface detail.",
-    "at 32.3 s: 'It brought the lunch' is spoken as a plain fact. It works as a joke, but the story file should support it or the picture should make the joke obvious."
-   ],
-   "improve": [
-    "Truck shot, 15.75-18 s: send several blue rings from the satellite's antenna to the metal wall, flash on impact, then send red rings back into the antenna on the word 'back', matching the red echo at 21 s.",
-    "Sound: the supplied measurements contain no loudness, true peak, voice or effects data, so the sound score is a cautious estimate; confirm -14 LUFS, true peak under -1 dB and that every word is heard.",
-    "Show APPLE working in orbit with a quick 1981 to 1983 calendar flip on 'more than two years'.",
-    "Put his hands visibly on the rope in the first frame and pull the knot tight.",
-    "Add clouds, coastlines and sharper texture to the Earth in the space shot."
-   ],
-   "verdict": "A lively, well-built and clear short, but the key moment, radio waves bouncing off the truck's metal, is not visible in the sampled frames and should be fixed or checked in motion before publishing.",
-   "at": "2026-12-24T07:10:31Z"
-  },
-  "fix_first": false,
-  "fixes": 1
- },
- "qa": {
-  "en": {
-   "score": 84,
-   "pass": true,
-   "owner_approved": false,
-   "scores": {
-    "hook": 87,
-    "story": 85,
-    "picture": 80,
-    "detail": 82,
-    "sound": 85,
-    "subtitles": 84
-   },
-   "why": [],
-   "verdict": "Not yet: a strong, funny and good-looking film, but the truck shot that must explain the whole idea shows one unchanging blue ring instead of waves hitting metal and bouncing back.",
-   "best": "The hook works at once: a sweating scientist yanks a knot in frame 1, then a cut shows the gold APPLE satellite on a cart behind two deadpan bulls by 0.8 s.",
-   "improve": [
-    "Truck shot, 15.7-18.2 s: send several blue rings from the satellite's horn to the metal wall, flash on impact, then send red rings back into the satellite, using the same red echo colour as the tank shot.",
-    "Put the scientist's hand on the rope in the last shot and let the rope hang and swing, so it leads cleanly into the knot in frame 1.",
-    "Show APPLE working in orbit, for example with a signal reaching a TV or a dish, on 'worked for more than two years'.",
-    "Start the photo shot wider so the old scientist's face is fully visible on the word 'scientist'.",
-    "Give the small white subtitle words a thicker dark outline or a larger size."
-   ],
-   "faults": [
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "C2",
-     "what": "The small white 'He ties a' sits on the pale rope knot and is hard to read in the first 0.6 s."
-    },
-    {
-     "t": 3.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white subtitle words are hard to read over busy areas: 'right' sits against the driver's yellow cloth here, and 'He ties a' sits on the cream rope at 0.0-0.6 s."
-    },
-    {
-     "t": 15.75,
-     "serious": false,
-     "rule": "P9",
-     "what": "The satellite is cropped at the left edge for the whole truck shot, so the source of the waves is hard to read."
-    },
-    {
-     "t": 17.25,
-     "serious": true,
-     "rule": "P4",
-     "what": "While the voice says radio waves hit the metal and 'bounce right back', all four sampled frames from 15.75 to 18.0 s show a single blue ring of almost the same size at the same place on the truck wall. No wave is seen leaving the horn or returning. Judged from stills 0.75 s apart, so check the motion between them.",
-     "confirmed": false,
-     "check": "The larger frames show the wave moving. Just before, a blue ring is leaving the horn, with a red ring close to the horn too. At the moment, the blue ring is on the metal wall. Just after, a red ring is on its way back toward the horn, with pale impact ripples on the wall. The outgoing wave, the hit and the bounce are all visible, so the single static ring came from the timing of the sampled stills."
-    },
-    {
-     "t": 17.3,
-     "serious": true,
-     "rule": "P4",
-     "what": "While the voice says radio waves hit the metal and bounce right back, all four sampled frames from 15.75 to 18.0 s show a single blue ring of the same size at the same spot on the truck wall. No outgoing or returning wave is visible, so the key mechanism is not shown. The frames are 0.75 s apart, so motion between them cannot be ruled out; check this shot in the video.",
-     "confirmed": false,
-     "check": "Not a real fault. The larger frames show the wave moving. Just before, a small blue ring is leaving the drum next to a red ring. At the moment, the blue ring is larger and has reached the metal wall. Just after, pale impact ripples spread on the wall and a red ring is back between the wall and the drum. Outgoing, hit and returning waves are all visible, so the single static ring came from the 0.75 s sampling matching the animation's loop."
-    },
-    {
-     "t": 26.25,
-     "serious": false,
-     "rule": "P9",
-     "what": "The old scientist's head is cut off by the top of the frame and mostly hidden behind the photo just as the voice introduces them; it is fixed by 27.0 s."
-    },
-    {
-     "t": 26.25,
-     "serious": false,
-     "rule": "P9",
-     "what": "The old scientist's head is cut off at the top of the frame and his hands are at the edges as the shot begins; it is framed properly by 27.0 s."
-    },
-    {
-     "t": 30.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The words 'worked for more than two years' play over the rocket still climbing past the bulls; the satellite is never shown working in orbit."
-    },
-    {
-     "t": 30.0,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white 'than two' overlaps the white legs of the bulls and has weak contrast."
-    },
-    {
-     "t": 30.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "'Worked for more than two years' is shown only with the rocket climbing and the bulls watching, never the satellite working in orbit."
-    },
-    {
-     "t": 33.0,
-     "serious": false,
-     "rule": "P3",
-     "what": "From 33.0 to 34.5 s the rope lies as a stiff diagonal bar across the scientist's body with a loop hanging in the air, while both hands are down at the sides, so nobody seems to hold it."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.0 LUFS, true peak -1.5 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "99% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 14.19 vs median 5.64 after 2 s"
-    },
-    "cuts": {
-     "status": "PASS",
-     "note": "27 cuts, longest shot 2.5s, cuts in first 2 s: 3"
-    },
-    "look vs references": {
-     "status": "PASS",
-     "note": "at or above the reference band on all six [72 frames]"
-    },
-    "every frame": {
-     "status": "PASS",
-     "note": "1080 frames, black patches at: none"
-    }
-   },
-   "seconds": 36.02,
-   "at": "2026-12-24T10:25:06Z"
-  },
-  "hi": {
-   "score": 84,
-   "pass": true,
-   "owner_approved": false,
-   "scores": {
-    "hook": 87,
-    "story": 86,
-    "picture": 85,
-    "detail": 85,
-    "sound": 82,
-    "subtitles": 76
-   },
-   "why": [],
-   "verdict": "Publishable: the hook is strong, the echo mechanism is clear, the world is rich and the ending loops, with only small caption-spacing and staging flaws; sound is scored from the measurements only, and I saw stills, not motion.",
-   "best": "The metal-truck echo, the shout into the empty tank and the waves passing through the wooden cart explain the science in pictures alone.",
-   "improve": [
-    "Add line spacing between the key word and the small lines so no matra or chandrabindu is touched or covered.",
-    "Keep the bulls in place through the wooden-cart shot, or show them being led away.",
-    "Turn the blue disc on the grille into a readable badge, or remove it.",
-    "Show a footboard under the driver at 30.75 s and move the red toolbox out of the lunch joke.",
-    "Frame the launch wider so the whole rocket is visible."
-   ],
-   "faults": [
-    {
-     "t": 1.6,
-     "serious": false,
-     "rule": "C3",
-     "what": "'पर बाँध दिया' sits so close under 'बैलगाड़ी' that it touches the dot of ड़."
-    },
-    {
-     "t": 2.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "A plain flat blue disc sits on the truck grille in every truck shot and reads as a stray placeholder, not a badge."
-    },
-    {
-     "t": 12.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The highlighted word is the helper verb 'रहा', which carries no meaning; 'गड़बड़' is the word that matters in this sentence."
-    },
-    {
-     "t": 20.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "The red echo rings cross the driver's cap and body, and the front ring ends in a loose arc on the chest, which looks a little messy."
-    },
-    {
-     "t": 21.0,
-     "serious": false,
-     "rule": "C4",
-     "what": "The small line 'वैसे ही' sits so tight under 'बिल्कुल' that the ु matra seems covered and the word reads like 'बिल्कल'. It is clear at 20.25 s, before the second line appears. Judged from a reduced frame, so check it at full size."
-    },
-    {
-     "t": 21.0,
-     "serious": true,
-     "rule": "C4",
-     "what": "When 'वैसे ही' appears under the key word, it seems to hide the ु matra, so 'बिल्कुल' reads as 'बिल्कल'; the matra is visible at 20.25 before the second line arrives. Judged from the contact sheet because I could not zoom in, so confirm on the full-size frame.",
-     "confirmed": false,
-     "check": "Not confirmed, because none of the three frames shows the reported moment. 'वैसे ही' does not appear in any of them. In _1 and _2, 'बिल्कुल' stands alone with its ु matra fully visible and readable. The risk is plausible: in _0 the second line 'हो?' sits at about y 940-985, and the matra reaches down to about y 965 near the centre, so a centred 'वैसे ही' could overlap it. Checking this needs a full-size frame with both lines on screen."
-    },
-    {
-     "t": 22.5,
-     "serious": false,
-     "rule": "P3",
-     "what": "A bull is visible in front of the cart at 21.75 s, but by 22.5 s the shaft ends in empty air with no bull, which looks like a continuity slip."
-    },
-    {
-     "t": 22.5,
-     "serious": false,
-     "rule": "P3",
-     "what": "A bull is visible in front of the cart at 21.75, but by 22.5-23.25 the shaft sticks out with no bull and the scientist stands on that side, so the cart looks unhitched."
-    },
-    {
-     "t": 24.0,
-     "serious": false,
-     "rule": "C3",
-     "what": "The caption lines are too tight: 'तो' touches the chandrabindu of 'गूँज'. The same crowding shows at 21.75 s between 'पर लकड़ी' and 'उन्हें'."
-    },
-    {
-     "t": 24.0,
-     "serious": false,
-     "rule": "C4",
-     "what": "Same tight line spacing: the ू of 'गूँज' is crowded by 'नहीं' below it and is hard to read."
-    },
-    {
-     "t": 26.25,
-     "serious": false,
-     "rule": "P9",
-     "what": "The old scientist's shot opens with the head cut off at the top and the face hidden behind the photo; it is clear by 27.0."
-    },
-    {
-     "t": 28.5,
-     "serious": false,
-     "rule": "P9",
-     "what": "The rocket's nose is cut off by the top of the frame in the launch shot."
-    },
-    {
-     "t": 30.75,
-     "serious": false,
-     "rule": "P3",
-     "what": "The driver hangs beside the truck cab with no clear footboard under the feet, so they seem to float."
-    },
-    {
-     "t": 31.5,
-     "serious": false,
-     "rule": "P9",
-     "what": "The large red toolbox in the foreground covers the bull's legs and competes with the tiffin, which is the point of the joke."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.0 LUFS, true peak -1.7 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "91% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 14.52 vs median 5.26 after 2 s"
-    },
-    "cuts": {
-     "status": "PASS",
-     "note": "28 cuts, longest shot 2.6s, cuts in first 2 s: 3"
-    },
-    "look vs references": {
-     "status": "PASS",
-     "note": "at or above the reference band on all six [72 frames]"
-    },
-    "every frame": {
-     "status": "PASS",
-     "note": "1085 frames, black patches at: none"
-    }
-   },
-   "seconds": 36.19,
-   "at": "2026-12-24T10:25:06Z"
   }
  }
 }

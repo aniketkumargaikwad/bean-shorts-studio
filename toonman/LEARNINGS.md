@@ -22,9 +22,9 @@
   one shape, a person doing something that looks stupid, the median was near 29,600, ten passed 40,000 and one reached 4.6 million
   ("Why He Ruined His Brand-New Driveway"). (Its 50 most viewed Shorts; other things changed too, so it is strong evidence, not proof.)
 - "Deep Cut Explained" (23,000): "How Did We Invent the Fishing Rod?" 2.4 million.
-- The shape of the 4.6M one: 0 s odd act, 3 s an objection in quotes, 10 s the sensible neighbour does it "right", 25 s it goes wrong for him,
+- The shape of the 4.6M one: 0 s odd act, 3 s an objection in quotes (ours is told by the storyteller: the owner heard our quoted lines as a second speaker, 25 Dec 2026), 10 s the sensible neighbour does it "right", 25 s it goes wrong for him,
   30 s "Ever snapped a chocolate bar?", 50 s the last line runs into the first.
 
 ## Never
-- Copy another channel's topic, words or pictures. Take the shape only; our topics are Indian first.
+- Copy another channel's topic, words or pictures. Take the shape only, and our own way of telling it: one storyteller, named people, nobody speaks.
 - Bend a fact for the shape.

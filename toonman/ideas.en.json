@@ -1,0 +1,39 @@
+[
+ {
+  "id": "cutrope",
+  "series": "world",
+  "topic": "He orders them to cut the rope of his own lift",
+  "hook": "He stands in the lift and shouts, cut the rope.",
+  "why": "Otis safety brake, 1850s",
+  "status": "idea"
+ },
+ {
+  "id": "railgap",
+  "series": "trains",
+  "topic": "Why they left gaps in a brand-new railway line",
+  "hook": "They leave a gap in every brand-new rail. \"You missed a bit.\"",
+  "why": "Heat makes rails longer; welded rails are held instead",
+  "status": "idea"
+ },
+ {
+  "id": "trainbrake",
+  "series": "trains",
+  "topic": "Why a train stops by itself when it breaks in two",
+  "hook": "Your train just broke in 2. So why didn't you crash?",
+  "status": "idea"
+ },
+ {
+  "id": "planetyre",
+  "series": "everyday",
+  "topic": "Why plane tyres are filled with nitrogen, not air",
+  "hook": "Never pump your plane's tyres with air. They'd explode.",
+  "status": "idea"
+ },
+ {
+  "id": "shiplaunch",
+  "series": "ships",
+  "topic": "Why some ships are launched sideways",
+  "hook": "",
+  "status": "idea"
+ }
+]

@@ -1,14 +1,15 @@
 # ToonMan stories, fully in the cloud: write -> score -> voice -> build -> preview + strict review + repairs -> full HD
-# render -> quality gate -> posting queue. Started by the Cloudflare Worker (STUDIO_JOBS); leaves at once while enough
+# render -> quality gate -> posting queue. One run works for one channel (lang), so the two channels are made side by side. Started by the Cloudflare Worker (STUDIO_JOBS); leaves at once while enough
 # finished videos wait. A run that ends early is continued by the next one (toonman/build.py).
 # The 3D engine and all pictures stay on the owner's Drive: this repo is public.
 name: toon
 on:
   workflow_dispatch:
     inputs:
+      lang: {description: "channel: en (worldwide stories) or hi (Indian stories)", type: choice, options: [hi, en], default: hi}
       story: {description: "one story id (empty = next one)", default: ""}
 permissions: {contents: write}
-concurrency: {group: toon, cancel-in-progress: false}
+concurrency: {group: "toon-${{ inputs.lang }}", cancel-in-progress: false}
 env: {PYTHONUTF8: "1", DRIVE: "gdrive:YoutubeAutomation/StudioShorts"}
 jobs:
   make:
@@ -23,18 +24,21 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - id: b
-        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
         run: python toonman/build.py run
       - name: Save the story, its scores and its state
         if: always()
         env: {PUSH_URL: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"}
         run: |
           git config user.name toonman-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add toonman/stories toonman/ideas.json toonman/dashboard.json; git diff --cached --quiet && exit 0
+          git add toonman/stories toonman/ideas.*.json toonman/dashboard.json; git diff --cached --quiet && exit 0
           git commit -qm "Story: ${{ steps.b.outputs.id || 'progress' }}"
           for n in 1 2 3 4 5; do
             git push -q "$PUSH_URL" HEAD:main && exit 0
-            git pull -q --rebase -X theirs "$PUSH_URL" main || git rebase --abort; sleep $((n * 4))
+            git pull -q --rebase -X theirs "$PUSH_URL" main || { git rebase --abort || true; }
+            # the other channel's run may have saved in between: build the dashboard file from both
+            python toonman/score.py --all && git add toonman && { git diff --cached --quiet || git commit -qm "Story: dashboard"; }
+            sleep $((n * 4))
           done; exit 1
   render:
     needs: make

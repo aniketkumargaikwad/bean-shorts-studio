@@ -375,7 +375,7 @@
      "score": 100,
      "checks": {
       "line 1: someone does an odd thing, now (no question, no 'your')": true,
-      "someone objects within 6 s": true,
+      "someone doubts it within 6 s": true,
       "the reason starts between 25 % and 55 % of the film": true,
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
@@ -495,7 +495,7 @@
      "score": 100,
      "checks": {
       "line 1: someone does an odd thing, now (no question, no 'your')": true,
-      "someone objects within 6 s": true,
+      "someone doubts it within 6 s": true,
       "the reason starts between 25 % and 55 % of the film": true,
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true

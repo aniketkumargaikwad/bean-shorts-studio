@@ -137,12 +137,11 @@
       "'l0' runs 5.9 s: split it",
       "'l2' runs 8.4 s: split it",
       "'l4' runs 7.0 s: split it",
-      "no question to the viewer for 27 s (at 27 s)",
       "'l7' runs 6.2 s: split it",
       "'l8' runs 6.5 s: split it",
       "'l9' runs 5.6 s: split it",
-      "no question to the viewer for 28 s (at 55 s)",
       "'l12' runs 7.0 s: split it",
+      "no line asks the viewer something",
       "voice text must be plain: no [tags], no <break>, no exclamation marks",
       "71 s long, aim 30 to 45"
      ]

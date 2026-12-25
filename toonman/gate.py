@@ -94,10 +94,11 @@ def measured(video, text, lang, sounds=None):
 
 def look(video, dur, story, lang, m, d):
     tiles(video, d / "hook.jpg", 0, 0.2, 12, 4)
-    sheets, t = [], 0.0
+    dur = min(dur, float(vq.probe(video)["format"]["duration"])); sheets, t = [], 0.0
     while t < dur - 0.3:
-        n = min(12, max(1, int((dur - t) / 0.75)))
-        tiles(video, d / f"sheet{len(sheets) + 1}.jpg", round(t, 2), 0.75, n, 4); sheets.append(f"sheet{len(sheets) + 1}.jpg"); t += 9.0
+        a = max(0.0, min(t, dur - 2.4))   # the last sheet starts a little earlier: one that began 0.7 s before the end got no picture and stopped the run (25 Dec 2026)
+        n = min(12, max(1, int((dur - a) / 0.75)))
+        tiles(video, d / f"sheet{len(sheets) + 1}.jpg", round(a, 2), 0.75, n, 4); sheets.append(f"sheet{len(sheets) + 1}.jpg"); t += 9.0
     s = story[lang]
     script = "\n".join(l["text"] for l in s["lines"])
     r = claude(f"""You are the strict final reviewer of a cartoon Shorts channel. Decide if this video may be published.

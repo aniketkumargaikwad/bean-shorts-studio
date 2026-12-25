@@ -111,21 +111,24 @@ job lives on this account: not worth the risk.
 
 ## Part F. How it runs by itself (since 23 Dec 2026)
 
-Everything is in `toonman/` and `.github/workflows/toon.yml`. The Cloudflare timer starts it four times a day; it leaves at once while four
-finished videos wait per channel.
+Everything is in `toonman/` and `.github/workflows/toon.yml`. The Cloudflare timer starts it four times a day for each channel, side by side; a run
+leaves at once while four finished videos wait for its channel. Since 25 Dec 2026 each channel has its own stories: English worldwide
+subjects, Hindi Indian ones.
 
 | Step | Who | File |
 |---|---|---|
-| Topic, facts, 8+ hooks, script in both languages | Claude (cloud) | `toonman/prompts/write.md` |
+| Topic, facts, 8+ hooks, script for that channel, told by one storyteller about two named people | Claude (cloud) | `toonman/prompts/write.md`, `toonman/ideas.<en\|hi>.json` |
 | Script scores: hook 65+, first 2 s 80+, overall 75+, or rewrite | ig-reel, yt-script, yt-package, ig-human scorers | `toonman/score.py` |
-| Voice: Bunty V2, Brian V2 (about 1,700 AI Awaaz characters a story) | AI Awaaz | `toonman/build.py` |
+| Listener: hears the lines in one voice, sends back any that sound like a character talking | a second Claude | `toonman/prompts/listen.md` |
+| Voice: Bunty V2 or Brian V2 (about 850 AI Awaaz characters a story) | AI Awaaz | `toonman/build.py` |
 | Characters, sets, camera, sounds | Claude (cloud) in the Three.js engine | `toonman/prompts/build.md` |
 | Full small preview, strict review, repairs (up to 6 reviews) | a second Claude | `toonman/gate.py`, `toonman/QUALITY_BAR.md` |
-| Full HD render on 18 machines | GitHub | `toon.yml` |
+| Full HD render on 9 machines a channel | GitHub | `toon.yml` |
 | Quality gate on the finished file; under the bar = held, never posted | measured + looked at | `toonman/gate.py` |
+| Your OK: a finished video waits under *Not approved* until you approve it | you | dashboard |
 | Posting, first comment, statistics | YTAutomation, hourly | `engine/tick.py` |
 
-- The engine (sets, characters, tools) is private: Drive `StudioShorts/_engine/engine.tgz`, never in this public repo. Each story that passes
+- The engine (sets, characters, tools) is private: Drive `StudioShorts/_engine/engine.<en|hi>.tgz` (engine.tgz is the common start), never in this public repo. Each story that passes
   adds its sets and roles to it.
 - **New owner note about quality? Add it to `toonman/QUALITY_BAR.md` the same day.** Builder and reviewer both read it.
 - Check a video made anywhere else: put it on Drive as `StudioShorts/_gate/<id>.<en|hi>.mp4`, add `toonman/stories/<id>.json`, run *toon gate*.
