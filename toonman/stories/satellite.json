@@ -1,7 +1,7 @@
 {
  "id": "satellite",
  "order": 6,
- "status": "scripted",
+ "status": "voiced",
  "series": "india",
  "topic": "Why India carried the APPLE satellite on a bullock cart",
  "why": "A photo every Indian knows, with a clever reason almost nobody knows",
@@ -73,12 +73,12 @@
    },
    {
     "shot": "sick",
-    "text": "लेकिन उसके radio में गड़बड़ थी, और space में जाकर उसे कोई ठीक नहीं कर सकता था।",
-    "see": "The satellite blinks red and spits a spark; quick cut: it drifts alone in space with a tiny spanner floating past"
+    "text": "लेकिन उसके radio में गड़बड़ थी, इसलिए उड़ने से पहले खुले मैदान में उसका test होना था।",
+    "see": "The satellite blinks red and spits a spark; quick cut: it drifts alone in space with a tiny spanner floating past; back on the ground the scientist points at the open field"
    },
    {
     "shot": "truck",
-    "text": "अगर करण उसे truck पर रखता, तो radio की waves लोहे से टकराकर वापस आ जातीं।",
+    "text": "test में radio की waves दूर जानी थीं, लेकिन truck का लोहा उन्हें वापस लौटा देता।",
     "see": "What would happen: satellite on the truck, blue rings leave the aerial, hit the steel body and slap back into the driver's face"
    },
    {
@@ -93,7 +93,7 @@
    },
    {
     "shot": "src",
-    "text": "ये वजह वहाँ काम कर चुके एक scientist ने ही बताई है।",
+    "text": "और ये वजह ISRO में काम कर चुके एक scientist ने बताई है।",
     "see": "The crowd freezes into the famous photograph, black and white, held up by an old scientist who nods"
    },
    {
@@ -108,7 +108,7 @@
    },
    {
     "shot": "loop",
-    "text": "इसीलिए, truck सामने खड़ा था, फिर भी...",
+    "text": "लेकिन satellite के लिए वो truck ठीक नहीं था, इसीलिए...",
     "see": "The scientist walks past the gleaming truck with a rope in his hand, back to the first picture"
    }
   ],
@@ -142,10 +142,11 @@
    "अर्जुन": "the proud truck driver"
   }
  },
- "updated": "2026-12-24T10:25:06Z",
+ "updated": "2026-12-25T10:49:22Z",
  "build": {
   "rounds": 0,
   "faults": [
+   "The engine's checks fail:\ncue 'lose' (hi): 'गिर' is not said in shot 'hook'. Words there: करण ने 670 किलो का satellite बैलगाड़ी पर बाँध दिया। अर्जुन को लगा, ये तो पक्का गिरेगा।",
    "The story was rewritten and gets a new voice (owner: one storyteller, named people, nobody speaks). story.json has the new lines, the shot names are the same. Move cues.json and sfx.json to the new words, re-time every action to the new voice, and make each picture show what its new line says. No character talks to another in the pictures as if we should hear it."
   ],
   "fix_first": true,
@@ -200,7 +201,7 @@
     },
     "pacing": {
      "score": 100,
-     "seconds": 44.7,
+     "seconds": 45.8,
      "issues": []
     },
     "title": {
@@ -276,5 +277,9 @@
     }
    ]
   }
+ },
+ "listened": "2026-12-25T10:47:43Z",
+ "voice_characters": {
+  "hi": 731
  }
 }
