@@ -1,7 +1,7 @@
 {
  "id": "icetrees",
  "order": 9,
- "status": "building",
+ "status": "rendering",
  "series": "everyday",
  "topic": "Why fruit farmers cover their own blossoming trees in ice on a freezing night",
  "why": "Freezing your own trees to save them from freezing looks like madness in the first second, the ice-coated orchard is a striking picture, and everyone everywhere eats apples; the reason turns a common belief upside down (freezing gives heat)",
@@ -293,12 +293,40 @@
   }
  },
  "listened": "2026-12-25T11:20:07Z",
- "updated": "2026-12-25T11:21:33Z",
+ "updated": "2026-12-25T17:56:43Z",
  "voice_characters": {
   "en": 1606
  },
  "build": {
-  "rounds": 0,
-  "faults": []
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 88,
+    "story": 85,
+    "picture": 82,
+    "detail": 76,
+    "subtitles": 87
+   },
+   "faults": [],
+   "minor": [
+    "at 24.0 s: The big ice ring around the flower covers about half of Ted's face until about 24.8 s, then slides partly out of the left edge by 26.3-27.0 s.",
+    "at 24.75 s: Soft blue patches lie over Ted's hat, face, jacket and arm, and his mouth turns blue at 27.0 s; they look more like a colour stain than cold mist.",
+    "at 33.75 s: The ice shell around the flower sits over Ted's mouth and turns half of his moustache white until about 34.5 s, so his expression is hard to read.",
+    "at 32.25 s: 'Real fruit farmers do this too' shows only the invented Ted standing and waving, so the proof beat is spoken but not shown.",
+    "at 9.75 s: 'Went to bed' shows Fred standing in the orchard in a nightcap and his day clothes, with no bed or bedroom.",
+    "at 12.0 s: The close-up flower freezes and then turns brown, but Fred's trees behind it stay full of healthy pink blossom through 15.0 s.",
+    "at 41.25 s: Fred's oval ground shadow is drawn across the fence pickets, and his notebook has no clear hand holding it."
+   ],
+   "improve": [
+    "Move the ice ring at 24-27 s and the ice shell at 33.75 s away from Ted's face, and keep the ring fully in frame.",
+    "Remove or lighten the blue patches over Ted at 24-27 s so they read as mist.",
+    "Show other farmers and a wide orchard under sprinklers on 'Real fruit farmers do this too', so the proof is seen.",
+    "Put Fred in a bed or at a lit bedroom window for 'went to bed'.",
+    "Turn the blossom on Fred's background trees white or brown when his flower dies."
+   ],
+   "verdict": "Publishable: a strong moving hook, a clear and correct mechanism, a funny payoff and a clean loop, with some untidy overlaps in the middle but nothing that breaks the film. Sound is scored without hearing it, and the supplied measurements do not cover loudness or voice.",
+   "at": "2026-12-25T17:56:28Z"
+  }
  }
 }
