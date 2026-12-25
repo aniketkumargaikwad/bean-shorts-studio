@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "ready",
+ "status": "held",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -302,7 +302,201 @@
    ]
   }
  },
- "updated": "2026-12-24T05:15:02Z",
+ "updated": "2026-12-25T11:56:31Z",
  "made_elsewhere": true,
- "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); new voices, picture re-cut to them"
+ "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); new voices, picture re-cut to them",
+ "qa": {
+  "en": {
+   "score": 77,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 82,
+    "story": 73,
+    "picture": 76,
+    "detail": 70,
+    "sound": 85,
+    "subtitles": 78
+   },
+   "why": [
+    "16.5 s: From about 15.8 to 17.3 s the 'giant spoon' is two separate banana-like yellow pieces. The bowl only touches the tip of the pipe elbow, with no handle or bracket, so it seems to float. This is the central object of the story and it does not read as a spoon.",
+    "story scored 73, needs 75",
+    "detail scored 70, needs 75",
+    "average 77, needs 80"
+   ],
+   "verdict": "Do not publish yet: the film is lively and well lit, but the key scoop shot looks like two loose yellow pieces instead of a giant spoon, and a true, dated invention is credited to an invented Tim.",
+   "best": "The cutaway at 19.5-21.0 s, with water shooting up the pipe and filling the tank while the fireman's face changes from shock to joy, explains the idea at a glance.",
+   "improve": [
+    "Rebuild the scoop as one clear spoon, with a bowl and a handle hinged to the pipe under the tender, and show it swinging down into the trough on the word 'drops'.",
+    "Use the real inventor's name, John Ramsbottom, or word the story so that an invented Tim is not credited with the real invention.",
+    "Brighten the start of the storm shot and show the scoop hitting the trough during the tease line.",
+    "Give the ending a last visual joke, such as water pouring out of Jim's hat as he takes it off.",
+    "Remove the hammer ghosts on the first frame and bring the trough fully into view by 1.0 s.",
+    "Replace the blotchy tender texture and add foreground objects to the 84-mile shot.",
+    "Add more space between the big key word and the caption line below it."
+   ],
+   "faults": [
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Faint ghost copies of the hammer hang in the sky on the first frame and again near 1.0 s. They look more like a render error than motion blur."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Faint ghost copies of the hammer hang in the sky on the first frame and again at about 1.0 s. They look like a rendering error rather than motion blur."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "H2",
+     "what": "At 1.0 s the trough is only a partly cropped strip at the left edge. It becomes large and clear at about 1.4 s, after the cut."
+    },
+    {
+     "t": 1.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The line 'between the rails' touches the descender of the big word 'trough', and the small 'a' sits far off to the left, so the caption block looks untidy."
+    },
+    {
+     "t": 1.6,
+     "serious": false,
+     "rule": "C3",
+     "what": "The caption layout is untidy: a tiny 'a' sits far to the left of 'trough', and the tail of the 'g' runs into 'between the rails' below."
+    },
+    {
+     "t": 4.5,
+     "serious": false,
+     "rule": "C3",
+     "what": "The red key word 'mad' sits on Jim's maroon waistcoat and dark coat, so the punch word has weak contrast."
+    },
+    {
+     "t": 5.25,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm shot opens almost black, with no character and only a hammer readable in the corner. It is a weak frame just as the story turns."
+    },
+    {
+     "t": 5.25,
+     "serious": false,
+     "rule": "P5",
+     "what": "The storm opens on a very dark shot with no character. Only the hammer and a small lit window are readable, so energy dips right after the laugh."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The line about what the trough did plays over Tim smirking in front of passing carriages. The trough is not seen doing anything, so the tease stays vague."
+    },
+    {
+     "t": 11.25,
+     "serious": false,
+     "rule": "P2",
+     "what": "The side of the green tender is a large flat panel with blurry dark blotches, which looks like a low-quality texture beside the detailed characters. It stays on screen until about 12.8 s."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P2",
+     "what": "The green tender side is a large flat panel with blotchy dark stains. It looks like a cheap texture next to the detailed characters."
+    },
+    {
+     "t": 15.0,
+     "serious": true,
+     "rule": "S10",
+     "what": "This is a true story with a real year, a real train (the Irish Mail) and a real 84-mile run, but 'Tim's answer' credits the invention to a made-up person. The real inventor was John Ramsbottom, and the bar says true stories keep the real names. I judged this from general knowledge, as the story file was not supplied.",
+     "confirmed": false,
+     "check": "Not confirmed. The frames only show a cartoon character thinking and holding a spoon, with no visible fault. The complaint is about story facts and naming, drawn from general knowledge; the frames cannot establish it, and a normal viewer would not notice it."
+    },
+    {
+     "t": 16.0,
+     "serious": true,
+     "rule": "S10",
+     "what": "This is a true story (1860, the Irish Mail, 84 miles), but the invention is credited to an invented 'Tim'. The water trough was John Ramsbottom's, and the bar says true stories keep the real names. Check this against the story file.",
+     "confirmed": false,
+     "check": "Not confirmed. The frames show only the character with a spoon and, later, the caption word 'Tim's'. They don't show a true-story claim, a date or an invention credit. No story file was in the folder, so I could not check the naming claim. It is a script or fact question, not a visible fault in these frames, and should be checked against the story file separately."
+    },
+    {
+     "t": 16.5,
+     "serious": true,
+     "rule": "P3",
+     "what": "From about 15.8 to 17.3 s the 'giant spoon' is two separate banana-like yellow pieces. The bowl only touches the tip of the pipe elbow, with no handle or bracket, so it seems to float. This is the central object of the story and it does not read as a spoon.",
+     "confirmed": true,
+     "check": "The frames at and just after the moment show two separate yellow banana-like pieces under the train. The bowl only touches the tip of the pipe elbow, with no handle, bracket or join, so it seems to float. It is large, central and held on screen, and it looks nothing like the grey spoon the character held just before, so a normal viewer would notice that it does not read as a spoon."
+    },
+    {
+     "t": 17.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say the spoon drops under the engine, but in the sampled frames it is already hanging low when the shot opens and barely changes until the splash at 18.0 s. No clear drop is visible."
+    },
+    {
+     "t": 17.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say the spoon drops under the engine, but it is already down at the trough when the shot starts. No clear drop is visible in the sampled frames, and there is no splash until about 18 s."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "P2",
+     "what": "In the 84-mile shot the lower third or more is empty, smeared snow, with little foreground detail and a nearly unchanged side view for about 2 to 3 s."
+    },
+    {
+     "t": 28.5,
+     "serious": false,
+     "rule": "S7",
+     "what": "The 84-mile run is the only proof that this is real, and it plays over a plain side view with an empty lower half. There is no map, station sign or source."
+    },
+    {
+     "t": 32.25,
+     "serious": false,
+     "rule": "S8",
+     "what": "The ending is a quiet hat tip, with no new surprise or joke after the soaking at 26 s. The last line loops into the first, but the final image is mild."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 10.24 vs median 4.88 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "20 cuts, longest shot 3.2s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "WARN",
+     "note": "13% flat frames [67 frames]"
+    }
+   },
+   "seconds": 33.8,
+   "at": "2026-12-25T11:56:31Z"
+  }
+ }
 }
