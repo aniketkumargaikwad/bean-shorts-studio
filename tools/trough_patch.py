@@ -1,6 +1,6 @@
 """Puts re-rendered frames into the finished plate of the water-trough film (same grade as tools/finish_full.sh), then trough_retime.py can cut it again.
 
-    python tools/trough_patch.py <en|hi> <folder with 0749.png ...>     studio/public/3d/trough_full_<lang>.mp4 (the plate before is kept as *_before.mp4)
+    python tools/trough_patch.py <en|hi> <folder with 0749.png ...>     studio/public/3d/trough_full_<lang>.mp4 (the plate before is kept in studio3d/out/plates_before/)
 """
 import subprocess, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ def reader(*args):
 
 
 def main(lang, folder):
-    plate = ROOT / f"studio/public/3d/trough_full_{lang}.mp4"; keep = plate.with_name(plate.stem + "_before.mp4"); new = plate.with_name(plate.stem + "_new.mp4")
+    plate = ROOT / f"studio/public/3d/trough_full_{lang}.mp4"; keep = ROOT / f"studio3d/out/plates_before/{plate.stem}_before.mp4"   # outside public/: Remotion copies that folder for every render; new = plate.with_name(plate.stem + "_new.mp4")
     nums = sorted(int(p.stem) for p in Path(folder).glob("*.png")); a, b = nums[0], nums[-1]
     assert nums == list(range(a, b + 1)), "frames are missing"
     src = keep if keep.exists() else plate   # always from the untouched plate
@@ -29,7 +29,7 @@ def main(lang, folder):
         enc.stdin.write(frame); n += 1
     enc.stdin.close(); assert enc.wait() == 0 and n > b, (n, b)
     if not keep.exists():
-        plate.rename(keep)
+        keep.parent.mkdir(parents=True, exist_ok=True); plate.rename(keep)
     new.replace(plate); print(f"{lang}: {n} frames, {a}-{b} replaced")
 
 
