@@ -5,7 +5,7 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 
 ## 1. Hook (first 2 seconds)
 - H1 hard: frame 1 is already moving and shows a face or an action mid-way. Never a still picture, a logo, an empty set or a fade-in.
-- H2 hard: the odd thing the first sentence names is visible and large by 1.0 s.
+- H2 hard: the odd thing the first sentence and the title name is visible and large by 1.0 s (the title and line 1 are about the same thing).
 - H3 hard: the voice starts within 0.3 s, natural and sure, like a person telling a friend. Never acted, never like a newsreader.
 - H4: something changes on screen at least twice in the first 2 s (expression, camera, object, cut).
 - H5: a sound hits in the first 0.3 s.
