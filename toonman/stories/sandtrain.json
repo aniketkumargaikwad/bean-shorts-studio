@@ -1,7 +1,7 @@
 {
  "id": "sandtrain",
  "order": 8,
- "status": "scripted",
+ "status": "building",
  "series": "trains",
  "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
  "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
@@ -297,6 +297,253 @@
   "sounds": {
    "cleaner": "क्लीनर",
    "bathroom": "बाथरूम"
+  }
+ },
+ "updated": "2026-12-25T06:40:06Z",
+ "build": {
+  "rounds": 0,
+  "faults": []
+ },
+ "scores": {
+  "en": {
+   "overall": 83,
+   "pass": true,
+   "under": [],
+   "hook": "He throws sand under his own moving train. \"Stop. I just swept that.\"",
+   "parts": {
+    "hook": {
+     "score": 47
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 42.4,
+     "issues": []
+    },
+    "title": {
+     "score": 94,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why 2 Men Throw Sand Under Their Own...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 39,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    }
+   },
+   "hooks": [
+    {
+     "text": "Two men throw sand under your train. Without it, you may never reach the top.",
+     "gloss": null,
+     "score": 62,
+     "yt": 47,
+     "ig": 77,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "He throws sand under his own moving train. \"Stop. I just swept that.\"",
+     "gloss": null,
+     "score": 47,
+     "yt": 38,
+     "ig": 56,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
+     "text": "He puts dirt right where the wheels will go. \"Are you with us or not?\"",
+     "gloss": null,
+     "score": 46,
+     "yt": 36,
+     "ig": 57,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He dries sand on a hot engine like papad. \"That's not a roof.\"",
+     "gloss": null,
+     "score": 41,
+     "yt": 33,
+     "ig": 50,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He empties a bucket of sand onto a clean railway line. \"You'll break the train.\"",
+     "gloss": null,
+     "score": 39,
+     "yt": 36,
+     "ig": 42,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He rides on the nose of a steam engine. \"Sir, we have seats.\"",
+     "gloss": null,
+     "score": 37,
+     "yt": 34,
+     "ig": 41,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He steals sand from the builders for his train. \"That was our wall.\"",
+     "gloss": null,
+     "score": 37,
+     "yt": 34,
+     "ig": 41,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "He feeds his train a bucket of sand. \"It eats coal, sir.\"",
+     "gloss": null,
+     "score": 32,
+     "yt": 34,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  },
+  "hi": {
+   "overall": 90,
+   "pass": true,
+   "under": [],
+   "hook": "ये अपनी ही train के नीचे रेत फेंक रहा है। \"रुको। अभी तो झाड़ू लगाई है।\"",
+   "parts": {
+    "hook": {
+     "score": 49
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 46.7,
+     "issues": []
+    },
+    "title": {
+     "score": 98,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why do 2 men throw sand under their own...\" - check the subject survives"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone objects within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    }
+   },
+   "hooks": [
+    {
+     "text": "दो आदमी आपकी train के नीचे रेत फेंकते हैं। वरना आप शायद ऊपर पहुँचो ही ना।",
+     "gloss": "Two men throw sand under your train. Otherwise you may never reach the top.",
+     "score": 63,
+     "yt": 47,
+     "ig": 79,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "ये अपनी ही train के नीचे रेत फेंक रहा है। \"रुको। अभी तो झाड़ू लगाई है।\"",
+     "gloss": "He is throwing sand under his own train. \"Stop. I only just swept.\"",
+     "score": 49,
+     "yt": 38,
+     "ig": 59,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
+     "text": "ये गरम engine पर पापड़ की तरह रेत सुखा रहा है। \"ये छत नहीं है।\"",
+     "gloss": "He is drying sand on a hot engine like papad. \"This is not a roof.\"",
+     "score": 40,
+     "yt": 33,
+     "ig": 47,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "ये train के अंदर नहीं, engine की नाक पर बैठा है। \"भाई, अंदर seat खाली है।\"",
+     "gloss": "He is sitting not inside the train but on the nose of the engine. \"Brother, there is an empty seat inside.\"",
+     "score": 37,
+     "yt": 36,
+     "ig": 37,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "जहाँ पहिया आने वाला है, ये वहीं मिट्टी डाल रहा है। \"तुम हमारी तरफ़ हो ना?\"",
+     "gloss": "He is putting dirt right where the wheel is about to come. \"You are on our side, right?\"",
+     "score": 37,
+     "yt": 36,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "ये अपनी train के लिए मिस्त्री की रेत उठा ले गया। \"वो हमारी दीवार थी।\"",
+     "gloss": "He took the mason's sand away for his train. \"That was our wall.\"",
+     "score": 37,
+     "yt": 34,
+     "ig": 41,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "ये अपनी train को रेत खिला रहा है। \"भाई, ये कोयला खाती है।\"",
+     "gloss": "He is feeding his train sand. \"Brother, it eats coal.\"",
+     "score": 37,
+     "yt": 34,
+     "ig": 39,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "इसने साफ़ पटरी पर बाल्टी भर रेत डाल दी। \"Train ख़राब करोगे क्या?\"",
+     "gloss": "He dumped a bucketful of sand on the clean track. \"Do you want to ruin the train?\"",
+     "score": 33,
+     "yt": 36,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
   }
  }
 }
