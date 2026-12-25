@@ -55,6 +55,8 @@ jobs:
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false", whisper: "false"}
       - name: Render these frames at double size (sharp after reducing)
         run: |
+          T=$(rclone lsf --format t "$DRIVE/_work/$ID/story.tgz"); P=$(rclone lsf --format t "$DRIVE/_work/$ID/parts/$L/c$K.mp4" 2>/dev/null || true)
+          if [ -n "$P" ] && [[ "$P" > "$T" ]]; then echo "already rendered after this story was packed"; exit 0; fi
           mkdir code && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code && cd code
           npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure
           for try in 1 2; do

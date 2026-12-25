@@ -428,14 +428,17 @@ def run():
             voice(s, l)   # does nothing while the words, tags and pauses are unchanged
         if s["status"] == "scripted":
             s["status"] = "voiced"
-        save(s); pack(s["id"])
-        if s["status"] != "rendering":
-            build(s)
+        again = s["status"] == "rendering"   # the last run stopped after or during the HD render (Claude's limit, 25 Dec 2026): the pieces on Drive are still good
+        save(s)
+        if not again:
+            pack(s["id"]); build(s)
         s["status"] = "rendering"; save(s)
         todo = [l for l in langs(s) if not (s.get("qa", {}).get(l) or {}).get("pass")]
-        for l in todo:
-            sh(sys.executable, TM / "mix.py", CODE, s["id"], l)
-        pack(s["id"]); m = []
+        if not again:   # a new story.tgz makes every rendered piece out of date
+            for l in todo:
+                sh(sys.executable, TM / "mix.py", CODE, s["id"], l)
+            pack(s["id"])
+        m = []
         for l in todo:
             tot = tl(CODE / f"src/videos/{s['id']}_{l}")[2]; step = math.ceil(tot / CHUNKS)
             m += [{"lang": l, "k": f"{k:02d}", "r": f"{a}-{min(tot, a + step) - 1}"} for k, a in enumerate(range(0, tot, step))]

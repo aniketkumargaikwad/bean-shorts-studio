@@ -225,6 +225,7 @@ for o_ in [o for o in sc.objects if o.type == "MESH" and (o.name.startswith("coa
     for p_ in o_.data.polygons:
         p_.use_smooth = False
 # the scoop: a giant spoon on a pipe that turns up through the floor of the tank
+LEAN = 26                                 # degrees the bowl leans towards the camera
 SY = 0.2                                  # its hinge, along the tender
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=36, ring_count=20, location=(0, 0, 0))
 bowl = bpy.context.object
@@ -236,9 +237,19 @@ bm.to_mesh(bowl.data); bm.free()
 bowl.name = "spoon_bowl"
 add(bowl, M["yellow"], scoop_p, smooth=True)
 so_ = bowl.modifiers.new("thick", "SOLIDIFY"); so_.thickness = 0.022
-bowl.location, bowl.rotation_euler = (0, -0.62, -0.25), (math.radians(-9), 0, 0)
-stem = limb("spoon_stem", (0, -0.20, -0.18), (0, 0.0, 0.16), 0.10, M["yellow"], scoop_p, r1=0.13)
-for o_ in (bowl, stem, bpy.data.objects["spoon_stem_j0"], bpy.data.objects["spoon_stem_j1"]):
+# one piece, seen as a spoon (25 Dec 2026: the gate saw "two loose yellow bananas"): the bowl leans to the camera so its hollow shows,
+# and a handle runs from the pipe over the rim into the bowl, held by two brass bands
+bowl.location, bowl.rotation_euler = (0, -0.74, -0.25), (math.radians(-9), math.radians(LEAN), 0)
+HANDLE = [((0, 0.0, 0.16), 0.12), ((0, -0.13, -0.10), 0.095), ((0, -0.30, -0.215), 0.075), ((0, -0.52, -0.30), 0.06), ((0, -0.72, -0.375), 0.045)]
+spoon = [bowl]
+for i_, ((p_, a_), (q_, b_)) in enumerate(zip(HANDLE, HANDLE[1:])):
+    spoon.append(limb(f"spoon_h{i_}", q_, p_, b_, M["yellow"], scoop_p, r1=a_))
+    spoon += [bpy.data.objects[f"spoon_h{i_}_j0"], bpy.data.objects[f"spoon_h{i_}_j1"]]
+for i_, (p_, d_, r_) in enumerate((((0, -0.02, 0.10), (0, 0.13, 0.26), 0.125), ((0, -0.22, -0.165), (0, 0.17, 0.115), 0.09))):
+    ring_ = torus(f"spoon_band{i_}", r_, 0.022, p_, M["brass"], scoop_p)
+    ring_.rotation_euler = Vector(d_).to_track_quat("Z", "Y").to_euler()
+    spoon.append(ring_)
+for o_ in spoon:
     show(o_, CUT)
 PY, PIPE_TOP = TY + SY, 2.70
 cyl("c_pipe", 0.17, PIPE_TOP - 0.80, (0, PY, (PIPE_TOP + 0.80) / 2), M["glass"], cutaway, verts=36)
