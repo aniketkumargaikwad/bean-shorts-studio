@@ -14,6 +14,7 @@ Keys (never printed): AIAWAAZ_API_KEY, ELEVENLABS_API_KEY.
   python tools/voices/aiawaaz_tts.py --user      # plan, balance and limits of the key
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.request, uuid
+from types import SimpleNamespace
 
 API = "https://app.aiawaaz.io/api/v1"
 EL = "https://api.elevenlabs.io/v1"
@@ -167,6 +168,18 @@ def lcs_pairs(a, b):
     return pairs[::-1]
 
 
+def _windows(mp3, sr=16000):
+    """The voice in pieces of 9 to 13 s, cut at the quietest moment: [(start in seconds, samples)]."""
+    import numpy as np
+    from faster_whisper.audio import decode_audio
+    x, a, out = decode_audio(mp3, sampling_rate=sr), 0, []
+    while len(x) - a > 13 * sr:
+        z = x[a + 9 * sr:a + 13 * sr]; n = sr // 10
+        a2 = a + 9 * sr + (int(np.argmin([np.abs(z[k:k + n]).mean() for k in range(0, len(z) - n, n // 2)])) * (n // 2)) + n // 2
+        out.append((a / sr, x[a:a2])); a = a2
+    return out + [(a / sr, x[a:])]
+
+
 def align_whisper(mp3, text, lang="hi"):
     """Whisper word timestamps, then a letter-by-letter match of its transcript to the script: each script word
     starts at the time of its first matched letter; words with no match share the gap between their neighbours by
@@ -178,9 +191,16 @@ def align_whisper(mp3, text, lang="hi"):
     # cloud test 13 Dec (Hachiko, Hindi): no carry-over 92%, short prompt 75%, plain 68%
     tries = [dict(condition_on_previous_text=False), dict(initial_prompt=text[:120]),
              dict(vad_filter=True, condition_on_previous_text=False), dict()]
-    for k, opts in enumerate(tries):
-        segs, _ = model.transcribe(mp3, language=lang, word_timestamps=True, beam_size=5, **opts)
-        segs = list(segs)
+    # 25 Dec: on 'sandtrain' every whole-clip try lost part of the voice (57% at best), so short pieces go first
+    for k, opts in enumerate([None] + tries):
+        if opts is None:
+            segs = []
+            for t0, part in _windows(mp3):
+                for sg in model.transcribe(part, language=lang, word_timestamps=True, beam_size=5, condition_on_previous_text=False)[0]:
+                    segs.append(SimpleNamespace(start=sg.start + t0, end=sg.end + t0, text=sg.text, words=[
+                        SimpleNamespace(word=w.word, start=w.start + t0, end=w.end + t0) for w in sg.words or []]))
+        else:
+            segs = list(model.transcribe(mp3, language=lang, word_timestamps=True, beam_size=5, **opts)[0])
         if os.environ.get("WHISPER_DEBUG"):
             for sg in segs:
                 print(f"  whisper[{k}] {sg.start:5.1f}-{sg.end:5.1f} {sg.text}")
@@ -191,7 +211,7 @@ def align_whisper(mp3, text, lang="hi"):
             out, matched = _match(hw, text)
         except AIAError:
             continue
-        print(f"aiawaaz: Whisper try {k + 1}: {matched:.0%} of the script's letters matched")
+        print(f"aiawaaz: Whisper try {k}: {matched:.0%} of the script's letters matched")
         if best is None or matched > best[1]:
             best = (out, matched)
         if matched >= 0.8:
