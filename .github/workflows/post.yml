@@ -13,6 +13,12 @@ on:
       force:
         description: tick only, one channel key to publish to right now
         default: ""
+      episode:
+        description: with force, this episode instead of the top of the queue
+        default: ""
+      at:
+        description: with force, YYYY-MM-DDTHH:MM channel time; YouTube makes it public at that minute
+        default: ""
       actions:
         description: review only, JSON list from the dashboard
         default: "[]"
@@ -32,6 +38,8 @@ jobs:
       IG_TOKENS: ${{ secrets.IG_TOKENS }}
       JOB: ${{ inputs.job }}
       FORCE: ${{ inputs.force }}
+      EPISODE: ${{ inputs.episode }}
+      AT: ${{ inputs.at }}
       REVIEW_ACTIONS: ${{ inputs.actions }}
       PYTHONUTF8: "1"
     steps:
@@ -56,7 +64,7 @@ jobs:
                 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
                 python -m pip install -q numpy pillow opencv-python-headless ;; esac
               python -m engine.review
-            elif [ -n "$FORCE" ]; then python -m engine.tick --force "$FORCE"
+            elif [ -n "$FORCE" ]; then python -m engine.tick --force "$FORCE" ${EPISODE:+--episode "$EPISODE"} ${AT:+--at "$AT"}
             else python -m engine.tick; fi
           SH
           if bash "$RUNNER_TEMP/run.sh" > "$RUNNER_TEMP/post.log" 2>&1; then echo "$JOB ok"
