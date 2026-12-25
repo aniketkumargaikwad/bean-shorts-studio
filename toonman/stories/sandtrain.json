@@ -1,7 +1,7 @@
 {
  "id": "sandtrain",
  "order": 8,
- "status": "building",
+ "status": "voiced",
  "series": "trains",
  "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
  "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
@@ -299,11 +299,7 @@
    "bathroom": "बाथरूम"
   }
  },
- "updated": "2026-12-25T06:40:06Z",
- "build": {
-  "rounds": 0,
-  "faults": []
- },
+ "updated": "2026-12-25T08:35:33Z",
  "scores": {
   "en": {
    "overall": 83,
