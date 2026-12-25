@@ -164,5 +164,132 @@
    "Ted": "the calm fruit farmer in the woolly hat, with the hose",
    "Fred": "the neat neighbour with his own orchard and a tiny towel"
   }
+ },
+ "scores": {
+  "en": {
+   "overall": 81,
+   "pass": true,
+   "under": [],
+   "hook": "Ted froze all 200 of his apple trees. His neighbour Fred thought they were dead.",
+   "parts": {
+    "hook": {
+     "score": 44
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 47.8,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why Farmers Freeze Their Own Apple...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 43,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Ted froze 200 apple trees in one night. Fred thought he had killed them all.",
+     "gloss": null,
+     "score": 48,
+     "yt": 39,
+     "ig": 57,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Ted saved his flowers by freezing them. Fred thought that made no sense.",
+     "gloss": null,
+     "score": 47,
+     "yt": 34,
+     "ig": 60,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted soaked his flowers just before a deadly frost. Fred thought he wanted them dead.",
+     "gloss": null,
+     "score": 47,
+     "yt": 44,
+     "ig": 51,
+     "weakest": "address",
+     "picked": false
+    },
+    {
+     "text": "Ted froze all 200 of his apple trees. His neighbour Fred thought they were dead.",
+     "gloss": null,
+     "score": 44,
+     "yt": 43,
+     "ig": 45,
+     "weakest": "curiosity",
+     "picked": true
+    },
+    {
+     "text": "Ted turned his whole orchard into ice. Fred thought he had lost his mind.",
+     "gloss": null,
+     "score": 43,
+     "yt": 38,
+     "ig": 48,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Ted hung icicles on every flower he owned. Fred could not even look.",
+     "gloss": null,
+     "score": 42,
+     "yt": 34,
+     "ig": 50,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted sprayed water on his apple trees on a freezing night. Fred was sure they would die.",
+     "gloss": null,
+     "score": 35,
+     "yt": 38,
+     "ig": 31,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Ted left his sprinklers on in the freezing dark. Fred ran to turn them off.",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
  }
 }
