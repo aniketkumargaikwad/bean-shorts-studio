@@ -1,7 +1,7 @@
 {
  "id": "icetrees",
  "order": 9,
- "status": "scripted",
+ "status": "building",
  "series": "everyday",
  "topic": "Why fruit farmers cover their own blossoming trees in ice on a freezing night",
  "why": "Freezing your own trees to save them from freezing looks like madness in the first second, the ice-coated orchard is a striking picture, and everyone everywhere eats apples; the reason turns a common belief upside down (freezing gives heat)",
@@ -291,5 +291,14 @@
     }
    ]
   }
+ },
+ "listened": "2026-12-25T11:20:07Z",
+ "updated": "2026-12-25T11:21:33Z",
+ "voice_characters": {
+  "en": 1606
+ },
+ "build": {
+  "rounds": 0,
+  "faults": []
  }
 }
