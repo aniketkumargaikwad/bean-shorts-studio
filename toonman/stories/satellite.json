@@ -1,7 +1,7 @@
 {
  "id": "satellite",
  "order": 6,
- "status": "rendering",
+ "status": "queued",
  "series": "india",
  "topic": "Why India carried the APPLE satellite on a bullock cart",
  "why": "A photo every Indian knows, with a clever reason almost nobody knows",
@@ -142,7 +142,7 @@
    "अर्जुन": "the proud truck driver"
   }
  },
- "updated": "2026-12-25T14:19:39Z",
+ "updated": "2026-12-25T16:30:07Z",
  "build": {
   "rounds": 1,
   "faults": [],
@@ -221,10 +221,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -279,5 +275,160 @@
  "listened": "2026-12-25T10:47:43Z",
  "voice_characters": {
   "hi": 731
+ },
+ "qa": {
+  "hi": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 87,
+    "detail": 84,
+    "sound": 83,
+    "subtitles": 81
+   },
+   "why": [],
+   "verdict": "Publishable: no hard rule is clearly broken in the frames, the hook shows the satellite, rope and bullock cart at once, and the radio-echo mechanism is easy to follow. The faults are small polish issues. Sound is scored from the supplied measurements only.",
+   "best": "The truck-versus-cart explanation (18-28 s) is very clear: red waves bounce off the riveted metal wall, the empty-tank echo knocks Arjun's cap off, then blue waves slip through the wooden slats.",
+   "improve": [
+    "Subtitles: give the small white words a thicker dark outline or a soft shadow plate, and make them about 20 % larger so they hold up on the white truck, coat and rope.",
+    "Subtitles: reframe the 8.25 s shot so the bullock's muzzle stays above the caption zone.",
+    "Detail: put the wooden slat rack on the cart from the first shot, or show it being fitted.",
+    "Detail: draw short arms behind the scientist's photo so the hands connect to the body.",
+    "Picture: draw the sound rings at 22.5 s behind Arjun or make them thinner so the shouting face stays clean."
+   ],
+   "faults": [
+    {
+     "t": 0.8,
+     "serious": false,
+     "rule": "P9",
+     "what": "In the first wide shot the front ox covers part of the cart and the second ox is cut off at the right edge until about 2 s, so the satellite-on-a-cart image reads a little less cleanly than it could."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white subtitle words (का, बैलगाड़ी, पर) sit on the white and grey ox legs and are hard to read on a phone; the same happens on Karan's white coat at 0.2 s and on the pale truck side at 18.0 s."
+    },
+    {
+     "t": 8.25,
+     "serious": false,
+     "rule": "C2",
+     "what": "The small word 'ही' sits on the bullock's dark muzzle and 'चुने' covers its chest, so the caption touches an animal's face for a moment."
+    },
+    {
+     "t": 9.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The big green highlight falls on filler words instead of key words: है at 9.75 s and 32.25 s, था at 6.75 s, लेकिन at 7.5 s, 12.75 s and 18.75 s, and इसलिए at 14.25 s and 26.25 s."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "In the 1981 wide shot Karan is small and half hidden behind the oxen, and the bottom third of the frame is mostly empty ground."
+    },
+    {
+     "t": 15.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "A tall wooden slat rack appears on the cart in the test field but was not there in the yard shots, a small continuity jump. It also partly covers the TEST FIELD sign."
+    },
+    {
+     "t": 19.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white caption words are weak on pale backgrounds: 'दूर जानी' and 'truck का लोहा' on the white truck side (18.0-20.3 s), and later 'वो' on the rope and coat (39.8 s)."
+    },
+    {
+     "t": 22.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The thick blue sound rings are drawn in front of Arjun and cut across the cap and body during the shout, which clutters the main subject."
+    },
+    {
+     "t": 24.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The bullocks are mostly hidden behind the slats and satellite in the key wooden-cart shot, so the cart looks almost unpulled."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P7",
+     "what": "The wooden-cart shot runs from about 24.75 s to 27.75 s with nearly the same framing, and the thin blue rings are partly hidden by the slats, so the key payoff has less punch than the truck shot."
+    },
+    {
+     "t": 30.75,
+     "serious": false,
+     "rule": "P3",
+     "what": "The old scientist's white hands sit at the edges of the photo with no arms visible, so they look slightly detached."
+    },
+    {
+     "t": 33.75,
+     "serious": false,
+     "rule": "P3",
+     "what": "A wall calendar hangs in open space above the satellite. It reads as a joke time marker for 1981 to 1983, but it is a floating prop."
+    },
+    {
+     "t": 33.75,
+     "serious": false,
+     "rule": "S1",
+     "what": "The satellite is shown in orbit with both solar panels open, while on the real APPLE one panel failed to deploy; the narration does not claim otherwise, but space fans may comment."
+    },
+    {
+     "t": 37.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The red toolbox in the foreground covers the ox's front leg and competes with the tiffin joke."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.3 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "88% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 12.22 vs median 5.50 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "30 cuts, longest shot 4.3s, cuts in first 2 s: 3"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [85 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1278 frames, black patches at: none"
+    }
+   },
+   "seconds": 42.6,
+   "at": "2026-12-25T16:30:07Z"
+  }
  }
 }
