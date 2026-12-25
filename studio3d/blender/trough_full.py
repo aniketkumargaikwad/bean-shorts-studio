@@ -197,7 +197,7 @@ M["tank_water"] = mat("tank_water", (0.006, 0.13, 0.36), 0.06, emit=(0.01, 0.22,
 M["spray_day"] = mat("spray_day", (0.70, 0.85, 1.0), 0.08, emit=(0.6, 0.8, 1.0), emit_strength=0.10, alpha=0.62, spec=1.0)
 M["mist_day"] = puff("mist_day", (0.86, 0.92, 1.0), 0.10)
 M["glass"] = mat("glass", (0.80, 0.92, 1.0), 0.04, alpha=0.20, spec=1.0)
-M["yellow"] = painted("spoon_yellow", (0.98, 0.66, 0.05), 0.22, (0.45, 0.28, 0.04), 0.2, scale=3)
+M["spoon"] = painted("spoon_steel", (0.86, 0.89, 0.93), 0.16, (0.55, 0.58, 0.63), 0.2, scale=3)      # silver, like the spoon he holds in the shot before
 cutaway = empty("cutaway", (0, 0, 0), eng)
 NEAR = -1.12                              # the engine is turned round: its local -x side faces the camera
 TOP, FLOOR, HL = 2.98, 1.70, 2.6          # raised a little, so the wheels stay under the tank
@@ -225,7 +225,7 @@ for o_ in [o for o in sc.objects if o.type == "MESH" and (o.name.startswith("coa
     for p_ in o_.data.polygons:
         p_.use_smooth = False
 # the scoop: a giant spoon on a pipe that turns up through the floor of the tank
-LEAN = 26                                 # degrees the bowl leans towards the camera
+LEAN = -38                                # degrees the bowl leans towards the camera
 SY = 0.2                                  # its hinge, along the tender
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=36, ring_count=20, location=(0, 0, 0))
 bowl = bpy.context.object
@@ -235,7 +235,7 @@ for v_ in bm.verts:
     v_.co = Vector((v_.co.x * 0.25, v_.co.y * 0.50, v_.co.z * 0.17))
 bm.to_mesh(bowl.data); bm.free()
 bowl.name = "spoon_bowl"
-add(bowl, M["yellow"], scoop_p, smooth=True)
+add(bowl, M["spoon"], scoop_p, smooth=True)
 so_ = bowl.modifiers.new("thick", "SOLIDIFY"); so_.thickness = 0.022
 # one piece, seen as a spoon (25 Dec 2026: the gate saw "two loose yellow bananas"): the bowl leans to the camera so its hollow shows,
 # and a handle runs from the pipe over the rim into the bowl, held by two brass bands
@@ -243,7 +243,7 @@ bowl.location, bowl.rotation_euler = (0, -0.74, -0.25), (math.radians(-9), math.
 HANDLE = [((0, 0.0, 0.16), 0.12), ((0, -0.13, -0.10), 0.095), ((0, -0.30, -0.215), 0.075), ((0, -0.52, -0.30), 0.06), ((0, -0.72, -0.375), 0.045)]
 spoon = [bowl]
 for i_, ((p_, a_), (q_, b_)) in enumerate(zip(HANDLE, HANDLE[1:])):
-    spoon.append(limb(f"spoon_h{i_}", q_, p_, b_, M["yellow"], scoop_p, r1=a_))
+    spoon.append(limb(f"spoon_h{i_}", q_, p_, b_, M["spoon"], scoop_p, r1=a_))
     spoon += [bpy.data.objects[f"spoon_h{i_}_j0"], bpy.data.objects[f"spoon_h{i_}_j1"]]
 for i_, (p_, d_, r_) in enumerate((((0, -0.02, 0.10), (0, 0.13, 0.26), 0.125), ((0, -0.22, -0.165), (0, 0.17, 0.115), 0.09))):
     ring_ = torus(f"spoon_band{i_}", r_, 0.022, p_, M["brass"], scoop_p)
