@@ -1,7 +1,7 @@
 {
  "id": "trough",
  "order": 4,
- "status": "queued",
+ "status": "ready",
  "series": "trains",
  "topic": "How steam trains filled water without stopping",
  "why": "Made here, finished 23 Dec",
@@ -14,7 +14,7 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "All winter, this man hammered a long iron trough between the rails.",
+    "text": "All winter, Tim hammered a trough between the rails.",
     "screen": "WHY?",
     "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
     "sound": "hammer clang"
@@ -23,11 +23,11 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "All winter, this man hammered a long iron trough between the rails."
+    "text": "All winter, Tim hammered a trough between the rails."
    },
    {
     "shot": "laugh",
-    "text": "People laughed... He's mad."
+    "text": "Jim laughed, because he was sure Tim had gone mad."
    },
    {
     "shot": "storm",
@@ -35,26 +35,38 @@
    },
    {
     "shot": "stop",
-    "text": "1860. Steam engines had to stop every few miles, just to drink."
+    "text": "Back in 1860, steam engines had to stop again and again, just to drink."
    },
    {
     "shot": "think",
-    "text": "So how do you fill a train without stopping it?"
+    "text": "But how do you fill a train without stopping it?"
    },
    {
     "shot": "scoop",
-    "text": "A scoop, like a giant spoon, drops under the engine, and speed alone pushes the water up."
+    "text": "Tim's answer was a giant spoon that drops under the engine."
+   },
+   {
+    "shot": "rise",
+    "text": "Then speed alone pushes the water up."
    },
    {
     "shot": "cheer",
-    "text": "Thousands of litres in seconds... and the train never slowed."
+    "text": "Thousands of litres in seconds, and the train never stopped."
+   },
+   {
+    "shot": "soak",
+    "text": "But Jim stood a bit too close."
    },
    {
     "shot": "away",
-    "text": "The mad man's trough let the Irish Mail run 84 miles without a single stop."
+    "text": "After that, the Irish Mail ran 84 miles without a single stop."
+   },
+   {
+    "shot": "loop",
+    "text": "Jim took off his hat, now he knew why..."
    }
   ],
-  "description": "In 1860 steam trains had to stop again and again, just for water. Then one engineer laid a trough between the rails.\n\nA scoop under the engine, and speed did the rest: the Irish Mail ran 84 miles without a stop.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
+  "description": "In 1860 steam trains had to stop again and again, just for water. Then one engineer laid a trough between the rails.\n\nA scoop under the engine, and speed did the rest: the Irish Mail ran 84 miles without a stop.\n\nTim and Jim are our characters. The real troughs were the idea of the engineer John Ramsbottom.\n\n🔔 Every machine hides a reason. Subscribe to ToonMan Explains.",
   "hashtags": [
    "#shorts",
    "#trains",
@@ -69,7 +81,16 @@
    "engineering explained",
    "toonman explains"
   ],
-  "thumb_at": 1.2
+  "thumb_at": 1.2,
+  "cast": [
+   "Tim",
+   "Jim"
+  ],
+  "shape": {
+   "reason": "stop",
+   "compare": "scoop",
+   "joke": "loop"
+  }
  },
  "hi": {
   "title": "चलती ट्रेन में पानी कैसे भरता था? 🚂",
@@ -77,8 +98,8 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
-    "gloss": "All winter this man hammered a long iron trough between the rails.",
+    "text": "पूरी सर्दी, रमेश पटरियों के बीच एक नाली ठोकता रहा।",
+    "gloss": "All winter, Ramesh hammered a trough between the rails.",
     "screen": "पागल है?",
     "picture": "a hammer slams down, sparks fly, snow whips past the worker's face",
     "sound": "hammer clang"
@@ -87,38 +108,50 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।"
+    "text": "पूरी सर्दी, रमेश पटरियों के बीच एक नाली ठोकता रहा।"
    },
    {
     "shot": "laugh",
-    "text": "लोग हँसते थे... पागल है।"
+    "text": "सुरेश हँसता था, क्योंकि उसे लगा रमेश पागल हो गया है।"
    },
    {
     "shot": "storm",
-    "text": "पर एक तूफ़ानी रात, इसी नाली ने वो कर दिखाया, जो सबसे तेज़ train भी नहीं कर पाई।"
+    "text": "पर एक तूफ़ानी रात, उसी नाली ने वो कर दिखाया, जो सबसे तेज़ train भी नहीं कर पाई।"
    },
    {
     "shot": "stop",
-    "text": "1860। भाप के engine को हर थोड़ी दूर पर रुकना पड़ता था, सिर्फ़ पानी भरने के लिए।"
+    "text": "बात 1860 की है। भाप के engine को बार-बार रुकना पड़ता था, सिर्फ़ पानी भरने के लिए।"
    },
    {
     "shot": "think",
-    "text": "पर बिना रुके, चलती train में पानी आएगा कैसे?"
+    "text": "पर बिना रुके, चलती train में पानी भरे कैसे?"
    },
    {
     "shot": "scoop",
-    "text": "Engine के नीचे एक चम्मच जैसा scoop नीचे गिरता है, और speed ही पानी को ऊपर धकेल देती है।"
+    "text": "रमेश ने engine के नीचे एक बड़ा चम्मच लगाया, जो नाली में उतर जाता था।"
+   },
+   {
+    "shot": "rise",
+    "text": "फिर train की speed ही पानी को ऊपर धकेल देती थी।"
    },
    {
     "shot": "cheer",
-    "text": "कुछ ही seconds में हज़ारों litre... और train रुकी तक नहीं।"
+    "text": "कुछ ही seconds में हज़ारों litre पानी, और train रुकी तक नहीं।"
+   },
+   {
+    "shot": "soak",
+    "text": "बस, सुरेश थोड़ा ज़्यादा पास खड़ा था।"
    },
    {
     "shot": "away",
-    "text": "जिसे सब पागल कह रहे थे, उसी की नाली पर Irish Mail 135 kilometre बिना रुके दौड़ी।"
+    "text": "फिर Irish Mail नाम की train 135 kilometre बिना रुके दौड़ी।"
+   },
+   {
+    "shot": "loop",
+    "text": "सुरेश ने टोपी उतार दी, अब उसे समझ आया कि क्यों..."
    }
   ],
-  "description": "1860 में भाप के इंजन को हर थोड़ी दूर पर पानी के लिए रुकना पड़ता था। फिर एक इंजीनियर ने पटरियों के बीच लोहे की नाली बिछा दी।\n\nइंजन के नीचे एक स्कूप, और बाकी काम रफ़्तार ने किया।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "description": "1860 में भाप के इंजन को हर थोड़ी दूर पर पानी के लिए रुकना पड़ता था। फिर एक इंजीनियर ने पटरियों के बीच लोहे की नाली बिछा दी।\n\nइंजन के नीचे एक स्कूप, और बाकी काम रफ़्तार ने किया।\n\nरमेश और सुरेश हमारी कहानी के किरदार हैं। असली नाली इंजीनियर John Ramsbottom का idea थी।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
   "hashtags": [
    "#shorts",
    "#hindifacts",
@@ -140,25 +173,31 @@
    "scoop": "स्कूप",
    "Irish": "आयरिश",
    "Mail": "मेल"
+  },
+  "cast": [
+   "रमेश",
+   "सुरेश"
+  ],
+  "shape": {
+   "reason": "stop",
+   "compare": "scoop",
+   "joke": "loop"
   }
  },
  "scores": {
   "en": {
-   "overall": 65,
-   "pass": false,
-   "under": [
-    "hook 31 (needs 65)",
-    "overall 65 (needs 75)"
-   ],
-   "hook": "All winter, this man hammered a long iron trough between the rails.",
+   "overall": 79,
+   "pass": true,
+   "under": [],
+   "hook": "All winter, Tim hammered a trough between the rails.",
    "parts": {
     "hook": {
-     "score": 31
+     "score": 37
     },
     "opening": {
-     "score": 80,
+     "score": 100,
      "checks": {
-      "first sentence spoken in 2.8 s or less": false,
+      "first sentence spoken in 2.8 s or less": true,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -166,11 +205,9 @@
      }
     },
     "pacing": {
-     "score": 88,
-     "seconds": 30.7,
-     "issues": [
-      "'scoop' runs 5.5 s: split it"
-     ]
+     "score": 100,
+     "seconds": 37.5,
+     "issues": []
     },
     "title": {
      "score": 76,
@@ -180,38 +217,45 @@
      ]
     },
     "human": {
-     "score": 56,
-     "note": "REVIEW"
+     "score": 41,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
     }
    },
    "hooks": [
     {
-     "text": "All winter, this man hammered a long iron trough between the rails.",
+     "text": "All winter, Tim hammered a trough between the rails.",
      "gloss": null,
-     "score": 31,
+     "score": 37,
      "yt": 34,
-     "ig": 29,
+     "ig": 39,
      "weakest": "stakes",
      "picked": true
     }
    ]
   },
   "hi": {
-   "overall": 71,
-   "pass": false,
-   "under": [
-    "hook 31 (needs 65)",
-    "overall 71 (needs 75)"
-   ],
-   "hook": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
+   "overall": 85,
+   "pass": true,
+   "under": [],
+   "hook": "पूरी सर्दी, रमेश पटरियों के बीच एक नाली ठोकता रहा।",
    "parts": {
     "hook": {
-     "score": 31
+     "score": 37
     },
     "opening": {
-     "score": 80,
+     "score": 100,
      "checks": {
-      "first sentence spoken in 2.8 s or less": false,
+      "first sentence spoken in 2.8 s or less": true,
       "no slow opener (year, definition, greeting)": true,
       "picture starts in the middle of an action": true,
       "on-screen words: 1 to 5, not the spoken line": true,
@@ -219,11 +263,9 @@
      }
     },
     "pacing": {
-     "score": 88,
-     "seconds": 33.4,
-     "issues": [
-      "'scoop' runs 5.6 s: split it"
-     ]
+     "score": 100,
+     "seconds": 40.5,
+     "issues": []
     },
     "title": {
      "score": 80,
@@ -235,15 +277,25 @@
     "human": {
      "score": 100,
      "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
     }
    },
    "hooks": [
     {
-     "text": "पूरी सर्दी, ये आदमी पटरियों के बीच लोहे की एक लंबी नाली ठोकता रहा।",
-     "gloss": "All winter this man hammered a long iron trough between the rails.",
-     "score": 31,
+     "text": "पूरी सर्दी, रमेश पटरियों के बीच एक नाली ठोकता रहा।",
+     "gloss": "All winter, Ramesh hammered a trough between the rails.",
+     "score": 37,
      "yt": 34,
-     "ig": 29,
+     "ig": 39,
      "weakest": "stakes",
      "picked": true
     }
@@ -252,351 +304,5 @@
  },
  "updated": "2026-12-24T05:15:02Z",
  "made_elsewhere": true,
- "note": "Re-voiced 23 Dec 2026 in the Onoda style, picture re-cut to the voice",
- "qa": {
-  "en": {
-   "score": 81,
-   "pass": true,
-   "owner_approved": false,
-   "scores": {
-    "hook": 82,
-    "story": 82,
-    "picture": 80,
-    "detail": 77,
-    "sound": 84,
-    "subtitles": 82
-   },
-   "why": [],
-   "verdict": "Publishable: a clear, lively story with a readable inside view of the mechanism and a satisfying payoff, held back by small visual slips but no hard-rule break that a normal viewer would clearly notice.",
-   "best": "The cutaway at 21-23 s shows the scoop, the rising water in the pipe and the filling tank in one glance, with the fireman's reaction selling the surprise.",
-   "improve": [
-    "Detail: remove the ghost hammers at 0.0 and 1.0 s, and replace the dotted smoke at 28.5-30 s with a continuous plume.",
-    "Detail: keep the trough empty while it is being built, and hide the water between the rails in the 1860 'had to stop' shots.",
-    "Picture: start the storm shot with the headlight already visible, or add a lightning flash that reveals the track.",
-    "Story: add a short viewer question before 12 s and open with a line that speaks to the viewer or names a danger.",
-    "Picture: join the scoop and pipe into one clear part and make the drop a bigger movement exactly on the word 'drops'.",
-    "Subtitles: add a darker outline or shadow to the small white words over snow and spray."
-   ],
-   "faults": [
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "P3",
-     "what": "Two transparent ghost copies of the hammer hang in the sky beside the real one on the first frame, and again at 1.0 s; it is brief, but it looks like a render error if paused or used as the thumbnail."
-    },
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "H6",
-     "what": "The opening words 'All winter, this man...' are not about the viewer or a danger, so the curiosity rests on the picture alone."
-    },
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "P3",
-     "what": "Two faint ghost copies of the hammer hang in the sky on the opening frame, and again around 1.0 s; it looks like a motion-blur artefact but passes quickly."
-    },
-    {
-     "t": 1.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The trough already looks finished and full of water, reflecting the sky, while the man is still hammering it together."
-    },
-    {
-     "t": 6.0,
-     "serious": false,
-     "rule": "P5",
-     "what": "The storm shot opens almost black, with no clear subject and only dark shapes in the foreground, until the train's headlight appears at about 6.75 s."
-    },
-    {
-     "t": 6.0,
-     "serious": false,
-     "rule": "P5",
-     "what": "The storm shot opens almost black, with no readable subject until the train's headlight appears around 6.75 s."
-    },
-    {
-     "t": 8.25,
-     "serious": false,
-     "rule": "P6",
-     "what": "The passing engine and its crew are heavily smeared, and the crew read as blurred figures floating above the hero's head."
-    },
-    {
-     "t": 8.25,
-     "serious": false,
-     "rule": "P6",
-     "what": "The passing engine and its crew are smeared by heavy motion blur; the inventor in front stays sharp, so it reads as speed."
-    },
-    {
-     "t": 10.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "Blue trough water seems to be visible between the rails while the voice explains that engines still had to stop to drink, which weakens the before/after contrast."
-    },
-    {
-     "t": 10.5,
-     "serious": false,
-     "rule": "P4",
-     "what": "Blue trough water already seems to lie between the rails in the 1860 'had to stop' shot, which slightly undercuts the problem being explained."
-    },
-    {
-     "t": 15.0,
-     "serious": false,
-     "rule": "S3",
-     "what": "The first question to the viewer comes only at about 15 s, later than the 12 s limit, and it is the only one in the script."
-    },
-    {
-     "t": 18.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The scoop hangs almost still through 'a scoop, like a giant spoon' and only tips into the water around 'drops'; the yellow pipe and bowl look like two separate pieces barely touching, so the part is hard to understand at first."
-    },
-    {
-     "t": 18.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The scoop is already hanging under the engine when it is introduced and only tilts into the water around 20 s, so 'drops' is weakly shown. The pipe joint above it also looks loosely connected."
-    },
-    {
-     "t": 23.25,
-     "serious": false,
-     "rule": "C2",
-     "what": "'Thousands' pops to roughly x 50-1030, briefly outside the 65-960 safe area, before settling smaller."
-    },
-    {
-     "t": 27.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small white words 'The' and 'man's' sit over white spray and pale snow and are harder to read than the other captions."
-    },
-    {
-     "t": 28.5,
-     "serious": false,
-     "rule": "P3",
-     "what": "The engine's smoke is a row of separate, evenly spaced grey puffs that look detached from the chimney, unlike the full plume in the daytime shots."
-    },
-    {
-     "t": 28.5,
-     "serious": false,
-     "rule": "P9",
-     "what": "The driver and fireman are cut by the left edge at the start of the Irish Mail shot and come fully into view only by about 30 s."
-    },
-    {
-     "t": 28.5,
-     "serious": false,
-     "rule": "P3",
-     "what": "The chimney smoke is a row of separate, evenly spaced blobs instead of a continuous plume, and looks artificial."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.0 LUFS, true peak -1.5 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "100% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 10.36 vs median 5.19 after 2 s"
-    },
-    "cuts": {
-     "status": "PASS",
-     "note": "19 cuts, longest shot 3.0s, cuts in first 2 s: 0"
-    },
-    "look vs references": {
-     "status": "WARN",
-     "note": "12% flat frames [67 frames]"
-    }
-   },
-   "seconds": 33.5,
-   "at": "2026-12-24T04:28:35Z"
-  },
-  "hi": {
-   "score": 83,
-   "pass": true,
-   "owner_approved": false,
-   "scores": {
-    "hook": 86,
-    "story": 82,
-    "picture": 82,
-    "detail": 79,
-    "sound": 84,
-    "subtitles": 83
-   },
-   "why": [],
-   "verdict": "Not quite ready: the hook, characters and ending are strong and no frame is broken, but the key mechanism shot at 20-22 s shows the scoop as two loose yellow pieces, so fix that shot before publishing.",
-   "best": "The cutaway at 23-25 s, where water shoots up the pipe and fills the tender under a cheering fireman, explains the idea at a glance, and the soaked mockers and tipped hat pay the story off.",
-   "improve": [
-    "Rebuild the scoop as one connected part: a spoon mouth joined to a curved tube that runs straight into the glass pipe, starting raised and visibly dropping into the water on 'नीचे गिरता है'.",
-    "Remove the trough from the 1860 water-stop shot at 12-13.5 s so the problem and the solution look different.",
-    "Add a one-second proof beat, such as an old-style photo or patent drawing with the inventor's name, near the Irish Mail line.",
-    "Remove or soften the blue wire shadows on the snow at 27-28.5 s and thin the steam at 9.75 s.",
-    "Put a dark outline or soft shadow behind the small white words and the red पागल where they cross patterned clothes.",
-    "Reframe the Irish Mail shot so the crew are fully in frame from the start and less empty snow shows."
-   ],
-   "faults": [
-    {
-     "t": 0.0,
-     "serious": false,
-     "rule": "H2",
-     "what": "At the very start the trough is only a thin strip at the left edge and the hammer head is out of frame; the trough becomes large only at about 0.8-1.0 s."
-    },
-    {
-     "t": 5.25,
-     "serious": false,
-     "rule": "C3",
-     "what": "The red पागल lies over the magenta patterned waistcoat and white collar, so the key word has weak contrast."
-    },
-    {
-     "t": 5.25,
-     "serious": false,
-     "rule": "C3",
-     "what": "The red word पागल sits on the gentleman's white collar and crimson waistcoat until about 6.0 s, so its middle letters lose contrast."
-    },
-    {
-     "t": 8.25,
-     "serious": false,
-     "rule": "P6",
-     "what": "The engine is motion-blurred and the crew are tiny and dim in the rain, so the big reveal of the stormy night is weaker than it should be."
-    },
-    {
-     "t": 8.25,
-     "serious": false,
-     "rule": "P6",
-     "what": "In the storm pass, from 8.25 to 9.0 s, the engine is soft with motion blur and the crew are tiny, and the scoop action the line hints at is not readable."
-    },
-    {
-     "t": 9.75,
-     "serious": false,
-     "rule": "P3",
-     "what": "Steam and spray smear across most of the frame behind the worker, so for a moment the passing train cannot be read."
-    },
-    {
-     "t": 9.75,
-     "serious": false,
-     "rule": "P3",
-     "what": "A large blurry steam and spray smear covers most of the background behind the inventor for a moment, hiding the passing train."
-    },
-    {
-     "t": 12.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The water trough already lies between the rails until about 13.5 s, while the voice says engines had to stop for water. This contradicts the problem being set up."
-    },
-    {
-     "t": 12.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "The water-filled trough already lies between the rails while the voice explains that engines had to stop for water, which weakens the before/after logic."
-    },
-    {
-     "t": 14.25,
-     "serious": false,
-     "rule": "P2",
-     "what": "The tender side is a flat green panel with blotchy dark patches that looks like a cheap texture, and it stays large in frame until about 16.5 s."
-    },
-    {
-     "t": 15.75,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small word सिर्फ़ sits on the pocket watch and coat and is hard to read."
-    },
-    {
-     "t": 20.25,
-     "serious": false,
-     "rule": "P3",
-     "what": "Until about 21.75 s the raised scoop reads as two separate yellow banana-like pieces, with the pipe elbow and the spoon barely joined, so the key object is unclear until it drops into the water at 22.5 s."
-    },
-    {
-     "t": 20.3,
-     "serious": true,
-     "rule": "P3",
-     "what": "Until about 21.8 s the scoop looks like two separate yellow banana shapes: the spoon is not joined to the short tube, and the tube sits crookedly under the glass pipe. This is the most important object in the film and it reads as floating parts.",
-     "confirmed": false,
-     "check": "Not visible in any of the three frames. They show the mustached character holding one intact grey-white spoon, with its bowl joined to its handle, beside the caption. There are no yellow banana shapes, no short tube and no glass pipe, so nothing reads as floating parts. The frames only cover the moment around 20.3 s, so a scoop shot later, towards 21.8 s, could not be checked."
-    },
-    {
-     "t": 27.0,
-     "serious": false,
-     "rule": "P3",
-     "what": "Hard dark-blue double lines run down the snow on the left until about 28.5 s. They are probably wire shadows but look like a render error."
-    },
-    {
-     "t": 27.0,
-     "serious": false,
-     "rule": "P2",
-     "what": "In the aerial shot, until about 28.5 s, the snowfield is bare with a visible repeating pattern, and hard saturated blue wire shadows run down the left side."
-    },
-    {
-     "t": 31.5,
-     "serious": false,
-     "rule": "P9",
-     "what": "The driver and fireman are cut off at the left edge at the start of the Irish Mail shot, and the lower 40% of the frame is empty blurred snow."
-    },
-    {
-     "t": 31.5,
-     "serious": false,
-     "rule": "S7",
-     "what": "The only proof that the story is real is the quick Irish Mail line; there is no source, test or period cutaway, and the inventor is never named."
-    }
-   ],
-   "measured": {
-    "file": {
-     "status": "PASS",
-     "note": "1080x1920 30 fps h264 aac"
-    },
-    "loudness": {
-     "status": "PASS",
-     "note": "-14.2 LUFS, true peak -1.8 dBTP"
-    },
-    "dead air": {
-     "status": "PASS",
-     "note": "no dead air > 0.8 s"
-    },
-    "voice": {
-     "status": "PASS",
-     "note": "90% of the script heard, in order"
-    },
-    "black screens": {
-     "status": "PASS",
-     "note": "none"
-    },
-    "frozen picture": {
-     "status": "PASS",
-     "note": "camera/picture never still > 1.2 s"
-    },
-    "first 2 s move": {
-     "status": "PASS",
-     "note": "hook motion 9.96 vs median 4.98 after 2 s"
-    },
-    "cuts": {
-     "status": "PASS",
-     "note": "19 cuts, longest shot 2.9s, cuts in first 2 s: 0"
-    },
-    "look vs references": {
-     "status": "WARN",
-     "note": "11% flat frames [72 frames]"
-    }
-   },
-   "seconds": 35.9,
-   "at": "2026-12-24T05:15:02Z"
-  }
- }
+ "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); new voices, picture re-cut to them"
 }

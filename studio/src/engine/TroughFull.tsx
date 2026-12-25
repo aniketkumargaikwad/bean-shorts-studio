@@ -5,62 +5,19 @@
  */
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile} from 'remotion';
-import {TROUGH_EN, TROUGH_EN_PHRASES, TROUGH_HI, TROUGH_HI_PHRASES} from './Bean3DPreview';
 import {CapPhrase, CapWord, KineticCaptions} from './KineticCaptions';
-// 23 Dec 2026: natural voices; tools/trough_retime.py re-cut the picture to them
+// 25 Dec 2026: told by one storyteller; tools/trough_retime.py re-cut the picture to the voices and wrote words + caption phrases
 import en from './trough_nat_en.json';
 import hi from './trough_nat_hi.json';
 
 const FPS = 30;
-const RED = '#FF5A4E';
 const R = (a: number, b: number) => Array.from({length: b - a + 1}, (_, i) => a + i);
-type Cap = {w: [number, number]; key?: number; icon?: CapPhrase['icon']; accents?: number[]; accent?: string};
-/** Word numbers count from the first word after the opening. */
-const rest = (first: number, caps: Cap[]): CapPhrase[] => caps.map(({w, key, accents, ...p}) => ({
-  words: R(first + w[0], first + w[1]), ...(key === undefined ? {} : {key: first + key}), ...(accents ? {accents: accents.map((i) => first + i)} : {}), ...p}));
-
-const EN_REST: Cap[] = [
-  {w: [0, 0], key: 0},                                   // 1860
-  {w: [1, 2]}, {w: [3, 5]}, {w: [6, 8]},                 // Steam engines / had to stop / every few miles
-  {w: [9, 11], key: 11, icon: 'drop'},                   // just to DRINK
-  {w: [12, 15]}, {w: [16, 18]},                          // So how do you / fill a train
-  {w: [19, 21], key: 19, icon: 'train'},                 // WITHOUT stopping it?
-  {w: [22, 23], key: 23},                                // A SCOOP
-  {w: [24, 27]}, {w: [28, 29]}, {w: [30, 31]},           // like a giant spoon / drops under / the engine
-  {w: [32, 34], key: 33, icon: 'bolt'},                  // and SPEED alone
-  {w: [35, 38]},                                         // pushes the water up
-  {w: [39, 41], key: 39, icon: 'drop'},                  // THOUSANDS of litres
-  {w: [42, 43]}, {w: [44, 46]},                          // in seconds / and the train
-  {w: [47, 48], key: 47},                                // NEVER slowed
-  {w: [49, 52], key: 50, accent: RED},                   // The MAD man's trough
-  {w: [53, 56]},                                         // let the Irish Mail
-  {w: [57, 59], key: 58, accents: [59], icon: 'train'},  // run 84 miles
-  {w: [60, 63], key: 62},                                // without a SINGLE stop
-];
-const HI_REST: Cap[] = [
-  {w: [0, 0], key: 0},                                   // 1860
-  {w: [1, 4]}, {w: [5, 8]}, {w: [9, 11]},                // भाप के इंजन को / हर थोड़ी दूर पर / रुकना पड़ता था
-  {w: [12, 16], key: 13, icon: 'drop'},                  // सिर्फ़ पानी भरने के लिए
-  {w: [17, 19]}, {w: [20, 22]},                          // पर बिना रुके / चलती ट्रेन में
-  {w: [23, 25], key: 25},                                // पानी आएगा कैसे?
-  {w: [26, 28]}, {w: [29, 31]},                          // इंजन के नीचे / एक चम्मच जैसा
-  {w: [32, 35], key: 32},                                // स्कूप नीचे गिरता है
-  {w: [36, 38], key: 37, icon: 'bolt'},                  // और रफ़्तार ही
-  {w: [39, 41]}, {w: [42, 44]},                          // पानी को ऊपर / धकेल देती है
-  {w: [45, 48]},                                         // कुछ ही सेकंड में
-  {w: [49, 50], key: 49, icon: 'drop'},                  // हज़ारों लीटर
-  {w: [51, 52]}, {w: [53, 55]},                          // और ट्रेन / रुकी तक नहीं
-  {w: [56, 61], key: 58, accent: RED},                   // जिसे सब पागल कह रहे थे
-  {w: [62, 65]}, {w: [66, 67]},                          // उसी की नाली पर / आयरिश मेल
-  {w: [68, 69], key: 68, accents: [69], icon: 'train'},  // 135 किलोमीटर
-  {w: [70, 72], key: 70, accents: [71]},                 // बिना रुके दौड़ी
-];
 
 type Cal = typeof en;
-type Spec = {lang: 'hi' | 'en'; cal: Cal; open: typeof TROUGH_EN; phrases: CapPhrase[]; video: string; vo: string};
+type Spec = {lang: 'hi' | 'en'; cal: Cal; phrases: CapPhrase[]; video: string; vo: string};
 const SPECS: Record<'en' | 'hi', Spec> = {
-  en: {lang: 'en', cal: en, open: TROUGH_EN, phrases: [...TROUGH_EN_PHRASES, ...rest(28, EN_REST)], video: '3d/trough_nat_en.mp4', vo: '3d/trough_nat_en.wav'},
-  hi: {lang: 'hi', cal: hi as Cal, open: TROUGH_HI, phrases: [...TROUGH_HI_PHRASES, ...rest(37, HI_REST)], video: '3d/trough_nat_hi.mp4', vo: '3d/trough_nat_hi.wav'},
+  en: {lang: 'en', cal: en, phrases: en.phrases as CapPhrase[], video: '3d/trough_nat_en.mp4', vo: '3d/trough_nat_en.wav'},
+  hi: {lang: 'hi', cal: hi as Cal, phrases: hi.phrases as CapPhrase[], video: '3d/trough_nat_hi.mp4', vo: '3d/trough_nat_hi.wav'},
 };
 export const FULL_FRAMES = {en: en.frames, hi: hi.frames};
 

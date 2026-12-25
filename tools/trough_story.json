@@ -1,0 +1,28 @@
+{
+ "en": {
+  "hook": "All|0 winter, / Tim hammered / a|7 *trough* between the rails.|11 {hammer}",
+  "laugh": "Jim|12 laughed, / because he was sure / Tim had gone|14 *mad.* {red}",
+  "storm": "But|16 one *stormy|18* night, {bolt} / that|20 trough did / what the *fastest|25* +train {train} / couldn't.|27",
+  "stop": "Back|28 in *1860,* / steam engines / had to stop / again|34 and again, / just to *drink.|39* {drop}",
+  "think": "But|40 how do you / fill a train / *without|47* stopping it? {train}",
+  "scoop": "Tim's|50 answer / was a giant *spoon* / that drops|56 / under the engine.",
+  "rise": "Then *speed|61* alone {bolt} / pushes the water|65 up.",
+  "cheer": "*Thousands|67* of litres {drop} / in seconds, / and the train / *never|75* stopped.",
+  "soak": "But Jim stood|77 / a|78 bit too *close.*",
+  "away": "After that,|81 / the Irish Mail / ran *84|86* +miles {train} / without a *single* stop.|88",
+  "loop": "Jim took off his hat, / now he knew why..."
+ },
+ "hi": {
+  "hook": "पूरी|0 सर्दी, / रमेश पटरियों के बीच / एक|7 *नाली* ठोकता रहा।|13 {hammer}",
+  "laugh": "सुरेश|14 हँसता था, / क्योंकि उसे लगा / रमेश *पागल|17* हो गया है। {red}",
+  "storm": "पर|19 एक *तूफ़ानी|21* रात, {bolt} / उसी|23 नाली ने / वो कर दिखाया, / जो सबसे|30 *तेज़* +train {train} / भी नहीं कर पाई।|36",
+  "stop": "बात|37 *1860* की है। / भाप के engine को / बार-बार रुकना|46 / पड़ता था, / सिर्फ़ *पानी* भरने के लिए।|53 {drop}",
+  "think": "पर|54 बिना रुके, / चलती|57 train में / पानी भरे *कैसे?*",
+  "scoop": "रमेश|63 ने / engine के नीचे / एक बड़ा *चम्मच* लगाया, / जो नाली में / उतर|70 जाता था।|73",
+  "rise": "फिर train की / *speed|74* ही {bolt} / पानी को ऊपर|78 / धकेल देती थी।",
+  "cheer": "कुछ|82 ही seconds में / *हज़ारों* litre पानी, {drop} / और|88 train / रुकी तक नहीं।",
+  "soak": "बस, सुरेश|93 थोड़ा / ज़्यादा|95 *पास* खड़ा था।",
+  "away": "फिर Irish|99 Mail / नाम की train / *135|105* +kilometre {train} / *बिना* रुके दौड़ी।",
+  "loop": "सुरेश ने|107 / टोपी उतार दी, / अब उसे समझ आया / कि क्यों..."
+ }
+}
