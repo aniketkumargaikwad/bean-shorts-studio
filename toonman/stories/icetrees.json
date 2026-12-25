@@ -1,0 +1,168 @@
+{
+ "id": "icetrees",
+ "order": 9,
+ "status": "scripted",
+ "series": "everyday",
+ "topic": "Why fruit farmers cover their own blossoming trees in ice on a freezing night",
+ "why": "Freezing your own trees to save them from freezing looks like madness in the first second, the ice-coated orchard is a striking picture, and everyone everywhere eats apples; the reason turns a common belief upside down (freezing gives heat)",
+ "sources": [
+  "https://www.fao.org/4/y7223e/y7223e0d.htm",
+  "https://extension.psu.edu/orchard-frost-critical-temperatures-for-various-fruits",
+  "https://hort.extension.wisc.edu/articles/fruit-and-frost/",
+  "https://www.ontario.ca/page/weather-risks-strategies-mitigate-risk-frost",
+  "https://pestadvisories.usu.edu/2022/04/11/frost/",
+  "https://tree-fruit-horticulture.vaes.vt.edu/2023/03/07/sprinklers-for-frost-protection-what-you-need-to-know-before-turning-them-on/",
+  "https://www.sciencefocus.com/science/how-do-re-usable-hand-warmers-work",
+  "https://en.wikipedia.org/wiki/Hand_warmer"
+ ],
+ "facts": [
+  "Water releases latent heat as it freezes: 334.5 kJ per kg at 0 C (FAO)",
+  "Low-rate sprinkling makes ice form around the blooms, and the heat released as the water freezes can protect them, by a few degrees at most (Ontario); Virginia Tech explains it the same way",
+  "Apple flowers in full bloom: about 10 % die at 28 F (-2 C) and 90 % at 25 F (-4 C), after 30 minutes (Penn State; same figures at Wisconsin Extension). So the script says dry flowers 'can' freeze",
+  "Water must keep coming at short intervals (FAO) and go on until the ice melts, which can be many hours (Utah State). The exact rule for stopping uses the wet-bulb temperature; 'all night' is Ted's night",
+  "It can do harm in wind, in very dry air or with too little water (Virginia Tech), and ice can break weak branches (FAO): the pictures show a calm night and an even spray",
+  "Real orchards use sprinklers, not a hand hose: the hose is only Ted's extra touch in the first picture, and sprinklers are already turning behind him",
+  "A click hand warmer holds liquid sodium acetate that turns solid and gives off heat, up to about 54 C; the ice around a flower only stays near 0 C, so the script says 'just enough'",
+  "Ted, Fred and their orchards are invented"
+ ],
+ "en": {
+  "title": "Why Farmers Freeze Their Own Apple Trees 🧊",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Ted froze all 200 of his apple trees. His neighbour Fred thought they were dead.",
+    "screen": "He froze them?",
+    "picture": "Ted swings a spraying hose across the lens, water splashes on a blossom branch and it turns to shining ice, his calm face right behind it, iced trees and turning sprinklers fill the background; Fred grabs his own head behind the fence",
+    "sound": "water spray and ice crackle"
+   },
+   {
+    "text": "Ted sprayed water on his apple trees on a freezing night. Fred was sure they would die.",
+    "screen": "Wrong night, Ted",
+    "picture": "water bursts from a sprinkler at the lens, Ted runs through it, icicles snap off his hat",
+    "sound": "sprinkler burst"
+   },
+   {
+    "text": "Ted turned his whole orchard into ice. Fred thought he had lost his mind.",
+    "screen": "Ice orchard",
+    "picture": "Ted pulls a big valve and ice races from tree to tree toward the lens",
+    "sound": "valve squeal and ice crackle"
+   },
+   {
+    "text": "Ted froze 200 apple trees in one night. Fred thought he had killed them all.",
+    "screen": "200 frozen trees",
+    "picture": "Ted runs down a row of trees and each one flashes into ice behind him",
+    "sound": "ice crackle"
+   },
+   {
+    "text": "Ted hung icicles on every flower he owned. Fred could not even look.",
+    "screen": "Poor flowers",
+    "picture": "an icicle drops at the lens from a pink flower, Fred covers his face",
+    "sound": "icicle ping"
+   },
+   {
+    "text": "Ted left his sprinklers on in the freezing dark. Fred ran to turn them off.",
+    "screen": "Turn it off?",
+    "picture": "Fred runs at the lens through the spray and slides on the ice",
+    "sound": "sprinkler ticking and a slip"
+   },
+   {
+    "text": "Ted saved his flowers by freezing them. Fred thought that made no sense.",
+    "screen": "Saved by ice",
+    "picture": "Ted breaks an ice shell at the lens and a flower jumps out",
+    "sound": "ice crack"
+   },
+   {
+    "text": "Ted soaked his flowers just before a deadly frost. Fred thought he wanted them dead.",
+    "screen": "Deadly frost",
+    "picture": "Ted throws a bucket of water at a blossom branch right at the lens",
+    "sound": "water splash"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Ted froze all 200 of his apple trees. His neighbour Fred thought they were dead.",
+    "see": "Night orchard, blue moonlight and one warm lamp, iced trees and turning sprinklers behind. Ted, in a woolly hat and scarf, swings a spraying hose across the lens; the blossom branch right in front of the camera turns to clear shining ice as the water hits it. Fred stares over the fence with both hands on his head"
+   },
+   {
+    "shot": "night",
+    "text": "It was a freezing spring night, and Ted's sprinklers were soaking his flowers.",
+    "see": "Wide on the two orchards with a fence between them, pink and white blossom everywhere; on Ted's side the sprinklers turn and soak his blossom, Fred's side is dry; the thermometer on the fence post drops below freezing, and Fred's breath makes a cloud that falls on his boot as a lump of ice"
+   },
+   {
+    "shot": "rival",
+    "text": "But Fred kept his flowers nice and dry, and went to bed.",
+    "see": "Fred dries one last flower with a tiny towel, pats the trunk good night, pulls on a nightcap and walks off, very pleased with himself"
+   },
+   {
+    "shot": "dead",
+    "text": "The trouble is, dry flowers can freeze, and a dead flower never becomes an apple.",
+    "see": "What can happen: close on Fred's dry blossom, frost creeps over the petals, the centre turns brown and the flower droops; a ghostly little apple above it goes pop and vanishes"
+   },
+   {
+    "shot": "reason",
+    "text": "But Ted's wet flowers were fine, because water gives off heat when it freezes.",
+    "see": "Dive inside the water film on Ted's blossom: water drops lock together into ice, and each one lets go of a small orange glow as it locks; the glow sinks into the flower"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever clicked a gel hand warmer? It goes solid, and that's when it gets hot.",
+    "see": "By the fence, Ted clicks the metal disc in a clear gel pouch; white crystals race across it, it goes stiff, orange heat waves rise and the frost on his moustache melts and drips"
+   },
+   {
+    "shot": "inside",
+    "text": "Freezing water does that too, just enough to keep the flowers alive.",
+    "see": "Cutaway of the ice shell: snug inside, the pink flower sits in a soft orange glow, while dark blue cold presses on the ice from outside and cannot get in"
+   },
+   {
+    "shot": "allnight",
+    "text": "It only works while new water keeps freezing, so Ted's sprinklers ran all night.",
+    "see": "Fast night: the moon slides across the sky, sprinklers turn, layer after layer of ice grows on the branches; Ted sits asleep on a bucket with an icicle growing from his nose"
+   },
+   {
+    "shot": "proof",
+    "text": "Real fruit farmers do this too. And by morning, Ted's flowers were still alive.",
+    "see": "Sunrise: the camera pulls back over long rows of iced trees with sprinklers turning; then close, the ice slides off one branch and a fresh pink flower springs up in Ted's face"
+   },
+   {
+    "shot": "joke",
+    "text": "That autumn, Ted picked apples, and Fred still had very dry trees.",
+    "see": "Golden autumn light in the same orchards: Ted staggers past under a tower of red apples; Fred stands beside his tree with no apples and proudly wipes the dry trunk with the same tiny towel"
+   },
+   {
+    "shot": "loop",
+    "text": "So on the next freezing night, Fred watched while...",
+    "see": "Night again, blossom again: Fred sits on the fence with a notebook open, Ted lifts the same hose, and the water flies toward the lens exactly as in the first picture"
+   }
+  ],
+  "description": "A freezing night can kill apple blossom, so why would a farmer soak it and let it turn to ice?\n\nBecause water gives off heat as it freezes. While fresh water keeps freezing on the flowers, they stay close to 0 °C (32 °F), just warm enough to survive. Fruit growers really do this with sprinklers, often for many hours. It works on calm nights that are not too cold, not in strong wind.\n\nTed and Fred are invented for this story. The ice trick is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#science",
+   "#farming"
+  ],
+  "tags": [
+   "why farmers spray water on trees in frost",
+   "frost protection sprinklers",
+   "apple trees covered in ice",
+   "frozen orchard",
+   "latent heat explained",
+   "how farmers save fruit from frost",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "cast": [
+   "Ted",
+   "Fred"
+  ],
+  "roles": {
+   "Ted": "the calm fruit farmer in the woolly hat, with the hose",
+   "Fred": "the neat neighbour with his own orchard and a tiny towel"
+  }
+ }
+}

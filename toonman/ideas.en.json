@@ -35,5 +35,29 @@
   "topic": "Why some ships are launched sideways",
   "hook": "",
   "status": "idea"
+ },
+ {
+  "id": "driptap",
+  "series": "everyday",
+  "topic": "Why people leave a tap dripping all night when it freezes",
+  "hook": "Jake left every tap in his house dripping and went to bed. Blake thought he was wasting water.",
+  "why": "Everyone owns a tap, so it can get shared in cold weeks; the drip lets out the pressure that builds between the ice and the closed tap (home guides agree; find a primary study before scripting)",
+  "status": "idea"
+ },
+ {
+  "id": "windowhole",
+  "series": "planes",
+  "topic": "Why plane windows have a tiny hole in them",
+  "hook": "Molly drilled a hole in a brand-new plane window. Polly refused to get on.",
+  "why": "Anyone in a window seat can check it; the hole in the middle pane lets the outer pane carry the pressure and keeps fog away",
+  "status": "idea"
+ },
+ {
+  "id": "backfire",
+  "series": "everyday",
+  "topic": "Why firefighters light a second fire in front of a wildfire",
+  "hook": "Bob lit a fire right in front of a wildfire. Rob thought he had switched sides.",
+  "why": "Looks mad at once; the smaller fire burns the fuel first, so the big one has nothing left (NWCG glossary). Keep it general, no real disaster",
+  "status": "idea"
  }
 ]
