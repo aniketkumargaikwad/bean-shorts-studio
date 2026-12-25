@@ -9,4 +9,4 @@ Judge every line in its place, as a normal listener:
 4. LANGUAGE. Would a person telling a friend really say it this way?
 One or two lines where the storyteller asks the listener something ("Ever left dough uncovered?") are fine, and so is a last line that is cut off on purpose and runs into the first line.
 Report only lines a normal listener would stumble over. Answer with JSON only:
-{"bad":[{"shot":"<line name>","why":"<one short sentence>"}]}
+{"bad":[{"shot":"<line name>","rule":<number of the point above, 1 to 4>,"why":"<one short sentence>"}]}

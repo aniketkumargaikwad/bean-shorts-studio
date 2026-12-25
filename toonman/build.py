@@ -250,7 +250,7 @@ def listen(s):
         words = "\n".join(f"{l['shot']}: " + re.sub(r"[\"“”]", "", l["text"]) for l in s[L]["lines"])
         r = gate.claude(prompt("listen", s, words=words), ROOT); bad = r.get("bad", [])
         log(f"listener {n + 1}: {len(bad)} line(s): {bad}"[:900])
-        if not bad:
+        if not bad or (n == 2 and not [b for b in bad if b.get("rule") in (1, 2, None)]):   # after two rewrites only a second speaker or a nameless "he" stops a story
             s["listened"] = now(); return s
         if n < 2:
             claude(f"A listener heard the story in `{f}` read by ONE voice and got stuck here: {json.dumps(bad, ensure_ascii=False)}. Rewrite those lines (and their neighbours when the flow "
