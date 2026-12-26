@@ -1,7 +1,7 @@
 {
  "id": "sandtrain",
  "order": 8,
- "status": "rendering",
+ "status": "queued",
  "series": "trains",
  "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
  "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
@@ -183,7 +183,7 @@
   },
   "comment": "श्यामू तो अपने ही साफ़ platform पर फिसल गया 😂 आप आख़िरी बार कहाँ फिसले थे? ऐसी ही मज़ेदार वजहें जाननी हैं तो subscribe कर लो।"
  },
- "updated": "2026-12-26T14:47:28Z",
+ "updated": "2026-12-26T16:57:15Z",
  "build": {
   "rounds": 2,
   "faults": [],
@@ -264,14 +264,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -356,129 +348,104 @@
  },
  "qa": {
   "hi": {
-   "score": 82,
-   "pass": false,
+   "score": 84,
+   "pass": true,
    "owner_approved": false,
    "scores": {
-    "hook": 88,
-    "story": 84,
-    "picture": 78,
-    "detail": 72,
-    "sound": 83,
-    "subtitles": 84
+    "hook": 86,
+    "story": 86,
+    "picture": 85,
+    "detail": 78,
+    "sound": 84,
+    "subtitles": 86
    },
-   "why": [
-    "detail scored 72, needs 75"
-   ],
-   "verdict": "Not yet: the hook, story and loop are strong, but fix the sliced-off Shyamu on the mirror rail and show the steep climb the words describe before publishing.",
-   "best": "The first second works very well: sand flies at the lens, Ramu's face is large, the train is instantly readable, and the last line runs straight back into it.",
+   "why": [],
+   "verdict": "Publishable: I found no clear hard-rule break in the sampled frames, the sand mechanism is easy to follow and the ending loops, with only small prop and continuity slips; sound is judged from the measurements only.",
+   "best": "The run from the coin-sized contact patch, to water creeping over it, to sand crushed and biting into the steel (16.5-25.5 s) explains the idea at a glance.",
    "improve": [
-    "Reframe 6.0-7.5 s so Shyamu kneels beside the rail with his whole body visible and only his face reflected in it.",
-    "At 8.25-9.0 s use a low or side shot with the track clearly rising into the hill and Shyamu or Ramu looking up at it.",
-    "At 26.25 s stop the water spray, show the wheels biting on sand and the train visibly moving uphill.",
-    "Keep the wheel's outline and rim solid in the contact-patch shot and make only the lowest part transparent.",
-    "Move the snail away from the caption area at 27.0 s and lower the grass in front of Ramu at 32-33 s."
+    "Make the sand finer: many small grains with a dusty stream instead of big yellow chunks, in the hook and on the rail.",
+    "Attach the umbrella and broom firmly to Shyamu's hand in every frame, and do not let the broom vanish mid-shot.",
+    "Keep the rail wet and the light stormy in the 23-25 s wheel close-ups so the sand visibly solves the wet-rail problem.",
+    "Frame the climb at 8.25 s so the steep track ahead fills the picture, with less foreground bush."
    ],
    "faults": [
     {
      "t": 0.0,
      "serious": false,
+     "rule": "P2",
+     "what": "The sand is drawn as large pale-yellow chunks that look like popcorn or gravel, both in the throw and on the rail at 23.25 s, which slightly weakens the key object of the story."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "H4",
+     "what": "There is no cut in the first 2 s; the pull-back, the sand throw and Shyamu's entry carry the change instead."
+    },
+    {
+     "t": 0.0,
+     "serious": false,
      "rule": "P4",
-     "what": "The sand is drawn as large pale nuggets that look like popcorn or gravel, both in the opening throw and at 22.5 and 23.25 s, so the key object is not instantly read as sand."
+     "what": "The thrown sand is drawn as big faceted yellow lumps that look like popcorn or gravel; the word रेत only arrives around 1.4 s, so the odd act is slightly unclear at first glance."
     },
     {
-     "t": 2.25,
-     "serious": false,
-     "rule": "C3",
-     "what": "The small second caption line sits so close to the big key word that it touches the lower vowel signs of words such as श्यामू and रामू."
-    },
-    {
-     "t": 6.0,
-     "serious": true,
-     "rule": "P3",
-     "what": "From about 6.0 to 7.5 s Shyamu is cut off flat at the waist and stuck on top of the giant rail with no legs. The mirrored half starts right at the cut, so he looks like a torso sunk into the metal, not a man leaning over a shiny rail.",
-     "confirmed": false,
-     "check": "Shyamu is not cut flat at the waist. His whole body shows, with the belt, lower uniform and a rounded, outlined bottom edge. He leans over the track polishing the rail with a yellow block. There is no mirrored half or torso sunk into the metal. His legs are hard to make out behind the rail and caption, but the pose reads as crouching to polish, and a normal viewer would not see it as a fault."
-    },
-    {
-     "t": 6.0,
+     "t": 3.75,
      "serious": false,
      "rule": "P3",
-     "what": "From about 6.0 to 7.5 s Shyamu is cut off at the waist by the rail surface, with only his mirror image below, so he looks sunk into the metal rather than standing behind it."
-    },
-    {
-     "t": 7.0,
-     "serious": false,
-     "rule": "C2",
-     "what": "The subtitle covers the reflected face in the rail, which muddles the mirror joke."
+     "what": "The broom lies across Shyamu's body while his visible hand is off the handle, and by 4.5 s it is gone from the frame."
     },
     {
      "t": 8.25,
      "serious": false,
-     "rule": "P4",
-     "what": "The words say a steep climb is ahead, but the track looks almost level and the 9.0 s shot is only a close-up of Shyamu, so the reason the wheels need grip is under-shown."
+     "rule": "P9",
+     "what": "In the steep-climb shot the characters are small and the lower third is mostly blurred bushes, so the slope the line is about does not read strongly."
     },
     {
-     "t": 9.0,
-     "serious": true,
-     "rule": "P4",
-     "what": "The words say a steep climb lay ahead, but at 8.25 s the track barely looks sloped and at 9.0 s the picture is a close-up of Shyamu smiling. The slope that drives the story is never clearly seen.",
-     "confirmed": false,
-     "check": "The frames do not show a close-up of a smiling Shyamu. They show a wide shot of him sweating and trudging with a broom beside the engine. The track, train and hillside are all visibly tilted, climbing to the left as the words about the steep climb appear, so the slope is clear enough."
-    },
-    {
-     "t": 9.0,
+     "t": 9.75,
      "serious": false,
      "rule": "P3",
-     "what": "Shyamu's body ends at the belt on the ground behind the rail with no legs visible, so he looks buried in the gravel."
+     "what": "The small striped umbrella hangs beside Shyamu at waist height with its handle not clearly in his hand, so it looks like it is floating (9.75-10.5 s)."
     },
     {
-     "t": 16.5,
+     "t": 9.75,
      "serious": false,
-     "rule": "P9",
-     "what": "From 16.5 to 19.5 s the wheel turns into see-through red and grey sheets over the stones. It is hard to tell that this is a wheel touching the rail, so the coin-sized contact patch looks like a lamp on a metal block."
+     "rule": "P3",
+     "what": "The small umbrella hangs low beside Shyamu, its canopy at chest height and overlapping his body, so it looks loosely attached rather than held; it is gone by 11.25 s."
     },
     {
-     "t": 26.25,
+     "t": 15.0,
      "serious": false,
-     "rule": "P4",
-     "what": "On 'the wheels got grip' the shot still shows water spraying off the wheels, almost the same picture as the slipping shot at 13.5 s, so the turning point does not read."
+     "rule": "P3",
+     "what": "The wheel and rail close-ups (15-19 s and 23-25 s) are bright, dry and sunny, while the shots around them are in rain under a dark sky."
     },
     {
-     "t": 26.25,
-     "serious": false,
-     "rule": "P4",
-     "what": "As the line about the wheels getting grip begins, the picture still shows spray flying off the wheels, much like the slipping shot at 13.5 s, so the change from slip to grip is weak."
-    },
-    {
-     "t": 27.0,
-     "serious": false,
-     "rule": "C3",
-     "what": "The snail sits directly against the end of the subtitle word 'train' and looks like part of the caption."
-    },
-    {
-     "t": 27.0,
+     "t": 18.75,
      "serious": false,
      "rule": "P4",
-     "what": "The train is said to start climbing, but the track again looks nearly flat, which softens the payoff of the mechanism."
+     "what": "The wheel is reduced to a thin cream outline from 16.5 to 19.5 s, so the glowing spot can read as a mark on the rail rather than the place where the wheel touches."
     },
     {
-     "t": 27.0,
+     "t": 23.25,
      "serious": false,
-     "rule": "C3",
-     "what": "The snail gag sits directly against the end of the word 'train', so the joke is half hidden and the caption looks cluttered."
+     "rule": "P4",
+     "what": "The wheel close-ups at 23.25-24.0 s are dry and sunny, between rainy shots at 22.5 s and 26.25 s, and the rail shows no water just when sand is meant to fix a wet rail."
     },
     {
      "t": 32.25,
      "serious": false,
      "rule": "P9",
-     "what": "At 32.25 and 33.0 s Ramu is small and half hidden low behind the grass beside the big engine, and the grass fills the lower half of the frame."
+     "what": "Ramu is small and half hidden behind the grass at the start of the big engine shot, and the flowers fill much of the lower frame until 34.5 s."
     },
     {
      "t": 37.5,
      "serious": false,
      "rule": "P3",
-     "what": "After the fall the broom stands upright behind Shyamu's head with no clear support, so it looks as if it is floating for a moment."
+     "what": "While Shyamu lies on the platform, the broom stands upright behind his head with no visible support; it may be mid-fall, but it looks like a floating prop in this frame."
+    },
+    {
+     "t": 41.25,
+     "serious": false,
+     "rule": "P5",
+     "what": "The sky jumps from a dark orange storm at 40.5 s to clear blue at 41.25 s while rain streaks still fall; it helps the loop but looks inconsistent."
     }
    ],
    "measured": {
@@ -488,7 +455,7 @@
     },
     "loudness": {
      "status": "PASS",
-     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+     "note": "-14.0 LUFS, true peak -1.7 dBTP"
     },
     "dead air": {
      "status": "PASS",
@@ -496,7 +463,7 @@
     },
     "voice": {
      "status": "PASS",
-     "note": "87% of the script heard, in order"
+     "note": "95% of the script heard, in order"
     },
     "black screens": {
      "status": "PASS",
@@ -508,7 +475,7 @@
     },
     "first 2 s move": {
      "status": "PASS",
-     "note": "hook motion 17.97 vs median 8.77 after 2 s"
+     "note": "hook motion 18.02 vs median 9.55 after 2 s"
     },
     "cuts": {
      "status": "WARN",
@@ -524,7 +491,7 @@
     }
    },
    "seconds": 42.17,
-   "at": "2026-12-26T09:14:32Z"
+   "at": "2026-12-26T16:57:15Z"
   }
  }
 }
