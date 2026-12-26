@@ -1,7 +1,7 @@
 {
  "id": "hottyre",
  "order": 11,
- "status": "rendering",
+ "status": "queued",
  "series": "india",
  "topic": "Why a village blacksmith puts a red-hot iron ring on a brand-new wooden cart wheel",
  "why": "Fire on a brand-new wooden wheel is an odd act that reads in one second without sound, and the bullock cart is known in every Indian home. The same shape as our flooded roof (somebody seems to ruin a new thing), with a reason everybody has felt: a ring stuck on a finger.",
@@ -175,7 +175,7 @@
   "comment": "मोलू का छल्ला तो बैल ने पहन लिया 😂 आपके घर में किसकी अंगूठी उंगली में फँस चुकी है? ऐसी देसी चीज़ों की असली वजह जाननी हो तो subscribe कर लो।"
  },
  "listened": "2026-12-26T19:18:43Z",
- "updated": "2026-12-26T21:40:02Z",
+ "updated": "2026-12-26T23:34:12Z",
  "voice_characters": {
   "hi": 717
  },
@@ -257,14 +257,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -341,6 +333,168 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "hi": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 88,
+    "picture": 84,
+    "detail": 80,
+    "sound": 85,
+    "subtitles": 86
+   },
+   "why": [],
+   "verdict": "Publishable: the hook is strong, the mechanism is clear and correct, and the joke and loop work; the faults seen are brief prop and effect weaknesses, the worst being the water pour at 23 s.",
+   "best": "The red-hot ring drops onto the wheel and bursts into flame within 0.6 s, and the last shot returns to the same pose so the film loops cleanly.",
+   "improve": [
+    "Keep Golu's hands visibly on the bucket from the first frame of the pour, and replace the tube-like water with a tapered, splashing stream.",
+    "Use softer, full flame shapes in the fire pit at 19.5 s.",
+    "Make the charred band thinner at 26 s and show the ring closing the last gap against the wood.",
+    "Raise the cut-away wheel at 30.8 s so all its joints stay above the ground and the subtitle.",
+    "Bring the board with the real method in at 34.5 s, when the proof line starts.",
+    "Make the stuck ring bigger and shinier, and move the gripping hand off the finger."
+   ],
+   "faults": [
+    {
+     "t": 0.6,
+     "serious": false,
+     "rule": "P9",
+     "what": "The large green key word sits on the wheel and burning rim through the hook, hiding part of the main object."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "P2",
+     "what": "The flames in the fire pit are cut into hard triangular pieces with flat edges and look like paper cut-outs in the key expansion shot."
+    },
+    {
+     "t": 19.5,
+     "serious": false,
+     "rule": "P5",
+     "what": "The flames in the fire pit look like repeated flat cut-outs with hard pale edges, weaker than the rest of the set."
+    },
+    {
+     "t": 23.2,
+     "serious": false,
+     "rule": "P3",
+     "what": "As the pour starts, Golu's hands look to be on his hips while the tilted bucket sits in front of his chest with water shooting sideways, so for a moment nobody seems to hold it. Judged from one small sampled frame."
+    },
+    {
+     "t": 23.3,
+     "serious": false,
+     "rule": "P3",
+     "what": "As the pour starts, the water is a short pale-blue clump sticking out sideways in front of Golu's chest, and the bucket is hard to make out."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "P2",
+     "what": "The poured water looks like a few solid blue tubes with cut-off ends, clearly weaker than the fire and steam around it."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "P2",
+     "what": "The poured water looks like thick plastic tubes with blunt ends instead of liquid, at the key moment of the story."
+    },
+    {
+     "t": 26.2,
+     "serious": false,
+     "rule": "P4",
+     "what": "After the ring cools, a wide black band remains between the pale wood and the iron. It is probably charred wood but can read as a gap, just when the ring should look tight."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The stuck-ring gag is a little hard to read: the ring is small, and Molu's black hand gripping the finger looks like a second black ring."
+    },
+    {
+     "t": 30.8,
+     "serious": false,
+     "rule": "P9",
+     "what": "The bottom of the cut-away wheel is cut off by the ground and covered by the subtitle, so the lowest joints cannot be seen closing."
+    },
+    {
+     "t": 30.8,
+     "serious": false,
+     "rule": "P3",
+     "what": "In the exploded view, the bottom of the wheel and ring is cut off by the ground, and the key subtitle covers the lower joints."
+    },
+    {
+     "t": 34.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "While the voice says village blacksmiths really fit the iron this way, the picture first shows Golu riding a cart; the board showing the method only arrives at about 36 s."
+    },
+    {
+     "t": 39.8,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say the ring is on the bull's neck, but it is so large that it hangs around the whole front of the body, so the joke reads a little less exactly."
+    },
+    {
+     "t": 40.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say the ring is around the bull's neck, but it is so large that it circles the whole front of the body."
+    },
+    {
+     "t": 43.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The red ring and the tongs cross the edge of Molu's face and turban in the closing shot, and again in the matching first frame."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "91% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 11.90 vs median 7.36 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "28 cuts, longest shot 2.9s, cuts in first 2 s: 0"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [90 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1350 frames, black patches at: none"
+    }
+   },
+   "seconds": 45.0,
+   "at": "2026-12-26T23:34:12Z"
   }
  }
 }
