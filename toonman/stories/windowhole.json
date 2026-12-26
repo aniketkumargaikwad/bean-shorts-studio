@@ -1,7 +1,7 @@
 {
  "id": "windowhole",
  "order": 10,
- "status": "rendering",
+ "status": "queued",
  "series": "planes",
  "topic": "Why plane windows have a tiny hole in them",
  "why": "Drilling a hole in a plane window looks deadly in the first second, and anyone who has had a window seat can remember it, check it on the next flight or send it to a nervous flyer; our ashtray story was about planes too and held viewers well (68 % watched)",
@@ -159,7 +159,7 @@
   "comment": "Polly held her thumb over that hole for the whole flight 😅 What's the one thing that makes you nervous on a plane? Subscribe if you like finding out why the scary-looking stuff is there on purpose ✈️"
  },
  "listened": "2026-12-26T13:18:31Z",
- "updated": "2026-12-26T14:37:52Z",
+ "updated": "2026-12-26T15:57:11Z",
  "voice_characters": {
   "en": 1412
  },
@@ -238,14 +238,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -322,6 +314,142 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 84,
+    "picture": 86,
+    "detail": 80,
+    "sound": 86,
+    "subtitles": 87
+   },
+   "why": [],
+   "verdict": "Publishable: the hook is strong, the mechanism is clear and correct, the sets are rich, and no hard rule is clearly broken in the sampled frames; the weak spot is the thumb-over-the-hole payoff, which is hard to read. Sound is scored from the measurements only.",
+   "best": "The three colour-coded, labelled panes with little air puffs squeezing through the middle hole, followed by the straining outer layer and the middle one asleep in a hammock, explain the idea at a glance.",
+   "improve": [
+    "Add a close-up of Polly's thumb pressed on the hole at 32-33 s, with the window filling at least half the frame.",
+    "Show one large, clear close-up of the real hole near the bottom of an airliner window at 28 s, with a ring or arrow like the one used in the workshop.",
+    "Put the chips bag clearly in the flight attendant's hand.",
+    "Keep the bulging panes and air puffs on screen through 'push hard to get out'."
+   ],
+   "faults": [
+    {
+     "t": 6.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Polly sits on the flat window with the lower body merging into the pane, so for a moment they seem to come up through the glass."
+    },
+    {
+     "t": 10.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "When the trapped air pushes hard, the yellow window is cut off at the left edge and the clamp popping is small beside Polly, so the danger is weaker than it could be."
+    },
+    {
+     "t": 11.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "On 'get out' the picture shows only a worried Polly beside a window cut off at the left edge; the trapped air pushing is no longer visible."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The tray table in front of Polly has no visible arm or seat holding it, so it seems to hover over her lap until about 15 s."
+    },
+    {
+     "t": 26.3,
+     "serious": false,
+     "rule": "P4",
+     "what": "A new passenger in a yellow hat and yellow coat looks enough like Polly in her yellow helmet to confuse a viewer for a moment."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "On 'most airliners really have that hole' the holes in the cabin windows are tiny and partly covered by frost, so the proof beat is weak until the closer shot at 28.5 s, and even there the hole stays small."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "On 'most airliners really have that hole' the real hole is a tiny dot low in the window behind large passengers; it only becomes easier to notice around 28.5 s, and there is never a true close-up."
+    },
+    {
+     "t": 32.3,
+     "serious": false,
+     "rule": "P9",
+     "what": "The words say 'her thumb over the hole', but the window is a thin slice at the left edge and Polly's hands are small black shapes, so neither the thumb nor the hole can be made out; the flight attendant and the chips draw the eye instead."
+    },
+    {
+     "t": 32.3,
+     "serious": false,
+     "rule": "P3",
+     "what": "The chips bag sits flat on the flight attendant's chest with no hand visibly holding it, so it looks stuck on."
+    },
+    {
+     "t": 32.3,
+     "serious": false,
+     "rule": "P4",
+     "what": "The words say her thumb is over the hole, but Polly's hand is small at the left edge and the window is seen at a steep angle, so neither thumb nor hole can be made out; the attendant and chips bag draw the eye instead."
+    },
+    {
+     "t": 32.3,
+     "serious": false,
+     "rule": "P3",
+     "what": "The attendant's long thin arm reaches across to Polly's face with a small orange chip, making a slightly tangled group of black arms that is hard to read on a phone."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 11.26 vs median 6.22 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "23 cuts, longest shot 3.3s, cuts in first 2 s: 3"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [73 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1100 frames, black patches at: none"
+    }
+   },
+   "seconds": 36.7,
+   "at": "2026-12-26T15:57:11Z"
   }
  }
 }
