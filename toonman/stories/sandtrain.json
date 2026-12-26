@@ -1,7 +1,7 @@
 {
  "id": "sandtrain",
  "order": 8,
- "status": "scripted",
+ "status": "rendering",
  "series": "trains",
  "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
  "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
@@ -104,8 +104,8 @@
    },
    {
     "shot": "spin",
-    "text": "अब श्यामू की चमकती, गीली पटरी पर पहिये वहीं के वहीं घूम सकते थे।",
-    "see": "What could happen on the cleaner's rail: the engine puffs hard, the wheels whirl and it stays in the same place; a snail on the sleeper beside it overtakes the train"
+    "text": "जैसे ही श्यामू की चमकती पटरी गीली हुई, पहिये वहीं के वहीं घूमने लगे।",
+    "see": "On the cleaner's wet, shining rail the engine puffs hard, the wheels whirl and it stays in the same place; a snail on the sleeper beside it overtakes the train"
    },
    {
     "shot": "coin",
@@ -182,13 +182,40 @@
    "श्यामू": "the neat cleaner with the broom"
   }
  },
- "updated": "2026-12-25T08:35:33Z",
+ "updated": "2026-12-26T02:54:36Z",
  "build": {
-  "rounds": 0,
-  "faults": [
-   "The story was rewritten and gets a new voice (owner: one storyteller, named people, nobody speaks). story.json has the new lines, the shot names are the same. Move cues.json and sfx.json to the new words, re-time every action to the new voice, and make each picture show what its new line says. No character talks to another in the pictures as if we should hear it."
-  ],
-  "fix_first": true
+  "rounds": 1,
+  "faults": [],
+  "fix_first": false,
+  "fixes": 1,
+  "last": {
+   "scores": {
+    "hook": 88,
+    "story": 84,
+    "picture": 81,
+    "detail": 76,
+    "subtitles": 86
+   },
+   "faults": [],
+   "minor": [
+    "at 3.0 s: The words say the train will fall, but in the sampled frame the thought bubble shows it standing upright on the track, so the fear is not clearly pictured.",
+    "at 6.0 s: Shyamu is a cut-off torso on a giant rail with no legs visible, and there is a gap between him and his reflection. The background is plain, blurry green, and the caption covers the reflected face.",
+    "at 8.25 s: The line announces a steep climb, but the track looks almost flat here, and the next shot is a smug close-up instead of the slope.",
+    "at 16.5 s: The see-through wheel leaves pale red spoke shapes over the rocks and grass until about 19.5 s. It looks like a layering mistake and distracts from the coin-sized contact spot.",
+    "at 26.25 s: The words say the wheels got their grip, but the sampled frame still shows water spraying, almost the same as the slipping shot at 13.5 s, so the change is hard to see.",
+    "at 27.0 s: The snail joke is half hidden behind the subtitle word 'train', so the payoff of the train overtaking it is mostly lost."
+   ],
+   "improve": [
+    "Show the climb clearly at 8 s with a visibly tilted track and a low camera looking up the slope, and keep that tilt in the slipping and climbing shots.",
+    "In the contact close-up, fade the wheel out fully or keep only a clean outline, so no red spoke shapes cover the background.",
+    "At 26 s, stop the water spray, show sand under the wheels and make the train clearly move forward, so grip looks different from slipping.",
+    "Move the snail above or beside the subtitle area so the joke can be read.",
+    "Tip the train over in the thought bubble at 3 s as the word 'गिरेगी' is spoken.",
+    "Show Shyamu's whole body on the shiny rail at 6 s and give the background more texture."
+   ],
+   "verdict": "Publishable: the hook is strong and on topic, the mechanism is clear and the ending loops, with some weak staging and messy close-ups but no hard-rule break visible in the sampled frames; sound could not be heard and is scored cautiously.",
+   "at": "2026-12-26T02:54:21Z"
+  }
  },
  "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); Hindi only",
  "scores": {
@@ -316,5 +343,9 @@
     }
    ]
   }
+ },
+ "listened": "2026-12-26T01:16:50Z",
+ "voice_characters": {
+  "hi": 730
  }
 }
