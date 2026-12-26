@@ -10,7 +10,7 @@
 Two independent reviews; their scores are averaged and their confirmed faults added up.
 Pass = no measured FAIL, no confirmed serious fault, every category at 75 or more, average at 80 or more.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, datetime as dt, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,9 +31,22 @@ def tiles(video, out, start, step, n, cols, w=360):
        "-frames:v", 1, "-q:v", 3, out)
 
 
+def until_reset(text):
+    """Seconds until Claude's 5-hour limit ends ("resets 4:10pm (UTC)"), or None when the text says nothing like that."""
+    m = re.search(r"limit.{0,20}resets (\d{1,2})(?::(\d\d))?\s*(am|pm) \(UTC\)", text)
+    if not m:
+        return None
+    now = dt.datetime.now(dt.timezone.utc); h = int(m[1]) % 12 + (12 if m[3] == "pm" else 0)
+    at = now.replace(hour=h, minute=int(m[2] or 0), second=0, microsecond=0)
+    if at < now - dt.timedelta(minutes=30):
+        at += dt.timedelta(days=1)
+    return max(60, (at - now).total_seconds() + 120)
+
+
 def claude(prompt, cwd, timeout=900):
     env = {k: v for k, v in os.environ.items() if not re.search(r"RCLONE|GITHUB_TOKEN|GH_TOKEN|AIAWAAZ|ELEVEN|YT_", k)}
-    for attempt in range(2):
+    attempt, waits = 0, 0
+    while attempt < 2:
         p = subprocess.run(["claude", "-p", "--model", os.environ.get("REVIEW_MODEL", "opus"), "--allowedTools", "Read", "--max-turns", "40"],
                            input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout, env=env)
         m = re.search(r"\{.*\}", p.stdout, re.S)
@@ -42,7 +55,11 @@ def claude(prompt, cwd, timeout=900):
                 return json.loads(m.group(0))
             except ValueError:
                 pass
-        print(f"reviewer answer {attempt + 1} not usable (exit {p.returncode}): {(p.stdout + p.stderr)[-300:]}", flush=True)
+        w = until_reset(p.stdout + p.stderr)   # jobs that only check a finished film wait for the limit to end (WAIT_MIN)
+        if w and waits < 3 and w <= 60 * float(os.environ.get("WAIT_MIN", "0")):
+            print(f"Claude's limit is reached: waiting {w / 60:.0f} min", flush=True); time.sleep(w); waits += 1; continue
+        attempt += 1
+        print(f"reviewer answer {attempt} not usable (exit {p.returncode}): {(p.stdout + p.stderr)[-300:]}", flush=True)
     raise RuntimeError("the reviewer gave no usable answer")
 
 

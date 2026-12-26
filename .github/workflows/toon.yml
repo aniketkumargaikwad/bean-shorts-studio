@@ -68,7 +68,7 @@ jobs:
     needs: [make, render]
     if: ${{ !cancelled() && needs.make.outputs.render == 'true' && needs.render.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     strategy: {fail-fast: false, matrix: {l: "${{ fromJSON(needs.make.outputs.langs) }}"}}
     env: {ID: "${{ needs.make.outputs.id }}", L: "${{ matrix.l }}"}
     steps:
@@ -77,7 +77,7 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - name: Join, check every frame, gate, queue
-        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", CHUNKS: "9"}
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", CHUNKS: "9", WAIT_MIN: "300"}
         run: |
           mkdir -p code out && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code
           rclone copy "$DRIVE/_work/$ID/parts/$L" parts --retries 5
