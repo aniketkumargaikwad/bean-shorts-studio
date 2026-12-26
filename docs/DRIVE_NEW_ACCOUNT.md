@@ -1,5 +1,7 @@
 # Move production to a Google account with more storage
 
+**Done on 26 Dec 2026.** `gdrive` is now the big account; `gdrive_old` (laptop only) is the backup.
+
 Why: every video, render piece and engine file lives in one 15 GB Google account, and on 26 Dec 2026 it was full, which
 stopped production. Nothing has to be signed out: production holds its own Drive sign-in, separate from Chrome.
 
