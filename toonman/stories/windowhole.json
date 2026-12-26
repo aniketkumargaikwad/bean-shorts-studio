@@ -1,0 +1,327 @@
+{
+ "id": "windowhole",
+ "order": 10,
+ "status": "rendering",
+ "series": "planes",
+ "topic": "Why plane windows have a tiny hole in them",
+ "why": "Drilling a hole in a plane window looks deadly in the first second, and anyone who has had a window seat can remember it, check it on the next flight or send it to a nervous flyer; our ashtray story was about planes too and held viewers well (68 % watched)",
+ "sources": [
+  "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+  "https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes",
+  "https://www.foxnews.com/travel/why-do-airplane-windows-have-tiny-holes",
+  "https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/"
+ ],
+ "facts": [
+  "A typical airliner cabin window has three panes: a strong outer one, a middle one, and an inner one that only guards against scratches. The small breather hole is drilled in the MIDDLE pane, near the bottom (Mental Floss)",
+  "The hole lets the air between the outer and middle panes match the cabin, so in normal flight only the outer pane carries the cabin pressure (Marlowe Moncur of GKN Aerospace, in Gizmodo)",
+  "The middle pane is the backup: it is made to hold the cabin pressure if the outer pane ever breaks, which is extremely rare (Gizmodo)",
+  "Without the hole, air trapped between the panes would expand in a climb and strain the panes, and trapped moisture could fog the window (Mental Floss)",
+  "The hole also lets moisture out, so there is less fog and frost (Fox News, Mental Floss); windows can still frost a little (Gizmodo), so the description says 'helps'",
+  "Cabin about 11 psi, outside about 3.4 psi at cruising height (Gizmodo)",
+  "A sealed bag of chips puffs up in flight because the cabin pressure is lower than on the ground",
+  "The panes are acrylic, not glass: the script never says glass. Not every aircraft type uses this design, so the script says 'most'",
+  "Molly, Polly and their workshop are invented; Polly's sealed window is a what-if and never flies with passengers"
+ ],
+ "en": {
+  "title": "Why They Drill a Hole in Your Plane Window ✈️",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Molly drilled a hole in a brand-new plane window. Polly thought it would suck everyone out.",
+    "screen": "Is she crazy?",
+    "picture": "Molly's drill spins right at the lens and bites into a huge plane window, curly shavings fly past the camera, her calm face behind it; Polly grabs a workbench and holds on as if she is about to be sucked through",
+    "sound": "drill whirr and bite"
+   },
+   {
+    "text": "Molly drilled a hole in a brand-new plane window. Polly refused to get on.",
+    "screen": "Not that plane",
+    "picture": "the drill bursts through the window at the lens, Polly drops her suitcase behind it",
+    "sound": "drill whirr"
+   },
+   {
+    "text": "Molly put a hole in every window of a new plane. Polly ran for the door.",
+    "screen": "Every window?",
+    "picture": "Molly runs down the cabin with a drill, shavings fly from window after window, Polly runs the other way",
+    "sound": "drill bursts"
+   },
+   {
+    "text": "Molly ruined a perfect plane window with one drill. Polly nearly fainted.",
+    "screen": "It was perfect",
+    "picture": "Polly polishes a shining window, a drill bit breaks through beside her nose",
+    "sound": "drill pop"
+   },
+   {
+    "text": "Molly poked a hole in a plane window on purpose. Polly tried to plug it with gum.",
+    "screen": "Gum won't help",
+    "picture": "Polly slams a pink lump of gum at the lens over a small hole, Molly's drill still spins",
+    "sound": "gum splat"
+   },
+   {
+    "text": "Molly pointed a drill at a plane window. Polly threw herself in front of it.",
+    "screen": "Stop that drill",
+    "picture": "the drill spins at the lens, Polly jumps in with her arms spread across the window",
+    "sound": "drill spin-up"
+   },
+   {
+    "text": "Molly sold a plane window with a hole in it. Polly thought the whole plane would crash.",
+    "screen": "Sold with a hole",
+    "picture": "Molly throws a sold sticker on a window, Polly points at the hole through it",
+    "sound": "sticker slap"
+   },
+   {
+    "text": "Molly drilled straight into a window at the plane factory. Polly hid under the table.",
+    "screen": "Hide",
+    "picture": "shavings fly over a table, Polly drops under it with a bucket on her head",
+    "sound": "drill whirr and bucket clang"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Molly drilled a hole in a brand-new plane window. Polly thought it would suck everyone out.",
+    "see": "Sunny window workshop. A huge plane window fills the picture; Molly's drill spins at the lens and bites into it near the bottom, shavings fly past the camera, her calm face right behind. Polly hugs a workbench with both arms, her feet already braced against an imaginary wind"
+   },
+   {
+    "shot": "rival",
+    "text": "So Polly built one with no hole, and she sealed it up tight.",
+    "see": "Same workshop: Polly squeezes a fat line of sealant round her own window, slaps on three clamps, then sits on it to be sure; she shines it with her sleeve and looks very pleased"
+   },
+   {
+    "shot": "climb",
+    "text": "But once the plane climbed, the air trapped inside would push hard to get out.",
+    "see": "What would happen: Polly's window in the wall of an empty test cabin, clouds dropping past outside; puffy little air blobs squashed between two panes swell up and shove both panes with hands and feet, the frame creaks, a clamp pings off past Polly's ear"
+   },
+   {
+    "shot": "chips",
+    "text": "Ever seen a bag of chips puff up on a plane? It's the same thing.",
+    "see": "In the cabin, a bag of chips on a tray table swells rounder and rounder until it squeaks; Polly looks at the bag, then at her window, then slowly slides the bag away from her"
+   },
+   {
+    "shot": "layers",
+    "text": "That's because a plane window is three layers, with air in between.",
+    "see": "Side cutaway: the window slides apart into three clear panes in a row, thick outer one, middle one, thin inner one; the air pocket between the outer and the middle one glows soft blue"
+   },
+   {
+    "shot": "middle",
+    "text": "Molly's hole only went through the middle one, so the air could slip out.",
+    "see": "Inside the cutaway: the air blobs find the tiny hole in the middle pane and squeeze through one by one with a small pop toward the cabin side; the outer pane has no hole at all, and Polly lets go of the workbench"
+   },
+   {
+    "shot": "spare",
+    "text": "Now the tough outer layer does all the work, and the middle one is a spare.",
+    "see": "Same cutaway: the thick outer pane, with small strong arms, holds back a wall of orange cabin pressure; the middle pane has the same orange on both sides of it and naps in a tiny hammock with a badge that says SPARE"
+   },
+   {
+    "shot": "proof",
+    "text": "And most airliners really have that hole, near the bottom of the window.",
+    "see": "The camera glides along a cabin row at sunset, the same tiny hole near the bottom of each window with a little frost flower round it; it stops very close on one hole as a passenger points at it, amazed"
+   },
+   {
+    "shot": "joke",
+    "text": "Polly finally took a window seat, with her thumb over the hole.",
+    "see": "Polly in the window seat, belt very tight, thumb pressed flat on the inner pane right over the hole, face squashed with effort; the sky turns from day to night behind her while a flight attendant feeds her chips"
+   },
+   {
+    "shot": "loop",
+    "text": "And she was still there when, back in the workshop...",
+    "see": "Polly's thumb trembles on the window; quick cut to the workshop, where Molly lifts the next brand-new window onto the bench, pulls down her goggles and the drill spins up toward the lens, exactly as in the first picture"
+   }
+  ],
+  "description": "There is a tiny hole in most airliner windows, and somebody put it there on purpose.\n\nA cabin window usually has three layers, and the hole is only in the middle one. It lets the air between the layers match the cabin, so the strong outer layer carries the pressure and the middle one is saved as a backup. It also helps to keep fog away.\n\nMolly and Polly are invented for this story. The hole is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#aviation",
+   "#science"
+  ],
+  "tags": [
+   "why plane windows have a hole",
+   "tiny hole in airplane window",
+   "breather hole airplane window",
+   "bleed hole plane window",
+   "airplane facts",
+   "how plane windows work",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "layers",
+   "compare": "chips",
+   "joke": "joke"
+  },
+  "cast": [
+   "Molly",
+   "Polly"
+  ],
+  "roles": {
+   "Molly": "the calm window maker with the drill and goggles",
+   "Polly": "the nervous window maker who seals everything tight"
+  },
+  "comment": "Polly held her thumb over that hole for the whole flight 😅 What's the one thing that makes you nervous on a plane? Subscribe if you like finding out why the scary-looking stuff is there on purpose ✈️"
+ },
+ "listened": "2026-12-26T13:18:31Z",
+ "updated": "2026-12-26T14:37:52Z",
+ "voice_characters": {
+  "en": 1412
+ },
+ "build": {
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 87,
+    "story": 82,
+    "picture": 86,
+    "detail": 80,
+    "subtitles": 86
+   },
+   "faults": [],
+   "minor": [
+    "at 32.25 s: The joke is Polly's thumb over the hole, but her hand is small at the left edge and the hole cannot be seen under it, while the attendant and the chips draw the eye.",
+    "at 32.25 s: The chips bag sits flat on the attendant's chest with no hand visibly holding it, so it looks stuck on.",
+    "at 33.75 s: In the closer shot Polly's hands overlap at the window's edge and the thumb and hole still do not read, so the payoff is weaker than it should be.",
+    "at 27.0 s: The line says most airliners really have the hole, but the picture shows passengers, and the hole with its frost is tiny until about 28.5 s and never gets a true close-up.",
+    "at 10.5 s: As the trapped air pushes to get out, Polly fills the frame and the window with its popping clamp is cropped at the left edge, so the consequence is easy to miss.",
+    "at 15.75 s: \"That's because a plane window is three layers\" does not follow cleanly from the chips comparison, and Polly's sealed window never gets a clear final result."
+   ],
+   "improve": [
+    "Add a one-second close-up of Polly's thumb pressed on the circled hole at 32 to 33 s, before the attendant appears.",
+    "Put the attendant's free hand on the chips bag.",
+    "Show a large close-up of the real hole with frost around it at 27 to 29 s as the proof beat.",
+    "Frame the bulging window and popping clamp fully at 10 to 11 s so the failure of the sealed window is obvious."
+   ],
+   "verdict": "Publishable: a strong moving hook, a clear and correct mechanism told with characters, and a clean loop, with only small staging weaknesses near the end. The sound score rests on the supplied measurements and script, since the audio could not be heard.",
+   "at": "2026-12-26T14:37:35Z"
+  }
+ },
+ "scores": {
+  "en": {
+   "overall": 78,
+   "pass": true,
+   "under": [],
+   "hook": "Molly drilled a hole in a brand-new plane window. Polly thought it would suck everyone out.",
+   "parts": {
+    "hook": {
+     "score": 33
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 44.7,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why They Drill a Hole in Your Plane...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 35,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Molly ruined a perfect plane window with one drill. Polly nearly fainted.",
+     "gloss": null,
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly drilled a hole in a brand-new plane window. Polly refused to get on.",
+     "gloss": null,
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly pointed a drill at a plane window. Polly threw herself in front of it.",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly drilled straight into a window at the plane factory. Polly hid under the table.",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly drilled a hole in a brand-new plane window. Polly thought it would suck everyone out.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Molly put a hole in every window of a new plane. Polly ran for the door.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly poked a hole in a plane window on purpose. Polly tried to plug it with gum.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Molly sold a plane window with a hole in it. Polly thought the whole plane would crash.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
