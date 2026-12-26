@@ -1,7 +1,7 @@
 {
  "id": "icetrees",
  "order": 9,
- "status": "rendering",
+ "status": "queued",
  "series": "everyday",
  "topic": "Why fruit farmers cover their own blossoming trees in ice on a freezing night",
  "why": "Freezing your own trees to save them from freezing looks like madness in the first second, the ice-coated orchard is a striking picture, and everyone everywhere eats apples; the reason turns a common belief upside down (freezing gives heat)",
@@ -211,14 +211,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -298,7 +290,7 @@
   }
  },
  "listened": "2026-12-25T11:20:07Z",
- "updated": "2026-12-26T09:25:46Z",
+ "updated": "2026-12-26T12:32:02Z",
  "voice_characters": {
   "en": 1606
  },
@@ -336,110 +328,105 @@
  },
  "qa": {
   "en": {
-   "score": 83,
-   "pass": false,
+   "score": 85,
+   "pass": true,
    "owner_approved": false,
    "scores": {
-    "hook": 87,
+    "hook": 86,
     "story": 86,
-    "picture": 81,
-    "detail": 74,
+    "picture": 86,
+    "detail": 82,
     "sound": 86,
-    "subtitles": 86
+    "subtitles": 82
    },
-   "why": [
-    "detail scored 74, needs 75"
-   ],
-   "verdict": "Not ready to publish: the hook, story and loop are strong, but from about 24.0 to 27.0 s blue patches discolour Ted's face, scarf, jacket and mouth beside the ice ring, and that shot needs a re-render.",
-   "best": "The opening freezes a blossom branch in front of Ted's winking face within 0.6 s, and the last shot returns to the same framing so the film loops cleanly.",
+   "why": [],
+   "verdict": "Publishable: a clear, true and funny story with a strong frozen-blossom hook, a readable inside view of the mechanism and a clean loop, with only minor framing, expression and caption-overlap weaknesses.",
+   "best": "The water-to-ice close-up at 17-19.5 s, followed by the hand warmer comparison, makes a surprising idea easy to understand without sound.",
    "improve": [
-    "Re-render 24.0 to 27.0 s without the blue tint on Ted: limit the cold glow to the ring and background, and check that his face, mouth, scarf and jacket keep their normal colours.",
-    "Move the ice ring left of Ted with a clear gap, and frame the shot so both the whole ring and his whole face stay visible to the end.",
-    "At 33.75 s lower the iced flower or move it to the side so Ted's mouth is visible.",
-    "At 9.75 s show Fred in bed or walking through his front door.",
-    "At 32.25 s show several farmers or a wide commercial orchard with rows of sprinklers to prove the trick is real.",
-    "At sunrise show Fred's trees with brown, wilted blossom instead of bare branches."
+    "Raise the hand warmer, ice shell and notebook above the caption band so the captions never cover the key object.",
+    "Hold the notebook a little longer and make its text larger so the final joke lands.",
+    "Give Ted a clear happy or relieved face on 'alive' and keep Fred worried through 3.75 s.",
+    "Frame Fred fully in the last shot so the picture matches 'Fred watched', while keeping the loop into frame 1.",
+    "Reframe the 6 s two-shot so Ted is fully visible and a spraying sprinkler is prominent."
    ],
    "faults": [
     {
-     "t": 9.75,
+     "t": 0.4,
      "serious": false,
-     "rule": "P4",
-     "what": "The words say Fred went to bed, but he stands outdoors in the orchard in a nightcap, with no bed or bedroom."
+     "rule": "P9",
+     "what": "The ice splash, two blossoms, the branch and many drops crowd the area under Ted's face, so the first half second is busy and the small white caption competes with it."
     },
     {
-     "t": 10.5,
+     "t": 3.75,
      "serious": false,
-     "rule": "P4",
-     "what": "The voice says Fred went to bed, but Fred only stands and stretches in the orchard in a nightcap; no bed, doorway or walk to the house is seen."
+     "rule": "P8",
+     "what": "Fred is smirking right after the line that he thought the trees were dead, which weakens his shock."
+    },
+    {
+     "t": 5.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "A blue ice lump with bubbles hangs near Fred's feet; it is probably his frozen breath falling, but in the sampled frame it reads as an unexplained floating object."
+    },
+    {
+     "t": 6.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "Ted is cut off by the left edge in the two-shot, and the sprinklers being named are only faint in the background."
+    },
+    {
+     "t": 20.25,
+     "serious": false,
+     "rule": "C2",
+     "what": "The caption sits on the hand warmer from about 20.3 to 22.5 s, partly covering the object being explained."
+    },
+    {
+     "t": 20.25,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white word 'hand' sits on the bright orange and white hand warmer, so contrast is weak."
     },
     {
      "t": 24.0,
-     "serious": true,
-     "rule": "P3",
-     "what": "From about 24.0 to 25.5 s the big ice ring overlaps Ted, and blue patches tint his hat, face, scarf and jacket. His near eye and the side of his face are partly covered or washed blue, so it looks like a render error during the key explanation.",
-     "confirmed": false,
-     "check": "None of the three frames shows an ice ring or any blue patches over Ted. His hat, face, eyes and jacket are clean and fully visible. He is holding a heat pack that warms up while his frosty moustache thaws, and the only blue on him is the frosted moustache and small melting water drops, which are deliberate."
-    },
-    {
-     "t": 24.0,
      "serious": false,
      "rule": "P9",
-     "what": "The large ice ring overlaps one side of Ted's face and hides part of an eye until about 25 s."
+     "what": "The caption overlaps the lower edge of the ice-shell cut-away until about 27 s and partly covers the branch and shell."
     },
     {
-     "t": 24.75,
+     "t": 26.25,
      "serious": false,
-     "rule": "P3",
-     "what": "Saturated blue patches tint Ted's face, scarf and arm outlines beside the ice cross-section (about 24.0-25.5 s), and his mouth and arm are still blue at 27.0 s; it reads as a compositing stain rather than cold light."
+     "rule": "C2",
+     "what": "The caption covers the lower part of the ice shell and branch while the flower is the subject."
     },
     {
-     "t": 27.0,
+     "t": 36.0,
      "serious": false,
-     "rule": "P3",
-     "what": "The blue tint is still there: the inside of Ted's open mouth and his arm outline turn bright blue, and there is a blue smudge on the grass by the ring."
+     "rule": "P8",
+     "what": "Ted shows a tense, gritted-teeth face on the word 'alive', where relief or joy would fit the payoff."
     },
     {
-     "t": 27.0,
+     "t": 36.0,
      "serious": false,
-     "rule": "P9",
-     "what": "The ice ring and flower are cut off by the left edge and Ted by the right edge, so both subjects are pushed out of frame."
-    },
-    {
-     "t": 32.25,
-     "serious": false,
-     "rule": "S7",
-     "what": "The line about real fruit farmers shows only Ted in his own orchard, so the proof beat has no picture of other farmers or a real farm."
-    },
-    {
-     "t": 32.25,
-     "serious": false,
-     "rule": "S7",
-     "what": "The line 'Real fruit farmers do this too' shows only the invented Ted in the same orchard, so the proof beat has no visual evidence."
-    },
-    {
-     "t": 33.0,
-     "serious": false,
-     "rule": "P4",
-     "what": "Fred's trees were in full pink blossom at night and are completely bare branches by the next sunrise, which looks more like winter than frost-killed blossom."
-    },
-    {
-     "t": 33.75,
-     "serious": false,
-     "rule": "P9",
-     "what": "The ice bubble around the flower sits over Ted's mouth and part of his moustache until about 34.5 s, hiding his worried expression."
-    },
-    {
-     "t": 33.75,
-     "serious": false,
-     "rule": "P9",
-     "what": "The ice bubble around the flower covers Ted's mouth and part of the moustache until about 34.5 s, muddying the expression."
+     "rule": "P8",
+     "what": "Ted shows a teeth-gritting, alarmed face on the word 'alive', where relief or joy would fit."
     },
     {
      "t": 41.25,
      "serious": false,
-     "rule": "P3",
-     "what": "Fred's notebook and pencil are barely held: the hand only touches the top edge of the book and the pencil appears to hover in front of it."
+     "rule": "C2",
+     "what": "The caption covers part of Fred's notebook at 41.3-42 s, so the 'Ted's trick' joke is hard to read in the short time it is shown."
+    },
+    {
+     "t": 42.0,
+     "serious": false,
+     "rule": "C3",
+     "what": "The caption 'freezing' covers the bottom of Fred's notebook and touches the '3. all night' line, so part of the joke is hard to read."
+    },
+    {
+     "t": 42.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The line says Fred watched, but Ted fills the frame and Fred is small and cropped at the right edge."
     }
    ],
    "measured": {
@@ -469,11 +456,11 @@
     },
     "first 2 s move": {
      "status": "PASS",
-     "note": "hook motion 12.76 vs median 8.75 after 2 s"
+     "note": "hook motion 12.76 vs median 8.82 after 2 s"
     },
     "cuts": {
      "status": "PASS",
-     "note": "24 cuts, longest shot 3.5s, cuts in first 2 s: 1"
+     "note": "23 cuts, longest shot 3.5s, cuts in first 2 s: 1"
     },
     "look vs references": {
      "status": "PASS",
@@ -485,7 +472,7 @@
     }
    },
    "seconds": 44.76,
-   "at": "2026-12-26T01:43:29Z"
+   "at": "2026-12-26T12:32:02Z"
   }
  }
 }
