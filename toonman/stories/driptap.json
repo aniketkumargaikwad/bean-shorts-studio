@@ -1,0 +1,333 @@
+{
+ "id": "driptap",
+ "order": 11,
+ "status": "rendering",
+ "series": "everyday",
+ "topic": "Why people leave their taps dripping all night when it freezes",
+ "why": "Everybody owns a tap, it is the cold season in the US and the UK right now, and leaving the water on all night looks like the way to flood a house. The reason surprises even people who do it (the pipe breaks from trapped water, often where there is hardly any ice), so it is worth sending to somebody with a cold attic",
+ "sources": [
+  "https://www.eurekalert.org/news-releases/1012932",
+  "https://ideals.illinois.edu/items/54859",
+  "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+  "https://info.oregon.aaa.com/how-to-prevent-frozen-pipes",
+  "https://extension.msstate.edu/blog/how-properly-drip-water-faucet"
+ ],
+ "facts": [
+  "Ice does not break the pipe by pushing on its walls: an ice plug forms, more ice grows, and the water shut in behind it is squeezed until the pipe bursts (University of Illinois release; abstract of Research Report 96-1, 1996)",
+  "The pressure builds between the ice and a closed tap, and the pipe often bursts where there is little or no ice (AAA, naming the insurers' institute IBHS; University of Illinois: 'almost no ice in it')",
+  "Pressure rises from a normal 40 to 50 psi to more than 4,000 psi, about where a copper pipe bursts (University of Illinois); a test on a copper pipe in an unheated attic reached about 4,000 psi (Leancrew on the report). 4,000 / 50 = 80, so the script says 'about 80 times normal'",
+  "A pipe that is open at one end cannot build up this pressure, so it can freeze and still not burst (the report, quoted by Leancrew)",
+  "Water takes up about 9 % more room as ice",
+  "A split pipe often floods only when the ice melts and the water runs again, so Blake's flood comes in the morning",
+  "Real advice is a thin trickle, not every tap wide open (Mississippi State Extension; home guides say the taps on pipes in cold places): 'every tap' is only Jake overdoing it, and the description says so",
+  "Jake, Blake and their houses are invented"
+ ],
+ "en": {
+  "title": "Why He Leaves Every Tap On All Night 🥶",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Jake left every tap on and went to bed. Blake was sure the house would flood.",
+    "screen": "All night?!",
+    "picture": "Jake in pyjamas and a nightcap twists a big shiny tap at the lens, water splashes into the sink and drops hit the camera, his calm sleepy face right behind it; Blake grabs a mop and a bucket in the doorway",
+    "sound": "tap squeak and water splash"
+   },
+   {
+    "text": "Jake opened all the taps and fell asleep. Blake ran to get his rubber boots.",
+    "screen": "Boots on",
+    "picture": "Blake runs at the lens pulling on huge boots while taps drip behind him",
+    "sound": "boot squelch"
+   },
+   {
+    "text": "Jake turned on 6 taps and went to bed. Blake thought he had lost his mind.",
+    "screen": "6 taps",
+    "picture": "Jake runs from tap to tap, each one spins open and splashes",
+    "sound": "six quick tap squeaks"
+   },
+   {
+    "text": "Jake let his kitchen tap drip all night. Blake could not sleep next door.",
+    "screen": "Drip. Drip.",
+    "picture": "a giant drop falls at the lens, Blake's eye twitches behind it",
+    "sound": "one loud drip"
+   },
+   {
+    "text": "Jake refused to turn off a dripping tap. Blake came over with a wrench.",
+    "screen": "Leave it",
+    "picture": "Blake swings a wrench at the lens, Jake leans over the tap to guard it",
+    "sound": "wrench clang"
+   },
+   {
+    "text": "Jake wasted water all night on purpose. Blake nearly called a plumber.",
+    "screen": "On purpose",
+    "picture": "water drips past the lens, Blake grabs a phone",
+    "sound": "drip and phone beep"
+   },
+   {
+    "text": "Jake left the water on during a deadly freeze. Blake thought his house would turn to ice.",
+    "screen": "Ice house?",
+    "picture": "frost races over a window, a tap drips at the lens",
+    "sound": "frost crackle"
+   },
+   {
+    "text": "Jake kissed his dripping tap good night. Blake began building an ark.",
+    "screen": "Ark time",
+    "picture": "Jake leans to the tap at the lens, Blake runs past the window with planks",
+    "sound": "kiss and drip"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Jake left every tap on and went to bed. Blake was sure the house would flood.",
+    "see": "Jake's warm lamplit kitchen, snow at the window. A shiny tap fills the picture; Jake, in pyjamas and a nightcap, twists it at the lens, water splashes into the sink and settles to a drip, his calm sleepy face right behind. Blake stares from the doorway, hugging a mop and a bucket"
+   },
+   {
+    "shot": "rival",
+    "text": "It was a freezing night, so next door, Blake shut his own taps extra tight.",
+    "see": "Blake's kitchen, the same but spotless: he hangs on the tap handle with his whole weight, feet off the floor, until it squeaks shut; he wipes off the last drop and grins; the thermometer outside the window drops"
+   },
+   {
+    "shot": "plug",
+    "text": "But at 3 in the morning, a pipe in his attic began to freeze.",
+    "see": "Blake's dark attic, blue moonlight, frost creeping over the beams; a bare copper pipe runs through; frost closes round one spot and the pipe creaks"
+   },
+   {
+    "shot": "reason",
+    "text": "And since ice needs more room than water, it squeezed the water next to it.",
+    "see": "Cutaway inside the pipe: a fat ice plug swells and shoves a crowd of small blue water drops along the pipe"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever left a full bottle in the freezer? It's that same push.",
+    "see": "Blake opens his freezer: a full plastic bottle bulges, its cap pops off and a finger of ice stands up out of the neck; he looks at the bottle, then slowly up at the ceiling"
+   },
+   {
+    "shot": "trapped",
+    "text": "And because Blake's tap was shut, that water was stuck.",
+    "see": "Cutaway along the pipe: the ice pushes from one end, the shut tap blocks the other; the drops are squashed flat against the tap, cheeks puffed, a pressure needle climbs into the red"
+   },
+   {
+    "shot": "split",
+    "text": "So the pipe split, in a spot with hardly any ice.",
+    "see": "Attic: the copper pipe bulges at a bare, frost-free place well away from the frozen spot and splits open with a bang; downstairs Blake smiles in his sleep"
+   },
+   {
+    "shot": "proof",
+    "text": "When the University of Illinois tested this, the pressure hit about 80 times normal.",
+    "see": "An attic with a frosty copper test pipe: a researcher in a lab coat and woolly hat ducks behind a clipboard as a big round gauge whips round to 80x and the pipe bulges"
+   },
+   {
+    "shot": "drip",
+    "text": "Jake's pipe froze too, but his taps were dripping, so the squeezed water got out.",
+    "see": "Cutaway of Jake's pipe: the same ice plug pushes, but the drops slide along and hop out of the open tap one by one; the needle stays on green; Jake snores in time with the drips"
+   },
+   {
+    "shot": "joke",
+    "text": "Then the ice melted, and the house that flooded was Blake's.",
+    "see": "Sunny morning, dripping icicles: water pours through Blake's kitchen ceiling; Blake floats past in his bucket, paddling with the mop, his tap still perfectly dry; Jake watches from the doorway with a cup of tea"
+   },
+   {
+    "shot": "loop",
+    "text": "So the next freezing night, Blake watched closely as...",
+    "see": "Night again in Jake's kitchen: Blake, in rubber boots, stands in the doorway with a notebook, the mop and bucket beside him; Jake yawns and reaches for the shiny tap, exactly as in the first picture"
+   }
+  ],
+  "description": "Leaving the water on all night sounds like a great way to flood a house. On a freezing night it can do the opposite.\n\nWhen ice blocks a pipe, the water shut in between the ice and a closed tap gets squeezed until the pipe splits, often where there is hardly any ice. A dripping tap (or faucet) lets that pressure out. University of Illinois researchers measured it at around 4,000 psi.\n\nJake overdoes it: a thin trickle from the taps on pipes in cold places is enough, and insulating those pipes helps too.\n\nJake and Blake are invented for this story. The squeezed water is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#science",
+   "#winter"
+  ],
+  "tags": [
+   "why let faucets drip in cold weather",
+   "dripping tap frozen pipes",
+   "why do frozen pipes burst",
+   "should you drip your faucets",
+   "frozen pipes explained",
+   "burst pipe winter",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "cast": [
+   "Jake",
+   "Blake"
+  ],
+  "roles": {
+   "Jake": "the calm, sleepy one in pyjamas and a nightcap",
+   "Blake": "the neat neighbour with the mop and the bucket"
+  },
+  "comment": "Blake shut every tap and still got the flood 😅 What does your family always do when it gets freezing cold? Subscribe if you like odd habits that turn out to have a real reason 🚰"
+ },
+ "listened": "2026-12-26T19:19:16Z",
+ "updated": "2026-12-26T20:30:09Z",
+ "voice_characters": {
+  "en": 742
+ },
+ "build": {
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 88,
+    "story": 88,
+    "picture": 85,
+    "detail": 84,
+    "subtitles": 86
+   },
+   "faults": [],
+   "minor": [
+    "at 1.4 s: As Jake drops into bed, the white pillow cuts a bite out of the torso and one leg is missing or bent oddly; it lasts about 0.3 s.",
+    "at 2.0 s: The pillow or sheet breaks the thick outline of Jake's chin at the lower right; the same gap is back at 33.0 s.",
+    "at 3.75 s: The big thermometer covers the edge of Blake's head and body as the snow shot opens; it clears by 4.5 s.",
+    "at 17.25 s: The ice column from the burst bottle rises right up to Blake's mouth and covers it by 18.0 s, so the prop reads awkwardly and no longer looks clearly like a bottle.",
+    "at 24.0 s: The picture cuts to Blake asleep while the subtitle still says 'hardly any ice', so the end of the key fact is not on screen.",
+    "at 26.25 s: The gauge covers the end of the 'University of Illinois' sign, and the clipboard hides part of the researcher's face at 27.0-27.75 s.",
+    "at 30.75 s: 'His taps were dripping' is shown only as a cutaway pipe over a bowl; no real tap is seen dripping, so the link to the kitchen taps is weaker."
+   ],
+   "improve": [
+    "Fix the depth order between Jake, the pillow and the blanket at 1.4-2.2 s and 33.0 s so the body and chin outline stay whole.",
+    "Hold the bottle lower and to one side at 17-18 s, keep its neck and label visible, and stop the ice below Blake's chin.",
+    "Hold the split pipe, with the ice far away in the same frame, until 'hardly any ice' is finished, then cut to Blake asleep.",
+    "Show a quick close-up of Jake's kitchen tap dripping on the word 'dripping'.",
+    "Move the university sign clear of the gauge and lower the clipboard so the researcher's reaction to 80 times is fully visible."
+   ],
+   "verdict": "Publishable: the hook is clear and moving, the ice-squeeze mechanism is easy to follow, and the ending pays off and loops; the faults I found are short and cosmetic. The sound score rests only on the supplied measurements, which contain no loudness, voice or mix data.",
+   "at": "2026-12-26T20:29:54Z"
+  }
+ },
+ "scores": {
+  "en": {
+   "overall": 80,
+   "pass": true,
+   "under": [],
+   "hook": "Jake left every tap on and went to bed. Blake was sure the house would flood.",
+   "parts": {
+    "hook": {
+     "score": 33
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 46.9,
+     "issues": []
+    },
+    "title": {
+     "score": 90,
+     "issues": [
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 48,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Jake turned on 6 taps and went to bed. Blake thought he had lost his mind.",
+     "gloss": null,
+     "score": 49,
+     "yt": 42,
+     "ig": 56,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Jake wasted water all night on purpose. Blake nearly called a plumber.",
+     "gloss": null,
+     "score": 46,
+     "yt": 34,
+     "ig": 58,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Jake let his kitchen tap drip all night. Blake could not sleep next door.",
+     "gloss": null,
+     "score": 41,
+     "yt": 34,
+     "ig": 48,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Jake kissed his dripping tap good night. Blake began building an ark.",
+     "gloss": null,
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Jake refused to turn off a dripping tap. Blake came over with a wrench.",
+     "gloss": null,
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Jake opened all the taps and fell asleep. Blake ran to get his rubber boots.",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Jake left every tap on and went to bed. Blake was sure the house would flood.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Jake left the water on during a deadly freeze. Blake thought his house would turn to ice.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
