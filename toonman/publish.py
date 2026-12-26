@@ -24,7 +24,7 @@ def post_json(story, lang, rep):
     """What the posting job reads. Earlier stories go out first; a better-scored one wins a tie."""
     s = story[lang]
     return {"title": s["title"], "description": s["description"] + "\n\n" + " ".join(s["hashtags"]), "hashtags": s["hashtags"],
-            "tags": s["tags"], "format": "story-3d", "score": max(40, 100 - 3 * int(story.get("order") or 15)), "seconds": rep["seconds"],
+            "tags": s["tags"], "comment": s.get("comment"), "format": "story-3d", "score": max(40, 100 - 3 * int(story.get("order") or 15)), "seconds": rep["seconds"],
             "made_by": "toonman-cloud", "qa": {"score": rep["score"], "scores": rep["scores"], "owner_approved": rep["owner_approved"]}}
 
 

@@ -163,7 +163,8 @@
   "roles": {
    "Ted": "the calm fruit farmer in the woolly hat, with the hose",
    "Fred": "the neat neighbour with his own orchard and a tiny towel"
-  }
+  },
+  "comment": "Ted soaked his flowers on a freezing night, and those were the ones that lived 🧊 What have you seen someone do that looked crazy but worked? Subscribe for more odd things that turn out to be clever."
  },
  "scores": {
   "en": {
@@ -212,6 +213,10 @@
      }
     },
     "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
      "score": 100,
      "issues": []
     }

@@ -21,7 +21,7 @@ BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these i
 # 25 Dec 2026: they reward "you" and a speaker in quotes, which the owner's storyteller rule forbids. Nine told openings with names scored 25 to 42
 # (weak ones without danger or number 25, good ones 32 to 42), so 30 is the line for them.
 HOOK_WITH_SHAPE = 30
-WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10, "narrator": 0}   # narrator: pass or refuse
+WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10, "narrator": 0, "comment": 0}   # the last two: pass or refuse
 MOTION = re.compile(r"\b(snaps?|breaks?|falls?|drops?|swings?|runs?|jumps?|slams?|rolls?|spins?|flies|flying|splash\w*|sparks?|pulls?|"
                     r"tears?|crash\w*|leans?|grabs?|throws?|shakes?|bursts?|races?|rush\w*|tilts?|laugh\w*|scream\w*|points?|whips?|drips?|fires?|cuts?)\b", re.I)
 DULL = re.compile(r"^\s*(in \d{4}|did you know|hello|hi |welcome|today|once upon|this is (a|the)|क्या आप जानते|नमस्ते|आज हम|\d{4} (में|की))", re.I)
@@ -58,6 +58,25 @@ def narrator(s, lang):
     you = [l["shot"] for l in lines if "?" in l["text"]]
     if len(you) > 2:
         out.append(f"{len(you)} lines ask a question ({', '.join(you)}): at most 2, the rest is told")
+    return {"score": 0 if out else 100, "issues": out}
+
+
+def channel_comment(s, lang):
+    """The channel's own first comment, written for this video (owner, 26 Dec 2026): one easy question about it, then a reason to subscribe."""
+    t, out = (s.get("comment") or "").strip(), []
+    if not t:
+        return {"score": 0, "issues": ['"comment" is missing: the channel\'s first comment for this video']}
+    if not 60 <= len(t) <= 260:
+        out.append(f"comment has {len(t)} characters, needs 60 to 260")
+    if t.count("?") != 1:
+        out.append("comment needs exactly one question")
+    if "subscribe" not in t.lower():
+        out.append("comment gives no reason to subscribe")
+    if re.search(r"https?:|www\.|#|!!", t):
+        out.append("comment has a link, a hashtag or !!")
+    if lang == "hi":
+        from english import problems
+        out += [f"comment: write {b} in English letters, not {a}" for a, b in dict(problems(t)).items()]
     return {"score": 0 if out else 100, "issues": out}
 
 
@@ -152,14 +171,14 @@ def score_lang(s, lang, strict=False):
     if shape(s, lang):
         parts["shape"] = shape(s, lang)
     if strict:
-        parts["narrator"] = narrator(s, lang)
+        parts["narrator"], parts["comment"] = narrator(s, lang), channel_comment(s, lang)
     overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()) / sum(WEIGHT[k] for k in parts))
     got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall}
     bar = {**BAR, "hook": HOOK_WITH_SHAPE} if (parts.get("shape") or {}).get("score") == 100 else BAR
     under = [f"{k} {got[k]} (needs {v})" for k, v in bar.items() if got[k] < v]
     if parts["human"].get("refused"):
         under.append(parts["human"]["note"])
-    under += parts.get("narrator", {}).get("issues", [])
+    under += parts.get("narrator", {}).get("issues", []) + parts.get("comment", {}).get("issues", [])
     return {"overall": overall, "pass": not under, "under": under, "hook": h["text"], "parts": parts,
             "hooks": sorted(({"text": x["text"], "gloss": x.get("gloss"), "score": x["score"], "yt": x["yt"], "ig": x["ig"],
                               "weakest": x["weakest"], "picked": x is h} for x in hooks), key=lambda x: -x["score"])}
@@ -188,7 +207,7 @@ def rebuild():
         s["scores"] = score(s)
         p.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         rows.append({k: s.get(k) for k in ("id", "status", "topic", "why", "series", "sources", "scores", "qa", "note", "updated", "order")}
-                    | {l: {k: s[l].get(k) for k in ("title", "lines")} for l in langs(s)})
+                    | {l: {k: s[l].get(k) for k in ("title", "lines", "comment")} for l in langs(s)})
     rows.sort(key=lambda r: r.get("order") or 999)
     have = {r["id"] for r in rows}
     ideas = [dict(x, lang=l) for l in ("hi", "en") for x in json.loads((STORIES.parent / f"ideas.{l}.json").read_text(encoding="utf-8")) if x["id"] not in have]
