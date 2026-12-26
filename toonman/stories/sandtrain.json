@@ -1,7 +1,7 @@
 {
  "id": "sandtrain",
  "order": 8,
- "status": "held",
+ "status": "rendering",
  "series": "trains",
  "topic": "Why men on the front of the Darjeeling steam train throw sand on the rails",
  "why": "Throwing sand under your own moving train looks like sabotage in the first second; the Darjeeling toy train is known all over India, but few know about its two sandmen; everyone has slipped on a wet bathroom floor",
@@ -183,39 +183,40 @@
   },
   "comment": "श्यामू तो अपने ही साफ़ platform पर फिसल गया 😂 आप आख़िरी बार कहाँ फिसले थे? ऐसी ही मज़ेदार वजहें जाननी हैं तो subscribe कर लो।"
  },
- "updated": "2026-12-26T09:14:32Z",
+ "updated": "2026-12-26T14:47:28Z",
  "build": {
-  "rounds": 1,
+  "rounds": 2,
   "faults": [],
   "fix_first": false,
-  "fixes": 1,
+  "fixes": 2,
   "last": {
    "scores": {
-    "hook": 88,
-    "story": 84,
-    "picture": 81,
-    "detail": 76,
-    "subtitles": 86
+    "hook": 87,
+    "story": 85,
+    "picture": 86,
+    "detail": 80,
+    "subtitles": 83
    },
    "faults": [],
    "minor": [
-    "at 3.0 s: The words say the train will fall, but in the sampled frame the thought bubble shows it standing upright on the track, so the fear is not clearly pictured.",
-    "at 6.0 s: Shyamu is a cut-off torso on a giant rail with no legs visible, and there is a gap between him and his reflection. The background is plain, blurry green, and the caption covers the reflected face.",
-    "at 8.25 s: The line announces a steep climb, but the track looks almost flat here, and the next shot is a smug close-up instead of the slope.",
-    "at 16.5 s: The see-through wheel leaves pale red spoke shapes over the rocks and grass until about 19.5 s. It looks like a layering mistake and distracts from the coin-sized contact spot.",
-    "at 26.25 s: The words say the wheels got their grip, but the sampled frame still shows water spraying, almost the same as the slipping shot at 13.5 s, so the change is hard to see.",
-    "at 27.0 s: The snail joke is half hidden behind the subtitle word 'train', so the payoff of the train overtaking it is mostly lost."
+    "at 0.0 s: The sand is drawn as large pale-yellow lumps that look more like popcorn or gravel than sand, here and again at 1.2 s, 22.5 s and 23.25 s.",
+    "at 0.4 s: The small second subtitle line sits against the lower matra of the big word (रामू, also श्यामू at 4.5 s), so the ू is partly covered and रामू can briefly read as राम.",
+    "at 9.75 s: The small umbrella hangs low beside Shyamu at waist height and covers his arm, so it reads as a pasted-on prop, not something he is holding over himself.",
+    "at 15.0 s: The wheel and rail close-ups (15.0-19.5 s and 23.25-25.5 s) are sunny and rain-free although the scenes around them are in rain, so the weather jumps between shots.",
+    "at 27.75 s: In the Darjeeling shot the sand puffs hang beside the men at chest height instead of clearly falling onto the rails.",
+    "at 32.25 s: Ramu is small and visible only from the chest up behind the grass, so he looks sunk into the ground until the camera moves closer.",
+    "at 37.5 s: The broom hangs upright in the air behind Shyamu while he is already lying flat on the platform.",
+    "at 38.25 s: Shyamu's legs are reduced to short stumps while he asks for sand, so he looks sunk into the platform instead of kneeling or sitting."
    ],
    "improve": [
-    "Show the climb clearly at 8 s with a visibly tilted track and a low camera looking up the slope, and keep that tilt in the slipping and climbing shots.",
-    "In the contact close-up, fade the wheel out fully or keep only a clean outline, so no red spoke shapes cover the background.",
-    "At 26 s, stop the water spray, show sand under the wheels and make the train clearly move forward, so grip looks different from slipping.",
-    "Move the snail above or beside the subtitle area so the joke can be read.",
-    "Tip the train over in the thought bubble at 3 s as the word 'गिरेगी' is spoken.",
-    "Show Shyamu's whole body on the shiny rail at 6 s and give the background more texture."
+    "Make the sand much finer, with small grains and a dusty stream, so it reads as sand at once.",
+    "Supply measured loudness, true peak and a voice transcript check so the sound can be scored on evidence.",
+    "Keep rain streaks, wet highlights and darker light in the wheel close-ups so they match the storm scenes.",
+    "Give Shyamu a clear kneeling or sitting pose at 38 s and let the broom fall with him at 37.5 s.",
+    "Add a little more space between the big key word and the line below it so the lower matras stay clear."
    ],
-   "verdict": "Publishable: the hook is strong and on topic, the mechanism is clear and the ending loops, with some weak staging and messy close-ups but no hard-rule break visible in the sampled frames; sound could not be heard and is scored cautiously.",
-   "at": "2026-12-26T02:54:21Z"
+   "verdict": "Publishable: the sampled frames show no broken hard rule, the odd act is visible from frame 1, and the mechanism is clear, with only small detail flaws; the sound could not be heard, and no loudness or voice measurements were supplied, so that score is provisional.",
+   "at": "2026-12-26T14:47:17Z"
   }
  },
  "note": "Told again on 25 Dec 2026 by one storyteller with named people (owner); Hindi only",
