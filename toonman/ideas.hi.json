@@ -1,13 +1,5 @@
 [
  {
-  "id": "traincollide",
-  "series": "trains",
-  "topic": "How two trains on the same track stop by themselves before they hit (Kavach)",
-  "hook": "Two trains are sent straight at each other on one track, on purpose, and nobody touches the brake.",
-  "why": "Asked for in a comment under our X story, our most viewed film. Check first: the public Kavach test of March 2022 (which trains, how far apart they stopped). No minister or politics in the story.",
-  "status": "idea"
- },
- {
   "id": "buriedpot",
   "series": "india",
   "topic": "A farmer buries a perfectly good water pot in his field",

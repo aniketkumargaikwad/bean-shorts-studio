@@ -8,6 +8,8 @@ Promise of both: the real reason behind trains, ships, bridges, planes, machines
 Read first: `toonman/LEARNINGS.md` (what wins and what failed, with numbers: follow it), `toonman/QUALITY_BAR.md`, `toonman/ideas.{L}.json` (take the strongest idea that is not in `toonman/stories/` yet, or a better one you find), `toonman/stories/satellite.json` (the exact format and the narration the owner wants; it is Hindi, an English story has the same fields without `gloss`, `title_gloss` and `sounds`), and the `title` of every other story so nothing repeats, in either language.
 {perf}
 
+Topics never come from what viewers write in the comments (owner, 26 Dec 2026), here or in step 7.
+
 1. FACTS. Check every number, date and claim with WebSearch in at least two reliable sources. Drop a topic that turns out false. A popular legend is told as "the story goes". No real private people, no blame, no politics or religion.
 2. NARRATION. The owner's fixed rule. ONE storyteller tells the whole film in the third person, the way a person tells a friend what happened to two people they both know.
    - Two people with easy names that rhyme or belong together. Hindi: रमेश और सुरेश, रामू और श्यामू, करण और अर्जुन, गोलू और मोलू, चिंटू और पिंटू. English: Tim and Jim, Jake and Blake, Ted and Fred, Molly and Polly, Bob and Rob. Not the pair of the last two stories. Put them in `"cast": ["<who does the odd act>", "<who doubts it>"]`, spelled as in the lines. The people are invented, so when the event is real the description says so in one line (see satellite.json). A true story about one real person uses the real names.
