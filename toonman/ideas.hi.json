@@ -35,5 +35,29 @@
   "topic": "How one angry letter of 1909 got toilets on Indian trains",
   "hook": "",
   "status": "idea"
+ },
+ {
+  "id": "pickleoil",
+  "series": "india",
+  "topic": "Why a finished jar of mango pickle is drowned in oil",
+  "hook": "She pours a whole bottle of oil over a jar of pickle that is already finished. Her neighbour thinks it is ruined.",
+  "why": "Every Indian home has this jar; the oil layer keeps air away from the pickle (check before writing)",
+  "status": "idea"
+ },
+ {
+  "id": "whitetrees",
+  "series": "india",
+  "topic": "Why tree trunks along Indian roads are painted white",
+  "hook": "He paints a healthy tree white from the ground up. His friend thinks trees do not need paint.",
+  "why": "Everybody has seen them; check which reason is true (sun cracks, insects, seen at night) before writing",
+  "status": "idea"
+ },
+ {
+  "id": "whiteroof",
+  "series": "india",
+  "topic": "Why people paint their roof white before summer",
+  "hook": "He throws white lime over his whole roof in the worst heat. His neighbour thinks the heat got to him.",
+  "why": "Follows our flooded roof; a white roof sends sunlight back, so the room below stays cooler (check the numbers)",
+  "status": "idea"
  }
 ]

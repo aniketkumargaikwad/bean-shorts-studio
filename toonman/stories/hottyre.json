@@ -1,0 +1,346 @@
+{
+ "id": "hottyre",
+ "order": 11,
+ "status": "rendering",
+ "series": "india",
+ "topic": "Why a village blacksmith puts a red-hot iron ring on a brand-new wooden cart wheel",
+ "why": "Fire on a brand-new wooden wheel is an odd act that reads in one second without sound, and the bullock cart is known in every Indian home. The same shape as our flooded roof (somebody seems to ruin a new thing), with a reason everybody has felt: a ring stuck on a finger.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Wheelwright",
+  "https://www.robin-wood.co.uk/?p=5666",
+  "https://www.fellponymuseum.org.uk/country/forge/wheels.htm",
+  "https://dsguruji.com/%E0%A4%B2%E0%A4%95%E0%A5%9C%E0%A5%80-%E0%A4%95%E0%A5%87-%E0%A4%AA%E0%A4%B9%E0%A4%BF%E0%A4%AF%E0%A5%87-%E0%A4%AA%E0%A4%B0-%E0%A4%B2%E0%A5%8B%E0%A4%B9%E0%A5%87-%E0%A4%95%E0%A5%80-%E0%A4%B9%E0%A5%89/",
+  "https://ruralindiaonline.org/article/vasais-blacksmith-solders-on"
+ ],
+ "facts": [
+  "The iron tyre is made slightly smaller than the wheel; heated in a fire it expands enough to go over it (Wikipedia, Robin Wood, Fell Pony Museum)",
+  "The hot iron chars the wood at once, with smoke; water is poured on quickly to cool the tyre and keep the wheel from catching fire (Robin Wood, Fell Pony Museum)",
+  "As it cools the tyre shrinks onto the wood and closes the joints between spokes, rim and hub (Wikipedia)",
+  "Used for Indian wooden wheels too: a Hindi general-knowledge page explains the hot iron rim, and PARI reports that blacksmiths in Maharashtra made the metal bands that hold bullock-cart wheels together. The water step is documented in the British sources",
+  "Golu, Molu and Molu's loose cold ring are invented: the ring falling off shows what would happen with a loose fit"
+ ],
+ "hi": {
+  "title": "बैलगाड़ी के नए पहिये पर लाल गरम लोहा क्यों चढ़ाते हैं? 🔥",
+  "title_gloss": "Why do they put red-hot iron on a brand-new cart wheel?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "गोलू ने नए पहिये पर लाल गरम लोहा ठोक दिया। मोलू को लगा, अब लकड़ी जल जाएगी।",
+    "gloss": "Golu hammers red-hot iron onto a brand-new wheel. Molu thinks the wood will burn now.",
+    "screen": "नया था ये!",
+    "picture": "low at the lens: a sweating blacksmith slams a glowing red iron ring down on a big new wooden wheel, flames and sparks burst out at the camera; his friend behind drops his snack and grabs his head",
+    "sound": "iron clang and fire hiss"
+   },
+   {
+    "text": "गोलू ने अपने नए पहिये में आग लगा दी। मोलू को लगा, गोलू पागल हो गया है।",
+    "gloss": "Golu set his brand-new wheel on fire. Molu thought Golu had gone mad.",
+    "screen": "नया पहिया!",
+    "picture": "flames burst out of a new wooden wheel at the lens, the blacksmith grins behind them",
+    "sound": "fire whoosh"
+   },
+   {
+    "text": "गोलू ने बैलगाड़ी के पहिये को जलता हुआ छल्ला पहना दिया। मोलू पानी लेने भागा।",
+    "gloss": "Golu put a burning ring on a bullock cart wheel. Molu ran for water.",
+    "screen": "आग की अंगूठी?",
+    "picture": "a glowing ring drops over a wooden wheel, a man runs past with a bucket",
+    "sound": "fire hiss"
+   },
+   {
+    "text": "गोलू ने पहिये से छोटा छल्ला बनाया, और आग में फेंक दिया। मोलू को लगा, नाप गलत है।",
+    "gloss": "Golu made a ring smaller than the wheel and threw it in the fire. Molu thought the size was wrong.",
+    "screen": "नाप गलत?",
+    "picture": "a blacksmith throws an iron ring into a fire, sparks fly at the lens",
+    "sound": "iron clang"
+   },
+   {
+    "text": "गोलू ने दस दिन की मेहनत पर जलता हुआ लोहा रख दिया। मोलू ने आँखें बंद कर लीं।",
+    "gloss": "Golu put burning iron on ten days of hard work. Molu shut his eyes.",
+    "screen": "दस दिन गए!",
+    "picture": "a red-hot ring drops on a shiny new wheel, smoke bursts at the lens",
+    "sound": "burning hiss"
+   },
+   {
+    "text": "गोलू ने नए पहिये को पहले जलाया, फिर पानी में भिगो दिया। मोलू को लगा, पहिया गया।",
+    "gloss": "Golu first burned the new wheel, then soaked it with water. Molu thought the wheel was finished.",
+    "screen": "पहिया गया!",
+    "picture": "a bucket of water splashes on a burning wheel, steam bursts at the lens",
+    "sound": "steam hiss"
+   },
+   {
+    "text": "गोलू ने लकड़ी पर लाल गरम लोहा रखा, और हथौड़ा चला दिया। मोलू दो कदम पीछे भागा।",
+    "gloss": "Golu put red-hot iron on wood and swung his hammer. Molu ran two steps back.",
+    "screen": "भागो मोलू!",
+    "picture": "a hammer slams on a glowing ring, sparks fly at the lens",
+    "sound": "hammer clang"
+   },
+   {
+    "text": "गोलू ने पहिया चमकाया, और उसी पर जलता लोहा पटक दिया। मोलू के हाथ से चाय गिर गई।",
+    "gloss": "Golu polished a wheel and slammed burning iron right on it. The tea fell from Molu's hand.",
+    "screen": "चाय भी गई!",
+    "picture": "a red-hot ring slams on a polished wheel, a tea glass falls and breaks",
+    "sound": "iron clang and glass"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "गोलू ने नए पहिये पर लाल गरम लोहा ठोक दिया। मोलू को लगा, अब लकड़ी जल जाएगी।",
+    "see": "Golu, sweating in a leather apron, slams a glowing red iron ring down around a big new wooden cart wheel lying flat on the ground, right at the lens; sparks and small flames jump out. Behind him Molu drops his samosa and grabs his head"
+   },
+   {
+    "shot": "rival",
+    "text": "धुआँ देखकर मोलू ने अपने पहिये पर ठंडा लोहा ही चढ़ाया।",
+    "see": "Smoke rolls over Molu's face. He pats his own neat wooden wheel, slides a cold grey iron ring over it with two fingers, and dusts off his hands, very pleased with himself"
+   },
+   {
+    "shot": "trouble",
+    "text": "लेकिन पहले ही गड्ढे में मोलू का लोहे का छल्ला निकल गया, और पहिया बिखर गया।",
+    "see": "Village road: Molu's bullock cart hits a pothole, the grey iron ring hops off and rolls away on its own, the wooden wheel falls into pieces, the cart drops on one side and Molu slides into the mud; the bull looks back at him"
+   },
+   {
+    "shot": "reason",
+    "text": "क्योंकि ठंडा छल्ला तभी चढ़ता है, जब वो थोड़ा ढीला हो।",
+    "see": "Close on the cold ring around the wheel: a clear gap all the way round; Molu, muddy, pushes one finger into the gap and the ring rattles"
+   },
+   {
+    "shot": "small",
+    "text": "इसलिए गोलू ने अपना छल्ला पहिये से थोड़ा छोटा बनाया था।",
+    "see": "Back in Golu's yard, a moment earlier: Golu lays his cold ring on top of the wheel and it is a little too small to go over; Molu points at it and laughs, Golu only winks"
+   },
+   {
+    "shot": "grow",
+    "text": "आग में वो छल्ला फैला, और आराम से पहिये पर चढ़ गया।",
+    "see": "The ring sits in a round fire, turns from grey to glowing red and visibly grows a little wider; Golu lifts it with long tongs and it drops neatly over the wheel"
+   },
+   {
+    "shot": "water",
+    "text": "फिर गोलू ने पानी डाला, आग बुझी, और छल्ला वापस सिकुड़ने लगा।",
+    "see": "Golu tips a bucket over the burning rim, a huge cloud of steam bursts up, the ring goes from red to dark grey and tightens; Molu's face appears out of the steam, hair standing up"
+   },
+   {
+    "shot": "ring",
+    "text": "कभी उंगली में अंगूठी फँसी है? छल्ले ने पहिये को वैसे ही जकड़ लिया।",
+    "see": "Molu pulls at a gold ring stuck on his swollen finger, one foot against the wall, his face turning red; the ring does not move"
+   },
+   {
+    "shot": "inside",
+    "text": "लकड़ी का हर जोड़ अंदर दबा, और पूरा पहिया पक्का हो गया।",
+    "see": "Cut-away inside the wheel: the iron ring squeezes from all sides, the wooden spokes slide deeper into the hub and every little gap closes with a knock"
+   },
+   {
+    "shot": "proof",
+    "text": "गाँव के लोहार सच में बैलगाड़ी के पहिये पर लोहा ऐसे ही चढ़ाते हैं।",
+    "see": "Golu's finished cart rolls through the same pothole with a big bump and the wheel stays whole; a row of finished iron-rimmed cart wheels leans on the yard wall"
+   },
+   {
+    "shot": "joke",
+    "text": "उधर मोलू को अपना छल्ला मिला, लेकिन अपने ही बैल के गले में।",
+    "see": "Molu searches behind a haystack, turns round and finds his bull calmly chewing with the big iron ring hanging round its neck like a necklace; the bull refuses to give it back"
+   },
+   {
+    "shot": "loop",
+    "text": "इसलिए अब मोलू चुपचाप बैठकर देखता है कि कैसे...",
+    "see": "Molu sits down in Golu's yard with a new samosa, next to a new wooden wheel; Golu walks in from the fire with a glowing red ring in his tongs and lifts it high, straight into the first picture"
+   }
+  ],
+  "description": "लकड़ी का नया पहिया, और उस पर लाल गरम लोहा। देखने में लगता है कि सारी मेहनत जल गई, पर इसी से पहिया मज़बूत बनता है।\n\nलोहे का छल्ला पहिये से थोड़ा छोटा बनाया जाता है। गरम होकर वो फैलता है और पहिये पर चढ़ जाता है। पानी पड़ते ही सिकुड़ता है, और लकड़ी के सारे जोड़ कस देता है।\n\nगोलू और मोलू हमारी कहानी के किरदार हैं। पहिये पर गरम लोहा चढ़ाने का तरीका असली है।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#bailgadi"
+  ],
+  "tags": [
+   "bailgadi ka pahiya",
+   "bailgadi hindi",
+   "lohar",
+   "lakdi ka pahiya kaise banta hai",
+   "garam loha pahiya",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "ring",
+   "joke": "joke"
+  },
+  "cast": [
+   "गोलू",
+   "मोलू"
+  ],
+  "roles": {
+   "गोलू": "the calm village blacksmith in the leather apron, with the tongs",
+   "मोलू": "the cart owner who is scared of fire and does it the cold way"
+  },
+  "comment": "मोलू का छल्ला तो बैल ने पहन लिया 😂 आपके घर में किसकी अंगूठी उंगली में फँस चुकी है? ऐसी देसी चीज़ों की असली वजह जाननी हो तो subscribe कर लो।"
+ },
+ "listened": "2026-12-26T19:18:43Z",
+ "updated": "2026-12-26T21:40:02Z",
+ "voice_characters": {
+  "hi": 717
+ },
+ "build": {
+  "rounds": 2,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 90,
+    "story": 88,
+    "picture": 86,
+    "detail": 81,
+    "subtitles": 86
+   },
+   "faults": [],
+   "minor": [
+    "at 23.25 s: The water starts as a small sideways blob in front of Golu's apron while his hands look to be on his hips, so the bucket is hard to read and nobody seems to hold it.",
+    "at 24.0 s: The pouring bucket hangs beside Golu's body without a clear grip, and the water looks like a solid light-blue plastic strip.",
+    "at 25.5 s: White steam covers most of Molu's face and body just as his turban is replaced by spiky hair, so the gag is unclear for a moment.",
+    "at 41.25 s: The words say the ring is on the bull's neck, but it circles the whole front of the body and passes behind the head, so it does not read as hanging from the neck.",
+    "at 14.25 s: Captions sit on top of the busy red and yellow wheel and partly cover the gap between ring and wheel that this line explains; this recurs in several wheel shots.",
+    "at 36.0 s: The proof beat is a small drawn board with a tiny 'Source: Wikipedia, PARI' line, which is hard to read on a phone and is weak proof that the method is real."
+   ],
+   "improve": [
+    "Show Golu's hands clearly gripping the bucket from the first frame of the pour, and make the water more transparent and broken up.",
+    "Hang the ring visibly around the bull's neck, resting on the shoulders in front of the chest.",
+    "Thin the steam over Molu's face at 25.5 s so the hair gag reads at once.",
+    "Make the proof board larger, or fill the frame with it for a second.",
+    "Supply the measured loudness, true peak and a voice transcript check so the sound can be scored properly."
+   ],
+   "verdict": "Publishable: the hook is strong, the mechanism is clear and correct, the ending is funny and loops, and I saw only small prop and staging flaws in the sampled frames; the sound score is provisional because I could not hear the audio and no loudness or voice measurements were supplied.",
+   "at": "2026-12-26T21:39:47Z"
+  },
+  "fix_first": false,
+  "fixes": 1
+ },
+ "scores": {
+  "hi": {
+   "overall": 85,
+   "pass": true,
+   "under": [],
+   "hook": "गोलू ने नए पहिये पर लाल गरम लोहा ठोक दिया। मोलू को लगा, अब लकड़ी जल जाएगी।",
+   "parts": {
+    "hook": {
+     "score": 34
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 46.4,
+     "issues": []
+    },
+    "title": {
+     "score": 80,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why do they put red-hot iron on a...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "गोलू ने नए पहिये को पहले जलाया, फिर पानी में भिगो दिया। मोलू को लगा, पहिया गया।",
+     "gloss": "Golu first burned the new wheel, then soaked it with water. Molu thought the wheel was finished.",
+     "score": 42,
+     "yt": 34,
+     "ig": 51,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने दस दिन की मेहनत पर जलता हुआ लोहा रख दिया। मोलू ने आँखें बंद कर लीं।",
+     "gloss": "Golu put burning iron on ten days of hard work. Molu shut his eyes.",
+     "score": 38,
+     "yt": 34,
+     "ig": 43,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने अपने नए पहिये में आग लगा दी। मोलू को लगा, गोलू पागल हो गया है।",
+     "gloss": "Golu set his brand-new wheel on fire. Molu thought Golu had gone mad.",
+     "score": 37,
+     "yt": 35,
+     "ig": 39,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने लकड़ी पर लाल गरम लोहा रखा, और हथौड़ा चला दिया। मोलू दो कदम पीछे भागा।",
+     "gloss": "Golu put red-hot iron on wood and swung his hammer. Molu ran two steps back.",
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने बैलगाड़ी के पहिये को जलता हुआ छल्ला पहना दिया। मोलू पानी लेने भागा।",
+     "gloss": "Golu put a burning ring on a bullock cart wheel. Molu ran for water.",
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने पहिया चमकाया, और उसी पर जलता लोहा पटक दिया। मोलू के हाथ से चाय गिर गई।",
+     "gloss": "Golu polished a wheel and slammed burning iron right on it. The tea fell from Molu's hand.",
+     "score": 35,
+     "yt": 35,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "गोलू ने नए पहिये पर लाल गरम लोहा ठोक दिया। मोलू को लगा, अब लकड़ी जल जाएगी।",
+     "gloss": "Golu hammers red-hot iron onto a brand-new wheel. Molu thinks the wood will burn now.",
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "गोलू ने पहिये से छोटा छल्ला बनाया, और आग में फेंक दिया। मोलू को लगा, नाप गलत है।",
+     "gloss": "Golu made a ring smaller than the wheel and threw it in the fire. Molu thought the size was wrong.",
+     "score": 30,
+     "yt": 34,
+     "ig": 26,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
