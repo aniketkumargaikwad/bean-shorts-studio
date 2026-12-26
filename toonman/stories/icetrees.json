@@ -1,7 +1,7 @@
 {
  "id": "icetrees",
  "order": 9,
- "status": "held",
+ "status": "rendering",
  "series": "everyday",
  "topic": "Why fruit farmers cover their own blossoming trees in ice on a freezing night",
  "why": "Freezing your own trees to save them from freezing looks like madness in the first second, the ice-coated orchard is a striking picture, and everyone everywhere eats apples; the reason turns a common belief upside down (freezing gives heat)",
@@ -298,41 +298,41 @@
   }
  },
  "listened": "2026-12-25T11:20:07Z",
- "updated": "2026-12-26T01:43:29Z",
+ "updated": "2026-12-26T09:25:46Z",
  "voice_characters": {
   "en": 1606
  },
  "build": {
-  "rounds": 1,
+  "rounds": 2,
   "faults": [],
   "last": {
    "scores": {
-    "hook": 88,
-    "story": 85,
-    "picture": 82,
-    "detail": 76,
-    "subtitles": 87
+    "hook": 87,
+    "story": 88,
+    "picture": 87,
+    "detail": 83,
+    "subtitles": 84
    },
    "faults": [],
    "minor": [
-    "at 24.0 s: The big ice ring around the flower covers about half of Ted's face until about 24.8 s, then slides partly out of the left edge by 26.3-27.0 s.",
-    "at 24.75 s: Soft blue patches lie over Ted's hat, face, jacket and arm, and his mouth turns blue at 27.0 s; they look more like a colour stain than cold mist.",
-    "at 33.75 s: The ice shell around the flower sits over Ted's mouth and turns half of his moustache white until about 34.5 s, so his expression is hard to read.",
-    "at 32.25 s: 'Real fruit farmers do this too' shows only the invented Ted standing and waving, so the proof beat is spoken but not shown.",
-    "at 9.75 s: 'Went to bed' shows Fred standing in the orchard in a nightcap and his day clothes, with no bed or bedroom.",
-    "at 12.0 s: The close-up flower freezes and then turns brown, but Fred's trees behind it stay full of healthy pink blossom through 15.0 s.",
-    "at 41.25 s: Fred's oval ground shadow is drawn across the fence pickets, and his notebook has no clear hand holding it."
+    "at 3.75 s: Fred smiles with closed eyes right after the line says he thought the trees were dead, which weakens his shock.",
+    "at 5.25 s: A blue water blob hangs over the grass by Fred's legs and is hard to read as a splash or an object in a single frame.",
+    "at 6.0 s: On the word 'sprinklers' the shot shows the two men and a thermometer; the sprinkler is only faint spray in the background, and Ted is partly cut off at the left edge.",
+    "at 41.25 s: The subtitle sits on top of the handwriting in Fred's notebook, so the 'Ted's trick' joke and the caption compete and both are harder to read.",
+    "at 42.75 s: The line is 'Fred watched', but Fred is small, half cut off at the right edge and partly behind a flower, while Ted fills the frame."
    ],
    "improve": [
-    "Move the ice ring at 24-27 s and the ice shell at 33.75 s away from Ted's face, and keep the ring fully in frame.",
-    "Remove or lighten the blue patches over Ted at 24-27 s so they read as mist.",
-    "Show other farmers and a wide orchard under sprinklers on 'Real fruit farmers do this too', so the proof is seen.",
-    "Put Fred in a bed or at a lit bedroom window for 'went to bed'.",
-    "Turn the blossom on Fred's background trees white or brown when his flower dies."
+    "Raise the notebook in the 41-42 s shot so its text is clear of the subtitle band.",
+    "Show a sprinkler head spraying large in the frame on the word 'sprinklers' at 6 s.",
+    "Keep Fred horrified until the end of 'they were dead' at 3-4 s.",
+    "Move Fred further into the frame in the last shot so his watching reads at once, while still matching frame 1 for the loop.",
+    "Remove the blue blob at 5.25 s or make it clearly a splash from Ted's sprinkler."
    ],
-   "verdict": "Publishable: a strong moving hook, a clear and correct mechanism, a funny payoff and a clean loop, with some untidy overlaps in the middle but nothing that breaks the film. Sound is scored without hearing it, and the supplied measurements do not cover loudness or voice.",
-   "at": "2026-12-25T17:56:28Z"
-  }
+   "verdict": "Publishable: the frozen-tree hook is clear and moving, the mechanism is easy to follow, the world is rich and lit, and no hard rule is visibly broken; sound was judged only from the supplied measurements, which contain no loudness or voice data.",
+   "at": "2026-12-26T09:25:30Z"
+  },
+  "fix_first": false,
+  "fixes": 1
  },
  "qa": {
   "en": {
