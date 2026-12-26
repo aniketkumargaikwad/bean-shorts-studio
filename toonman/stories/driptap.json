@@ -1,7 +1,7 @@
 {
  "id": "driptap",
  "order": 11,
- "status": "rendering",
+ "status": "queued",
  "series": "everyday",
  "topic": "Why people leave their taps dripping all night when it freezes",
  "why": "Everybody owns a tap, it is the cold season in the US and the UK right now, and leaving the water on all night looks like the way to flood a house. The reason surprises even people who do it (the pipe breaks from trapped water, often where there is hardly any ice), so it is worth sending to somebody with a cold attic",
@@ -164,7 +164,7 @@
   "comment": "Blake shut every tap and still got the flood 😅 What does your family always do when it gets freezing cold? Subscribe if you like odd habits that turn out to have a real reason 🚰"
  },
  "listened": "2026-12-26T19:19:16Z",
- "updated": "2026-12-26T20:30:09Z",
+ "updated": "2026-12-26T21:56:04Z",
  "voice_characters": {
   "en": 742
  },
@@ -244,14 +244,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -328,6 +320,156 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 86,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 87,
+    "story": 88,
+    "picture": 85,
+    "detail": 82,
+    "sound": 87,
+    "subtitles": 84
+   },
+   "why": [],
+   "verdict": "Publishable: the hook is clear and moving, the ice-pressure mechanism is easy to follow, and the flood payoff loops back to the start, with only small layering and caption-contrast flaws.",
+   "best": "The cutaway pipe, with a grinning ice block crushing worried water drops while the gauge climbs, explains the science at a glance and contrasts well with Jake's relaxed, open pipe.",
+   "improve": [
+    "Lower the researcher's clipboard to chest height so the whole shocked face shows when the needle hits 80.",
+    "Fix the pillow mask over Jake's body at 1.4-1.6 s and close the head outline gap at 2.0 s and 33.0 s.",
+    "Give the small white caption words a thicker dark outline or stronger shadow so they stay readable on snow, water and quilts.",
+    "Hold the split pipe, with the distant ice in frame, until 'hardly any ice' has been spoken, then cut to Blake asleep.",
+    "Move the gauge or the sign so 'University of Illinois' stays fully readable for the whole shot.",
+    "Hold the frozen bottle lower and to one side, clear of Blake's mouth and the captions."
+   ],
+   "faults": [
+    {
+     "t": 1.4,
+     "serious": false,
+     "rule": "P3",
+     "what": "As Jake drops into bed, the pillow cuts a jagged white bite out of the pyjama body until about 1.6 s; it is brief but looks like a layering error."
+    },
+    {
+     "t": 1.4,
+     "serious": false,
+     "rule": "P3",
+     "what": "As Jake drops into bed, the white pillow cuts a jagged bite out of the right side of his pyjama body for about 0.3 s."
+    },
+    {
+     "t": 2.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The thick outline of Jake's head breaks at the lower right, where it meets the pillow; the same gap shows again at 33.0 s."
+    },
+    {
+     "t": 2.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The thick outline of Jake's head is broken at the lower right where the pillow overlaps it. The same gap returns at 33.0 s."
+    },
+    {
+     "t": 3.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white caption words have weak contrast on pale or busy backgrounds: over the bucket and snow here, over the splash at 0.0-0.6 s, and over the white and red quilt at 24.0 s."
+    },
+    {
+     "t": 18.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The ice column from the burst bottle rises right up to Blake's mouth, so it briefly reads as if Blake is drinking or blowing it, and the caption covers the bottle's lower half."
+    },
+    {
+     "t": 18.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The ice column from the bottle overlaps Blake's mouth, so it looks as if he is drinking or biting it rather than showing the ice pushing out."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The picture cuts to Blake asleep while the words are still 'hardly any ice', so the image leaves the split pipe before the phrase ends."
+    },
+    {
+     "t": 24.0,
+     "serious": false,
+     "rule": "P4",
+     "what": "The picture cuts to Blake asleep while the words are still 'hardly any ice', so the split pipe leaves the screen before the phrase ends."
+    },
+    {
+     "t": 26.25,
+     "serious": false,
+     "rule": "P9",
+     "what": "The pressure gauge overlaps the end of the 'University of Illinois' sign, partly covering the source name until about 27.75 s."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The researcher's clipboard covers the lower left of the face, including part of the glasses and mouth, through about 27.75 s, which weakens the shocked reaction at the 80x reveal."
+    },
+    {
+     "t": 27.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "The researcher's clipboard covers about half of the face during the shocked reaction to the pressure reading, until about 27.8 s."
+    },
+    {
+     "t": 33.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The thermometer reads about 0 °C or just below on the word 'melted'. It should be clearly above zero."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.7 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 11.68 vs median 5.37 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "29 cuts, longest shot 2.8s, cuts in first 2 s: 2"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [80 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1202 frames, black patches at: none"
+    }
+   },
+   "seconds": 40.07,
+   "at": "2026-12-26T21:56:04Z"
   }
  }
 }
