@@ -69,7 +69,8 @@ def finish(i):
     if subprocess.run(["rclone", "lsf", mine], capture_output=True, text=True).stdout.strip():
         rclone("moveto", mine, f"{DRIVE}/_engine/old/engine.{langs(s)[0]}-{day}-before-{i}.tgz")
     rclone("moveto", f"{DRIVE}/_work/{i}/story.tgz", mine)
-    rclone("purge", f"{DRIVE}/_work/{i}/parts")   # only the render pieces this workflow made
+    # only the render pieces this workflow made; deleted for good, because Drive's trash counts as used space (owner, 26 Dec)
+    rclone("purge", f"{DRIVE}/_work/{i}/parts", "--drive-use-trash=false")
     print(f"{i}: engine updated")
 
 
