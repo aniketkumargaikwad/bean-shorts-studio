@@ -17,6 +17,14 @@
 - Nobody shares us: 17 shares in 37,535 English Bean views. Give people a reason to send it to somebody (a thing they own or do wrong).
 - About 1,000 is not a cap: it is the size of YouTube's test. Of 85 Bean Shorts 54 passed 1,000 and only one passed 1,500.
 
+## Day 3: pushes come in waves (read 26 Dec 13:00 IST)
+- Hindi X story: 1,424 views at 7 h, almost flat overnight, 2,706 at 21 h, 4,549 at 26 h, about 5,170 at 41 h. Flooded roof: 1,221 at 6 h,
+  flat, 2,042 at 12 h, flat for ten hours, then growing again on day 2 (2,081 at 22 h, 2,291 at 23.5 h). A flat curve in the first
+  day is not the end: judge a film after 48 h.
+- Matka lost its viewers early: at 5 s more than 100 % (rewatches), at 10 s 70 %, at 12 s 63 %, then almost level to the end (40 %).
+  So seconds 5 to 12 decide. The trouble must get worse in lines 2 and 3; no explaining, no scene setting there.
+- Likes are low (YouTube's own count: X 6, roof 8, matka 9 per 1,000 views). The last beat needs a reason to like or send it on.
+
 ## Small channels that broke out with the same kind of video
 - "Why Though?" (2,300 subscribers): plain questions ("Why is Mars red?") had a median near 4,800 views, none over 40,000. After it changed to
   one shape, a person doing something that looks stupid, the median was near 29,600, ten passed 40,000 and one reached 4.6 million
