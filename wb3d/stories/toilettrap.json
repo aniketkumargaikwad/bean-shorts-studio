@@ -1,0 +1,267 @@
+{
+ "id": "toilettrap",
+ "order": 2,
+ "status": "failed",
+ "shape": "fail_ladder",
+ "topic": "The bathroom stinks out the whole house at dinner, until one bend in the pipe stops the smell",
+ "why": "Everybody owns the thing and knows the shame. The trouble is seen without sound in one second; each fix fails in a different way (perfume makes it worse, Ramesh jumps out of the window, the cloth stops the smell but throws the filth back at Suresh); the last mishap bends the pipe by accident and shows the answer with the cloth already gone (a little standing water turns the gas back); the ending carries a tip people can use (pour water into a toilet nobody has used for weeks) and throws Ramesh back into the first shot",
+ "evidence": "Read on Bing video search, 27 Dec 2026 (from wb3d/ideas.json): 'दुनिया का सबसे पहला Toilet कैसे बना?' The Process Wala, YouTube, Hindi, 145.4K in about 1 month; 'ट्रेन का टॉयलेट कैसे काम करता है?' Azad Research, YouTube, Hindi, 1.1M; 'Why Is There Always Water in the Bottom of a Toilet?' thewhysideofficial, TikTok, 933.6K",
+ "sources": [
+  "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/",
+  "https://www.guinnessworldrecords.com/world-records/449887-first-patent-for-a-flushing-toilet",
+  "https://www.historyhit.com/alexander-cummings-the-scottish-pioneer-of-the-flush-toilet/",
+  "https://en.wikipedia.org/wiki/Alexander_Cumming",
+  "https://blog.sciencemuseum.org.uk/a-flushing-story/",
+  "https://www.nachi.org/gallery/general-6/p-trap",
+  "https://lakenormanplumberoncall.com/what-happens-when-you-dont-flush-your-toilet-properly/",
+  "https://thegardenmagazine.com/why-the-guest-bathroom-smells-like-sewer-when-nobody-has-used-it/"
+ ],
+ "facts": [
+  "Alexander Cumming, a Scottish watchmaker, got the first UK patent for a flushing toilet in 1775; its S-shaped pipe kept water that stops the smell (National Archives, Guinness World Records)",
+  "He did not invent the flushing toilet: John Harington designed one in the 1590s, without that bend (History Hit)",
+  "Most modern toilets still have a similar water-holding bend (Wikipedia, History Hit)",
+  "When a toilet is not used for weeks or months, the water in its bend can evaporate and sewer gas comes into the room; flushing fills it again (plumbing and home blogs, exact times vary)",
+  "The water standing in the bend is a seal that keeps sewer gas out of the house (InterNACHI, Guinness World Records)",
+  "'ढाई सौ साल पुरानी' counts from Cumming's 1775 patent (251 years in 2026)",
+  "Our story, not history: the dinner, Ramesh and Suresh, the perfume, the cloth, the pole that bends the pipe, how the hero finds the bend, and the two months away; the description says so"
+ ],
+ "hi": {
+  "title": "Bathroom की बदबू से रमेश बेहोश हो गया 🤢",
+  "title_gloss": "The Bathroom Stink That Knocked Ramesh Out",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "आपके bathroom की बदबू से रमेश मुँह के बल biryani में जा गिरा।",
+    "gloss": "The stink from your bathroom knocked Ramesh face first into the biryani.",
+    "picture": "A thick green stink cloud is already bursting out of the open bathroom door and hits Ramesh from behind; his eyes roll up and he falls face first into a big plate of biryani right at the lens, rice flies",
+    "face": "Ramesh, disgust turning into a faint",
+    "thing": "the open bathroom door with the green stink cloud, and the biryani plate in front",
+    "sound": "wet splat into the rice and a plate clatter"
+   },
+   {
+    "text": "आपके bathroom की बदबू से आपका पक्का रिश्ता टूट गया।",
+    "gloss": "The stink from your bathroom broke off your settled marriage match.",
+    "picture": "the bride drops the sweets, grabs her nose and runs past the lens, the green cloud rolls in behind her",
+    "face": "hero, shame",
+    "thing": "the green stink cloud from the bathroom door",
+    "sound": "steel plate of sweets crashes"
+   },
+   {
+    "text": "आपके bathroom की बदबू से रमेश plate लेकर खिड़की से कूद गया।",
+    "gloss": "The stink from your bathroom made Ramesh jump out of the window with his plate.",
+    "picture": "Ramesh jumps through the window at the lens, hugging his plate, rice flies",
+    "face": "Ramesh, panic",
+    "thing": "the green stink cloud in the window",
+    "sound": "window bang"
+   },
+   {
+    "text": "आपके bathroom का दरवाज़ा खुला, और पूरी दावत बेहोश हो गई।",
+    "gloss": "Your bathroom door opened, and the whole dinner party fainted.",
+    "picture": "the door flies open, the green cloud rolls over the table, Ramesh and Suresh drop into their plates one after the other",
+    "face": "Ramesh and Suresh, shock",
+    "thing": "the bathroom door",
+    "sound": "door bang, then two splats"
+   },
+   {
+    "text": "आपके bathroom की बदबू से दूल्हा घोड़ी से नीचे गिर गया।",
+    "gloss": "The stink from your bathroom knocked the groom off his horse.",
+    "picture": "the green cloud rolls out of the hero's door into the wedding procession, the groom faints and falls off the horse at the lens",
+    "face": "the groom, disgust turning into a faint",
+    "thing": "the green stink cloud from the bathroom door",
+    "sound": "the band stops with a squeak, then a thud"
+   },
+   {
+    "text": "आपके bathroom में सुरेश ने पानी डाला, और सारी गंदगी उसके मुँह पर आ गिरी।",
+    "gloss": "Suresh poured water in your bathroom, and all the filth landed on his face.",
+    "picture": "a brown fountain bursts up out of the hole and splashes Suresh's face right at the lens",
+    "face": "Suresh, horror",
+    "thing": "the dirty water",
+    "sound": "splash"
+   },
+   {
+    "text": "आपने bathroom में perfume छिड़का, और बदबू दोगुनी हो गई।",
+    "gloss": "You sprayed perfume in the bathroom, and the stink got twice as bad.",
+    "picture": "the hero sprays, the cloud bursts to double its size at the lens",
+    "face": "hero, shock",
+    "thing": "the perfume bottle",
+    "sound": "spray hiss"
+   },
+   {
+    "text": "आपकी शादी के बीच में bathroom की बदबू मंडप तक आ गई।",
+    "gloss": "In the middle of your wedding, the bathroom stink reached the wedding stage.",
+    "picture": "the green cloud rolls in, the hero grabs his nose under the flowers",
+    "face": "hero, shame",
+    "thing": "the green stink cloud",
+    "sound": "wedding music stops with a scratch"
+   },
+   {
+    "text": "आपके bathroom की बदबू से सारे मेहमान नाक पकड़कर भाग गए।",
+    "gloss": "The stink from your bathroom made all your guests hold their noses and run away.",
+    "picture": "the guests rush at the lens holding their noses, the green cloud behind them",
+    "face": "Suresh, panic",
+    "thing": "the bathroom door",
+    "sound": "running feet"
+   },
+   {
+    "text": "आपके bathroom की बदबू से आपकी पूरी गली ख़ाली हो गई।",
+    "gloss": "The stink from your bathroom emptied your whole street.",
+    "picture": "Suresh runs at the lens down the lane, the green cloud rolls after him",
+    "face": "Suresh, panic",
+    "thing": "the green stink cloud",
+    "sound": "shutters slam"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपके bathroom की बदबू से रमेश मुँह के बल biryani में जा गिरा।",
+    "see": "Dining room, evening. From the very first frame a thick green stink cloud rolls out of the open bathroom door and wraps around Ramesh's head at the hero's table; his eyes roll up and he falls face first into a big biryani plate, rice flies at the lens; the hero jumps up in shame"
+   },
+   {
+    "shot": "pipe",
+    "text": "आपने झाँका, तो pipe सीधा गंदगी के गड्ढे से जुड़ा था, और बदबू वहीं से आ रही थी।",
+    "see": "Ramesh still lies face down in the rice; through the open door the hero, pinching his nose, leans over a plain wooden bench with a round hole and a green puff fogs his glasses; the floor opens as a cutaway: a straight, sloping soft-metal pipe runs under the floor down to a dark pit, green gas climbs it. No modern bowl is ever seen before the last two lines"
+   },
+   {
+    "shot": "perfume",
+    "text": "आपने जल्दी से perfume छिड़का, पर बदबू और भी गंदी हो गई।",
+    "see": "The hero spins through the dining room with a spray bottle; for a moment the air is pink, then pink mist and green gas swirl into one ugly brown cloud and he gags"
+   },
+   {
+    "shot": "window",
+    "text": "रमेश होश में आया, और plate लेकर खिड़की से कूद गया।",
+    "see": "Ramesh lifts his rice-covered face, takes one breath, his eyes bulge; he hugs his plate and dives out of the low ground-floor window, rice flies"
+   },
+   {
+    "shot": "cloth",
+    "text": "फिर आपने pipe में एक मोटा कपड़ा ठूँस दिया, और बदबू सच में रुक गई।",
+    "see": "Bathroom. The hero stuffs a thick checked cloth hard into the hole; cutaway: the green gas is stuck under the cloth; the air above turns clear, he sniffs and dusts his hands, proud"
+   },
+   {
+    "shot": "suresh",
+    "text": "पर आपके दोस्त सुरेश ने पानी डाला, तो कपड़े से टकराकर सारी गंदगी उसके मुँह पर आ गई।",
+    "see": "Suresh, fully dressed, empties a bucket into the hole; cutaway: the water hits the cloth, stops and turns back; a brown fountain bursts up into his face, he stands there dripping, the hero stares from the door"
+   },
+   {
+    "shot": "pole",
+    "text": "आपने डंडे से धक्का दिया, तो कपड़ा गड्ढे में जा गिरा, पर pipe बीच से झुक गया।",
+    "see": "The hero rams a long pole into the hole; cutaway: the cloth shoots down the sloping pipe and drops into the pit, clearly gone; under the blow the soft pipe sags in the middle, clang, a clear dip in the straight line"
+   },
+   {
+    "shot": "clue",
+    "text": "अब pipe पूरा खुला था, फिर भी बदबू नहीं आ रही थी।",
+    "see": "The hero lets go of his nose, sniffs, stops, sniffs again, his eyes go wide; he looks into the hole: no cloth, an open pipe, clear air"
+   },
+   {
+    "shot": "water",
+    "text": "झुके हुए हिस्से में थोड़ा पानी रुक गया था, और gas उससे टकराकर लौट रही थी।",
+    "see": "Slow, large cutaway: a little water sits in the sagging part and fills the pipe from wall to wall; a green gas cloud climbs, bumps into the water, bounces and sinks back; the hero follows it with his finger, he understands"
+   },
+   {
+    "shot": "bend",
+    "text": "तो आपने वहाँ पक्का मोड़ लगाया। अब गंदगी बह जाती, और थोड़ा साफ़ पानी हर बार वहीं रुक जाता।",
+    "see": "In the cutaway the hero takes out the sagging piece and fits a ready-made bent piece, dipping down and up again like a swing, clunk, clunk; he pours a bucket: the brown water rushes through and away, the last clean water settles in the bend"
+   },
+   {
+    "shot": "dinner",
+    "text": "उस रात रमेश ने bathroom के दरवाज़े पर बैठकर तीन plate biryani खाई।",
+    "see": "The same dining room, warm light, bathroom door wide open; Ramesh sits right in the open doorway and finishes his third plate of biryani, two empty ones stacked beside him; the hero and Suresh laugh at the table"
+   },
+   {
+    "shot": "name",
+    "text": "आपके toilet में जो पानी हमेशा दिखता है, वो बदबू का ढक्कन है, ढाई सौ साल पुरानी तरकीब।",
+    "see": "The wooden bench turns into a shining white modern toilet, seen whole for the first time; the camera glides over the still, clear water, then its side becomes glass: the same bend, green gas waiting behind the water"
+   },
+   {
+    "shot": "end",
+    "text": "पर दो महीने की छुट्टी में वो पानी सूख गया, आप लौटकर पानी डालना भूल गए, और रमेश फिर biryani में जा गिरा।",
+    "see": "The hero comes home with a suitcase and walks straight past a full bucket standing by the dusty toilet; its glass bend is dry, the green cloud slips through and rolls out of the door; Ramesh, just sitting down to a full plate of biryani, sniffs, his eyes roll up and he falls face first into it, exactly like the first shot, so the film loops"
+   }
+  ],
+  "reveal": "toilet",
+  "sounds": {
+   "gas": "गैस",
+   "bathroom": "बाथरूम",
+   "biryani": "बिरयानी",
+   "perfume": "परफ्यूम",
+   "plate": "प्लेट"
+  },
+  "description": "आपके bathroom की बदबू से रमेश बेहोश हो गया। Perfume और कपड़ा, दोनों fail हो गए, फिर pipe के एक मोड़ ने घर बचा लिया। जो toilet कई हफ़्ते बंद रहे, उसका पानी सूख सकता है, एक बाल्टी पानी से बदबू फिर रुक जाती है।\nअसल में: ये मुड़ा हुआ pipe Scotland के घड़ीसाज़ Alexander Cumming के 1775 के toilet patent में था। Flush वाला toilet उनसे पहले भी बन चुका था। रमेश, सुरेश और सारी कोशिशें कहानी के लिए हैं।\nघर की मामूली चीज़ों के पीछे की ऐसी ही 3D कहानियों के लिए subscribe कीजिए Whats Beyond 3D।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#invention"
+  ],
+  "tags": [
+   "toilet ki khoj",
+   "toilet kaise bana",
+   "toilet me pani kyu rehta hai",
+   "bathroom ki badbu",
+   "s trap toilet",
+   "p trap kya hai",
+   "water seal toilet",
+   "alexander cumming",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "टॉयलेट की खोज",
+   "बाथरूम की बदबू",
+   "whats beyond 3d"
+  ],
+  "comment": "सुरेश बेचारा तो बस पानी डालने गया था 😂 रमेश और सुरेश में से किसकी हालत ज़्यादा बुरी हुई? घर की चीज़ों के पीछे की ऐसी 3D कहानियाँ पसंद हैं तो subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.4,
+   "why": "Ramesh's fainting face in the flying biryani with the green cloud behind him: the trouble, a face and the cause in one picture"
+  }
+ },
+ "updated": "2026-12-27T04:28:56Z",
+ "judge": {
+  "hook": "आपके bathroom की बदबू से रमेश मुँह के बल biryani में जा गिरा।",
+  "score": 80,
+  "scores": [
+   80,
+   66,
+   70,
+   74,
+   77,
+   79,
+   50,
+   57,
+   62,
+   54
+  ],
+  "best": 0,
+  "story": 77,
+  "why": "Everyone has felt the shame of a stinking bathroom in front of guests, and a man dropping face first into biryani is clear and funny even on mute, though the mother may find stink with food a little gross.",
+  "change": "Make the bend believable and quick by having the heavy, wet cloth visibly sag the soft pipe before it drops out, then merge clue and water into one plain line such as 'pipe खुला था, पर झुके हिस्से में रुके पानी ने बदबू का रास्ता बंद कर दिया', with Ramesh sniffing in disbelief.",
+  "problems": [
+   {
+    "shot": "pole",
+    "what": "A push with a stick that drops the cloth and also bends the pipe into exactly the right shape sounds made up, and three things happen in one sentence, so the mechanic stops believing it."
+   },
+   {
+    "shot": "water",
+    "what": "This is the key idea, but 'gas उससे टकराकर लौट रही थी' sounds like a science class, and 'gas' appears suddenly when everyone has been saying 'बदबू' until now."
+   },
+   {
+    "shot": "clue",
+    "what": "Coming right after the busy pole line, 'pipe पूरा खुला था' confuses people because they just heard that the pipe got bent."
+   },
+   {
+    "shot": "bend",
+    "what": "With clue and water before it, this makes three explaining shots in a row with no joke and no Ramesh or Suresh, so the student swipes here."
+   },
+   {
+    "shot": "name",
+    "what": "'ढाई सौ साल पुरानी तरकीब' is tacked on at the end like a textbook fact and weakens the very good 'बदबू का ढक्कन' line."
+   },
+   {
+    "shot": "end",
+    "what": "The loop back to the biryani is funny, but holiday, dried water, forgetting and falling are too much for one breath, so the useful tip to pour water after a holiday gets lost."
+   }
+  ]
+ },
+ "note": "script under the bar: story 77 of the viewer panel (needs 80)"
+}
