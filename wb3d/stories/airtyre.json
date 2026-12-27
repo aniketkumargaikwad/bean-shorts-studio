@@ -1,0 +1,276 @@
+{
+ "id": "airtyre",
+ "order": 9,
+ "status": "building",
+ "shape": "someone_hurt",
+ "topic": "Your son's cycle hits a stone and Ramesh drinks his milk tooth with the tea; pillows and a thorn go wrong until air goes around the wheel and saves the last front tooth",
+ "why": "A man drinking a child's tooth with his tea is understood without sound in one second, and every parent and every child has lived a wobbly milk tooth. One simple stake runs through the film from the second line: the last front tooth. Each try fails for its own reason (cotton tears, a thorn lets the air out) and each time Ramesh pays in a new way, until his own anger, the football in your face, gives the idea, so the reason why air works is felt and not lectured. The same stone and the same tea come back at the end, now with Ramesh's hand over the glass, the father doing it for his son is true, and the last laugh belongs to Ramesh",
+ "evidence": "From wb3d/ideas.json (Bing video search, 27 Dec 2026, channel sizes not shown): 'Tyre Evolution: A Fun & Scientific Look at How Tyres Changed' footy_ranks5, TikTok, 584.1K; 'Your Tyre Has A Secret Speed Limit' Engineering IQ, YouTube, 259.7K; 'Why Do New Tires Have Tiny Rubber Hairs?' Yogesh Dahiya, YouTube, 133.8K. No short on the Dunlop story was seen there. The excavator idea scores higher but has the shape of the film before",
+ "sources": [
+  "https://en.wikipedia.org/wiki/John_Boyd_Dunlop",
+  "https://www.nms.ac.uk/discover-catalogue/dunlop-tyre-air-apparent",
+  "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/dunlops-pneumatic-tyre",
+  "https://ebsco.com/research-starters/history/dunlop-patents-pneumatic-tire",
+  "https://www.pressreader.com/uk/the-scotsman/20170705/281917363104756",
+  "https://www.boeing.com/resources/boeingdotcom/company/about_bca/startup/pdf/historical/747-8I_-_passenger.pdf",
+  "https://aerocorner.com/aircraft/boeing-747-8-freighter/",
+  "https://en.wikipedia.org/wiki/Aircraft_tire"
+ ],
+ "facts": [
+  "John Boyd Dunlop, a Scottish vet in Belfast, developed the first practical air-filled tyre for his son's tricycle in 1887 and patented it on 7 December 1888 (Wikipedia, EBSCO; National Museums Scotland gives the 1888 patent)",
+  "The son's tricycle had hard wheels and was uncomfortable on bumpy roads (German patent office, National Museums Scotland)",
+  "The tube was blown up with a football pump (The Scotsman, read only as a search extract) and covered with rubber-coated canvas (EBSCO)",
+  "Robert William Thomson had patented the idea in Britain in 1845; Dunlop lost his patent rights in 1890 (National Museums Scotland). So the film never says that Dunlop had the idea first",
+  "A Boeing 747-8 may land at up to 312 tonnes, its freighter at about 346 tonnes (Boeing, Aerocorner). Aircraft tyres are gas-filled, usually with nitrogen, so the film says 'such tyres', not 'the same air'",
+  "The name John Dunlop and the year 1887 stand in the description, not in the voice; the voice only says that a father really built it for his son's cycle",
+  "Our story, not history: the milk teeth, Ramesh and his tea, the pillows, the football in the face, the garden pipe, the thorn, the cut-up rubber shoes, the pebble"
+ ],
+ "hi": {
+  "title": "Cycle उछली, और रमेश बेटे का दाँत पी गया 😬",
+  "title_gloss": "The Cycle Jumped, and Ramesh Drank Your Son's Tooth",
+  "pick": 1,
+  "hooks": [
+   {
+    "text": "आपके बेटे का दाँत cycle पर टूटा, और सीधा रमेश की चाय में गिरा।",
+    "gloss": "Your son's tooth broke on the cycle, and it fell straight into Ramesh's tea.",
+    "picture": "The tricycle and the child jump off a stone right at the lens, the small white tooth flies past us and drops with a splash into Ramesh's tea glass",
+    "face": "the son, eyes wide with shock, mouth open",
+    "thing": "the tricycle in the air, the flying tooth, the tea glass",
+    "sound": "wheel cracks on stone, then a plop"
+   },
+   {
+    "text": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
+    "gloss": "Your son's tooth broke off, and Ramesh drank it with his tea.",
+    "picture": "The tricycle with the child jumps off a stone right at the lens, the small white tooth flies past us and splashes into the tea glass at Ramesh's lips, and he gulps it down",
+    "face": "Ramesh, happy, then disgust; behind him the son, mouth open with shock",
+    "thing": "the flying tooth, the tea glass, the tricycle in the air",
+    "sound": "wheel cracks on stone, plop, then a loud gulp"
+   },
+   {
+    "text": "आपके बेटे की cycle उछली, और वो सीधा गोबर में जा गिरा।",
+    "gloss": "Your son's cycle jumped, and he fell straight into cow dung.",
+    "picture": "The child flies over the handlebar and drops into the dung at the lens",
+    "face": "the son, disgust",
+    "thing": "the cycle and the dung",
+    "sound": "splat"
+   },
+   {
+    "text": "आपका बेटा cycle से उड़ा, और रमेश की मूँछ पकड़कर लटक गया।",
+    "gloss": "Your son flew off his cycle and hung from Ramesh's moustache.",
+    "picture": "The child flies in and grabs Ramesh's moustache with both hands",
+    "face": "Ramesh, pain",
+    "thing": "the stretched moustache",
+    "sound": "rubber stretching"
+   },
+   {
+    "text": "आपके बेटे ने cycle चलाई, और रास्ते में तीन दाँत गिरा आया।",
+    "gloss": "Your son rode his cycle and dropped 3 teeth on the way.",
+    "picture": "The child laughs at the lens with three gaps, the cycle shakes under him",
+    "face": "the son, pride",
+    "thing": "the gaps in his teeth",
+    "sound": "rattle"
+   },
+   {
+    "text": "आपके बेटे की cycle घर लौट आई, पर बेटा उस पर नहीं था।",
+    "gloss": "Your son's cycle came home, but your son was not on it.",
+    "picture": "The empty tricycle rolls in and crashes into the hero's knee",
+    "face": "the hero, fear",
+    "thing": "the empty tricycle",
+    "sound": "squeak and crash"
+   },
+   {
+    "text": "आपकी नई cycle ने पहले ही पत्थर पर आपको छत पर फेंक दिया।",
+    "gloss": "Your new cycle threw you onto a roof at the very first stone.",
+    "picture": "The hero flies up and falls on the tin roof",
+    "face": "the hero, fear",
+    "thing": "the cycle under him",
+    "sound": "tin crash"
+   },
+   {
+    "text": "आपके बेटे की cycle का पहिया निकला, और रमेश के गले में जा फँसा।",
+    "gloss": "Your son's cycle lost a wheel, and it got stuck around Ramesh's neck.",
+    "picture": "The wheel flies at the lens and drops over Ramesh's head",
+    "face": "Ramesh, shock",
+    "thing": "the wheel",
+    "sound": "clang"
+   },
+   {
+    "text": "आप cycle से उतरे, पर आपकी हड्डियाँ दस minute तक काँपती रहीं।",
+    "gloss": "You got off the cycle, but your bones kept shaking for 10 minutes.",
+    "picture": "The hero shakes from head to foot, his glasses jump on his nose",
+    "face": "the hero, dizzy",
+    "thing": "the hero's shaking body",
+    "sound": "rattle"
+   },
+   {
+    "text": "आपके बेटे का दाँत हवा में उड़ा, और रमेश के समोसे में घुस गया।",
+    "gloss": "Your son's tooth flew through the air and went into Ramesh's samosa.",
+    "picture": "The tooth flies past the lens and shoots into the samosa in Ramesh's hand",
+    "face": "Ramesh, puzzled",
+    "thing": "the tooth and the samosa",
+    "sound": "pop"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
+    "see": "Village road beside Ramesh's small tea stall. Frame 0: the red tricycle with thin iron wheels is already in the air over a big round stone, right at the lens, the son's mouth wide open. One small clean white tooth (no blood) spins past the camera and plops into the glass at Ramesh's lips. He gulps, smiles, then sees the son point at the gap in his teeth and freezes in disgust. An old football sits in the basket behind the saddle"
+   },
+   {
+    "shot": "hard",
+    "text": "बेटे की cycle के पहिए लोहे के थे। एक पत्थर से उसका दाँत टूटा, और अब सामने बस एक ही बचा था।",
+    "see": "Low camera beside the rolling iron wheel: it hits a pebble, an orange shock ring runs from the wheel up the fork and the saddle to the son's shaking head. Close: his grin with one single front tooth, which wobbles"
+   },
+   {
+    "shot": "pillow",
+    "text": "उसे बचाने के लिए आपने पहियों पर तकिए बाँधे, और cycle मक्खन जैसी चलने लगी।",
+    "see": "Workshop yard, a green garden pipe coiled on the wall behind: the hero ties the last striped pillow round a wheel with string. Cut to the road: the fat, silly tricycle glides over small stones, the son smiles, the hero walks proudly beside it"
+   },
+   {
+    "shot": "ghost",
+    "text": "पर उसी पत्थर पर तकिए फट गए, और रमेश रुई में भूत बन गया।",
+    "see": "At the same big stone the pillows tear open and a white cloud of cotton covers the stall. Ramesh stands there all white with only his eyes blinking, the glass still in his hand; the son holds his one tooth with two fingers"
+   },
+   {
+    "shot": "ball",
+    "text": "ग़ुस्से में रमेश ने football आपके मुँह पर दे मारी। वो पिचककर उछल गई, पर आपका एक भी दाँत नहीं हिला।",
+    "see": "Ramesh, still white with cotton, grabs the old football from the tricycle's basket and throws it. It squashes flat on the hero's face, his cheeks wobble, it springs back round and bounces off. The hero, glasses crooked, taps his front teeth: all there"
+   },
+   {
+    "shot": "inside",
+    "text": "सारा झटका football के अंदर की हवा पी गई थी।",
+    "see": "The same hit again in slow motion, cutaway through the ball: blue air dots are pressed together, the orange shock ring fades inside them, the ball springs back round. The hero starts to smile"
+   },
+   {
+    "shot": "air",
+    "text": "तो आपने पानी वाले pipe में हवा भरकर उसे पहियों पर लपेटा, और cycle सड़क पर तैरने लगी।",
+    "see": "Workshop yard: the hero pulls the green garden pipe off the wall, the last drops run out, he works a football pump until it swells and wraps it round the wheels. Road: the light tricycle floats over pebbles, the son lifts his feet and laughs"
+   },
+   {
+    "shot": "thorn",
+    "text": "पर काँटा चुभा, pipe फुफकारा, और रमेश साँप समझकर छत पर चढ़ गया।",
+    "see": "A long thorn goes into the pipe, a thin jet of air hisses out. Ramesh hears it behind him, his eyes grow; next he crouches on the tin roof of his stall hugging the kettle. The wheel goes flat, the son looks up at him"
+   },
+   {
+    "shot": "cover",
+    "text": "तो आपने रमेश के rubber के जूते काटकर pipe पर चढ़ा दिए। अब काँटे cycle को नहीं, रमेश को चुभते थे।",
+    "see": "Workshop yard: the hero cuts Ramesh's tall brown rubber boots into thick strips and pulls them over the pipe. Road: the wheel rolls over a thorn, cut view: the thorn stops in the thick rubber and the pipe stays round. Behind it barefoot Ramesh steps on the next thorn and hops on one leg"
+   },
+   {
+    "shot": "again",
+    "text": "फिर बेटा उसी बड़े पत्थर पर चढ़ा, और रमेश ने डर के मारे अपनी चाय हाथ से ढक ली।",
+    "see": "Same road, same big round stone, same low camera as the first shot. The son rides at it with his lips pressed over his one tooth. At the stall barefoot Ramesh sees him coming and slaps his palm over his tea glass, eyes wide; the front wheel climbs the stone"
+   },
+   {
+    "shot": "tea",
+    "text": "पहिया दबा, और बेटे का दाँत बच गया। पर नीचे से एक कंकड़ उछला, और रमेश का अपना दाँत चाय में जा गिरा।",
+    "see": "Close: the thick rubber wheel dents over the stone and springs back, the son lands softly and shows his one front tooth. Ramesh laughs with relief and takes his hand off the glass; a small pebble squeezed out from under the back wheel flies over and clicks on his front tooth, the clean white tooth (no blood) drops into his tea with a plop. He stares into the glass, the son laughs"
+   },
+   {
+    "shot": "name",
+    "text": "वो pipe अब tyre था, और सच में भी एक पिता ने उसे अपने बेटे की cycle के लिए ही बनाया था।",
+    "see": "The rough brown wheel turns in golden light and during the turn becomes a clean black tyre, seen for the first time. The camera pulls back: it is on the tricycle, the hero kneels beside it and his son hugs him"
+   },
+   {
+    "shot": "end",
+    "text": "आज तीन सौ ton का plane भी ऐसे ही tyre पर उतरता है, पर रमेश अब भी चाय छानकर पीता है।",
+    "see": "Runway at evening: huge plane tyres come down at the lens, touch the ground with a puff of smoke, press flat and roll on. Cut to the stall: Ramesh, one tooth missing, pours his tea through three strainers, checks the glass against the light and only then sips; the son beside him grins"
+   }
+  ],
+  "reveal": "tyre",
+  "sounds": {
+   "cycle": "साइकिल",
+   "football": "फुटबॉल"
+  },
+  "description": "बेटे की cycle एक पत्थर पर उछली, और रमेश उसका दाँत चाय के साथ पी गया। फिर तकिए, एक pipe और एक football से वो चीज़ बनी, जो आज लगभग हर गाड़ी में लगी है।\nअसल में: John Boyd Dunlop ने 1887 में Belfast में अपने बेटे की tricycle के लिए हवा वाला tyre बनाया। ऐसा ही idea Robert Thomson 1845 में patent करा चुके थे। दाँत, चाय और रमेश हमारी कहानी के हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#cycle"
+  ],
+  "tags": [
+   "tyre ki khoj",
+   "tyre kisne banaya",
+   "tyre kaise bana",
+   "john dunlop hindi",
+   "hawa wala tyre",
+   "cycle ka tyre",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "funny 3d kahani",
+   "टायर की खोज",
+   "साइकिल की कहानी",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश अब चाय छानकर ही पीता है 😂 बचपन में आपका पहला दाँत कैसे टूटा था? रोज़ ऐसी एक मज़ेदार 3D कहानी चाहिए, जिसके पीछे सच्ची खोज हो, तो subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3,
+   "why": "The tricycle in the air, the child's shocked open mouth and the white tooth above Ramesh's tea glass tell the title in one picture"
+  }
+ },
+ "lane": "b",
+ "updated": "2026-12-27T20:16:51Z",
+ "judge": {
+  "hook": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
+  "score": 83,
+  "scores": [
+   77,
+   83,
+   62,
+   74,
+   55,
+   66,
+   60,
+   68,
+   45,
+   72
+  ],
+  "best": 1,
+  "story": 80,
+  "why": "Ramesh drinking the child's tooth with his tea is disgusting, clear and finished in one short sentence, so all three want to see his face, though the mother may flinch at the hurt child for a moment.",
+  "change": "Simplify the tea shot to one clean cause and effect: Ramesh laughs with his glass uncovered, the pebble hits his mouth and his own tooth plops into his tea, so the hook's joke comes back on him without the covered-glass contradiction.",
+  "problems": [
+   {
+    "shot": "hook",
+    "what": "The gag is strong but the line never mentions the cycle, so for a moment it sounds like a random tooth joke and not the start of an invention."
+   },
+   {
+    "shot": "hard",
+    "what": "It retells the broken tooth we just saw, and 'सामने बस एक ही बचा था' goes by so fast that the stake (one last front tooth) is easy to miss."
+   },
+   {
+    "shot": "ball",
+    "what": "Ramesh happening to have a football right after being covered in cotton feels placed there by the writer, and 'पिचककर उछल गई' is a clumsy phrase to hear at speed."
+   },
+   {
+    "shot": "inside",
+    "what": "'सारा झटका अंदर की हवा पी गई' is the one line that sounds like a science lesson, and it comes mid-video where the student may swipe."
+   },
+   {
+    "shot": "cover",
+    "what": "'अब काँटे cycle को नहीं, रमेश को चुभते थे' is funny only if we see Ramesh barefoot, otherwise the mechanic needs a second to work it out."
+   },
+   {
+    "shot": "tea",
+    "what": "The best payoff is crowded with wheel, saved tooth, pebble and Ramesh's tooth in two sentences, and the pebble gets into the tea although Ramesh had just covered the glass with his hand."
+   },
+   {
+    "shot": "name",
+    "what": "'सच में भी एक पिता ने' is vague, so without a name, place or year the true part sounds made up."
+   }
+  ]
+ },
+ "script_ok": "2026-12-27T19:24:41Z",
+ "voice_characters": 1011,
+ "seconds": 63.13,
+ "build": {
+  "rounds": 0,
+  "fixes": 0,
+  "faults": [],
+  "open": false
+ }
+}
