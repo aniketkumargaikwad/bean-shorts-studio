@@ -1,0 +1,80 @@
+# Whats Beyond 3D: one 3D film from idea to the owner's "Not approved" page, fully in the cloud. Started by the Cloudflare Worker (STUDIO_JOBS);
+# leaves at once while enough finished films wait. A run that ends early is carried on by the next one (wb3d/make.py).
+# The film engine, all scenes and pictures stay on the owner's Drive: this repo is public.
+name: wb3d
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "one story id (empty = next one)", default: ""}
+permissions: {contents: write}
+concurrency: {group: wb3d, cancel-in-progress: false}
+env: {PYTHONUTF8: "1", D: "gdrive:YoutubeAutomation/StudioShorts"}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "true", whisper: "true"}
+      - run: python wb3d/engine/setup.py
+      - id: b
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", BUDGET_MIN: "338"}
+        run: python wb3d/make.py run
+      - name: Save the story, its scores and its state
+        if: always()
+        env: {PUSH_URL: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"}
+        run: |
+          git config user.name wb3d-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add wb3d/stories wb3d/ideas.json wb3d/dashboard.json 2>/dev/null || git add wb3d; git diff --cached --quiet && exit 0
+          git commit -qm "Whats Beyond 3D: ${{ steps.b.outputs.id || 'progress' }}"
+          for n in 1 2 3 4 5; do git push -q "$PUSH_URL" HEAD:main && exit 0; git pull -q --rebase -X theirs "$PUSH_URL" main || git rebase --abort || true; sleep $((n * 4)); done; exit 1
+  render:
+    needs: make
+    if: needs.make.outputs.render == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # 10 of the account's 20 machines: posting and ToonMan keep room
+    env: {ID: "${{ needs.make.outputs.id }}", K: "${{ matrix.c.k }}", F: "${{ matrix.c.f }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", story: "${{ needs.make.outputs.id }}"}
+      - name: Render these frames in full HD
+        run: |
+          T=$(rclone lsf --format t "$D/_work3d/$ID/story.tgz"); P=$(rclone lsf --format t "$D/_work3d/$ID/frames/$K.tar" 2>/dev/null || true)
+          if [ -n "$P" ] && [[ "$P" > "$T" ]]; then echo "already rendered after this film was packed"; exit 0; fi
+          python wb3d/engine/setup.py
+          for try in 1 2; do FILM=$ID blender -b --factory-startup --python-exit-code 1 -P film/3D-leg/blender/film_any.py -- render "$F" 100 24 "$PWD/frames" 2>&1 | tee /tmp/r.log | grep -aE "^FRAME|Error" | tail -200 || true
+            [ "$(ls frames | wc -l)" -eq "$(echo "$F" | tr ',' '\n' | wc -l)" ] && break; [ $try = 2 ] && { tail -30 /tmp/r.log; exit 1; }; done
+          tar cf "$K.tar" -C frames . && rclone copyto "$K.tar" "$D/_work3d/$ID/frames/$K.tar" --retries 5
+  finish:
+    needs: [make, render]
+    if: ${{ !cancelled() && needs.make.outputs.render == 'true' && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {ID: "${{ needs.make.outputs.id }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", story: "${{ needs.make.outputs.id }}", blender: "false", claude: "true", node: "true", whisper: "true"}
+      - name: Subtitles, sound, film, quality gate, queue
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", WAIT_MIN: "300"}
+        run: |
+          python wb3d/engine/setup.py; mkdir -p frames parts && rclone copy "$D/_work3d/$ID/frames" parts --retries 5 && for t in parts/*.tar; do tar xf "$t" -C frames; done; rm -rf parts
+          python wb3d/make.py finish "$ID" frames
+      - name: Save the result
+        env: {PUSH_URL: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"}
+        run: |
+          git config user.name wb3d-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for n in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && python wb3d/make.py save "out/$ID.report.json" && git add wb3d/stories wb3d/dashboard.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Whats Beyond 3D gate: $ID" && git push -q "$PUSH_URL" HEAD:main && exit 0; sleep $((n * 4))
+          done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: report, path: "out/*.report.json", retention-days: 14, if-no-files-found: ignore}
