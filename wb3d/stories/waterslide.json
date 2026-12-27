@@ -1,0 +1,284 @@
+{
+ "id": "waterslide",
+ "order": 6,
+ "status": "failed",
+ "shape": "small_to_giant",
+ "topic": "A hot tin slide eats your trousers and drops you in Ramesh's lap, one bucket of water makes it far too fast, and every fix makes it bigger and wilder, until your yard is a giant water park and Ramesh's tea costs you your trousers again",
+ "why": "The trouble is seen without sound in one second and everybody has sat on a hot slide. Each step causes the next: water cools the tin but makes it slippery, the pit catches you but the sun dries the tin, the pump keeps it wet but takes the plug of Ramesh's kettle and leaves his tea cold, happy Suresh breaks the small slide and gets a long one with a bend, he flies out of the bend, so it is closed into a pipe, the fright makes him wear a ring and it jams, the water behind him bursts out as a wave, Ramesh loves it and forgets his tea, so the wave pool is built, he sells tickets, and that money pays for the sixteen-floor slide. The plug and the cold tea are planted in the middle and pay off in the last line: Ramesh remembers his tea, the slide dries and eats your trousers again, in the words of the first line. Small to giant is the shape that did best in Hindi",
+ "evidence": "From wb3d/ideas.json (Bing video search, 27 Dec 2026): 'How a Kiddie Pool becomes a Waterpark' Built From Scratch, YouTube, 13.5M in 6 days. From LEARNINGS.md: small to giant films in Hindi 2M to 4M",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sellner_Manufacturing",
+  "https://www.startribune.com/article/285725681",
+  "https://en.wikipedia.org/wiki/Wet_%27n_Wild_Orlando",
+  "https://www.thehistorycenter.org/?p=6959",
+  "https://science.howstuffworks.com/engineering/structural/water-slide4.htm",
+  "https://archive.aps.org/dfd/2015/g4/5",
+  "https://www.cpsc.gov/Recalls/1993/Miracle-Recreation-Offers-Deck-Covering-To-Prevent-Burns-On-Bare-Metal-Playground-Decks",
+  "https://coasterpedia.net/wiki/Kilimanjaro_(Aldeia_das_Águas_Park_Resort)",
+  "https://www.guinnessworldrecords.com/news/commercial/2022/7/record-breaking-slides-and-coasters-that-have-made-a-splash-710792"
+ ],
+ "facts": [
+  "Herbert Sellner of Faribault, Minnesota, had a water toboggan slide by 1923: 30 feet high, 100 foot track, riders on toboggans. One of the early ones; 'first in the world' is not proven, so it is not said",
+  "George Millay opened Wet 'n Wild in Orlando on 13 March 1977, on a rainy day; it had a wave pool. Most experts call it the first true water park, though Disney's River Country opened a year earlier, so the description says 'माना जाता है'",
+  "A thin film of water between body and slide cuts the friction; pumps lift the water from the pool back to the top again and again",
+  "Bare metal play equipment in direct sun can heat to over 120 F (about 49 C) even on a mild day and has burned children; trousers that smoke and stick are our comic exaggeration",
+  "The Kilimanjaro water slide in Brazil is 49.9 m high, about 16 floors of 3 m. The title 'tallest in the world' is disputed, so it is not claimed",
+  "The yard, Ramesh, Suresh, the buffalo, the kettle and its plug, the ring and the burst are our story, not history"
+ ],
+ "hi": {
+  "title": "गरम slide आपकी pant खा गई 🔥",
+  "title_gloss": "The Hot Slide Ate Your Pants",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "आपकी pant गरम slide खा गई, पर आपको रमेश की गोद में जाकर पता चला।",
+    "gloss": "The hot slide ate your pants, but you only found out in Ramesh's lap.",
+    "picture": "The hero flies off a shiny tin slide right at the lens, laughing, in long, knee-length striped shorts, and crashes into the lap of his neighbour Ramesh; large behind them his trousers stick to the tin and smoke; his laugh dies as he looks down at his bare knees",
+    "face": "the hero, joy that snaps into shock; Ramesh, disgust",
+    "thing": "the smoking trousers stuck on the tin slide",
+    "sound": "loud rip, hiss of hot tin, thud"
+   },
+   {
+    "text": "आपकी आधी pant गरम slide खा गई, और बाकी आधी रमेश की चाय में गिरी।",
+    "gloss": "The hot slide ate half your pants, and the other half fell into Ramesh's tea.",
+    "picture": "One trouser leg smokes on the tin, the other flies at the lens and splashes into Ramesh's cup, the hero lands beside it in long striped shorts",
+    "face": "Ramesh, disgust",
+    "thing": "the trouser leg in the tea cup",
+    "sound": "rip and a wet plop"
+   },
+   {
+    "text": "आपकी pant गरम slide खा गई, और आप पड़ोसी रमेश की गोद में जा गिरे।",
+    "gloss": "The hot slide ate your pants, and you fell into your neighbour Ramesh's lap.",
+    "picture": "The hero flies off the slide in long striped shorts and falls into Ramesh's lap, his trousers sizzle on the tin behind",
+    "face": "the hero and Ramesh, cheek to cheek, both in shock",
+    "thing": "the smoking trousers on the tin slide",
+    "sound": "sizzle and a thud"
+   },
+   {
+    "text": "आपकी pant गरम slide पर रह गई, पर आप सीधे भैंस की पीठ पर जा गिरे।",
+    "gloss": "Your pants stayed on the hot slide, but you landed right on a buffalo's back.",
+    "picture": "The hero flies off the slide in long striped shorts and lands on a buffalo, who jumps at the lens with wide eyes",
+    "face": "the hero, panic",
+    "thing": "the smoking trousers and the buffalo",
+    "sound": "rip and a loud moo"
+   },
+   {
+    "text": "आपकी pant गरम slide पर ऐसी चिपकी कि सुरेश ने खींचा तो आधी फट गई।",
+    "gloss": "Your pants stuck so hard to the hot slide that half of them tore off when Suresh pulled.",
+    "picture": "Suresh pulls the hero by both arms, the trousers tear and both fall towards the lens, the hero in long striped shorts",
+    "face": "the hero, strain, then shock",
+    "thing": "the smoking half of the trousers on the tin slide",
+    "sound": "long rip"
+   },
+   {
+    "text": "आप slide से नीचे आ गए, पर आपकी pant ऊपर ही चिपकी रह गई।",
+    "gloss": "You came down the slide, but your pants stayed stuck at the top.",
+    "picture": "The hero flies down the slide at the lens in long striped shorts, his empty trousers sit at the top and smoke",
+    "face": "the hero, slow shock",
+    "thing": "the empty trousers at the top of the slide",
+    "sound": "pop and hiss"
+   },
+   {
+    "text": "आप गरम slide पर बैठे, और आपकी pant पापड़ जैसी सिक गई।",
+    "gloss": "You sat on the hot slide, and your pants got roasted like a papad.",
+    "picture": "The hero jumps up from the slide at the lens, his trousers stay behind flat and crisp like a papad, he is in long striped shorts",
+    "face": "the hero, disbelief",
+    "thing": "the flat, crisp trousers",
+    "sound": "sizzle and a crunch"
+   },
+   {
+    "text": "आप रमेश की गोद में गिरे, पर आपकी आधी pant गरम slide पर रह गई।",
+    "gloss": "You fell into Ramesh's lap, but half your pants stayed on the hot slide.",
+    "picture": "The hero flies off a shiny tin slide at the lens in long striped shorts and crashes into Ramesh's lap, half of his trousers smokes on the tin",
+    "face": "the hero and Ramesh, both in shock",
+    "thing": "the smoking half of the trousers on the tin slide",
+    "sound": "loud rip, hiss, thud"
+   },
+   {
+    "text": "आपकी pant से धुआँ निकला, और आप उसे slide पर ही छोड़कर भागे।",
+    "gloss": "Smoke came out of your pants, and you ran off leaving them on the slide.",
+    "picture": "Smoke pours from under the hero, he jumps out of his trousers and runs at the lens in long striped shorts",
+    "face": "the hero, panic",
+    "thing": "the smoking trousers",
+    "sound": "hiss and a yelp"
+   },
+   {
+    "text": "आपने रमेश की गरम चाय बचाई, पर आपकी pant गरम slide खा गई।",
+    "gloss": "You saved Ramesh's hot tea, but the hot slide ate your pants.",
+    "picture": "The hero flies off the slide at the lens holding a full cup of tea high, in long striped shorts, his trousers smoke on the tin behind",
+    "face": "the hero, pride that turns into shame",
+    "thing": "the smoking trousers on the tin slide",
+    "sound": "rip and a cup rattle"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपकी pant गरम slide खा गई, पर आपको रमेश की गोद में जाकर पता चला।",
+    "see": "The hero's yard, blazing noon sun. Frame 1: the hero is already in the air off the end of a small shiny tin slide, right at the lens, laughing, in long, knee-length striped shorts; large behind him his trousers stick to the tin and smoke. He lands in the lap of his neighbour Ramesh, who sits on a chair with a cup of tea beside his electric kettle; the two stare at each other, cheek to cheek, the hero looks down at his knees, then both turn to the smoking cloth. Comic and clean: no flames, no wound, no bare skin above the knee"
+   },
+   {
+    "shot": "bucket",
+    "text": "आपके दोस्त सुरेश ने उस पर पानी डाला, तो आप फिसलकर सीधे भैंस के गोबर में जा गिरे।",
+    "see": "Suresh, on the ladder at the top, tips a full bucket over the slide: a big white hiss of steam rises and the burnt cloth is washed off. The hero, still in his striped shorts, sits down and smiles, cool at last; then he shoots down on the thin sheet of water, off the end, over Ramesh's head and head first into a soft heap of dung; the buffalo, chewing beside it, slowly turns her head to look at him"
+   },
+   {
+    "shot": "pit",
+    "text": "फिर आपने नीचे गड्ढा खोदकर पानी भर दिया, और मज़ा आने लगा।",
+    "see": "The hero, clean and in new trousers, stands in a deep pit at the foot of the slide with only his head showing and throws out the last shovel of earth; water fills it to the brim; he slides and lands with a big soft splash, comes up laughing, his glasses crooked"
+   },
+   {
+    "shot": "dry",
+    "text": "पर धूप ने slide सुखा दी, और इस बार सुरेश की pant चिपक गई।",
+    "see": "Close: the wet shine on the tin shrinks and is gone under the sun. Suresh jumps on happily with his arms up, stops dead halfway, smoke rises; he gets up, rip, and stands there in long spotted shorts; the hero looks down into his empty bucket"
+   },
+   {
+    "shot": "pump",
+    "text": "तो आपने पानी चढ़ाने वाला pump लगाया, पर उसके लिए रमेश की kettle का plug निकाल दिया।",
+    "see": "The hero drags in a small pump and looks for a socket: there is only one, high and dry on the house wall, and the plug of Ramesh's kettle is in it. Very close: his hand pulls the kettle's plug out and pushes the pump's plug in; the kettle's light goes out. A clear hose shows the water climbing from the pit to the top and running down the shining tin again"
+   },
+   {
+    "shot": "tea",
+    "text": "Slide दिन भर गीली रही, पर रमेश की चाय ठंडी रह गई।",
+    "see": "Suresh slides past, splash, and again, splash. In front, large: Ramesh pours tea from the dead kettle, takes a sip, shudders and glares at the socket on the wall, the kettle's loose plug in his hand"
+   },
+   {
+    "shot": "roof",
+    "text": "फिर सुरेश के उछलने से slide टूट गई, तो आपने छत से नई, लंबी slide लगा दी।",
+    "see": "Suresh jumps onto the small slide with both feet, it holds for one bounce, then folds in the middle, clang, and he sits in the bent tin. The camera rises: the hero, on the flat roof, lets the last piece of a long, open slide drop into place; it runs down round one wide, clearly seen bend beside the buffalo and ends in the pit. The first water races down it"
+   },
+   {
+    "shot": "turn",
+    "text": "पर वो मोड़ से बाहर उड़ा, और सीधे उसी भैंस की पीठ पर जा बैठा।",
+    "see": "Suresh races down from the roof, grinning; in the bend he climbs up the low side wall, shoots over it past the lens and lands sitting on the back of the buffalo. She stops chewing, her eyes grow wide, and she trots off across the yard with him bouncing on top"
+   },
+   {
+    "shot": "stuck",
+    "text": "आपने slide ढककर pipe बना दिया, पर डरा हुआ सुरेश swimming ring पहनकर घुसा, और अटक गया।",
+    "see": "The hero closes the open slide with curved clear half shells, clack, clack, until it is one round see-through pipe. At the top Suresh, a tuft of buffalo hair still in his fist, looks at the bend, gulps and pulls a fat striped swimming ring round his waist to be safe. He slides in; halfway, in the bend, the ring jams from wall to wall. The water starts to rise behind his back, never near his face"
+   },
+   {
+    "shot": "burst",
+    "text": "पीछे पानी भरा, वो ढक्कन जैसा छूटा, और लहर रमेश को कुर्सी समेत उठा ले गई।",
+    "see": "The water behind Suresh climbs higher, never near his face, the pipe trembles, his cheeks puff up. Pop: he shoots out of the pipe with his ring into the pit; behind him all the water comes out as one tall wave, rolls across the yard and lifts Ramesh, chair and all; his cup tumbles past the lens"
+   },
+   {
+    "shot": "wave",
+    "text": "रमेश को इतना मज़ा आया कि वो चाय भूल गया, और आपने लहरों वाला pool बना दिया।",
+    "see": "Ramesh rides the wave on his floating chair, his angry face turns into a huge grin; the wave sets him down and he points at the pipe for one more. Match cut: the same chair on the first wave of a wide blue pool that now fills the yard, Ramesh laughing with his arms up"
+   },
+   {
+    "shot": "ticket",
+    "text": "फिर रमेश gate पर ticket बेचने बैठ गया, और पूरा शहर आ गया।",
+    "see": "Ramesh sits at the yard's gate on the same chair, proudly tearing tickets off a roll; a tin box overflows with coins and notes. The camera swings past him: a row of slippers without end along the wall, and splashes and swimming rings flying up behind it"
+   },
+   {
+    "shot": "name",
+    "text": "उन पैसों से आपने सोलह मंज़िल ऊँची slide लगाई, और आपका आँगन water park बन गया।",
+    "see": "The hero pours the coins out of the tin box, match cut: he sets the last piece on a giant slide. The camera flies up along it, floor after floor, holds for a breath at the top, and the whole place is seen for the first time: coloured slides, the wave pool, and tiny in the middle the hero's old house"
+   },
+   {
+    "shot": "end",
+    "text": "पर रमेश को चाय याद आई, उसने pump का plug निकाला, और slide फिर आपकी pant खा गई।",
+    "see": "Blazing noon sun. Ramesh looks into his empty cup, his eyes light up; at the same old socket he swaps the pump's plug for the plug of his kettle, its light comes on. The water on the giant slide thins and is gone; the hero, sliding happily with his arms up, stops dead just above the pool, smoke rises, rip, and he drops into the water in his long, knee-length striped shorts. Ramesh takes one long, hot sip and closes his eyes happily. The last picture matches the first: a pair of trousers smoking on the slide"
+   }
+  ],
+  "reveal": "water park",
+  "sounds": {
+   "slide": "स्लाइड",
+   "Slide": "स्लाइड",
+   "pant": "पैंट",
+   "pump": "पंप",
+   "pool": "पूल",
+   "park": "पार्क",
+   "water": "वॉटर",
+   "swimming": "स्विमिंग",
+   "ring": "रिंग",
+   "plug": "प्लग",
+   "speed": "स्पीड",
+   "table": "टेबल",
+   "bottle": "बॉटल",
+   "pipe": "पाइप",
+   "cup": "कप",
+   "ticket": "टिकट",
+   "kettle": "केटल",
+   "gate": "गेट"
+  },
+  "description": "एक गरम slide आपकी pant खा गई, और उसे ठंडा करते-करते बात बहुत बड़ी हो गई।\nअसल में: अमेरिका के Herbert Sellner ने 1923 में पानी वाली शुरुआती slides में से एक बनाई, और George Millay ने 1977 में Wet 'n Wild खोला, जिसे पहला असली water park माना जाता है। Brazil में सच में करीब सोलह मंज़िल ऊँची water slide बनी है। रमेश, सुरेश और भैंस कहानी के लिए हैं।\nरोज़ की चीज़ों के पीछे की ऐसी मज़ेदार 3D कहानियों के लिए Whats Beyond 3D को subscribe कीजिए।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#waterpark"
+  ],
+  "tags": [
+   "water park kaise bana",
+   "water slide ki kahani",
+   "water park hindi",
+   "water slide 3d animation",
+   "invention story hindi",
+   "kaise bana",
+   "3d animation hindi",
+   "hindi kahani 3d",
+   "facts in hindi",
+   "वॉटर पार्क कैसे बना",
+   "पानी वाली स्लाइड",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश को चाय मिल गई, पर आपकी pant फिर गई ☕ आप छत वाली खुली slide पर बैठते या बंद वाली पर? रोज़ की चीज़ों के पीछे की ऐसी 3D कहानियाँ पसंद हैं तो subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.4,
+   "why": "The hero in Ramesh's lap, both faces in shock, and his trousers smoking on the shiny slide are all large in one picture and match the title"
+  }
+ },
+ "lane": "b",
+ "updated": "2026-12-27T13:32:47Z",
+ "judge": {
+  "hook": "आपकी pant गरम slide खा गई, पर आपको रमेश की गोद में जाकर पता चला।",
+  "score": 80,
+  "scores": [
+   80,
+   66,
+   77,
+   74,
+   62,
+   73,
+   70,
+   68,
+   64,
+   60
+  ],
+  "best": 0,
+  "story": 76,
+  "why": "The slide 'eating' the pants is instantly visual, and finding out in Ramesh's lap adds a second laugh and a character who matters later, though the sentence is a little long and the picture must show the stuck trousers at once.",
+  "change": "Merge wave, ticket and name into two quick lines with one real joke, such as Ramesh selling tickets from his floating chair, so the story races to the strong ending where he pulls the plug and the slide eats your pants again.",
+  "problems": [
+   {
+    "shot": "turn",
+    "what": "The bend was never mentioned when the new slide went up, and 'वो' does not say it is Suresh, so a fast scroller loses who flew off and why."
+   },
+   {
+    "shot": "pit",
+    "what": "'मज़ा आने लगा' is a flat summary with no joke or mishap, so the energy drops right after the dung gag."
+   },
+   {
+    "shot": "stuck",
+    "what": "Covering the slide, making a pipe, a scared Suresh, a swimming ring and getting stuck are five ideas in one breath, too much for the mother and the mechanic to follow at speed."
+   },
+   {
+    "shot": "wave",
+    "what": "Ramesh simply liking it and you then building a wave pool feels made up for convenience, and the pool is never used again."
+   },
+   {
+    "shot": "ticket",
+    "what": "The whole city turning up is a stock success step with no joke, and together with the next line it sounds like a business summary."
+   },
+   {
+    "shot": "name",
+    "what": "Jumping from a home courtyard to a sixteen-storey slide on ticket money is a big leap, and it is stated rather than made funny."
+   }
+  ]
+ },
+ "note": "script under the bar: story 76 of the viewer panel (needs 80)"
+}
