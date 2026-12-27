@@ -1,7 +1,7 @@
 {
  "id": "cutrail",
  "order": 13,
- "status": "building",
+ "status": "rendering",
  "series": "trains",
  "topic": "Why railway workers cut a perfectly good rail, stretch it and join it again",
  "why": "Cutting a good train track looks like sabotage in the first second and carries danger without any set-up. Railway subjects do well on this channel (the X story: 6,619 views, 76 % watched), everybody in India knows trains, and the reason (a rail with no room bends like a mattress on a small bed) is one few people have heard. It ends on a pun people can send to the tense one in their family.",
@@ -176,45 +176,40 @@
   },
   "comment": "पटरी की tension निकली और सीधी पिंटू को मिल गई 😂 आपके घर में सबसे ज़्यादा tension कौन लेता है? रोज़ की चीज़ों की ऐसी मज़ेदार वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2026-12-27T09:43:50Z",
+ "updated": "2026-12-27T14:16:49Z",
  "listened": "2026-12-27T07:19:07Z",
  "voice_characters": {
   "hi": 733
  },
  "build": {
-  "rounds": 1,
-  "faults": [
-   "subtitles scored 74, needs 75"
-  ],
+  "rounds": 2,
+  "faults": [],
   "last": {
    "scores": {
     "hook": 87,
-    "story": 87,
+    "story": 86,
     "picture": 84,
-    "detail": 76,
-    "subtitles": 74
+    "detail": 82,
+    "subtitles": 84
    },
-   "faults": [
-    "subtitles scored 74, needs 75"
-   ],
+   "faults": [],
    "minor": [
-    "at 26.25 s: Chintu's trackside sign appears to read 'चिंट' without the ू matra, and the 'पटरी' below it looks malformed. It is large and readable at 26.2-29.3 s and also visible in the hook at 1.0-1.8 s. I judged this from the contact sheets without zooming in, so confirm it on a full-size frame.",
-    "at 0.4 s: The small second subtitle line touches the ू matra of the big word 'चिंटू'. The same collision shows with 'पिंटू' at 10.5, 39.75 and 40.5 s, and with 'हुई / थी' at 29.25 s.",
-    "at 0.0 s: In the hook the subtitle sits on the saw and beside the sparks, so it partly covers the main object, and the small white words are hard to read against the bright blade.",
-    "at 24.0 s: The big green highlight often lands on empty words: 'है' at 24.0 s, 'हुई' at 29.25 s, 'हुआ' at 32.25 s and 'हैं' at 36.0 s.",
-    "at 30.75 s: When the hands go up to the head the arms disappear behind it, so the hands look like detached black blobs. This also shows at 12.75, 13.5 and 37.5 s.",
-    "at 28.5 s: From 28.5 to 32.3 s the pre-stretched rail is explained only by arrows on a rail that looks unchanged. The shrinking arrows are subtle, so the key idea of reduced tension is easy to miss."
+    "at 0.0 s: Chintu holds the running rail saw with one hand while the other arm is on his hip, so the heavy machine looks partly unsupported. The same pose returns at 42.75 s.",
+    "at 1.0 s: In the pulled-back framing from about 1.0 to 1.8 s, Chintu's helmet overlaps Pintu's face and the two heads merge, which weakens the doubter's reaction.",
+    "at 7.5 s: The small white jug at the right edge seems to hover slightly above the wooden crate, and it is cut by the frame edge.",
+    "at 13.5 s: The approaching train is still small and hazy in the distance, so the danger reads weaker than the line promises until the cut at about 15 s.",
+    "at 28.5 s: The 'खिंचाव' gauge and blue arrows are the most abstract part of the film. The idea of stored pull that relaxes in heat goes by quickly for a casual viewer.",
+    "at 36.75 s: 'Tension निकल गई' is a good pun, but it sits loosely with the explanation just before it, where the rail is deliberately put under tension.",
+    "at 40.5 s: The small white secondary words are thin next to the green key word and compete with the pale ballast stones behind them."
    ],
    "improve": [
-    "Correct the sign to 'चिंटू की पटरी' with enough line spacing for the lower matra, and check Pintu's yellow sign the same way.",
-    "Add space between the big word and the small line below it so ू and ु never collide with the next line.",
-    "Highlight only meaningful words such as पटरी, गर्मी, खिंचाव and tension, never है, हुई or हुआ.",
-    "Show the tension dropping with a gauge or a visibly relaxing rail at 31-32 s.",
-    "Keep part of the arm visible when the hands go to the head.",
-    "The supplied measurements contain no loudness, true peak or voice timing, so the sound score is provisional; confirm -14 LUFS, the peak limit and a voice start within 0.3 s."
+    "Sound: check by ear that the saw, the buckle and the train horn land on their exact frames and never cover a word, and confirm -14 LUFS and true peak, since neither was in the measurements supplied.",
+    "Detail: put both of Chintu's hands on the saw in the hook and seat the jug firmly on the crate.",
+    "Picture: separate the two heads between 1.0 and 1.8 s, and make the train larger by 13 s.",
+    "Subtitles: make the small white words about 15-20 % larger or give them a heavier outline over the ballast."
    ],
-   "verdict": "A strong, clear and funny explainer with an excellent hook, but the name on Chintu's trackside sign appears to be misspelled in several shots and should be checked and fixed before publishing.",
-   "at": "2026-12-27T09:27:58Z"
+   "verdict": "Publishable: the hook is strong, the mechanism is clear and well shown, the ending loops, and I found no hard-rule break in the sampled frames. The sound score is provisional because I could not hear the audio and the measurements given do not cover voice, loudness or effects.",
+   "at": "2026-12-27T14:16:33Z"
   },
   "fix_first": false,
   "fixes": 1
