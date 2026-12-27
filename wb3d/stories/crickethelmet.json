@@ -1,7 +1,7 @@
 {
  "id": "crickethelmet",
  "order": 3,
- "status": "draft",
+ "status": "scripted",
  "shape": "someone_hurt",
  "topic": "Cricket helmet: a ball knocks you down, and what you put on your head makes the whole stadium laugh",
  "why": "Cricket: everybody in India has an opinion; Indian Shorts on the same story reached 519K and 262K",
@@ -109,86 +109,114 @@
    {
     "shot": "hook",
     "text": "आपके सिर पर ball लगी, और आपकी cap के दो टुकड़े हो गए।",
-    "see": "The ball smashes into the hero's cloth cap right at the lens, cap and glasses fly, he drops to his knees on the pitch"
+    "see": "Frame 0: the red ball is already squashed against the hero's maroon cloth cap, right at the lens, his eyes shut in shock. The cap snaps into its two halves which fly past the camera left and right, his glasses jump, he drops to his knees on the pitch"
    },
    {
     "shot": "cap",
     "text": "पूरा stadium चुप हो गया, क्योंकि उस ज़माने में batsman सिर्फ़ कपड़े की cap पहनते थे, और ball 140 की speed से आती थी।",
-    "see": "The thin cap lies on the pitch beside a red dented ball; the bowler walks back, tossing the next ball"
+    "see": "The whole stadium behind him is still, nobody waves. The camera glides from the torn half cap on the pitch to the bowler, who walks back rubbing the red ball on his trousers; the ball shoots past the lens with a streak"
    },
    {
     "shot": "towel",
     "text": "तो आपने cap के अंदर तौलिया भर लिया। अगली ball लगी, और आपको कुछ नहीं हुआ।",
-    "see": "The hero stuffs a towel into his cap until it looks like a giant cake; the ball bounces off softly, he grins"
+    "see": "The hero stuffs an orange and white striped towel into a new cap; it becomes a thick, silly cake on his head. The ball hits it softly and drops down like into a pillow. He opens one eye and grins"
    },
    {
     "shot": "towelfail",
     "text": "पर उसके बाद वाली ball से तौलिया ही उड़ गया, और आप फिर ज़मीन पर थे।",
-    "see": "The towel flies off over the stumps, the hero lies flat, the towel lands on his face"
+    "see": "The next ball rips the towel out: towel and cap fly high in a spiral, the hero falls flat on his back, legs up, and the towel lands on his face"
    },
    {
     "shot": "pot",
     "text": "फिर आपने घर से steel का पतीला उठाया, और सिर पर पहन लिया।",
-    "see": "Kitchen: his wife looks for the pot; he already walks out to bat with it on his head"
+    "see": "Kitchen at home: his wife turns round, spoon in hand, and her pot is gone. Through the door the hero already walks away with the steel pot upside down on his head and the bat on his shoulder"
    },
    {
     "shot": "potfail",
     "text": "ball टकराई, तो पतीला घंटी की तरह बजा, आँखों पर खिसक गया, और आप out हो गए।",
-    "see": "The pot rings and shakes, slides over his eyes, he swings blind, the stumps fly behind him"
+    "see": "The ball hits the pot: it shakes like a bell, rings of light run off, his whole body shakes too; the pot slides down over his eyes, he swings the bat blind into the air, behind him three stumps fly apart"
    },
    {
     "shot": "friend",
     "text": "उसी match में एक ball ने आपके दोस्त रमेश का जबड़ा तोड़ दिया।",
-    "see": "Ramesh, next batsman, spins and falls holding his jaw; the hero runs to him"
+    "see": "Ramesh bats in his cap. The ball comes up, his head snaps to the side, he turns once and sinks down holding his jaw; the hero runs to him, face full of fear. No blood, no wound"
    },
    {
     "shot": "clue",
     "text": "Hospital में आपको सुरेश मिला। वो bike से गिरा था, पर उसके सिर पर खरोंच तक नहीं थी।",
-    "see": "Hospital corridor: Ramesh with a bandaged jaw; beside him Suresh sits smiling, his broken bike wheel on his lap, not a scratch on his head"
+    "see": "Hospital ward: Ramesh in bed, a white bandage round his jaw. In the next bed sits Suresh in khaki clothes, cheerful, his bent bike wheel across his knees; the hero bends down and looks at his head from close: not a scratch"
    },
    {
     "shot": "why",
     "text": "क्योंकि चोट उसके सिर पर नहीं, सिर पर पहने मोटे cover पर लगी थी।",
-    "see": "Cutaway: a blow lands on a thick shell, the crack spreads and stops, the head inside does not move"
+    "see": "The thick orange cover stands on the bed table under the lamp. Cutaway through it: a blow comes from above, the shell takes a crack that spreads and stops, the thick lining gives way, the head shape inside stays still and glows green"
    },
    {
     "shot": "shell",
     "text": "तो आपने वही cover सामने से काटा, ताकि ball साफ़ दिखे, और उसे पहनकर खेलने उतर गए।",
-    "see": "At a workbench he saws the front open, sparks; then he walks out into the bright stadium, seen from behind"
+    "see": "Night workshop, one lamp: the hero saws the closed cover open at the front, sparks and dust; he holds it up, looks at us through the opening. Match cut to daylight: he steps out into the bright stadium wearing it, seen from behind"
    },
    {
     "shot": "laugh",
     "text": "पूरा stadium आप पर हँसा, और लोगों ने आपको डरपोक कहा।",
-    "see": "The bowler and the fielder hold their stomachs laughing and point; the hero adjusts the strap"
+    "see": "The bowler bends over laughing and points at him, a fielder slaps his knees, the crowd waves; the hero swallows and pulls the strap tight"
    },
    {
     "shot": "hit",
     "text": "फिर वही तेज़ ball सीधे आपके सिर पर लगी, और आप अपनी जगह से हिले तक नहीं।",
-    "see": "Slow motion: the ball hits the shell and bounces away, a ripple of light; he stands like a rock, the bowler's mouth falls open"
+    "see": "Slow motion: the ball grows towards the lens, hits the front of the cover, a ring of dust, and bounces straight up. The hero stands like a rock. The bowler's mouth falls open"
    },
    {
     "shot": "six",
     "text": "अगली ball पर आपने छक्का मारा, और जो हँस रहे थे, वही आपसे वो cover माँगने आ गए।",
-    "see": "He hits the ball over the camera; cut: Ramesh, Suresh and the bowler queue up in front of him, hands out"
+    "see": "The hero hits: the ball flies over the camera up into the sky above the stands. Then bowler, Ramesh with his bandage and Suresh stand in front of him with their hands stretched out; he hugs his cover"
    },
    {
     "shot": "name",
     "text": "आज दुनिया का लगभग हर batsman उसे पहनता है, और उसका नाम cricket helmet है।",
-    "see": "The rough shell turns once and becomes the shining modern helmet with its grille, seen for the first time"
+    "see": "The rough orange cover turns slowly in the evening light, and during one turn becomes the shining dark blue helmet with its steel grille, seen for the first time; then the hero wears it and looks through the grille"
    },
    {
     "shot": "end",
     "text": "1977 में जब Dennis Amiss bike वाला helmet पहनकर खेलने आए, तो लोग सच में उन पर हँसे थे।",
-    "see": "The hero, helmet under his arm, looks at the first dented shell in a glass case; the red ball mark is still on it"
+    "see": "A glass case in soft light: inside stands the old orange cover with a red ball mark. The hero, the blue helmet under his arm, stands beside it and smiles; the camera moves slowly into the red mark"
    }
   ],
-  "description": "x",
+  "description": "सिर पर ball लगी, cap के दो टुकड़े हो गए, और फिर तौलिए और पतीले से लेकर वो चीज़ बनी, जिस पर पहले पूरा stadium हँसा था।\nअसल में: 1977 में England के Dennis Amiss bike वाला helmet बदलवाकर World Series Cricket में खेले, और लोगों ने उनका मज़ाक उड़ाया। तौलिया, पतीला, रमेश और सुरेश हमारी कहानी के हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
   "hashtags": [
-   "#shorts"
+   "#shorts",
+   "#cricket",
+   "#3danimation",
+   "#hindifacts"
   ],
   "tags": [
-   "x"
+   "cricket helmet history hindi",
+   "cricket helmet kisne banaya",
+   "dennis amiss helmet",
+   "cricket facts hindi",
+   "helmet kaise bana",
+   "cricket story hindi",
+   "3d animation hindi",
+   "invention story hindi",
+   "cricket shorts hindi",
+   "fast bowler",
+   "क्रिकेट हेलमेट",
+   "whats beyond 3d"
   ],
-  "comment": "बिना helmet के खेलने वाले batsman सच में शेर थे 🏏 आपके हिसाब से दुनिया का सबसे ख़तरनाक fast bowler कौन है? रोज़ ऐसी 3D कहानी के लिए subscribe कर लीजिए।"
- }
+  "comment": "बिना helmet के खेलने वाले batsman सच में शेर थे 🏏 आपके हिसाब से दुनिया का सबसे ख़तरनाक fast bowler कौन है? रोज़ ऐसी 3D कहानी के लिए subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "potfail",
+   "offset": 0.6,
+   "why": "the pot on his head is the odd, funny picture"
+  }
+ },
+ "notes": [
+  "The owner approved this script and this voice on 27 Dec 2026. Use the ready cricket kit: 3D-leg/blender/cricket.py (read it first): ground() = pitch, striped grass, full stadium with a crowd (so the crowd is allowed here); stumps(), bat(), ball(), cap(), cap_halves(), towel_cap(), towel(), pot(), shell(2.05) = closed cover, shell() = cut open, helmet() = the modern one, only in the last two lines; wear(person, objects) puts them on a head and they follow it; bald_top(person) before pot, shell and helmet. cricket_test.py shows how each is used.",
+  "People: 'hero_white' = the hero ('आप') in cricket whites with his glasses, for every cricket scene; 'doctor' is the same man in his suit: use hero_white everywhere, also at home, in the hospital and the workshop. 'ramesh_white' = Ramesh in whites. 'suresh' = Suresh in khaki for the hospital (hide his parts 'helmet' and 'strap'), 'suresh_white' in the queue. 'bowler' = the fast bowler, tall, no moustache. 'wife' in the kitchen.",
+  "Batsman's stumps stand at y = 0, he faces the bowler at y = -20 (the camera side is -Y). Two hands on the bat: right hand below the left on the grip, use follow() so the bat stays in the hands.",
+  "Ward: copy the room of ward.py; workshop: the room of lab.py at night with a wooden bench; kitchen: the wall and shelves of lab.py with pots and a stove.",
+  "It is a comedy that hurts nobody: no blood, no broken face; pain is acted with the face and the body."
+ ],
+ "script_ok": "2026-12-27T08:00:00Z",
+ "judge": {}
 }

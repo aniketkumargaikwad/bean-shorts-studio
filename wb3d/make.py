@@ -213,7 +213,7 @@ def checks(i, build=True):
 
 def desk(s):
     i, total = s["id"], json.loads((vid(s["id"]) / "beats.json").read_text(encoding="utf-8"))["total"]
-    (FILM / "story.json").write_text(json.dumps({k: s[k] for k in ("id", "topic", "shape", "facts", "hi")}, ensure_ascii=False, indent=1), encoding="utf-8"); shutil.copy(vid(i) / "beats.json", FILM / "beats.json"); shutil.copy(HOME / "QUALITY_BAR.md", FILM / "QUALITY_BAR.md")
+    (FILM / "story.json").write_text(json.dumps({k: s[k] for k in ("id", "topic", "shape", "facts", "notes", "hi") if k in s}, ensure_ascii=False, indent=1), encoding="utf-8"); shutil.copy(vid(i) / "beats.json", FILM / "beats.json"); shutil.copy(HOME / "QUALITY_BAR.md", FILM / "QUALITY_BAR.md")
     (FILM / "BUILD_RULES.md").write_text(prompt("build", id=i, total=total), encoding="utf-8"); return total
 
 
