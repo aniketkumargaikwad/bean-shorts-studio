@@ -1,0 +1,27 @@
+# Whats Beyond 3D: listens to a recorded voice (kept on Drive) and compares it with the script, word by word.
+name: wb3d voice check
+on:
+  workflow_dispatch:
+    inputs: {story: {description: story id, required: true}}
+permissions: {contents: read}
+env: {PYTHONUTF8: "1"}
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false"}
+      - env: {I: "${{ inputs.story }}"}
+        run: |
+          [[ "$I" =~ ^[a-z0-9_]+$ ]]; python - <<'PY'
+          import json, os, re, subprocess, sys
+          sys.path[:0] = ['toonman', 'tools', 'tools/voices']; import build as tb, gate as tg
+          i = os.environ['I']; s = json.load(open(f'wb3d/stories/{i}.json', encoding='utf-8'))['hi']; import hashlib
+          key = hashlib.sha1(('AIA-58TP-ZDZK-V752' + tb.plain(s['lines'])).encode()).hexdigest()[:10]
+          tb.rclone('copyto', f'{tb.DRIVE}/_work3d/{i}/voice.{key}.mp3', 'v.mp3')
+          print('HEARD', *tg.check_voice('v.mp3', ' '.join(l['text'] for l in s['lines']), 'hi', s.get('sounds')))
+          e = subprocess.run('ffmpeg -hide_banner -nostats -i v.mp3 -af silencedetect=n=-38dB:d=0.7,ebur128 -f null -', shell=True, capture_output=True, text=True).stderr
+          print('PAUSES over 0.7 s', re.findall(r'silence_start: ([\d.]+)', e), re.findall(r'silence_duration: ([\d.]+)', e)); print('LOUDNESS', re.findall(r'I:\s+(-[\d.]+) LUFS', e)[-1:]); print(f'PITCH SWING {tb.swing("v.mp3"):.1f} semitones (natural 12, acted 14 and more)')
+          PY
