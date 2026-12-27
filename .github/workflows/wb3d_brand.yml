@@ -1,0 +1,32 @@
+# Whats Beyond 3D: the channel pictures (avatar, banner, watermark, Facebook cover), rendered and cut to size.
+name: wb3d brand
+on:
+  workflow_dispatch:
+    inputs: {samples: {description: samples, default: "96"}}
+permissions: {contents: read}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {matrix: {s: [wb_avatar, wb_banner]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - env: {S: "${{ matrix.s }}", N: "${{ inputs.samples }}"}
+        run: |
+          cp wb3d/brand/*.py film/3D-leg/blender/
+          blender -b --factory-startup --python-exit-code 1 -P "film/3D-leg/blender/$S.py" -- render 0 100 "$N" "$PWD/out" 2>&1 | grep -aE "^FRAME|Error|Traceback" || true
+          mkdir -p r && mv out/00000.jpg "r/$S.jpg" && cp film/code/src/engine/render/fonts/Poppins-ExtraBold.ttf r/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.s }}", path: r, retention-days: 7, compression-level: 0}
+  pack:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: r, merge-multiple: true}
+      - run: sudo apt-get install -y -qq libraqm0 >/dev/null 2>&1; pip install -q pillow && python wb3d/brand/pack.py r/wb_avatar.jpg r/wb_banner.jpg r/Poppins-ExtraBold.ttf out
+      - uses: actions/upload-artifact@v4
+        with: {name: brand, path: out, retention-days: 14}

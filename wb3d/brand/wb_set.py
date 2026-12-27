@@ -18,8 +18,8 @@ def wall(e, cx=0, half=(4, 3)):
             a = k / n * math.tau; c, s = math.cos(a), math.sin(a); q = min(half[0] / max(1e-6, abs(c)), half[1] / max(1e-6, abs(s)))
             vs += [(cx + c * R0, y, e + s * R0), (cx + c * q, y, e + s * q)]
     for k in range(n):
-        j = (k + 1) % n; fs += [(k * 2, j * 2, j * 2 + 1, k * 2 + 1), (k * 2, 2 * n + k * 2, 2 * n + j * 2, j * 2)]
-    mesh('wall', vs, fs, mat('wall', '#0b1430', '#16224a', 2.2, .55, bmp=.004), False)
+        j = (k + 1) % n; fs += [(k * 2, j * 2, j * 2 + 1, k * 2 + 1), (2 * n + k * 2, 2 * n + j * 2, 2 * n + j * 2 + 1, 2 * n + k * 2 + 1), (k * 2, 2 * n + k * 2, 2 * n + j * 2, j * 2)]
+    mesh('wall', vs, fs, mat('wall', '#0a1240', '#142a78', 2.2, .6, bmp=.004), False)
     for r, t, g in ((R0 + .010, .017, 1.0), (R0 + .052, .0045, 1.0)):
         b = Bag(); b.tube([V((cx + math.cos(k / 128 * math.tau) * r, -.012, e + math.sin(k / 128 * math.tau) * r)) for k in range(129)], t, seg=14, caps=False); b.make('ring', mat(f'ring{t}', LIME, rough=.3, glow=g))
     back = lathe([(.0001, 0), (3, 0)], mat('beyond', '#1689e6', glow=.62), 'beyond'); back.rotation_euler = (math.pi / 2, 0, 0); back.location = (cx, 2.2, e)
@@ -49,7 +49,7 @@ def grip(p, side, cx, e, a, out=-.045):
 
 
 def lights(e, cx=0):
-    flat_world('#1a2450', .35); lamp((cx - .7, -1.3, e + .55), 30, (1, .93, .84), .6, (cx, 0, e)); lamp((cx + .9, -.9, e - .1), 7, (.75, 1, .4), .7, (cx, 0, e)); lamp((cx + .5, 1.0, e + .7), 20, (.55, .85, 1), .6, (cx, .2, e + .05)); lamp((cx - .6, 1.0, e + .5), 14, (.6, .9, 1), .6, (cx, .2, e))
+    flat_world('#1a2450', .35); lamp((cx - .7, -1.3, e + .55), 30, (1, .93, .84), .6, (cx, 0, e)); lamp((cx + .9, -.9, e - .1), 4, (.8, 1, .6), .7, (cx, 0, e)); lamp((cx + .5, 1.0, e + .7), 20, (.55, .85, 1), .6, (cx, .2, e + .05)); lamp((cx - .6, 1.0, e + .5), 14, (.6, .9, 1), .6, (cx, .2, e))
 
 
 FONT = os.path.join(HERE, '..', '..', 'code', 'src', 'engine', 'render', 'fonts', 'Poppins-ExtraBold.ttf')
@@ -66,7 +66,7 @@ def gear(m, n=10):
     fs = [(k + o, (k + 1) % N + o, (k + 1) % N + N + o, k + N + o) for o in (0, 2 * N) for k in range(N)] + [(k + a, (k + 1) % N + a, (k + 1) % N + a + 2 * N, k + a + 2 * N) for a in (0, N) for k in range(N)]
     g.add(vs, fs); o = g.make('gear', m, False); b = o.modifiers.new('b', 'BEVEL'); b.width = .018; b.segments = 2; return [o]
 def bulb():
-    gl = lathe([(.0001, .5), (.12, .485), (.22, .43), (.28, .33), (.29, .22), (.25, .10), (.17, -.02), (.13, -.12), (.12, -.2)], mat('bulb', '#fff0a0', rough=.15, glow=1.6), 'bulb'); sc_ = lathe([(.125, -.2)] + [(.13 + .012 * (k % 2), -.22 - k * .028) for k in range(8)] + [(.07, -.46), (.0001, -.5)], mat('brass', '#d9a648', rough=.3, Metallic=.9), 'screw'); return [gl, sc_]
+    gl = lathe([(.0001, .5), (.12, .485), (.22, .43), (.28, .33), (.29, .22), (.25, .10), (.17, -.02), (.13, -.12), (.12, -.2)], mat('bulb', '#ffe27a', rough=.12, glow=.55), 'bulb'); sc_ = lathe([(.125, -.2)] + [(.13 + .012 * (k % 2), -.22 - k * .028) for k in range(8)] + [(.07, -.46), (.0001, -.5)], mat('brass', '#d9a648', rough=.3, Metallic=.9), 'screw'); return [gl, sc_]
 def wheel():
     b = Bag(); b.tube([V((math.cos(k / 48 * math.tau) * .43, 0, math.sin(k / 48 * math.tau) * .43)) for k in range(49)], .065, seg=12, caps=False); w = Bag(); [w.tube([V((0, 0, 0)), V((math.cos(k / 8 * math.tau) * .40, 0, math.sin(k / 8 * math.tau) * .40))], .024, seg=8) for k in range(8)]; w.ball((0, 0, 0), .09, seg=14); return [b.make('tyre', mat('tyre', '#b5723a', '#8a5226', 6, .6)), w.make('spokes', mat('spoke', '#e8b46a', rough=.5))]
 def rocket():
