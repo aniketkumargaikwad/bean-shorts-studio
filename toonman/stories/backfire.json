@@ -1,0 +1,306 @@
+{
+ "id": "backfire",
+ "order": 14,
+ "status": "building",
+ "series": "everyday",
+ "topic": "Why firefighters light a second fire in front of a wildfire",
+ "why": "A firefighter starting a fire looks mad in the first second, with a wall of flames and a town at risk, and needs no knowledge from any one country. Everybody has eaten the last slice so nobody else could, and everybody knows the words fight fire with fire, but few know that crews really do it: a reason to send it on",
+ "sources": [
+  "https://www.nwcg.gov/publications/pms205/nwcg-glossary-of-wildland-fire-pms-205/backfiring-48",
+  "https://www.weather.gov/ohx/fireweather_glossary",
+  "https://dof.virginia.gov/glossary/backfire",
+  "https://physicstoday.aip.org/quick-study/fluid-dynamics-of-wildfires",
+  "https://www.ctif.org/zh-hans/node/1328",
+  "https://nwcg.gov/publications/pms437/surface-fire/interpreting-expected-surface-fire-behavior",
+  "https://phrases.org.uk/meanings/fight-fire-with-fire.html"
+ ],
+ "facts": [
+  "A backfire is a fire set along the inner edge of a fireline to consume the fuel in the path of a wildfire and/or change the direction of force of its convection column (National Weather Service glossary; the Virginia Department of Forestry says nearly the same, NWCG: to slow, knock down or contain a rapidly spreading fire)",
+  "Roads, rivers and bulldozed clearings are used as the starting line, so there is bare ground behind the small fire",
+  "Hot air rising from a large fire draws in air below it, and firefighters hope these indrafts pull the counter fire toward the wildfire (Physics Today; CTIF, the international fire service association, says the same). It depends on distance and wind, so the script says 'can'",
+  "NWCG's table (read in search results, the page refused a direct fetch): flames of 1 to 4 ft can be attacked directly with hand tools, 4 to 8 ft with equipment, above 8 ft crews work indirectly. A school bus is roughly 10 ft tall (common knowledge, not looked up), so Jim turning back is fair",
+  "US settlers in the 19th century already lit small 'back-fires' to deprive a larger fire of fuel (Phrase Finder). Sources disagree on whether the saying 'fight fire with fire' comes from this, so the script makes no claim about its origin",
+  "A backfire can fail and spread, and is lit by trained crews on a command decision: the description says so and says never to try it. The hungry fire and the pizza are cartoon jokes. Tim and Jim are invented; no real disaster is shown"
+ ],
+ "en": {
+  "title": "Why He Lights a Fire in Front of a Wildfire 🔥",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Tim lit a fire in front of a wildfire. Jim thought he had switched sides.",
+    "screen": "Whose side?",
+    "picture": "Tim in a yellow helmet tips a drip torch right at the lens and the dry grass bursts into flame at his boots, a wall of wildfire fills the hill behind him; Jim drops his hose and points at him",
+    "sound": "whoosh of fire catching"
+   },
+   {
+    "text": "Tim set fire to the last dry field before the town. Jim nearly turned the hose on him.",
+    "screen": "Wrong way",
+    "picture": "Tim runs along the grass with a drip torch, flames jump up behind him, Jim swings the hose round to the lens",
+    "sound": "whoosh and hose hiss"
+   },
+   {
+    "text": "Tim is a firefighter, and he just started a fire. Jim wanted to see his badge.",
+    "screen": "He's a firefighter?",
+    "picture": "Tim drips fire on the grass at the lens, his badge glints, Jim grabs the badge",
+    "sound": "whoosh"
+   },
+   {
+    "text": "Tim met a giant wildfire and made another one. Jim counted twice to be sure.",
+    "screen": "Now there's 2",
+    "picture": "Tim lights the grass at the lens, a second row of flames races up, Jim points from one fire to the other",
+    "sound": "crackle and whoosh"
+   },
+   {
+    "text": "Tim jumped off the fire truck and lit the grass. Jim had already unrolled the hose.",
+    "screen": "No water?",
+    "picture": "Tim jumps off the truck past the lens with a burning torch, Jim falls over the hose",
+    "sound": "boots thud and whoosh"
+   },
+   {
+    "text": "Tim dripped fire all along the road to town. Jim called the fire brigade, then remembered he was in it.",
+    "screen": "Call who?",
+    "picture": "Burning drops fall from the torch at the lens, Jim grabs a phone and stares at his own helmet",
+    "sound": "dripping fire hiss"
+   },
+   {
+    "text": "Tim turned his back on a wildfire and lit a second one. Jim checked him for sunstroke.",
+    "screen": "A second one",
+    "picture": "Tim leans over the grass at the lens as it bursts into flame, Jim slaps a hand on Tim's forehead",
+    "sound": "whoosh"
+   },
+   {
+    "text": "Tim burned the grass that Jim was trying to save. Jim put down his hose and stared.",
+    "screen": "Hey, my grass",
+    "picture": "Jim waters one patch of grass, Tim's torch tips in at the lens and the patch bursts into flame",
+    "sound": "water hiss and whoosh"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Tim lit a fire in front of a wildfire. Jim thought he had switched sides.",
+    "see": "A bare dirt road along a dry golden hillside, a tall wall of wildfire coming down the hill. Right at the lens Tim, calm under a yellow helmet, tips a drip torch and the grass at the road's edge bursts into flame. Behind him Jim, hose in hand, drops his jaw and points at him"
+   },
+   {
+    "shot": "charge",
+    "text": "There was a town right behind them, so Jim ran in with a hose.",
+    "see": "The camera swings round: small houses and a water tower just behind the road. Jim pulls his helmet down, tucks the hose under his arm and charges up the hill like a knight"
+   },
+   {
+    "shot": "bus",
+    "text": "But the flames were taller than a bus, so he ran straight back.",
+    "see": "Jim skids to a stop, tiny under the flames; a dotted outline of a school bus pops up beside them and the flames are taller. His water jet turns into a puff of steam, and he races back at the lens, eyes huge, boots smoking"
+   },
+   {
+    "shot": "reason",
+    "text": "The thing is, a wildfire needs dry grass ahead of it to keep going.",
+    "see": "Low side view in the grass: the big fire has a cartoon mouth and munches its way along a strip of dry grass like a buffet, black ground behind it"
+   },
+   {
+    "shot": "first",
+    "text": "So Tim burned that grass first, starting from a bare road.",
+    "see": "Overhead view: the bare road, Tim's thin row of flames leaving it and moving up the hill, a growing black strip behind it; one flame leans over the road toward the town, finds nothing to burn and shrinks"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever eaten the last slice of pizza so nobody else could? Same plan.",
+    "see": "Fire station kitchen: Jim's hand reaches for the last slice of pizza, Tim calmly slides it into his own mouth; Jim is left holding an empty box"
+   },
+   {
+    "shot": "pull",
+    "text": "And the big fire sucks in air, which can pull the small one towards it.",
+    "see": "Side cutaway on the hill: orange arrows climb from the big fire like a chimney, blue arrows rush in along the ground toward its foot, the row of small flames bends over and slides up the hill with them, away from the houses; Jim's helmet is tugged that way and he grabs it"
+   },
+   {
+    "shot": "meet",
+    "text": "When the two fires met, there was nothing left to burn.",
+    "see": "The two walls of flame meet nose to nose, look down at the black ground, look at each other and shrink to two thin curls of smoke"
+   },
+   {
+    "shot": "proof",
+    "text": "Fire crews really do this. It's literally fighting fire with fire.",
+    "see": "A crew in yellow helmets walks along the edge of the road with drip torches, a black burned strip beside them, the town safe behind; Jim, impressed, writes it down in a notebook"
+   },
+   {
+    "shot": "joke",
+    "text": "That night, Jim ate a whole pizza before it could spread.",
+    "see": "Fire station kitchen: Jim guards a giant pizza with one arm and stuffs in slice after slice, cheeks like a hamster; Tim holds an empty plate and stares"
+   },
+   {
+    "shot": "loop",
+    "text": "Then the alarm rang, and before Jim could swallow...",
+    "see": "The red bell shakes, both jump up; Jim stumbles onto the dirt road with his cheeks still full and the hose in his hand, and Tim is already tipping the torch, exactly as in the first picture"
+   }
+  ],
+  "description": "A firefighter who starts a fire sounds like a firefighter on the wrong team. But fire crews really do it, and it has a name: a backfire.\n\nA wildfire needs fuel ahead of it. So crews start from a road or another bare strip and burn the dry grass and brush first. The big fire's rising hot air pulls air in, and up close that can draw the smaller fire towards it. It is risky, it can go wrong, and only trained crews do it, on orders. Never try it.\n\nTim and Jim are invented for this story. The backfire is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#firefighter",
+   "#wildfire"
+  ],
+  "tags": [
+   "why do firefighters start fires",
+   "what is a backfire",
+   "backfire wildfire",
+   "backburning explained",
+   "fight fire with fire",
+   "how wildfires are stopped",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "cast": [
+   "Tim",
+   "Jim"
+  ],
+  "roles": {
+   "Tim": "the calm fire crew leader with the yellow helmet and the drip torch",
+   "Jim": "the eager young firefighter who trusts only his hose"
+  },
+  "comment": "Jim really thought Tim had joined the other team 🔥 Who in your house always takes the last slice of pizza? Subscribe if you like mad ideas that turn out to be clever 🍕"
+ },
+ "listened": "2026-12-27T19:18:46Z",
+ "updated": "2026-12-27T19:19:52Z",
+ "voice_characters": {
+  "en": 701
+ },
+ "build": {
+  "rounds": 0,
+  "faults": []
+ },
+ "scores": {
+  "en": {
+   "overall": 78,
+   "pass": true,
+   "under": [],
+   "hook": "Tim lit a fire in front of a wildfire. Jim thought he had switched sides.",
+   "parts": {
+    "hook": {
+     "score": 34
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 45.4,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why He Lights a Fire in Front of a...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 40,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Tim jumped off the fire truck and lit the grass. Jim had already unrolled the hose.",
+     "gloss": null,
+     "score": 40,
+     "yt": 34,
+     "ig": 46,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim set fire to the last dry field before the town. Jim nearly turned the hose on him.",
+     "gloss": null,
+     "score": 39,
+     "yt": 41,
+     "ig": 38,
+     "weakest": "address",
+     "picked": false
+    },
+    {
+     "text": "Tim met a giant wildfire and made another one. Jim counted twice to be sure.",
+     "gloss": null,
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim lit a fire in front of a wildfire. Jim thought he had switched sides.",
+     "gloss": null,
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Tim is a firefighter, and he just started a fire. Jim wanted to see his badge.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim turned his back on a wildfire and lit a second one. Jim checked him for sunstroke.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim burned the grass that Jim was trying to save. Jim put down his hose and stared.",
+     "gloss": null,
+     "score": 33,
+     "yt": 35,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim dripped fire all along the road to town. Jim called the fire brigade, then remembered he was in it.",
+     "gloss": null,
+     "score": 27,
+     "yt": 34,
+     "ig": 19,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
