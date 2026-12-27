@@ -36,5 +36,5 @@ show **Whats Beyond 3D**, not another channel: check it before each step.
    ```
    Choose the Google account, then the channel **Whats Beyond 3D** (not ToonMan), and allow every permission it asks for.
 
-**After that:** you only approve videos on the dashboard. Approve before 1:15 pm IST and the next one goes public at exactly 2:00 pm; approved
+**After that:** you only approve videos on the dashboard. Approve before 1:40 pm IST and the next one goes public at exactly 2:00 pm; approved
 later, it goes out with the next hourly run. Then do [META_SETUP.md](META_SETUP.md) for Instagram and Facebook.

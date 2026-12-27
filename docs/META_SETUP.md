@@ -3,21 +3,18 @@
 This is the only current Meta guide. Updated 27 Dec 2026 to where the setup stands today. Labels marked **(label may differ)** could not be checked on
 Meta's help pages; when a label doesn't match, type it in the search box of that settings screen.
 
-**When you're done:** every video you approve on the dashboard also goes out by itself as an Instagram Reel and as a Facebook Reel, once a day at about
-7:15 pm IST. You never open Meta to post. A video you have not approved, or have rejected, never goes out anywhere.
+**When you're done:** every video you approve on the dashboard also goes out by itself as an Instagram Reel and as a Facebook Reel, every day at these
+times (India): **ToonMan Hindi 6:00 pm, Whats Beyond 3D 7:00 pm, ToonMan Explains 8:00 pm**. You never open Meta to post. A video you have not approved, or have rejected, never goes out anywhere.
 
 ## 0. Where you are now
 
 | Step | Whats Beyond 3D | ToonMan Explains | ToonMan Explains Hindi |
 |---|---|---|---|
-| Portfolio | ✅ `Whats Beyond 3D \| Hindi Facts` | use the same one | use the same one |
-| Facebook Page | ✅ made | ⬜ Part 4 | ⬜ Part 4 |
-| Instagram account | ✅ made | ⬜ Part 4 | ⬜ Part 4 |
-| Page and Instagram connected | ✅ shown as one asset | ⬜ Part 4 | ⬜ Part 4 |
-| **Main profile has full control** | ⬜ **Part 1, do this next** | comes with it | comes with it |
-| Scheduler has access (token) | ⬜ Part 3 | ⬜ Part 5 | ⬜ Part 5 |
+| Portfolio, Page, Instagram account, connected | ✅ | ✅ | ✅ |
+| Main profile has full control | ✅ | ✅ | ✅ |
+| Scheduler has access (checked 27 Dec 2026) | ✅ | ✅ | ✅ |
 
-For Whats Beyond 3D only Parts 1, 2 and 3 are left: about 15 minutes. ToonMan can wait.
+Everything is connected; the parts below are kept for the next account or when an access is lost.
 
 **Not needed:** a new Meta app, App Review, business verification, an ad account, a card, or another portfolio.
 
@@ -35,8 +32,8 @@ MAIN PROFILE ── owns ── Meta app "Bean Shorts Publisher"
    ├── portfolio beanexplains07 ...                     (as before)
    └── portfolio "Whats Beyond 3D | Hindi Facts"        ← Part 1 gives you full control here
           ├── Page "Whats Beyond 3D"          ↔ Instagram @whatsbeyond3d      ✅
-          ├── Page "ToonMan Explains"         ↔ Instagram @toonmanexplains        later
-          └── Page "ToonMan Explains Hindi"   ↔ Instagram @toonmanexplainshindi   later
+          ├── Page "ToonMan Explains"         ↔ Instagram @toonmanexplains
+          └── Page "ToonMan Explains Hindi"   ↔ Instagram @toonmanexplains.hindi
 ```
 
 **Why the main profile must be in this portfolio**
@@ -135,8 +132,7 @@ Do Part 1 first: from now on the **main profile** makes and owns the Pages, and 
 | Facebook **Category** | `Education` | `Education` | `Education` |
 | Facebook **Bio** | `रोज़ की चीज़ें कैसे बनीं? हर दिन एक नई 3D कहानी, और हर कहानी के hero आप।` | `The real reason behind trains, ships, bridges and machines. A new cartoon story every day.` | `Train, जहाज़, पुल और machines के पीछे का असली कारण। रोज़ एक नई cartoon कहानी।` |
 | **Website** and Instagram **link** | `https://www.youtube.com/@WhatsBeyond3D` | `https://www.youtube.com/@ToonManExplains` | `https://www.youtube.com/@ToonManExplainsHindi` |
-| Instagram **username** | `whatsbeyond3d` | `toonmanexplains` | `toonmanexplainshindi` |
-| Username **if taken** | | `toonman.explains` | `toonman.explains.hindi` |
+| Instagram **username** | `whatsbeyond3d` | `toonmanexplains` | `toonmanexplains.hindi` |
 | Instagram **Name** (max 30) | `Whats Beyond 3D \| Hindi Facts` | `ToonMan Explains \| How & Why` | `ToonMan Explains Hindi \| Facts` |
 | **Pictures** (in `3DShortClips\channels\`) | `whats-beyond-3d\brand\` | `toonman-explains\brand\` | `toonman-explains-hindi\brand\` |
 
