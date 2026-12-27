@@ -1,7 +1,7 @@
 {
  "id": "cutrail",
  "order": 13,
- "status": "rendering",
+ "status": "queued",
  "series": "trains",
  "topic": "Why railway workers cut a perfectly good rail, stretch it and join it again",
  "why": "Cutting a good train track looks like sabotage in the first second and carries danger without any set-up. Railway subjects do well on this channel (the X story: 6,619 views, 76 % watched), everybody in India knows trains, and the reason (a rail with no room bends like a mattress on a small bed) is one few people have heard. It ends on a pun people can send to the tense one in their family.",
@@ -176,7 +176,7 @@
   },
   "comment": "पटरी की tension निकली और सीधी पिंटू को मिल गई 😂 आपके घर में सबसे ज़्यादा tension कौन लेता है? रोज़ की चीज़ों की ऐसी मज़ेदार वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2026-12-27T14:16:49Z",
+ "updated": "2026-12-27T16:05:11Z",
  "listened": "2026-12-27T07:19:07Z",
  "voice_characters": {
   "hi": 733
@@ -259,14 +259,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -343,6 +335,142 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "hi": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 88,
+    "story": 86,
+    "picture": 85,
+    "detail": 82,
+    "sound": 84,
+    "subtitles": 87
+   },
+   "why": [],
+   "verdict": "Publishable: the hook is strong and on-topic, the mechanism is clear and correct, the payoff is funny and it loops cleanly; I saw only small visual blemishes in the sampled frames and no hard-rule break. Sound is scored from the supplied measurements only.",
+   "best": "The straight track snapping into a snake shape and throwing Pintu off his chair at 11 s, then explained by the red-hot bar between two walls and the oversized mattress.",
+   "improve": [
+    "Set the teapot firmly on the crate, with a contact shadow, in the tea-drinking shots.",
+    "Move Pintu further right or lower the camera in the 0.8-1.8 s pull-back so both faces stay clear.",
+    "Frame the buckling shot closer so the bending rail and Pintu's fall are both large and fully in frame.",
+    "Make the approaching train bigger and more contrasty at 12-13.5 s and reduce the yellow haze."
+   ],
+   "faults": [
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "When the camera pulls back, Chintu's helmet and head overlap Pintu's face, so the doubter's reaction is partly hidden until about 1.8 s."
+    },
+    {
+     "t": 1.0,
+     "serious": false,
+     "rule": "P9",
+     "what": "When the camera pulls back in the hook, Chintu's helmet and head overlap Pintu's face and both characters become fairly small until the next cut."
+    },
+    {
+     "t": 6.75,
+     "serious": false,
+     "rule": "P3",
+     "what": "The small teapot at the right edge seems to hang in the air above the crate instead of resting on it (also at 7.5 and 9.0 s). Judged from the small contact-sheet frames, not zoomed in."
+    },
+    {
+     "t": 9.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "In the high wide shot Pintu is small and near the right edge, and at 11.25 s his chair is partly cut off as he is thrown, so his reaction reads weakly on a phone."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P5",
+     "what": "The summer shots have a heavy yellow haze, and the distant train is pale and small, so the danger is weaker than the words until the close-up at 15 s."
+    },
+    {
+     "t": 12.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "The spilled tea runs down Pintu's forehead as reddish-brown streaks until about 15 s, and at phone size it can look like blood; the upturned glass on his head is pale and easy to miss."
+    },
+    {
+     "t": 16.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "In the heated bar demo, Pintu's dark lower body and thin legs get lost behind the bar and heat haze, so he looks partly faded."
+    },
+    {
+     "t": 29.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "On the words that the rail was already stretched, the picture shows Pintu holding a tilted ruler, which suggests measuring straightness, not stretch; the gauge and arrows just before it explain it better."
+    },
+    {
+     "t": 36.75,
+     "serious": false,
+     "rule": "S2",
+     "what": "The joke says the track's tension is gone, just after the film explained that the rail was deliberately pre-stretched. It works as a pun but slightly blurs the mechanism."
+    },
+    {
+     "t": 36.75,
+     "serious": false,
+     "rule": "P4",
+     "what": "The giant red sunglasses and the drink on the rail are meant to show a relaxed track, but the glasses are oversized and hide Chintu's leg, so the joke reads as a random prop."
+    },
+    {
+     "t": 38.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "The thermometer leaning on the rail is a weak picture for Pintu getting all the tension; the joke rests mostly on his face."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.8 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "97% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 14.89 vs median 7.25 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "30 cuts, longest shot 2.5s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [87 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1306 frames, black patches at: none"
+    }
+   },
+   "seconds": 43.53,
+   "at": "2026-12-27T16:05:11Z"
   }
  }
 }
