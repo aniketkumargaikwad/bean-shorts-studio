@@ -1,122 +1,123 @@
 [
-  {
-    "id": "toilettrap",
-    "topic": "The bathroom stinks out the whole house while guests sit there, until one bend in the pipe stops the smell",
-    "hook": "आपके bathroom की बदबू से सारे मेहमान नाक पकड़कर भाग गए।",
-    "reveal": "Toilet (the water-filled bend under every toilet seat)",
-    "shape": "fail_ladder",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'दुनिया का सबसे पहला Toilet कैसे बना?' The Process Wala, YouTube, Hindi, 145.4K in about 1 month; 'ट्रेन का टॉयलेट कैसे काम करता है?' Azad Research, YouTube, Hindi, 1.1M; 'Why Is There Always Water in the Bottom of a Toilet?' thewhysideofficial, TikTok, 933.6K; toilet fun fact, howitworkssss, TikTok, 10M. Same format on a neighbour: 'How You Invented the Urinal' https://www.youtube.com/shorts/aY1P-hnV7hA (views not visible). Search: https://www.bing.com/videos/search?q=toilet+s+bend+trap+water+smell+invention+3d+shorts",
-    "facts_known": "Certain: Alexander Cumming, a Scottish watchmaker, got the first UK patent for a flushing toilet in 1775; its S-shaped pipe holds water that blocks the gas from the drain. His sliding valve leaked and Joseph Bramah improved it with a hinged flap in 1778. John Harington had built a flushing toilet long before (1590s), without that bend. Not history, only our comic fails: lid, perfume, very long straight pipe. Do not say Cumming invented the first toilet. Sources: nationalarchives.gov.uk toilet design; blog.sciencemuseum.org.uk/a-flushing-story; historyhit.com.",
-    "score": 88
-  },
-  {
-    "id": "toothbrush",
-    "topic": "A dirty rag with soot and salt blackens your teeth, so a leftover from dinner becomes the thing every bathroom has",
-    "hook": "आपने गंदे कपड़े से दाँत घिसे और सारे दाँत काले हो गए।",
-    "reveal": "Toothbrush",
-    "shape": "wrong_use",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'See Animal Rib Bones Transformed Into Toothbrushes' KNOW THIS, YouTube, 6M in about 1 month; 'The Funny History of the Toothbrush Invention' oddtilt, TikTok, 1.3M; 'Toothbrush History: From Ancient Mesopotamia to Electric Brushes' napkinsmusic, TikTok, 1M; 'Imagine brushing your teeth with a literal tree stick' tomato, YouTube, 507.4K; miswak clip, howitworkssss, TikTok, 2M. Same format on a neighbour: 'How You Invented Striped Toothpaste' https://www.youtube.com/shorts/Rfkjhq01-vg (views not visible). Search: https://www.bing.com/videos/search?q=toothbrush+invention+first+toothbrush+prison+bone+shorts",
-    "facts_known": "Certain: bristle brushes existed in China in the Tang dynasty (619-907); toothbrushes were mass-produced in Europe by 1840; nylon bristles went on sale on 24 Feb 1938. Believed: William Addis of England made the first mass-produced toothbrush around 1780. Told with 'कहते हैं': he was in jail in 1770, disliked the rag with soot and salt, drilled a bone saved from dinner and glued in bristles from a guard; the story comes mainly from the company's own history. Show the bone as a plain white handle and do not dwell on it. No dental advice. Source: en.wikipedia.org/wiki/Toothbrush.",
-    "score": 87
-  },
-  {
-    "id": "waterslide",
-    "topic": "A hot tin slide burns you in summer, water is poured on it, and it grows into a giant water park",
-    "hook": "आप गरम slide पर बैठे और आपकी pant से धुआँ निकलने लगा।",
-    "reveal": "Water Park",
-    "shape": "small_to_giant",
-    "evidence": "Read on Bing video search, 27 Dec 2026: 'How a Kiddie Pool becomes a Waterpark' Built From Scratch, YouTube, 13.5M in 6 days (channel size not shown). A second film on the same idea: 'How a Small Pool Becomes a Waterpark' https://www.youtube.com/shorts/E4Ymaso2saw (views not visible). No Hindi version seen in our searches. Risk: the idea is being copied right now, so start from the burning slide, not from the pool. Search: https://www.bing.com/videos/search?q=\"How+You+Invented+the\"+youtube+shorts",
-    "facts_known": "Certain: Herbert Sellner of Faribault, Minnesota, built and sold a wooden Water Toboggan Slide in 1923; riders came down on a sled and skimmed over the water. Reported by Wikipedia, only partly sourced: 30 feet high, 100 foot track. 'First in the world' is not proven: say 'one of the first'. The hot tin slide and the growing steps are our story, not history. Sources: startribune.com/article/285725681; mnopedia.org water toboggan slide brochure; en.wikipedia.org/wiki/Sellner_Manufacturing.",
-    "score": 86
-  },
-  {
-    "id": "kitebridge",
-    "topic": "A roaring river cuts you off and every rope falls in, until a child's kite carries the first thread across",
-    "hook": "आपने नदी के पार रस्सी फेंकी और खुद भी साथ में उड़ गए।",
-    "reveal": "Suspension Bridge (झूला पुल)",
-    "shape": "small_to_giant",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there), all YouTube, about 1 to 2 months old: 'How a Rope Becomes a Bridge' Made Clear, 46.9K; 'How a Log Over a Creek Becomes a Bridge' Brick by Blunder, 25.9K; 'That Barn Over the River Is a Bridge' MechDisk, 255.2K; 'A Ladder and a Scooter to a $5 Million Bridge' Matteo 3D, 5.4K (weak). Our LEARNINGS: Rope over a Branch -> Tower Crane 2.5M in Hindi. No short on the kite story seen. Search: https://www.bing.com/videos/search?q=how+bridges+are+built+over+rivers+3d+animation",
-    "facts_known": "Certain: in January 1848 the boy Homan Walsh flew a kite across the Niagara gorge and won a cash prize; from that line the crew of Charles Ellet Jr. pulled over heavier ropes and wires, and the first bridge there opened on 1 August 1848. Sources disagree: prize 5 or 10 dollars, age 10 to 16 (he was born in March 1831, so 16). Rope bridges are far older: he did not invent the suspension bridge. Falling into the river is our comic fail. Sources: history.nebraska.gov Homan J. Walsh; discoverniagara.org; niagarafallsinfo.com.",
-    "score": 80
-  },
-  {
-    "id": "excavator",
-    "topic": "You dig a hole by hand and it keeps filling and breaking your tools, until your own arm is copied in steel",
-    "hook": "आपने फावड़ा मारा और फावड़ा टूटकर सीधा सिर पर गिरा।",
-    "reveal": "Excavator (what India calls JCB)",
-    "shape": "small_to_giant",
-    "evidence": "Neighbour from our LEARNINGS: Engineer Explain in hindi (512K subscribers), Rope over a Branch -> Tower Crane, 2.5M. Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): shovel turned into a tool, QuickForgeDIY, YouTube, 1.5M, 1.2M and 355.6K; 'Aligning Curved Railway Tracks with Excavators' Unique Workers, YouTube, 32.8K in 15 hours. Plain clips of excavators at work are mostly 1K to 28K. No views found for a shovel-to-excavator story. Search: https://www.bing.com/videos/search?q=how+a+shovel+becomes+an+excavator",
-    "facts_known": "Certain: William Smith Otis, a young American engineer, built a steam shovel in the mid 1830s (sources say 1835 or 1836) and got US patent 1,089 on 24 Feb 1839; he died the same year and about seven had been built. Earlier steam digging machines existed (1796), so say 'first single-bucket steam excavator'. Hydraulic arms came later; check the date before using one. Do not credit JCB with inventing it; the brand name only as the everyday Indian word, no logo. Sources: en.wikipedia.org/wiki/William_Otis; guinnessworldrecords.com first mechanical excavator; patents.google.com/patent/US1089.",
-    "score": 78
-  },
-  {
-    "id": "mosquitocoil",
-    "topic": "The smoke stick that saves you from mosquitoes always dies while you sleep, until it is rolled up like a snake",
-    "hook": "आप सोए ही थे और सौ मच्छर आपके मुँह पर टूट पड़े।",
-    "reveal": "Mosquito Coil (मच्छर वाली अगरबत्ती)",
-    "shape": "deadline",
-    "evidence": "Only the neighbouring subject is proven. Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): mosquitoes killed with a magnifying glass, leodom727, TikTok, 8.6M in about 1 month; mosquito-eating fish, kidflamesss, TikTok, 1.3M in 3 weeks. Shorts on the mosquito coil itself: no evidence found, so neither crowded nor proven. Search: https://www.bing.com/videos/search?q=mosquito+coil+burning",
-    "facts_known": "Certain: Eiichiro Ueyama of Japan made mosquito sticks around 1890; they burned out in roughly an hour or less. In 1895 his wife Yuki suggested longer, thicker sticks rolled into a spiral. A modern coil burns about 7 to 12 hours. Told with 'कहते हैं': she got the idea from a coiled snake in the storehouse. Yuki is the real hero of the idea: the description must name her. No health claims, no burning coil next to bedding as a tip. Sources: japantimes.co.jp 2013/07/15 mosquito coils; wikiwand.com/en/Mosquito_coil; web-japan.org.",
-    "score": 77
-  },
-  {
-    "id": "airtyre",
-    "topic": "A child is shaken to pieces on hard wheels over stones, until a tube full of air goes around the wheel",
-    "hook": "आपके बेटे की साइकिल उछली और वो सीधा गोबर में गिरा।",
-    "reveal": "Tyre (the air-filled one)",
-    "shape": "someone_hurt",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Tyre Evolution: A Fun & Scientific Look at How Tyres Changed' footy_ranks5, TikTok, 584.1K; 'Your Tyre Has A Secret Speed Limit' Engineering IQ, YouTube, 259.7K; 'Why Do New Tires Have Tiny Rubber Hairs?' Yogesh Dahiya, YouTube, 133.8K; tubeless puncture repair, Saqib Tyre, YouTube, 5.3M best, 27K to 190K typical. No short on the Dunlop story seen. Not the same as toonman 'hottyre' (iron ring on a cart wheel), but keep away from bullock carts. Search: https://www.bing.com/videos/search?q=how+tyre+was+invented+dunlop+wheel+evolution+shorts",
-    "facts_known": "Certain: John Boyd Dunlop, a Scottish vet in Belfast, made an air-filled tyre for his young son's tricycle in October 1887 and patented it on 7 December 1888. Robert William Thomson had patented the idea in the 1840s, so Dunlop lost his patent rights around 1890. Our comic fails, not history: cloth, straw or a pillow around the wheel. Tell the child's fall as funny, with no injury. Sources: ebsco.com Dunlop patents the pneumatic tire; dpma.de; nms.ac.uk.",
-    "score": 76
-  },
-  {
-    "id": "trolleybag",
-    "topic": "The train is leaving and the heavy suitcase will not move, until it gets wheels and learns to stand up",
-    "hook": "आपकी train चल पड़ी और भारी suitcase का handle टूट गया।",
-    "reveal": "Trolley Bag",
-    "shape": "deadline",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Why Should You Never Spend More Than $50 on a Suitcase?' wowearth, YouTube, 282.2K in 4 weeks; rideable suitcase, justicebuys, TikTok, 522.4K; suitcase unboxing, dighi0297, TikTok, 316.6K. Shorts on how the suitcase got wheels: no evidence found. Search: https://www.bing.com/videos/search?q=luggage+wheels+suitcase+facts",
-    "facts_known": "Certain: Bernard Sadow put four small wheels and a strap on a flat suitcase around 1970 and got US patent 3,653,474 in 1972. Airline pilot Robert Plath made the upright one with two wheels and a long handle in 1987 (patent 1991). Wheels on luggage had been tried before, so say 'made it popular', not 'first ever'. The leaning and tipping of the strap version on screen is our picture. Never show boarding a moving train as something to copy: the hero misses it. Sources: hagley.org/node/3971; en.wikipedia.org/wiki/Suitcase; travelpro.com history.",
-    "score": 75
-  },
-  {
-    "id": "pressurecooker",
-    "topic": "Dal never gets soft, so you lock the lid, and the pot shoots into the ceiling, until a tiny weight sits on top",
-    "hook": "आपकी दाल का बर्तन फटा और ढक्कन छत में घुस गया।",
-    "reveal": "Pressure Cooker",
-    "shape": "accident",
-    "evidence": "Thin. Read on Bing video search, 27 Dec 2026: 'Pressure canner imploding: how likely is it' mybasichomestead, TikTok, 51.7K in 3 weeks (size not shown). A short on an Indian cooker inventor exists: https://www.youtube.com/shorts/HUSQMKsJH_s (views not visible). Views for the pressure cooker invention story: no evidence found. Chosen because the trouble is seen in one second and every Indian kitchen has one. Search: https://www.bing.com/videos/search?q=how+pressure+cooker+works+explosion+3d+animation+youtube+shorts",
-    "facts_known": "Certain: Denis Papin, a French physicist, made the steam digester in 1679, a closed pot that cooked even bones soft; early ones burst, so he added a safety valve held down by a weight (sources give 1679 to 1681). The rising steam also led him to the idea of a piston engine. The home cooker came only in the 20th century. The lid in the ceiling is our comic fail. No tips on blocking or opening a cooker. Sources: en.wikipedia.org/wiki/Steam_digester; chemistryworld.com Papin's digester; amusingplanet.com 2022/12.",
-    "score": 73
-  },
-  {
-    "id": "bubblewrap",
-    "topic": "A bumpy plastic wallpaper nobody wants fails on the wall and on the roof, then saves everything that breaks",
-    "hook": "आपने नया wallpaper लगाया और पूरी दीवार पर छाले निकल आए।",
-    "reveal": "Bubble Wrap",
-    "shape": "wrong_use",
-    "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Bubble Bazooka Part 2: The Ultimate Bubble Wrap Pop' majimero.1217, TikTok, 540.2K in about 1 month. Shorts on its invention: no evidence found. Search: https://www.bing.com/videos/search?q=popping+bubble+wrap",
-    "facts_known": "Certain: in 1957 in New Jersey Alfred Fielding and Marc Chavannes sealed two plastic shower curtains together while trying to make textured wallpaper; it did not sell. They then tried it as greenhouse insulation, also without success. They founded Sealed Air in 1960, and IBM became an early customer, packing its 1401 computer in it (1960 or 1961, sources differ). It is a brand name: use it only as the everyday word, no logo. Sources: smithsonianmag.com accidental invention bubble wrap; en.wikipedia.org/wiki/Bubble_wrap_(brand).",
-    "score": 71
-  },
-  {
-    "id": "potatochips",
-    "topic": "A stubborn customer keeps sending the fried potatoes back, and the angry cook's revenge becomes the world's snack",
-    "hook": "आपके तले आलू customer ने तीसरी बार आपके मुँह पर फेंके।",
-    "reveal": "Potato Chips",
-    "shape": "rivals",
-    "evidence": "Read on Bing video search, 27 Dec 2026: 'There is a story behind every single Lay's potato chip' gardeninggrant, TikTok, 5M in about 1 month (size not shown; a brand feature, so weak proof). Shorts on the angry customer story: no views found. Search: https://www.bing.com/videos/search?q=how+potato+chips+were+invented",
-    "facts_known": "The whole story is a LEGEND and must be told with 'कहते हैं': in 1853 in Saratoga, USA, a customer sent back thick fries and the cook George Crum cut them paper-thin. Historians reject most of it: the first known mention of Crum's part is from 1885 and Vanderbilt as the customer was added about 120 years later. Certain: a recipe for potatoes fried in slices or shavings is in William Kitchiner's English cookbook (1817 or 1822 by source). The description must say this. Sources: daily.jstor.org story invention potato chip myth; snopes.com/business/origins/chips.asp; smithsonianmag.com.",
-    "score": 68
-  },
-  {
-    "id": "zip",
-    "topic": "Your trousers open in the middle of a wedding dance, and hooks, buttons and rope all let you down",
-    "hook": "आप शादी में नाचे और सबके सामने आपकी pant खुल गई।",
-    "reveal": "Zip (चेन)",
-    "shape": "fail_ladder",
-    "evidence": "Shorts on the subject exist but no views were visible: 'How the Zipper Was Actually Invented' https://www.youtube.com/shorts/i_vR2wIQXX4; 'This Man Saved Us from a Button Nightmare' https://www.youtube.com/shorts/mHR32-c9tr0; 'Why Can One Finger Open a Zipper That Two Hands Can't Pull Apart?' https://www.youtube.com/shorts/Ok8E8SnN6as. Views and channel sizes: no evidence found. Check for crowding before making it. Chosen for the one-second trouble.",
-    "facts_known": "Certain: Whitcomb Judson patented a hook-and-eye 'clasp locker' for shoes in 1893; his fasteners still popped open and stuck in 1906. Gideon Sundback kept the slider, dropped the hooks and used two rows of interlocking teeth; US patent 1,060,378 of 29 April 1913. B.F. Goodrich made the name 'zipper' known with its rubber boots in 1923. The wedding is our story. Keep it clean: long kurta or comic shorts underneath, nothing indecent. Sources: daily.jstor.org how WWI made the zipper a success; scientificamerican.com Gideon Sundback; lemelson.mit.edu Whitcomb Judson.",
-    "score": 60
-  }
+ {
+  "id": "chandrayaan3",
+  "topic": "Your lander crashes on the moon 2 km before landing, and you go back stronger: Chandrayaan-3",
+  "hook": "चाँद से बस दो किलोमीटर ऊपर आपका lander अचानक चुप हो गया।",
+  "reveal": "Chandrayaan-3",
+  "shape": "deadline",
+  "evidence": "Hindi Shorts on Chandrayaan 1-2-3: 467K, on the crash of Chandrayaan-2: 164K, a new one 39K in 2 days (YouTube search, 27 Dec 2026). National pride: everybody remembers where they were",
+  "facts_known": "Certain: Chandrayaan-2's lander Vikram lost contact about 2 km above the moon on 7 Sept 2019 and crashed; Chandrayaan-3 landed near the south pole on 23 Aug 2023, India the first country there. Check: stronger legs, more fuel, 4 engines instead of 5, bigger landing area, more solar panels. No politicians, no real scientists by name",
+  "score": 99,
+  "notes": "From the list shown to the owner on 27 Dec 2026. Places: control room, workshop with the lander, the moon. Mission name only in the last two lines; line 1 must start with आप / आपका"
+ },
+ {
+  "id": "toothbrush",
+  "topic": "A dirty rag with soot and salt blackens your teeth, so a leftover from dinner becomes the thing every bathroom has",
+  "hook": "आपने गंदे कपड़े से दाँत घिसे और सारे दाँत काले हो गए।",
+  "reveal": "Toothbrush",
+  "shape": "wrong_use",
+  "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'See Animal Rib Bones Transformed Into Toothbrushes' KNOW THIS, YouTube, 6M in about 1 month; 'The Funny History of the Toothbrush Invention' oddtilt, TikTok, 1.3M; 'Toothbrush History: From Ancient Mesopotamia to Electric Brushes' napkinsmusic, TikTok, 1M; 'Imagine brushing your teeth with a literal tree stick' tomato, YouTube, 507.4K; miswak clip, howitworkssss, TikTok, 2M. Same format on a neighbour: 'How You Invented Striped Toothpaste' https://www.youtube.com/shorts/Rfkjhq01-vg (views not visible). Search: https://www.bing.com/videos/search?q=toothbrush+invention+first+toothbrush+prison+bone+shorts",
+  "facts_known": "Certain: bristle brushes existed in China in the Tang dynasty (619-907); toothbrushes were mass-produced in Europe by 1840; nylon bristles went on sale on 24 Feb 1938. Believed: William Addis of England made the first mass-produced toothbrush around 1780. Told with 'कहते हैं': he was in jail in 1770, disliked the rag with soot and salt, drilled a bone saved from dinner and glued in bristles from a guard; the story comes mainly from the company's own history. Show the bone as a plain white handle and do not dwell on it. No dental advice. Source: en.wikipedia.org/wiki/Toothbrush.",
+  "score": 87
+ },
+ {
+  "id": "waterslide",
+  "topic": "A hot tin slide burns you in summer, water is poured on it, and it grows into a giant water park",
+  "hook": "आप गरम slide पर बैठे और आपकी pant से धुआँ निकलने लगा।",
+  "reveal": "Water Park",
+  "shape": "small_to_giant",
+  "evidence": "Read on Bing video search, 27 Dec 2026: 'How a Kiddie Pool becomes a Waterpark' Built From Scratch, YouTube, 13.5M in 6 days (channel size not shown). A second film on the same idea: 'How a Small Pool Becomes a Waterpark' https://www.youtube.com/shorts/E4Ymaso2saw (views not visible). No Hindi version seen in our searches. Risk: the idea is being copied right now, so start from the burning slide, not from the pool. Search: https://www.bing.com/videos/search?q=\"How+You+Invented+the\"+youtube+shorts",
+  "facts_known": "Certain: Herbert Sellner of Faribault, Minnesota, built and sold a wooden Water Toboggan Slide in 1923; riders came down on a sled and skimmed over the water. Reported by Wikipedia, only partly sourced: 30 feet high, 100 foot track. 'First in the world' is not proven: say 'one of the first'. The hot tin slide and the growing steps are our story, not history. Sources: startribune.com/article/285725681; mnopedia.org water toboggan slide brochure; en.wikipedia.org/wiki/Sellner_Manufacturing.",
+  "score": 86
+ },
+ {
+  "id": "kitebridge",
+  "topic": "A roaring river cuts you off and every rope falls in, until a child's kite carries the first thread across",
+  "hook": "आपने नदी के पार रस्सी फेंकी और खुद भी साथ में उड़ गए।",
+  "reveal": "Suspension Bridge (झूला पुल)",
+  "shape": "small_to_giant",
+  "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there), all YouTube, about 1 to 2 months old: 'How a Rope Becomes a Bridge' Made Clear, 46.9K; 'How a Log Over a Creek Becomes a Bridge' Brick by Blunder, 25.9K; 'That Barn Over the River Is a Bridge' MechDisk, 255.2K; 'A Ladder and a Scooter to a $5 Million Bridge' Matteo 3D, 5.4K (weak). Our LEARNINGS: Rope over a Branch -> Tower Crane 2.5M in Hindi. No short on the kite story seen. Search: https://www.bing.com/videos/search?q=how+bridges+are+built+over+rivers+3d+animation",
+  "facts_known": "Certain: in January 1848 the boy Homan Walsh flew a kite across the Niagara gorge and won a cash prize; from that line the crew of Charles Ellet Jr. pulled over heavier ropes and wires, and the first bridge there opened on 1 August 1848. Sources disagree: prize 5 or 10 dollars, age 10 to 16 (he was born in March 1831, so 16). Rope bridges are far older: he did not invent the suspension bridge. Falling into the river is our comic fail. Sources: history.nebraska.gov Homan J. Walsh; discoverniagara.org; niagarafallsinfo.com.",
+  "score": 80
+ },
+ {
+  "id": "excavator",
+  "topic": "You dig a hole by hand and it keeps filling and breaking your tools, until your own arm is copied in steel",
+  "hook": "आपने फावड़ा मारा और फावड़ा टूटकर सीधा सिर पर गिरा।",
+  "reveal": "Excavator (what India calls JCB)",
+  "shape": "small_to_giant",
+  "evidence": "Neighbour from our LEARNINGS: Engineer Explain in hindi (512K subscribers), Rope over a Branch -> Tower Crane, 2.5M. Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): shovel turned into a tool, QuickForgeDIY, YouTube, 1.5M, 1.2M and 355.6K; 'Aligning Curved Railway Tracks with Excavators' Unique Workers, YouTube, 32.8K in 15 hours. Plain clips of excavators at work are mostly 1K to 28K. No views found for a shovel-to-excavator story. Search: https://www.bing.com/videos/search?q=how+a+shovel+becomes+an+excavator",
+  "facts_known": "Certain: William Smith Otis, a young American engineer, built a steam shovel in the mid 1830s (sources say 1835 or 1836) and got US patent 1,089 on 24 Feb 1839; he died the same year and about seven had been built. Earlier steam digging machines existed (1796), so say 'first single-bucket steam excavator'. Hydraulic arms came later; check the date before using one. Do not credit JCB with inventing it; the brand name only as the everyday Indian word, no logo. Sources: en.wikipedia.org/wiki/William_Otis; guinnessworldrecords.com first mechanical excavator; patents.google.com/patent/US1089.",
+  "score": 78
+ },
+ {
+  "id": "mosquitocoil",
+  "topic": "The smoke stick that saves you from mosquitoes always dies while you sleep, until it is rolled up like a snake",
+  "hook": "आप सोए ही थे और सौ मच्छर आपके मुँह पर टूट पड़े।",
+  "reveal": "Mosquito Coil (मच्छर वाली अगरबत्ती)",
+  "shape": "deadline",
+  "evidence": "Only the neighbouring subject is proven. Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): mosquitoes killed with a magnifying glass, leodom727, TikTok, 8.6M in about 1 month; mosquito-eating fish, kidflamesss, TikTok, 1.3M in 3 weeks. Shorts on the mosquito coil itself: no evidence found, so neither crowded nor proven. Search: https://www.bing.com/videos/search?q=mosquito+coil+burning",
+  "facts_known": "Certain: Eiichiro Ueyama of Japan made mosquito sticks around 1890; they burned out in roughly an hour or less. In 1895 his wife Yuki suggested longer, thicker sticks rolled into a spiral. A modern coil burns about 7 to 12 hours. Told with 'कहते हैं': she got the idea from a coiled snake in the storehouse. Yuki is the real hero of the idea: the description must name her. No health claims, no burning coil next to bedding as a tip. Sources: japantimes.co.jp 2013/07/15 mosquito coils; wikiwand.com/en/Mosquito_coil; web-japan.org.",
+  "score": 77
+ },
+ {
+  "id": "airtyre",
+  "topic": "A child is shaken to pieces on hard wheels over stones, until a tube full of air goes around the wheel",
+  "hook": "आपके बेटे की साइकिल उछली और वो सीधा गोबर में गिरा।",
+  "reveal": "Tyre (the air-filled one)",
+  "shape": "someone_hurt",
+  "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Tyre Evolution: A Fun & Scientific Look at How Tyres Changed' footy_ranks5, TikTok, 584.1K; 'Your Tyre Has A Secret Speed Limit' Engineering IQ, YouTube, 259.7K; 'Why Do New Tires Have Tiny Rubber Hairs?' Yogesh Dahiya, YouTube, 133.8K; tubeless puncture repair, Saqib Tyre, YouTube, 5.3M best, 27K to 190K typical. No short on the Dunlop story seen. Not the same as toonman 'hottyre' (iron ring on a cart wheel), but keep away from bullock carts. Search: https://www.bing.com/videos/search?q=how+tyre+was+invented+dunlop+wheel+evolution+shorts",
+  "facts_known": "Certain: John Boyd Dunlop, a Scottish vet in Belfast, made an air-filled tyre for his young son's tricycle in October 1887 and patented it on 7 December 1888. Robert William Thomson had patented the idea in the 1840s, so Dunlop lost his patent rights around 1890. Our comic fails, not history: cloth, straw or a pillow around the wheel. Tell the child's fall as funny, with no injury. Sources: ebsco.com Dunlop patents the pneumatic tire; dpma.de; nms.ac.uk.",
+  "score": 76
+ },
+ {
+  "id": "trolleybag",
+  "topic": "The train is leaving and the heavy suitcase will not move, until it gets wheels and learns to stand up",
+  "hook": "आपकी train चल पड़ी और भारी suitcase का handle टूट गया।",
+  "reveal": "Trolley Bag",
+  "shape": "deadline",
+  "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Why Should You Never Spend More Than $50 on a Suitcase?' wowearth, YouTube, 282.2K in 4 weeks; rideable suitcase, justicebuys, TikTok, 522.4K; suitcase unboxing, dighi0297, TikTok, 316.6K. Shorts on how the suitcase got wheels: no evidence found. Search: https://www.bing.com/videos/search?q=luggage+wheels+suitcase+facts",
+  "facts_known": "Certain: Bernard Sadow put four small wheels and a strap on a flat suitcase around 1970 and got US patent 3,653,474 in 1972. Airline pilot Robert Plath made the upright one with two wheels and a long handle in 1987 (patent 1991). Wheels on luggage had been tried before, so say 'made it popular', not 'first ever'. The leaning and tipping of the strap version on screen is our picture. Never show boarding a moving train as something to copy: the hero misses it. Sources: hagley.org/node/3971; en.wikipedia.org/wiki/Suitcase; travelpro.com history.",
+  "score": 75
+ },
+ {
+  "id": "pressurecooker",
+  "topic": "Dal never gets soft, so you lock the lid, and the pot shoots into the ceiling, until a tiny weight sits on top",
+  "hook": "आपकी दाल का बर्तन फटा और ढक्कन छत में घुस गया।",
+  "reveal": "Pressure Cooker",
+  "shape": "accident",
+  "evidence": "Thin. Read on Bing video search, 27 Dec 2026: 'Pressure canner imploding: how likely is it' mybasichomestead, TikTok, 51.7K in 3 weeks (size not shown). A short on an Indian cooker inventor exists: https://www.youtube.com/shorts/HUSQMKsJH_s (views not visible). Views for the pressure cooker invention story: no evidence found. Chosen because the trouble is seen in one second and every Indian kitchen has one. Search: https://www.bing.com/videos/search?q=how+pressure+cooker+works+explosion+3d+animation+youtube+shorts",
+  "facts_known": "Certain: Denis Papin, a French physicist, made the steam digester in 1679, a closed pot that cooked even bones soft; early ones burst, so he added a safety valve held down by a weight (sources give 1679 to 1681). The rising steam also led him to the idea of a piston engine. The home cooker came only in the 20th century. The lid in the ceiling is our comic fail. No tips on blocking or opening a cooker. Sources: en.wikipedia.org/wiki/Steam_digester; chemistryworld.com Papin's digester; amusingplanet.com 2022/12.",
+  "score": 73
+ },
+ {
+  "id": "bubblewrap",
+  "topic": "A bumpy plastic wallpaper nobody wants fails on the wall and on the roof, then saves everything that breaks",
+  "hook": "आपने नया wallpaper लगाया और पूरी दीवार पर छाले निकल आए।",
+  "reveal": "Bubble Wrap",
+  "shape": "wrong_use",
+  "evidence": "Read on Bing video search, 27 Dec 2026 (channel sizes not shown there): 'Bubble Bazooka Part 2: The Ultimate Bubble Wrap Pop' majimero.1217, TikTok, 540.2K in about 1 month. Shorts on its invention: no evidence found. Search: https://www.bing.com/videos/search?q=popping+bubble+wrap",
+  "facts_known": "Certain: in 1957 in New Jersey Alfred Fielding and Marc Chavannes sealed two plastic shower curtains together while trying to make textured wallpaper; it did not sell. They then tried it as greenhouse insulation, also without success. They founded Sealed Air in 1960, and IBM became an early customer, packing its 1401 computer in it (1960 or 1961, sources differ). It is a brand name: use it only as the everyday word, no logo. Sources: smithsonianmag.com accidental invention bubble wrap; en.wikipedia.org/wiki/Bubble_wrap_(brand).",
+  "score": 71
+ },
+ {
+  "id": "potatochips",
+  "topic": "A stubborn customer keeps sending the fried potatoes back, and the angry cook's revenge becomes the world's snack",
+  "hook": "आपके तले आलू customer ने तीसरी बार आपके मुँह पर फेंके।",
+  "reveal": "Potato Chips",
+  "shape": "rivals",
+  "evidence": "Read on Bing video search, 27 Dec 2026: 'There is a story behind every single Lay's potato chip' gardeninggrant, TikTok, 5M in about 1 month (size not shown; a brand feature, so weak proof). Shorts on the angry customer story: no views found. Search: https://www.bing.com/videos/search?q=how+potato+chips+were+invented",
+  "facts_known": "The whole story is a LEGEND and must be told with 'कहते हैं': in 1853 in Saratoga, USA, a customer sent back thick fries and the cook George Crum cut them paper-thin. Historians reject most of it: the first known mention of Crum's part is from 1885 and Vanderbilt as the customer was added about 120 years later. Certain: a recipe for potatoes fried in slices or shavings is in William Kitchiner's English cookbook (1817 or 1822 by source). The description must say this. Sources: daily.jstor.org story invention potato chip myth; snopes.com/business/origins/chips.asp; smithsonianmag.com.",
+  "score": 68
+ },
+ {
+  "id": "zip",
+  "topic": "Your trousers open in the middle of a wedding dance, and hooks, buttons and rope all let you down",
+  "hook": "आप शादी में नाचे और सबके सामने आपकी pant खुल गई।",
+  "reveal": "Zip (चेन)",
+  "shape": "fail_ladder",
+  "evidence": "Shorts on the subject exist but no views were visible: 'How the Zipper Was Actually Invented' https://www.youtube.com/shorts/i_vR2wIQXX4; 'This Man Saved Us from a Button Nightmare' https://www.youtube.com/shorts/mHR32-c9tr0; 'Why Can One Finger Open a Zipper That Two Hands Can't Pull Apart?' https://www.youtube.com/shorts/Ok8E8SnN6as. Views and channel sizes: no evidence found. Check for crowding before making it. Chosen for the one-second trouble.",
+  "facts_known": "Certain: Whitcomb Judson patented a hook-and-eye 'clasp locker' for shoes in 1893; his fasteners still popped open and stuck in 1906. Gideon Sundback kept the slider, dropped the hooks and used two rows of interlocking teeth; US patent 1,060,378 of 29 April 1913. B.F. Goodrich made the name 'zipper' known with its rubber boots in 1923. The wedding is our story. Keep it clean: long kurta or comic shorts underneath, nothing indecent. Sources: daily.jstor.org how WWI made the zipper a success; scientificamerican.com Gideon Sundback; lemelson.mit.edu Whitcomb Judson.",
+  "score": 60
+ }
 ]

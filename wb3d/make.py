@@ -19,7 +19,8 @@ sys.path.remove(str(HOME)); sys.path.insert(0, str(ROOT / "toonman"))   # a plai
 ws = _load("wb_score", HOME / "score.py"); tb = _load("tb", ROOT / "toonman/build.py"); tg = _load("gate", ROOT / "toonman/gate.py")
 log, sh, rclone, Limit, now, left = tb.log, tb.sh, tb.rclone, tb.Limit, tb.now, tb.left
 DRIVE, SLUG, WORK = tb.DRIVE, "whats-beyond-3d", tb.DRIVE + "/_work3d"
-STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "4")), int(os.environ.get("SHARDS", "20")), 6
+LANE = os.environ.get("LANE") or "a"   # two production lines work side by side; a film stays in the lane that started it
+STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "4")), int(os.environ.get("SHARDS", "40")), 6
 VOICE = ("AIA-58TP-ZDZK-V752", "hi-IN")   # Bunty V2, flat, locked by the owner
 BUILD_TOOLS = "Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(blender:*),Bash(bash look.sh:*),Bash(ls:*),Bash(cat:*),Bash(cd:*),Bash(mkdir:*),Bash(cp:*),Bash(grep:*),Bash(sed:*),Bash(montage:*)"
 P = lambda i: STORIES / f"{i}.json"
@@ -86,7 +87,7 @@ def script():
     new = sorted({p.stem for p in STORIES.glob("*.json")} - have)
     if not new:
         raise RuntimeError("the writer left no new story")
-    return load(new[0])
+    s = load(new[0]); s["lane"] = LANE; save(s); return s
 
 
 def approve_script(s):
@@ -274,7 +275,7 @@ def pick():
     S = sorted((json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")), key=lambda s: s.get("order") or 999)
     for st in ("held", "building", "voiced", "rendering", "scripted"):
         for s in S:
-            if s["status"] == st and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS): return s
+            if s["status"] == st and s.get("lane", "a") == LANE and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS): return s
 
 
 def run():
@@ -315,7 +316,7 @@ def finish(i, frames):
     (O / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=1), encoding="utf-8"); rclone("copyto", O / "post.json", f"{dest}/{i}.post.json")   # last: it tells the posting job the film is complete
     if r["pass"]:
         rclone("delete", f"{DRIVE}/{SLUG}/held", "--include", f"{i}.*", check=False); rclone("purge", f"{WORK}/{i}/frames", "--drive-use-trash=false", check=False)
-        sh("tar", "czf", ROOT / "e.tgz", "--exclude=node_modules", "--exclude=out", "--exclude=__pycache__", "--exclude=3D-leg/blender/film_any.py", "3D-leg", "code", cwd=FILM); rclone("copyto", ROOT / "e.tgz", f"{DRIVE}/_engine/engine3d.tgz")   # its places and props are there for the next films
+        rclone("copyto", f"{WORK}/{i}/story.tgz", f"{DRIVE}/_engine/library3d/{i}.tgz")   # its places and props are there for the next films
     report("ok" if r["pass"] else "warn", f"'{h['title']}': " + (f"passed the gate with {r['score']}, waiting for your OK" if r["pass"] else "held by the gate: " + "; ".join(r["why"])[:200]))
 
 

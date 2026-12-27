@@ -5,9 +5,10 @@ name: wb3d
 on:
   workflow_dispatch:
     inputs:
+      lane: {description: "production line a or b: two films are made side by side", type: choice, options: [a, b], default: a}
       story: {description: "one story id (empty = next one)", default: ""}
 permissions: {contents: write}
-concurrency: {group: wb3d, cancel-in-progress: false}
+concurrency: {group: "wb3d-${{ inputs.lane }}", cancel-in-progress: false}
 env: {PYTHONUTF8: "1", D: "gdrive:YoutubeAutomation/StudioShorts"}
 jobs:
   make:
@@ -21,7 +22,7 @@ jobs:
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "true", whisper: "true"}
       - run: python wb3d/engine/setup.py
       - id: b
-        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", BUDGET_MIN: "338"}
+        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", BUDGET_MIN: "338"}
         run: python wb3d/make.py run
       - name: Save the story, its scores and its state
         if: always()
@@ -36,7 +37,7 @@ jobs:
     if: needs.make.outputs.render == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, max-parallel: 10, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # 10 of the account's 20 machines: posting and ToonMan keep room
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # short jobs, 8 at a time per lane: posting and ToonMan soon get a machine
     env: {ID: "${{ needs.make.outputs.id }}", K: "${{ matrix.c.k }}", F: "${{ matrix.c.f }}"}
     steps:
       - uses: actions/checkout@v4

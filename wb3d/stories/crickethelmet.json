@@ -215,8 +215,10 @@
   "People: 'hero_white' = the hero ('आप') in cricket whites with his glasses, for every cricket scene; 'doctor' is the same man in his suit: use hero_white everywhere, also at home, in the hospital and the workshop. 'ramesh_white' = Ramesh in whites. 'suresh' = Suresh in khaki for the hospital (hide his parts 'helmet' and 'strap'), 'suresh_white' in the queue. 'bowler' = the fast bowler, tall, no moustache. 'wife' in the kitchen.",
   "Batsman's stumps stand at y = 0, he faces the bowler at y = -20 (the camera side is -Y). Two hands on the bat: right hand below the left on the grip, use follow() so the bat stays in the hands.",
   "Ward: copy the room of ward.py; workshop: the room of lab.py at night with a wooden bench; kitchen: the wall and shelves of lab.py with pots and a stove.",
-  "It is a comedy that hurts nobody: no blood, no broken face; pain is acted with the face and the body."
+  "It is a comedy that hurts nobody: no blood, no broken face; pain is acted with the face and the body.",
+  "Look closely at the size of everything worn on the head: the pot, the orange cover and the helmet sit tight, the face stays visible; use wear(..., scale=) and dz to fit them, and show the hero's glasses."
  ],
  "script_ok": "2026-12-27T08:00:00Z",
- "judge": {}
+ "judge": {},
+ "lane": "a"
 }

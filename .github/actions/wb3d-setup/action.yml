@@ -29,6 +29,7 @@ runs:
         curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
         mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
         rclone copyto "$D/_engine/engine3d.tgz" /tmp/e.tgz --retries 5 && mkdir -p film && tar xzf /tmp/e.tgz -C film
+        rclone copy "$D/_engine/library3d" /tmp/lib 2>/dev/null || true; for t in /tmp/lib/*.tgz; do if [ -f "$t" ]; then tar xzf "$t" -C film; fi; done   # scenes of the finished films
         rclone copy "$D/_engine/patch3d" film/3D-leg/blender 2>/dev/null || true   # scene files that are newer than the engine file
         if [ -n "$STORY" ] && rclone copyto "$D/_work3d/$STORY/story.tgz" /tmp/s.tgz --retries 3 2>/dev/null; then tar xzf /tmp/s.tgz -C film; fi
         if [ "$B" = true ]; then

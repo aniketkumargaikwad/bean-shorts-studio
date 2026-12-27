@@ -7,6 +7,7 @@ Read first: `wb3d/LEARNINGS.md`, `wb3d/ideas.json`, and `topic` and `hi.title` o
 
 Use WebSearch and WebFetch. Find **12 new subjects** and prove each one can win:
 - Something almost every Indian family owns, sees or fears: kitchen, bed, fan, scooter, school bag, train, monsoon, wedding, mobile, tools, toys. Or a small jugaad that ends as a giant machine (rope over a branch -> crane).
+- The topic must start a conversation (owner, 27 Dec 2026, after he rejected a story about a smelly toilet pipe): before you keep it, write down what 5 different viewers would comment. Cricket, India's pride, fears everybody has, childhood memories, "that happened to me". No gross subjects, nothing nobody would write a comment about.
 - At most 2 of 12 may be big life-saving or world-history subjects.
 - The trouble must be visible, physical and a little funny or scary in one second. It must fail in 2 to 4 different visible ways. The last form must be recognised at once.
 - Evidence: look for Shorts on the same or a neighbouring subject (any language) and note title, channel size and views. A subject with many small channels stuck under 1,000 views is crowded: drop it. Views far above the channel's size are the best sign. Never invent a number; write "no evidence found" when there is none.
