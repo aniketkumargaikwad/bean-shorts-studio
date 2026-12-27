@@ -287,8 +287,9 @@ def run():
         if rclone("lsf", f"{WORK}/{i}/story.tgz", check=False).strip(): rclone("copyto", f"{WORK}/{i}/story.tgz", ROOT / "story.tgz"); sh("tar", "xzf", ROOT / "story.tgz", "-C", FILM)
         if s["status"] == "held":
             b = s.setdefault("build", {"rounds": 0, "fixes": 0}); b["faults"], b["fix_first"] = (s.get("qa", {}).get("hi") or {}).get("why", []), True; s["status"] = "building"
-        voice(s); desk(s); s["status"] = "voiced" if s["status"] == "scripted" else s["status"]; save(s); captions(s); pack(i)
-        if s["status"] != "rendering": build(s); s["status"] = "rendering"; save(s); pack(i)
+        voice(s); desk(s); s["status"] = "voiced" if s["status"] == "scripted" else s["status"]; save(s); captions(s)
+        if s["status"] != "rendering":   # a new story.tgz makes every rendered frame out of date, so a film whose render stopped is not packed again
+            pack(i); build(s); s["status"] = "rendering"; save(s); pack(i)
         total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]
         report("ok", f"'{s['hi']['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
         out(render="true", id=i, matrix=json.dumps([{"k": f"{k:02d}", "f": ",".join(map(str, range(k, total, SHARDS)))} for k in range(SHARDS)]))
