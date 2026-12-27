@@ -221,5 +221,58 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-27T12:16:28Z"
+ "updated": "2026-12-27T18:48:35Z",
+ "build": {
+  "rounds": 3,
+  "fixes": 3,
+  "faults": [
+   "frame 1314 (P2): 1314-1356: the three men stand too close. The bowler's pointing hand and forearm run into the hero's shoulder and upper arm, the right man's arm overlaps the hero's arm, and their feet touch or overlap.",
+   "frame 1914 (P2): 1908-1968: same fault, now on both sides. Both pointing hands end in or on Amiss' shoulders, the forearms look cut off and bent wrongly, and the shoes overlap.",
+   "frame 588 (P2): 588-612: the hero lifts the pot with one hand at the rim, fingers inside or beside it, with no believable grip. At 606-612 the pot hangs from a bent wrist. It was also steaming on a lit flame, so he takes a hot pot bare-handed.",
+   "frame 1134 (P2): 1134-1152: the hero walks into the real ward and reaches for the sliced cover with the glowing green dummy head still inside. The explanation graphic has become a real object, and his hand stops in the air beside it.",
+   "picture scored 76, needs 78",
+   "people scored 67, needs 78"
+  ],
+  "last": {
+   "scores": {
+    "hook": 84,
+    "story": 80,
+    "picture": 76,
+    "people": 67
+   },
+   "faults": [
+    "frame 1314 (P2): 1314-1356: the three men stand too close. The bowler's pointing hand and forearm run into the hero's shoulder and upper arm, the right man's arm overlaps the hero's arm, and their feet touch or overlap.",
+    "frame 1914 (P2): 1908-1968: same fault, now on both sides. Both pointing hands end in or on Amiss' shoulders, the forearms look cut off and bent wrongly, and the shoes overlap.",
+    "frame 588 (P2): 588-612: the hero lifts the pot with one hand at the rim, fingers inside or beside it, with no believable grip. At 606-612 the pot hangs from a bent wrist. It was also steaming on a lit flame, so he takes a hot pot bare-handed.",
+    "frame 1134 (P2): 1134-1152: the hero walks into the real ward and reaches for the sliced cover with the glowing green dummy head still inside. The explanation graphic has become a real object, and his hand stops in the air beside it.",
+    "picture scored 76, needs 78",
+    "people scored 67, needs 78"
+   ],
+   "minor": [
+    "frame 618: 618-630: the steaming pot is turned over and nothing comes out, while a thin white line sticks out at its base. It looks like a glitch.",
+    "frame 762: 762-768: a dark spike or knob sticks out of the top of the pot. It is not there at 732-738 and looks like the head or a stump poking through.",
+    "frame 744: 744-756: the blind swing is hardly visible. In the side view the bat disappears behind or in front of the body at 750-756, so he seems to stand with empty arms while the stumps break.",
+    "frame 534: 534-540: the towel does not lie on the face. It stands up like a stiff box and the head beneath it cannot be made out.",
+    "frame 102: 96-204: more than three seconds of the hero kneeling with the two cap halves, holding them, joining them, parting them again. The voice speaks of the silent stadium and cloth caps, and 102-120 and 186-198 are nearly still.",
+    "frame 84: 78-96: both hands leave the frame empty and come back holding the cap halves that lay on the pitch. The pick-up is not seen, so the halves seem to appear.",
+    "frame 210: 210-216: the whip pan shows only blurred grass and stands with no subject for about a quarter of a second.",
+    "frame 288: 288: the ball passing the lens becomes a red and green veil over the whole picture. It reads as a render fault, not as speed."
+   ],
+   "improve": [
+    "Move the laughing men half a metre away from the hero and from Amiss, let the pointing fingers end in clear air, and separate the feet.",
+    "Have the hero take the pot with both hands by the rim from a cold place or the shelf, and turn it over empty.",
+    "Close the cutaway before the hero comes in: the cover becomes whole again, the dummy head is gone, and he really picks it up.",
+    "Show Suresh for a second with the orange cover on his head or in his lap, and give him looser natural hair.",
+    "Shorten the cap halves scene to about 1.5 seconds and use the rest for the silent crowd, a frozen fielder or a close view of the thin cloth.",
+    "Fill the wait before the decisive ball with the bowler's run-up or a close view of the hero's eyes, then let the ball grow towards the lens as planned.",
+    "Speed up the ball before Ramesh's blow or make the slow motion clear with a streak and a slow camera move.",
+    "Make Ramesh different at first sight: another build, a beard or a coloured scarf.",
+    "Turn the helmet change into a real transformation during the spin, same size and same place, with the grille firmly attached.",
+    "Remove the glass case flash at 1812-1818 and give the end at least 1.5 seconds with a move into the red ball mark."
+   ],
+   "verdict": "Strong opening accident and a story that reads without sound, with varied fails, but not ready to show: hands and arms run into bodies in the laughing scenes, the pot is lifted without a real grip, the cutaway prop stays in the real room, and several shots stand still for over a second.",
+   "at": "2026-12-27T18:06:26Z"
+  },
+  "fix_first": false
+ }
 }
