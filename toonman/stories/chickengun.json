@@ -1,0 +1,338 @@
+{
+ "id": "chickengun",
+ "order": 12,
+ "status": "rendering",
+ "series": "planes",
+ "topic": "Why engineers fire chickens at new planes",
+ "why": "A chicken shot at a brand-new plane looks mad in the first second and needs no knowledge from any country. Everybody can feel the belly flop, and 'they really fire chickens at planes' is a fact people send to a friend. Our ashtray story, also about planes, held viewers well (68 % watched)",
+ "sources": [
+  "https://www.law.cornell.edu/cfr/text/14/25.775",
+  "https://en.wikipedia.org/wiki/Chicken_gun",
+  "https://www.aftc.af.mil/News/Article/3210323/chickens-first-took-flight-at-arnold-afb-50-years-ago/",
+  "https://apps.dtic.mil/sti/pdfs/ADA061313.pdf",
+  "https://patents.google.com/patent/US4081581A/",
+  "https://www.snopes.com/science/cannon.htm",
+  "https://www.theengineer.co.uk/this-week-in-1944-the-chicken-cannon/"
+ ],
+ "facts": [
+  "Chicken guns are real: large compressed-air guns fire dead birds at aircraft parts to copy a bird strike; the first recorded one was built in 1942 (Wikipedia). The US Air Force's gun at Arnold tested windshields and canopies and was fired well over 1,000 times (Arnold AFB)",
+  "Typical certification tests launch the bird at around 350 mph (Wikipedia), so the script says 'about'. The speed depends on the plane",
+  "The windows in front of the pilots, and their supports, must withstand a four-pound bird without penetration at the plane's design cruising speed (14 CFR 25.775(b), US rule for large airliners). The script says 'stop', not 'stay uncracked'",
+  "Early tests: a 4-pound bird went through DC-3 windshield panels at only 75 mph, and laminated glass with plastic between was much more resistant (Wikipedia). So Rob's plain glass is a fair what-if; the pane landing in the pilot's lap is a cartoon joke",
+  "At these speeds a bird behaves essentially like a fluid and does not bounce (US Air Force study, DTIC ADA061313). The belly flop is our everyday comparison",
+  "When the glass layers break, the plastic layer deforms inward and absorbs the bird's energy (laminated aircraft windshield patents). Real windshields can have more layers than the cartoon's three",
+  "The birds should not be frozen, because that would not copy a real strike (Wikipedia on the FAA)",
+  "The frozen chicken is an urban legend (Snopes, The Engineer), so the script says 'the story goes'",
+  "Real tests use a test rig or a cockpit section, not a finished plane about to be delivered: the description says so. Bob and Rob are invented"
+ ],
+ "en": {
+  "title": "Why He Fires Chickens at Brand-New Planes ✈️",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Bob fired a chicken at a brand-new plane. Rob was sure Bob would be fired next.",
+    "screen": "Poor plane",
+    "picture": "a plucked chicken bursts out of a huge cannon and flies past the lens at the gleaming nose of a brand-new plane, Bob's calm face with ear muffs right beside the barrel; Rob grabs his own head behind him",
+    "sound": "cannon boom"
+   },
+   {
+    "text": "Bob fired a chicken at a brand-new plane. Rob thought he had lost his mind.",
+    "screen": "At a plane?",
+    "picture": "the chicken flies out of the cannon past the lens, Rob drops his clipboard",
+    "sound": "cannon boom"
+   },
+   {
+    "text": "Bob loaded a dead chicken into a giant cannon. Rob saw the plane it was aimed at and ran.",
+    "screen": "Why a plane?",
+    "picture": "Bob slams the cannon shut at the lens, chicken legs still sticking out, Rob runs",
+    "sound": "metal slam"
+   },
+   {
+    "text": "Bob shot a chicken straight at the pilot's window. Rob dived under the wing.",
+    "screen": "Duck",
+    "picture": "a chicken flies at the lens as seen from the pilot's seat, Rob jumps out of the way",
+    "sound": "cannon boom"
+   },
+   {
+    "text": "Bob smashed a brand-new plane window with a chicken. Rob wondered who would pay for it.",
+    "screen": "With a chicken?",
+    "picture": "the chicken slams into the glass at the lens and cracks race over it, Bob ticks a box on his clipboard",
+    "sound": "glass crack"
+   },
+   {
+    "text": "Bob brought a chicken and a cannon to the plane factory. Rob was hoping for lunch.",
+    "screen": "Not lunch",
+    "picture": "Rob holds up a fork at the lens as Bob throws the chicken into the cannon",
+    "sound": "fork clink and boom"
+   },
+   {
+    "text": "Bob attacked a new plane with a 4 pound chicken. Rob nearly called the police.",
+    "screen": "4 pounds",
+    "picture": "Bob pulls the lever at the lens, the chicken flies, Rob grabs the phone",
+    "sound": "lever clank and boom"
+   },
+   {
+    "text": "Bob aimed a cannon at a plane that had never flown. Rob stood in front of it with his arms out.",
+    "screen": "It's brand new",
+    "picture": "the barrel swings round to the lens, Rob jumps in front of the plane",
+    "sound": "motor whirr and clank"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Bob fired a chicken at a brand-new plane. Rob was sure Bob would be fired next.",
+    "see": "Sunny test hangar. The gleaming nose and front windows of a brand-new plane fill one side, a huge air cannon the other; a clean, plucked chicken bursts out right past the lens toward the plane, Bob in ear muffs calm beside the barrel. Behind him Rob, in a spotless tie, grabs his head"
+   },
+   {
+    "shot": "speed",
+    "text": "Bob was testing his window, with a dead chicken doing about 350 miles an hour.",
+    "see": "Slow motion from the side: the chicken glides past in a stiff superhero pose, skin rippling in the wind, a speed board behind it spins up to 350; Rob's tie and hair are blown flat as it passes"
+   },
+   {
+    "shot": "rival",
+    "text": "Rob made windows too, but he tested his plain glass with two knocks.",
+    "see": "Same hangar: Rob's own cockpit nose with one plain sheet of glass; he knocks twice with one knuckle, listens like a doctor, sticks a big gold star on it and beams"
+   },
+   {
+    "shot": "goose",
+    "text": "In the air, one goose would put that glass in the pilot's lap.",
+    "see": "What would happen, inside Rob's cockpit in a blue sky: a goose sails toward the front window, eyes wide; quick cut, the whole pane lands flat in the lap of the surprised pilot, gold star still on it, hat blown backwards, one feather drifting down. Clean, no blood"
+   },
+   {
+    "shot": "reason",
+    "text": "Because when a plane is that fast, even a soft bird hits really hard.",
+    "see": "Extreme slow motion at the glass: the chicken touches the window and spreads out flat like a water balloon, all of it piling up on one spot, while a force needle swings into the red. Cartoon and clean"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever done a belly flop? Water is soft too, until you land on it.",
+    "see": "Rob in striped swimming trunks falls flat onto a blue pool: a loud slap, he lies on the water like on a floor for a beat, then slides under and comes up with a bright red belly"
+   },
+   {
+    "shot": "layers",
+    "text": "So Bob's window is a sandwich, with stretchy plastic between the glass.",
+    "see": "Side cutaway in the hangar: the thick window slides apart into glass, clear plastic, glass, like a sandwich; Bob pulls the plastic layer out like chewing gum and lets it snap back, Rob flinches"
+   },
+   {
+    "shot": "holds",
+    "text": "The glass can crack, but the plastic stretches and stops the bird.",
+    "see": "Same cutaway: the chicken hits, white cracks race through the glass, the plastic layer bulges inward like a trampoline and holds every piece in place; behind it a test dummy pilot sits untouched, coffee cup still full"
+   },
+   {
+    "shot": "proof",
+    "text": "And by law, an airliner's front windows must stop a four pound bird.",
+    "see": "An inspector puts a chicken on a kitchen scale, the needle stops at 4 lb; the inspector stamps a thick rule book and nods at the cracked but unbroken window"
+   },
+   {
+    "shot": "joke",
+    "text": "The story goes that somebody once forgot to thaw the chicken. That was Rob.",
+    "see": "Rob proudly pulls the cannon lever, his chicken is a block of ice with frost on it; the smoke clears: a perfect chicken-shaped hole through his window, the seat and the hangar wall, sunlight streaming in. Rob slowly hides an ice tray behind his back"
+   },
+   {
+    "shot": "loop",
+    "text": "So Rob thawed the next one, and then...",
+    "see": "Rob dries the next chicken with a hair dryer and hands it to Bob, who drops it into the cannon and pulls on his ear muffs; the barrel swings toward the brand-new plane, exactly as in the first picture"
+   }
+  ],
+  "description": "Firing a chicken at a brand-new plane sounds like a quick way to lose your job. For some engineers, it is the job.\n\nPlanes sometimes hit birds, so an airliner's front windows must be able to stop a four pound bird at cruising speed. Engineers test this with a big air cannon and a dead, thawed chicken, usually on a test rig or a cockpit section. The secret is in the layers: when the glass cracks, the stretchy plastic between holds on.\n\nThe frozen chicken is an old legend. Bob and Rob are invented for this story. The chicken cannon is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#aviation",
+   "#engineering"
+  ],
+  "tags": [
+   "why do they fire chickens at planes",
+   "chicken gun",
+   "chicken cannon airplane test",
+   "bird strike test",
+   "airplane windshield bird strike",
+   "how plane windshields work",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "cast": [
+   "Bob",
+   "Rob"
+  ],
+  "roles": {
+   "Bob": "the calm test engineer with the ear muffs and the cannon",
+   "Rob": "the tidy window maker in a tie who tests everything gently"
+  },
+  "comment": "Rob really should have checked the freezer 😅 What's the worst thing you ever forgot to thaw? Subscribe if you like strange jobs that turn out to have a good reason 🐔"
+ },
+ "listened": "2026-12-27T01:19:30Z",
+ "updated": "2026-12-27T02:49:51Z",
+ "voice_characters": {
+  "en": 749
+ },
+ "build": {
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 87,
+    "story": 88,
+    "picture": 86,
+    "detail": 80,
+    "subtitles": 82
+   },
+   "faults": [],
+   "minor": [
+    "at 0.2 s: The chicken hangs in almost the same place and pose in front of the cannon from 0.0 to about 1.2 s while the smoke clears, so the shot feels paused instead of fast.",
+    "at 0.2 s: The small white words 'Bob fired a' and then 'at a' sit on the lower edge of the pale chicken and have weak contrast in the most important second.",
+    "at 1.4 s: The flying chicken completely covers Rob's face for a moment.",
+    "at 13.0 s: The goose is small and partly hidden behind the gold star sticker when it first appears, so the threat reads late.",
+    "at 29.25 s: From the side, the squashed chicken shows as a flat card: its neck becomes a thin brown sliver beside the window frame until about 30.75 s.",
+    "at 36.0 s: Rob's black hands hold the ice block with no visible arms, and at 36.75 s the hand on the cannon lever also looks detached.",
+    "at 23.25 s: The big green highlight falls on empty words such as 'it' here, 'would' at 3.0 s and 'must' at 33.0 s, instead of the key word of the phrase."
+   ],
+   "improve": [
+    "Make the chicken grow, spin or travel towards the plane during the first 1.2 s instead of hovering, and keep it off Rob's face.",
+    "Give the small white caption words a dark outline or stronger shadow so they stay readable over the pale chicken.",
+    "Highlight meaningful words: 'fired', 'land' and 'four pound' instead of 'would', 'it' and 'must'.",
+    "Turn the squashed chicken towards the camera or give it thickness in the side view at 29-31 s.",
+    "Draw the arms that connect Rob's hands to the ice block and the cannon lever.",
+    "Move the star sticker away from the goose's path and start the goose larger."
+   ],
+   "verdict": "Publishable: a strong, absurd hook, a clear mechanism and a clean loop, with only small drawing and caption flaws and no hard-rule break visible in the sampled frames; the sound score rests only on the supplied measurements, which do not cover voice or loudness.",
+   "at": "2026-12-27T02:49:33Z"
+  }
+ },
+ "scores": {
+  "en": {
+   "overall": 81,
+   "pass": true,
+   "under": [],
+   "hook": "Bob fired a chicken at a brand-new plane. Rob was sure Bob would be fired next.",
+   "parts": {
+    "hook": {
+     "score": 45
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 47.5,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why He Fires Chickens at Brand-New...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 46,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Bob fired a chicken at a brand-new plane. Rob thought he had lost his mind.",
+     "gloss": null,
+     "score": 48,
+     "yt": 38,
+     "ig": 58,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Bob fired a chicken at a brand-new plane. Rob was sure Bob would be fired next.",
+     "gloss": null,
+     "score": 45,
+     "yt": 35,
+     "ig": 56,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Bob attacked a new plane with a 4 pound chicken. Rob nearly called the police.",
+     "gloss": null,
+     "score": 38,
+     "yt": 39,
+     "ig": 38,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Bob shot a chicken straight at the pilot's window. Rob dived under the wing.",
+     "gloss": null,
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Bob smashed a brand-new plane window with a chicken. Rob wondered who would pay for it.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Bob brought a chicken and a cannon to the plane factory. Rob was hoping for lunch.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Bob aimed a cannon at a plane that had never flown. Rob stood in front of it with his arms out.",
+     "gloss": null,
+     "score": 32,
+     "yt": 38,
+     "ig": 26,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Bob loaded a dead chicken into a giant cannon. Rob saw the plane it was aimed at and ran.",
+     "gloss": null,
+     "score": 31,
+     "yt": 38,
+     "ig": 25,
+     "weakest": "curiosity",
+     "picked": false
+    }
+   ]
+  }
+ }
+}

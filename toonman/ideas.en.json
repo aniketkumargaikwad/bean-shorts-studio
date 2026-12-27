@@ -59,5 +59,29 @@
   "hook": "Bob lit a fire right in front of a wildfire. Rob thought he had switched sides.",
   "why": "Looks mad at once; the smaller fire burns the fuel first, so the big one has nothing left (NWCG glossary). Keep it general, no real disaster",
   "status": "idea"
+ },
+ {
+  "id": "runwaygrooves",
+  "series": "planes",
+  "topic": "Why they saw thousands of cuts into a brand-new runway",
+  "hook": "Ted sawed a brand-new runway from side to side. Fred thought the planes would trip.",
+  "why": "Looks like pure damage; the grooves give rain a way out from under the tyres, so the plane touches the ground and not the water (Transport Canada circular, NASA). Tell it with a wet road or a car's tyres, and keep it unlike other channels' cut-driveway videos",
+  "status": "idea"
+ },
+ {
+  "id": "towerball",
+  "series": "world",
+  "topic": "Why a skyscraper has a giant steel ball hanging near the top",
+  "hook": "Tim hung a 700 ton ball at the top of a new tower. Jim moved to the ground floor.",
+  "why": "Taipei 101's damper: the ball lags behind when the wind pushes the tower and calms the sway, so people upstairs don't feel seasick. Famous, visible to visitors; check the exact weight before scripting (sources give metric and US tons)",
+  "status": "idea"
+ },
+ {
+  "id": "golfdimples",
+  "series": "everyday",
+  "topic": "Why golf balls are covered in dents",
+  "hook": "Jake hit his smooth new golf ball with a hammer. Blake thought he was a sore loser.",
+  "why": "Anyone can picture one; a smooth ball flies only about half as far (Scientific American), and players first noticed it with old, beaten-up balls. The dents keep the air close to the ball, so it drags less behind it",
+  "status": "idea"
  }
 ]
