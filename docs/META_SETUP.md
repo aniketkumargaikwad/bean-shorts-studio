@@ -47,7 +47,7 @@ Profile picture = `avatar.png`, Facebook cover = `facebook_cover.png`. Send `ava
 Instagram bio, Whats Beyond 3D:
 ```
 🛠️ रोज़ की चीज़ों के पीछे की असली कहानी
-🎬 रोज़ एक नई 3D कहानी, hero आप
+🎬 रोज़ एक नई 3D कहानी
 👇 पूरी list YouTube पर
 ```
 ToonMan Explains: `🚂 The real reason behind trains, ships & machines · 🎬 One new cartoon story every day`. ToonMan Explains Hindi:

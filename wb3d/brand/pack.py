@@ -10,7 +10,7 @@ assert b.size == (2560, 1440), b.size
 def line(im, xy, words, size, fill):
     f = ImageFont.truetype(font, size, layout_engine=ImageFont.Layout.RAQM); sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).text((xy[0] + 4, xy[1] + 6), words, font=f, fill=(0, 0, 0, 170), language='hi'); sh = sh.filter(ImageFilter.GaussianBlur(5))
     im = Image.alpha_composite(im.convert('RGBA'), sh); d = ImageDraw.Draw(im); d.text(xy, words, font=f, fill=fill, language='hi'); print(words, 'from', xy, 'to', d.textbbox(xy, words, font=f, language='hi')[2:]); return im.convert('RGB')
-b = line(b, (1275, 742), 'हर चीज़ के पीछे की असली कहानी', 50, '#ffffff'); b = line(b, (1275, 822), 'रोज़ दोपहर 2 बजे · hero आप', 50, '#d2f53c')
+b = line(b, (1275, 742), 'हर चीज़ के पीछे की असली कहानी', 50, '#ffffff'); b = line(b, (1275, 822), 'New Video 2 PM Every Day', 50, '#d2f53c')
 b.save(out / 'banner.jpg', quality=93, subsampling=0); assert (out / 'banner.jpg').stat().st_size < 6e6
 b.crop((507, 508, 2053, 931)).save(out / 'phone_view.jpg', quality=92)                 # what a phone shows of the banner
 c = b.crop((330, 300, 2230, 1023)).resize((1640, 624), Image.LANCZOS); c.save(out / 'facebook_cover.png')

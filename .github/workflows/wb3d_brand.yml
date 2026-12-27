@@ -2,10 +2,13 @@
 name: wb3d brand
 on:
   workflow_dispatch:
-    inputs: {samples: {description: samples, default: "96"}}
-permissions: {contents: read}
+    inputs:
+      samples: {description: samples, default: "96"}
+      from: {description: "optional: run whose pictures are kept, only the text and the sizes are made again", default: ""}
+permissions: {contents: read, actions: read}
 jobs:
   render:
+    if: inputs.from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy: {matrix: {s: [wb_avatar, wb_banner]}}
@@ -22,11 +25,12 @@ jobs:
         with: {name: "${{ matrix.s }}", path: r, retention-days: 7, compression-level: 0}
   pack:
     needs: render
+    if: ${{ !cancelled() && (inputs.from != '' || needs.render.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {path: r, merge-multiple: true}
+        with: {path: r, pattern: "wb_*", merge-multiple: true, run-id: "${{ inputs.from || github.run_id }}", github-token: "${{ github.token }}"}
       - run: sudo apt-get install -y -qq libraqm0 >/dev/null 2>&1; pip install -q pillow && python wb3d/brand/pack.py r/wb_avatar.jpg r/wb_banner.jpg r/Poppins-ExtraBold.ttf out
       - uses: actions/upload-artifact@v4
         with: {name: brand, path: out, retention-days: 14}
