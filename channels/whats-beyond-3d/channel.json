@@ -1,0 +1,62 @@
+{
+  "slug": "whats-beyond-3d",
+  "name": "Whats Beyond 3D",
+  "handle": "@WhatsBeyond3D",
+  "handle_backup": "@WhatsBeyond3DHindi",
+  "language": "hi",
+  "voice": "AI Awaaz Bunty V2 (AIA-58TP-ZDZK-V752)",
+  "format": "film-3d",
+  "status": "to be created by the owner",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "posting_slot_local": "14:00",
+    "per_day_target": 1
+  },
+  "about": {
+    "description": "जो चीज़ आप रोज़ इस्तेमाल करते हैं, उसके पीछे की असली कहानी क्या है? यहाँ हर 3D कहानी के hero आप हैं।\n\nएक मुसीबत आती है। आप एक जुगाड़ लगाते हैं। वो टूट जाता है। आप फिर कोशिश करते हैं... और आख़िर में आप वही चीज़ बना डालते हैं, जिसे आज पूरी दुनिया इस्तेमाल करती है।\n\n🛠️ रोज़ की चीज़ें कैसे बनीं\n🏗️ छोटे जुगाड़ से बड़ी machines तक\n💊 वो खोज जिसने लाखों जानें बचाईं\n✅ हर कहानी असली facts पर\n\nरोज़ दोपहर 2 बजे एक नई 3D animation कहानी, आसान हिंदी में।\nSubscribe कीजिए Whats Beyond 3D, कल आप कुछ और बना डालेंगे।",
+    "keywords": [
+      "whats beyond 3d",
+      "whatsbeyond3d",
+      "3d animation hindi",
+      "invention story hindi",
+      "kaise bana",
+      "kisne banaya",
+      "avishkar kaise hua",
+      "how it was invented hindi",
+      "how you invented hindi",
+      "how it works hindi",
+      "khoj ki kahani",
+      "science facts hindi",
+      "engineering hindi",
+      "hindi facts",
+      "3d animation story",
+      "hindi kahani 3d",
+      "jugaad invention",
+      "machine kaise bani",
+      "rochak tathya",
+      "amazing facts hindi",
+      "hindi shorts"
+    ],
+    "upload_footer": "🔔 रोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।\n#shorts #3danimation #hindifacts",
+    "upload_tags": "3d animation hindi, invention story hindi, kaise bana, how it was invented hindi, science facts hindi, hindi facts, whats beyond 3d",
+    "playlists": [
+      {
+        "name": "रोज़ की चीज़ें कैसे बनीं",
+        "description": "जो चीज़ें घर में हैं, उनके पीछे की असली कहानी।"
+      },
+      {
+        "name": "जुगाड़ से machine तक",
+        "description": "एक छोटा जुगाड़, और आख़िर में एक बड़ी machine।"
+      },
+      {
+        "name": "जान बचाने वाली खोज",
+        "description": "वो खोज जिसने लाखों लोगों की जान बचाई।"
+      }
+    ]
+  }
+}

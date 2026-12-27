@@ -1,0 +1,41 @@
+# Whats Beyond 3D: Blender, fonts, ffmpeg, Drive, the private film engine and (when asked) Claude Code, Node and Whisper.
+name: wb3d-setup
+inputs:
+  rclone_conf: {required: true, description: Google Drive login}
+  story: {default: "", description: "story id: its sources are unpacked over the engine"}
+  blender: {default: "true", description: install Blender}
+  claude: {default: "false", description: install Claude Code}
+  node: {default: "false", description: install the subtitle renderer}
+  whisper: {default: "false", description: install faster-whisper}
+runs:
+  using: composite
+  steps:
+    - if: inputs.claude == 'true' || inputs.node == 'true'
+      uses: actions/setup-node@v4
+      with: {node-version: 22}
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.11"}
+    - if: inputs.blender == 'true'
+      uses: actions/cache@v4
+      with: {path: ~/blender.tar.xz, key: blender-5.3.1-linux-x64}
+    - if: inputs.whisper == 'true'
+      uses: actions/cache@v4
+      with: {path: ~/.cache/huggingface, key: whisper-small-medium-v2}
+    - shell: bash
+      env: {RCLONE_CONF: "${{ inputs.rclone_conf }}", STORY: "${{ inputs.story }}", B: "${{ inputs.blender }}", C: "${{ inputs.claude }}", N: "${{ inputs.node }}", W: "${{ inputs.whisper }}", SHA: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe}
+      run: |
+        set -e; D=gdrive:YoutubeAutomation/StudioShorts
+        (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick fonts-dejavu fonts-noto-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1) >/tmp/apt.log 2>&1 &
+        curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null
+        mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+        rclone copyto "$D/_engine/engine3d.tgz" /tmp/e.tgz --retries 5 && mkdir -p film && tar xzf /tmp/e.tgz -C film
+        if [ -n "$STORY" ] && rclone copyto "$D/_work3d/$STORY/story.tgz" /tmp/s.tgz --retries 3 2>/dev/null; then tar xzf /tmp/s.tgz -C film; fi
+        if [ "$B" = true ]; then
+          [ -f ~/blender.tar.xz ] || curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -o ~/blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
+          echo "$SHA  $HOME/blender.tar.xz" | sha256sum -c - >/dev/null
+          mkdir -p ~/b && tar -xf ~/blender.tar.xz -C ~/b --strip-components=1; echo "$HOME/b" >> "$GITHUB_PATH"
+        fi
+        pip install -q numpy scipy pillow $([ "$W" = true ] && echo faster-whisper)
+        if [ "$C" = true ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+        if [ "$N" = true ]; then (cd film/code && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure >/dev/null); fi
+        wait || { tail -5 /tmp/apt.log; exit 1; }

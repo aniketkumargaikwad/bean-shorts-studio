@@ -1,0 +1,36 @@
+# Whats Beyond 3D: single pictures (channel art, checks of one scene). script = a file of the engine or of wb3d/brand, without .py
+name: wb3d stills
+run-name: "wb3d stills ${{ inputs.script }} ${{ inputs.frames }}"
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: "script name", required: true}
+      frames: {description: "comma list", default: "0"}
+      pct: {description: "size in percent", default: "50"}
+      samples: {description: "samples", default: "32"}
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - id: p
+        env: {F: "${{ inputs.frames }}", S: "${{ inputs.script }}"}
+        run: python3 -c "import json,os,re;f=os.environ['F'];assert re.fullmatch(r'\d+(,\d+)*',f) and re.fullmatch(r'\w+',os.environ['S']);f=f.split(',');n=min(6,len(f));print('m='+json.dumps([','.join(f[i::n]) for i in range(n)]))" >> "$GITHUB_OUTPUT"
+  still:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {f: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - env: {F: "${{ matrix.f }}", S: "${{ inputs.script }}", P: "${{ inputs.pct }}", N: "${{ inputs.samples }}"}
+        run: |
+          cp wb3d/brand/*.py film/3D-leg/blender/ 2>/dev/null || true
+          blender -b --factory-startup --python-exit-code 1 -P "film/3D-leg/blender/$S.py" -- render "$F" "$P" "$N" "$PWD/out" 2>&1 | tee /tmp/r.log | grep -aE "^FRAME|^BUILD|^INFO|Error|Traceback|line [0-9]+" || true
+          ls out/*.jpg || { tail -30 /tmp/r.log; exit 1; }
+          echo "K=${F%%,*}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: {name: "s-${{ env.K }}", path: out, retention-days: 7, compression-level: 0}
