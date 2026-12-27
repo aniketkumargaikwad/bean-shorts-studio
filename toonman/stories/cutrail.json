@@ -1,0 +1,353 @@
+{
+ "id": "cutrail",
+ "order": 13,
+ "status": "building",
+ "series": "trains",
+ "topic": "Why railway workers cut a perfectly good rail, stretch it and join it again",
+ "why": "Cutting a good train track looks like sabotage in the first second and carries danger without any set-up. Railway subjects do well on this channel (the X story: 6,619 views, 76 % watched), everybody in India knows trains, and the reason (a rail with no room bends like a mattress on a small bed) is one few people have heard. It ends on a pun people can send to the tense one in their family.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Rail_stressing",
+  "https://engineeringpway.blogspot.com/2018/04/destressing-of-lwr.html",
+  "https://engineeringpway.blogspot.com/2021/09/write-short-notes-on_14.html",
+  "https://www.networkrail.co.uk/stories/why-rails-buckle-in-britain/",
+  "https://indianrailways.gov.in/railwayboard/uploads/directorate/civil_engg/CE_II/2025/Working%20in%20LWR-CWR%20Territory%2003_01_25.pdf"
+ ],
+ "facts": [
+  "Steel rails expand when hot; a long welded rail that is held in place cannot get longer, so it is squeezed and can buckle sideways (Network Rail; Wikipedia, Rail stressing)",
+  "Rails can be up to 20 degrees hotter than the air (Network Rail)",
+  "Indian Railways destresses long welded rails. With a rail tensor: during a traffic block the rail is cut, freed from its fastenings, pulled by the tensor by a calculated length, fastened and welded again (Indian permanent-way engineering guide; a Railway Board letter of January 2025 tells the zones to respect the destressing temperature)",
+  "The tensor method is used when the rail is COLDER than its chosen stress-free temperature. As the rail warms, the stored pull is used up first, so much less squeeze is left on a hot day. It lowers the risk of buckling, it does not make it impossible",
+  "Simplified in the film: the real job takes several traffic blocks, and a short closure rail is fitted into the gap before welding",
+  "Chintu, Pintu and Pintu's bent track are invented: the bend shows what can happen, not a real event. The work is shown on a closed line with staff in safety vests"
+ ],
+ "hi": {
+  "title": "ट्रेन की अच्छी-ख़ासी पटरी बीच से क्यों काटते हैं? 🚂",
+  "title_gloss": "Why do they cut a perfectly good train track in the middle?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "चिंटू ने train की अच्छी-ख़ासी पटरी बीच से काट दी। पिंटू को लगा, अब चिंटू की नौकरी गई।",
+    "gloss": "Chintu cut a perfectly good train track in the middle. Pintu thought Chintu's job was gone now.",
+    "screen": "ये क्या कर दिया?",
+    "picture": "a railway worker in an orange vest pushes a screaming rail saw through a shiny rail right at the lens, sparks fly past his calm face, the rail snaps apart; behind him his friend drops his tea",
+    "sound": "rail saw screech and a metal snap"
+   },
+   {
+    "text": "चिंटू ने train की पटरी काट दी। पिंटू लाल झंडी लेकर भागा।",
+    "gloss": "Chintu cut the train track. Pintu ran with a red flag.",
+    "screen": "रोको, रोको!",
+    "picture": "sparks burst from a rail at the lens, a man runs past with a red flag",
+    "sound": "saw screech"
+   },
+   {
+    "text": "चिंटू ने पटरी का एक टुकड़ा काटकर निकाल लिया। पिंटू को लगा, चिंटू इसे बेच देगा।",
+    "gloss": "Chintu cut a piece out of the rail and took it. Pintu thought Chintu would sell it.",
+    "screen": "पटरी चोर?",
+    "picture": "a worker pulls a piece of rail out of the track at the lens, his friend grabs his own head",
+    "sound": "metal clang"
+   },
+   {
+    "text": "चिंटू ने नई पटरी पर आरी चला दी। पिंटू के हाथ से चाय गिर गई।",
+    "gloss": "Chintu ran a saw through a new rail. The tea fell from Pintu's hand.",
+    "screen": "नई थी ये!",
+    "picture": "sparks fly at the lens from a new rail, a tea glass falls and breaks",
+    "sound": "saw screech and glass"
+   },
+   {
+    "text": "चिंटू ने लोहे की पटरी को रस्सी की तरह खींच दिया। पिंटू को लगा, पटरी टूट जाएगी।",
+    "gloss": "Chintu pulled an iron rail like a rope. Pintu thought the rail would break.",
+    "screen": "लोहा या rubber?",
+    "picture": "a machine grips two rail ends and pulls them at the lens, the worker leans on its lever",
+    "sound": "hydraulic groan"
+   },
+   {
+    "text": "चिंटू ने पटरी के सारे clip खोल दिए। पिंटू को लगा, अब train उतर जाएगी।",
+    "gloss": "Chintu opened every clip on the track. Pintu thought the train would come off now.",
+    "screen": "सब खोल दिया?",
+    "picture": "rail clips fly past the lens as a worker swings a hammer",
+    "sound": "metal ping"
+   },
+   {
+    "text": "चिंटू ने एक पटरी के दो टुकड़े कर दिए। पिंटू ने डर के मारे आँखें बंद कर लीं।",
+    "gloss": "Chintu made two pieces out of one rail. Pintu shut his eyes in fear.",
+    "screen": "अब क्या होगा?",
+    "picture": "a rail snaps in two at the lens, a man behind it covers his eyes",
+    "sound": "metal snap"
+   },
+   {
+    "text": "चिंटू रोज़ पटरी की देखभाल करता था, और आज उसी ने काट दी। पिंटू को यक़ीन नहीं हुआ।",
+    "gloss": "Chintu looked after the track every day, and today he himself cut it. Pintu could not believe it.",
+    "screen": "अपनी ही पटरी?",
+    "picture": "a track worker drops his spanner and pushes a saw into the rail, sparks fly at the lens",
+    "sound": "saw screech"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "चिंटू ने train की अच्छी-ख़ासी पटरी बीच से काट दी। पिंटू को लगा, अब चिंटू की नौकरी गई।",
+    "see": "Low at the lens on a closed line on a cool morning, a red flag planted behind: Chintu, calm, in an orange vest and helmet, pushes a rail saw through a shiny rail, sparks fly, the rail snaps apart and a gap opens. Behind him Pintu, also in a vest, drops his tea glass and grabs his head"
+   },
+   {
+    "shot": "rival",
+    "text": "पिंटू ने अपनी पटरी को हाथ भी नहीं लगाया, और आराम से चाय पीने लगा।",
+    "see": "The next stretch of the line: Pintu proudly looks along his long straight rail without touching it, sits down on a folding chair beside the track, crosses his legs and sips a new glass of tea"
+   },
+   {
+    "shot": "snake",
+    "text": "फिर गर्मी की एक दोपहर, पिंटू की सीधी पटरी साँप जैसी मुड़ गई।",
+    "see": "Blazing sun, the air shimmers: with a deep groan Pintu's straight track slides sideways into a big S towards the lens and pushes the stones along; his chair tips over and the tea lands on his head"
+   },
+   {
+    "shot": "flag",
+    "text": "सामने से train आ रही थी, इसलिए पिंटू लाल झंडी लेकर भागा।",
+    "see": "A train with its lamp on grows in the distance; Pintu races towards it beside the track waving a red flag, legs whirling; the train brakes with sparks and stops with its nose just touching his flag"
+   },
+   {
+    "shot": "reason",
+    "text": "असल में लोहा गरम होकर लंबा होता है, लेकिन पटरी को जगह ही नहीं मिली।",
+    "see": "Close along the hot rail: it glows orange and tries to grow at both ends, but the rest of the track holds it like two walls; the rail trembles and pops out sideways in the middle"
+   },
+   {
+    "shot": "bed",
+    "text": "कभी छोटे bed पर बड़ा गद्दा बिछाया है? वो भी ऐसे ही बीच से उठ जाता है।",
+    "see": "Pintu's small bedroom: he stuffs a mattress that is too long into a small bed frame, pushes down both ends, and the middle jumps up into a hump and throws him off"
+   },
+   {
+    "shot": "pull",
+    "text": "इसलिए चिंटू ने ठंड में पटरी काटी, और machine से खींचकर वापस जोड़ दी।",
+    "see": "Back to the cool morning, Chintu in a scarf, his breath in the air: a yellow machine grips the two rail ends at the gap and pulls them towards each other, the rail stretches with a creak, then a bright weld closes the joint"
+   },
+   {
+    "shot": "hot",
+    "text": "वो पहले से खिंची हुई थी, इसलिए गर्मी में मुड़ी नहीं, बस उसका खिंचाव कम हुआ।",
+    "see": "The same blazing sun on Chintu's rail: glowing arrows inside it that pull outwards shrink as it warms, and the rail stays perfectly straight; Pintu lays a long ruler on it and his jaw drops"
+   },
+   {
+    "shot": "proof",
+    "text": "Indian Railways में सच में ऐसा होता है, और इसे destressing कहते हैं।",
+    "see": "Wide: a crew in orange vests works on the closed line with the yellow pulling machine beside a board that reads DESTRESSING; quick cut: a passenger train glides smoothly over the finished straight rail"
+   },
+   {
+    "shot": "joke",
+    "text": "यानी पटरी की tension निकल गई, और सारी की सारी पिंटू को मिल गई।",
+    "see": "Chintu's straight rail lies calmly in the sun with a pair of sunglasses on it; beside it Pintu sits bolt upright, eyes wide, holding an umbrella over his own rail and a thermometer against it, his tea glass rattling"
+   },
+   {
+    "shot": "loop",
+    "text": "अब पिंटू सबको उस दिन का क़िस्सा सुनाता है, जब...",
+    "see": "Beside the line, Pintu tells the story with big arms to two workers and a goat; he draws a cutting move through the air, and his hand becomes the saw coming down on the rail, straight into the first picture"
+   }
+  ],
+  "description": "ट्रेन की अच्छी-ख़ासी पटरी को बीच से काटना पागलपन लगता है। पर इसी से वो गर्मी में सीधी रह पाती है।\n\nलोहा गरम होकर फैलता है। लंबी जुड़ी हुई पटरी को फैलने की जगह नहीं मिलती, तो वो दबती है और मुड़ सकती है। इसलिए रेलवे का स्टाफ़ लाइन बंद करके, जब पटरी ठंडी हो, उसे काटता है, मशीन से खींचता है और फिर जोड़ देता है। इसे डीस्ट्रेसिंग कहते हैं। इससे पटरी मुड़ने का ख़तरा काफ़ी कम हो जाता है।\n\nचिंटू और पिंटू हमारी कहानी के किरदार हैं। पटरी काटकर खींचने का तरीका असली है, और ये काम सिर्फ़ रेलवे का ट्रेंड स्टाफ़ करता है।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#indianrailways"
+  ],
+  "tags": [
+   "train ki patri kyu kaatte hain",
+   "railway track destressing hindi",
+   "patri garmi me kyu mudti hai",
+   "indian railways facts hindi",
+   "भारतीय रेल",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "bed",
+   "joke": "joke"
+  },
+  "sounds": {
+   "bed": "बेड",
+   "Indian": "इंडियन",
+   "Railways": "रेलवेज़",
+   "destressing": "डीस्ट्रेसिंग"
+  },
+  "cast": [
+   "चिंटू",
+   "पिंटू"
+  ],
+  "roles": {
+   "चिंटू": "the calm track worker in the orange vest, with the rail saw",
+   "पिंटू": "his tea-loving colleague who leaves his own rail alone"
+  },
+  "comment": "पटरी की tension निकली और सीधी पिंटू को मिल गई 😂 आपके घर में सबसे ज़्यादा tension कौन लेता है? रोज़ की चीज़ों की ऐसी मज़ेदार वजहें जाननी हों तो subscribe कर लो।"
+ },
+ "updated": "2026-12-27T09:43:50Z",
+ "listened": "2026-12-27T07:19:07Z",
+ "voice_characters": {
+  "hi": 733
+ },
+ "build": {
+  "rounds": 1,
+  "faults": [
+   "subtitles scored 74, needs 75"
+  ],
+  "last": {
+   "scores": {
+    "hook": 87,
+    "story": 87,
+    "picture": 84,
+    "detail": 76,
+    "subtitles": 74
+   },
+   "faults": [
+    "subtitles scored 74, needs 75"
+   ],
+   "minor": [
+    "at 26.25 s: Chintu's trackside sign appears to read 'चिंट' without the ू matra, and the 'पटरी' below it looks malformed. It is large and readable at 26.2-29.3 s and also visible in the hook at 1.0-1.8 s. I judged this from the contact sheets without zooming in, so confirm it on a full-size frame.",
+    "at 0.4 s: The small second subtitle line touches the ू matra of the big word 'चिंटू'. The same collision shows with 'पिंटू' at 10.5, 39.75 and 40.5 s, and with 'हुई / थी' at 29.25 s.",
+    "at 0.0 s: In the hook the subtitle sits on the saw and beside the sparks, so it partly covers the main object, and the small white words are hard to read against the bright blade.",
+    "at 24.0 s: The big green highlight often lands on empty words: 'है' at 24.0 s, 'हुई' at 29.25 s, 'हुआ' at 32.25 s and 'हैं' at 36.0 s.",
+    "at 30.75 s: When the hands go up to the head the arms disappear behind it, so the hands look like detached black blobs. This also shows at 12.75, 13.5 and 37.5 s.",
+    "at 28.5 s: From 28.5 to 32.3 s the pre-stretched rail is explained only by arrows on a rail that looks unchanged. The shrinking arrows are subtle, so the key idea of reduced tension is easy to miss."
+   ],
+   "improve": [
+    "Correct the sign to 'चिंटू की पटरी' with enough line spacing for the lower matra, and check Pintu's yellow sign the same way.",
+    "Add space between the big word and the small line below it so ू and ु never collide with the next line.",
+    "Highlight only meaningful words such as पटरी, गर्मी, खिंचाव and tension, never है, हुई or हुआ.",
+    "Show the tension dropping with a gauge or a visibly relaxing rail at 31-32 s.",
+    "Keep part of the arm visible when the hands go to the head.",
+    "The supplied measurements contain no loudness, true peak or voice timing, so the sound score is provisional; confirm -14 LUFS, the peak limit and a voice start within 0.3 s."
+   ],
+   "verdict": "A strong, clear and funny explainer with an excellent hook, but the name on Chintu's trackside sign appears to be misspelled in several shots and should be checked and fixed before publishing.",
+   "at": "2026-12-27T09:27:58Z"
+  },
+  "fix_first": false,
+  "fixes": 1
+ },
+ "scores": {
+  "hi": {
+   "overall": 87,
+   "pass": true,
+   "under": [],
+   "hook": "चिंटू ने train की अच्छी-ख़ासी पटरी बीच से काट दी। पिंटू को लगा, अब चिंटू की नौकरी गई।",
+   "parts": {
+    "hook": {
+     "score": 44
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 47.5,
+     "issues": []
+    },
+    "title": {
+     "score": 80,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why do they cut a perfectly good train...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "चिंटू ने train की पटरी काट दी। पिंटू लाल झंडी लेकर भागा।",
+     "gloss": "Chintu cut the train track. Pintu ran with a red flag.",
+     "score": 47,
+     "yt": 34,
+     "ig": 60,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू ने train की अच्छी-ख़ासी पटरी बीच से काट दी। पिंटू को लगा, अब चिंटू की नौकरी गई।",
+     "gloss": "Chintu cut a perfectly good train track in the middle. Pintu thought Chintu's job was gone now.",
+     "score": 44,
+     "yt": 35,
+     "ig": 54,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "चिंटू ने पटरी का एक टुकड़ा काटकर निकाल लिया। पिंटू को लगा, चिंटू इसे बेच देगा।",
+     "gloss": "Chintu cut a piece out of the rail and took it. Pintu thought Chintu would sell it.",
+     "score": 44,
+     "yt": 35,
+     "ig": 54,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू ने एक पटरी के दो टुकड़े कर दिए। पिंटू ने डर के मारे आँखें बंद कर लीं।",
+     "gloss": "Chintu made two pieces out of one rail. Pintu shut his eyes in fear.",
+     "score": 40,
+     "yt": 34,
+     "ig": 46,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू रोज़ पटरी की देखभाल करता था, और आज उसी ने काट दी। पिंटू को यक़ीन नहीं हुआ।",
+     "gloss": "Chintu looked after the track every day, and today he himself cut it. Pintu could not believe it.",
+     "score": 38,
+     "yt": 34,
+     "ig": 41,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू ने नई पटरी पर आरी चला दी। पिंटू के हाथ से चाय गिर गई।",
+     "gloss": "Chintu ran a saw through a new rail. The tea fell from Pintu's hand.",
+     "score": 37,
+     "yt": 35,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू ने लोहे की पटरी को रस्सी की तरह खींच दिया। पिंटू को लगा, पटरी टूट जाएगी।",
+     "gloss": "Chintu pulled an iron rail like a rope. Pintu thought the rail would break.",
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "चिंटू ने पटरी के सारे clip खोल दिए। पिंटू को लगा, अब train उतर जाएगी।",
+     "gloss": "Chintu opened every clip on the track. Pintu thought the train would come off now.",
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
