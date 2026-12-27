@@ -1,6 +1,6 @@
 # Whats Beyond 3D: copy-paste texts
 
-Pictures: `brand/avatar.png`, `brand/banner.png`, `brand/watermark.png`, `brand/facebook_cover.png`. Where each text goes: [docs/WHATS_BEYOND_3D_SETUP.md](../../docs/WHATS_BEYOND_3D_SETUP.md).
+Pictures: `brand/avatar.png`, `brand/banner.jpg`, `brand/watermark.png`, `brand/facebook_cover.png`. Where each text goes: [docs/WHATS_BEYOND_3D_SETUP.md](../../docs/WHATS_BEYOND_3D_SETUP.md).
 
 **Channel name**
 ```

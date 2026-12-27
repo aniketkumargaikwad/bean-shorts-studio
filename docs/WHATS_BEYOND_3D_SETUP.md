@@ -8,7 +8,7 @@ show **Whats Beyond 3D**, not another channel: check it before each step.
 2. **Verify the phone.** Open https://www.youtube.com/verify and follow it with your own phone. If YouTube says the number was used too often
    (a number can only verify a few channels), use another phone in the family.
 3. **Handle.** Open https://www.youtube.com/handle → `@WhatsBeyond3D` → save. Taken? Use `@WhatsBeyond3DHindi` and tell Claude.
-4. **Pictures.** https://studio.youtube.com → **Customization**: Picture `avatar.png` · Banner image `banner.png` (accept the crop) ·
+4. **Pictures.** https://studio.youtube.com → **Customization**: Picture `avatar.png` · Banner image `banner.jpg` (accept the crop) ·
    Video watermark `watermark.png`, display time **Entire video**.
 5. **Texts.** Same page: paste the *Description* → **Publish**.
 6. **Settings** (gear, bottom left in Studio):
