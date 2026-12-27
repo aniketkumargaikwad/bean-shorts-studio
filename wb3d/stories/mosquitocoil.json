@@ -1,0 +1,263 @@
+{
+ "id": "mosquitocoil",
+ "order": 7,
+ "status": "failed",
+ "shape": "deadline",
+ "topic": "You swat a mosquito and slap your sleeping boss, who stays three nights: one good night's sleep means a promotion, otherwise your job is gone, so you have until the last night to make a smoke stick that lasts till morning",
+ "why": "Everybody in India has slapped at a mosquito at night; slapping the sleeping boss is understood without sound, one plain threat and three nights are a clock that runs, every failure hits the boss in a new way, and the last picture runs straight into the first",
+ "evidence": "Neighbouring subject proven, the coil itself is not: mosquitoes killed with a magnifying glass, TikTok, 8.6M in about 1 month; mosquito-eating fish, TikTok, 1.3M in 3 weeks (Bing video search, 27 Dec 2026, from ideas.json). One web search on 27 Dec 2026 showed no short on the coil's invention.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mosquito_coil",
+  "https://zatsuneta.com/archives/005667.html",
+  "https://japantimes.co.jp/news/2013/07/15/reference/mosquito-coils",
+  "https://grapee.jp/en/116641",
+  "https://ishs.org/ishs-article/1169_1/",
+  "https://www.askul.co.jp/p/1529501/",
+  "https://en.wikipedia.org/wiki/Pyrethrum",
+  "https://www.kincho.co.jp/en/corporate/ayumi/index.html"
+ ],
+ "facts": [
+  "Eiichiro Ueyama of Japan sold straight mosquito sticks from 1890, made with pyrethrum flower powder and starch; they were 20 cm long and burned about 40 minutes",
+  "In 1895 his wife Yuki suggested a longer, thicker stick wound into a spiral: the film only says that the idea of winding it was really a wife's, the description gives her name and the year. That a coiled snake gave her the idea is the traditional account, so the film never says it about Japan; the snake belongs to our story and the description calls it hearsay",
+  "The spiral went on sale in 1902 after years of trials; the first ones were wound by hand",
+  "The first spiral was about 60 cm long and burned about 6 hours; a normal coil today burns about 7 hours, some up to 12",
+  "Powder of dried pyrethrum flowers (white, daisy-like, a chrysanthemum relative; the film says गुलदाउदी जैसे सूखे फूल, dried flowers like chrysanthemums) was sold as insect powder in the 19th century; in Japan it was first mixed with sawdust and burned against mosquitoes, before the stick (Wikipedia, Mosquito coil); the film calls the thin stick अगरबत्ती because it looks and burns like one",
+  "Our story, not history: the boss, the paint in his house, his threat and the promised promotion, the three nights, the wife's tin of powder, the smoke that drives him out, the snake he takes for a pillow, his scream, the swollen nose, the long stick that breaks onto his pyjamas, the water tub, the snake that winds up in fright, the letter"
+ ],
+ "hi": {
+  "title": "मच्छर मारा, पर थप्पड़ boss को पड़ गया 🦟",
+  "title_gloss": "You Swatted a Mosquito but Slapped Your Boss",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "आपने मच्छर मारा, पर थप्पड़ सोते हुए boss रमेश को पड़ गया।",
+    "gloss": "You swatted a mosquito, but the slap landed on your sleeping boss Ramesh.",
+    "picture": "The hero's open palm slams onto the cheek of sleeping Ramesh right at the lens, the cheek wobbles, Ramesh's eyes fly open; a fat mosquito slips out between the fingers, large in front",
+    "face": "Ramesh, shock that turns into rage; behind him the hero, horror",
+    "thing": "the fat mosquito above Ramesh's slapped cheek",
+    "sound": "a loud slap that cuts off a snore"
+   },
+   {
+    "text": "आपने मच्छर पर चप्पल फेंकी, और वो सीधे boss के मुँह पर लगी।",
+    "gloss": "You threw a slipper at a mosquito, and it hit your boss right in the face.",
+    "picture": "A slipper flies past the lens and slams into Ramesh's face, the mosquito circles above",
+    "face": "Ramesh, disbelief",
+    "thing": "the slipper on his face",
+    "sound": "a rubber smack"
+   },
+   {
+    "text": "आप सोए ही थे, और सौ मच्छर आपके मुँह पर टूट पड़े।",
+    "gloss": "You had only just fallen asleep, and a hundred mosquitoes attacked your face.",
+    "picture": "A hundred mosquitoes rush past the lens onto the hero's sleeping face, he screams",
+    "face": "the hero, terror",
+    "thing": "the cloud of mosquitoes",
+    "sound": "a rising whine"
+   },
+   {
+    "text": "आपके कान में मच्छर घुसा, और आपने खुद को ही थप्पड़ मार दिया।",
+    "gloss": "A mosquito flew into your ear, and you slapped yourself.",
+    "picture": "The hero's own hand slams on his ear, his glasses fly off at the lens",
+    "face": "the hero, pain",
+    "thing": "the mosquito at his ear",
+    "sound": "a whine, then a slap"
+   },
+   {
+    "text": "आपकी नाक पर मच्छर ने काटा, और नाक पकौड़े जैसी फूल गई।",
+    "gloss": "A mosquito bit you on the nose, and your nose swelled up like a pakora.",
+    "picture": "A mosquito pulls away from the hero's nose, the nose swells up right at the lens",
+    "face": "the hero, cross-eyed shock",
+    "thing": "the swollen nose",
+    "sound": "a sting and a balloon squeak"
+   },
+   {
+    "text": "आप मच्छर के पीछे दौड़े, और पलंग समेत boss को गिरा दिया।",
+    "gloss": "You ran after a mosquito and knocked your boss over, bed and all.",
+    "picture": "The hero jumps after a mosquito, the bed tilts and Ramesh rolls at the lens",
+    "face": "Ramesh, panic",
+    "thing": "the tilting bed",
+    "sound": "wood cracking and a thud"
+   },
+   {
+    "text": "आपने मच्छर भगाने को धुआँ किया, और boss खाँसते हुए बाहर भागा।",
+    "gloss": "You made smoke to chase off the mosquitoes, and your boss ran out coughing.",
+    "picture": "Ramesh runs out of a wall of smoke at the lens in his pyjamas, coughing",
+    "face": "Ramesh, watering eyes",
+    "thing": "the thick smoke",
+    "sound": "a coughing fit"
+   },
+   {
+    "text": "आपके boss को रात भर मच्छरों ने काटा, और नौकरी आपकी गई।",
+    "gloss": "Mosquitoes bit your boss all night, and you were the one who lost the job.",
+    "picture": "Ramesh shakes his swollen face at the lens and points at the door",
+    "face": "Ramesh, rage",
+    "thing": "his bitten, swollen face",
+    "sound": "a buzzing that stops dead"
+   },
+   {
+    "text": "आप मच्छरदानी में घुसे, और सारे मच्छर भी अंदर ही बंद मिले।",
+    "gloss": "You crawled into the mosquito net and found all the mosquitoes shut inside with you.",
+    "picture": "The hero pulls the net shut with a smile, then dozens of mosquitoes spin around his head",
+    "face": "the hero, relief that turns into fear",
+    "thing": "the net full of mosquitoes",
+    "sound": "a whine from all sides"
+   },
+   {
+    "text": "आपने मच्छर पर बल्ला घुमाया, और boss का चश्मा टूट गया।",
+    "gloss": "You swung a bat at a mosquito and broke your boss's glasses.",
+    "picture": "A cricket bat swings past the lens and breaks the glasses on the night table, Ramesh sits up",
+    "face": "Ramesh, blind confusion",
+    "thing": "the broken glasses",
+    "sound": "wood on glass"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपने मच्छर मारा, पर थप्पड़ सोते हुए boss रमेश को पड़ गया।",
+    "see": "The hero's guest room at night, warm lamp, open window with moonlight, a mango tree outside. Frame 1: the hero's palm is already on the cheek of Ramesh, a round man with a thin moustache in striped pyjamas, asleep on the bed: the cheek wobbles, the snore breaks off, his eyes fly open. A fat, comic mosquito slips out between the fingers and flies at the lens, large. The hero, glasses crooked, pulls his hand back; a red handprint stays on the cheek"
+   },
+   {
+    "shot": "job",
+    "text": "उसके घर paint हो रहा था, तो वो तीन रात आपके यहाँ रुका था। वो गरजा कि चैन से सोया तो promotion, वरना नौकरी गई।",
+    "see": "Same bed, straight on from the slap: Ramesh shoots up, one hand on the red handprint, and roars right into the hero's face so that the hero's hair and crooked glasses blow back. Beside the bed stands his big suitcase with splashes of dried wall paint on it. He holds up three fingers, then points from the hero to the door. The hero nods fast and swallows. On the wall hangs a paper calendar with three moons in a row"
+   },
+   {
+    "shot": "smoke",
+    "text": "आपकी बीवी गुलदाउदी जैसे सूखे फूलों के powder से कीड़े मारती थी, तो आपने वही जला दिया।",
+    "see": "Guest room: the wife, in a nightdress and shawl, taps a little yellow powder from a tin onto a beetle on the window sill, and it rolls over, legs up; dried white, daisy-like flowers hang beside her. The hero's eyes light up, he takes the tin from her hand and tips a big heap into a clay bowl of glowing coals on the stone floor. She reaches out too late: a thick cloud bursts up at the lens"
+   },
+   {
+    "shot": "yard",
+    "text": "धुएँ से मच्छर भागे, पर boss भी बाहर भागा, और अंधेरे में एक नरम तकिए पर सो गया।",
+    "see": "The mosquitoes shoot out of the window, and right behind them Ramesh stumbles out of the smoke into the moonlit courtyard, coughing, eyes streaming. Half blind, he pats a round, soft thing beside the tin water tub, smiles, lays his head on it and snores. It lies in deep shadow, only a cushion for the viewer"
+   },
+   {
+    "shot": "snake",
+    "text": "सुबह वो तकिया गोल लिपटा साँप निकला, और boss की चीख पूरे मोहल्ले ने सुनी।",
+    "see": "Pink morning light creeps over the cushion: stripes, scales, then a head lifts out of it. Ramesh and the snake open their eyes nose to nose. He screams and shoots straight up out of the picture, the snake flinches too; the hero and his wife at the door grab each other. The first moon on the calendar is crossed out"
+   },
+   {
+    "shot": "forty",
+    "text": "अगली रात आपने उसी powder की अगरबत्ती बनाई, पर वो चालीस minute में बुझ गई, और boss की नाक पकौड़ा बन गई।",
+    "see": "Kitchen table, one second: the hero rolls yellow dough under his palms into one thin straight stick as long as a hand. Cut to the guest room, second moon: it stands lit in a brass holder on the stone floor, one thin thread of smoke, a mosquito drops, legs up, and Ramesh snores. Then the glowing tip reaches the holder and goes out, the wall clock has moved forty minutes, and three mosquitoes land on his nose together: it swells up round, bumpy and red, comic, no blood. He squints at it; the hero behind him freezes"
+   },
+   {
+    "shot": "long",
+    "text": "आपने लंबी वाली बनाई, पर वो टूटकर boss के पजामे पर गिरी, और वो चीखकर पानी के tub में कूद गया।",
+    "see": "Same night. A stick as long as an arm leans out of the brass holder, lit at the high end; Ramesh, pakora nose, sits on the floor beside it. It bends and snaps in the middle, the glowing piece drops onto the seat of his striped pyjamas, his eyes grow huge. He leaps up with a howl, races past the lens trailing smoke from his seat and dives into the tin tub in the courtyard: a big splash, steam hisses, his face melts with relief. Comic, no flame, no wound"
+   },
+   {
+    "shot": "idea",
+    "text": "पानी उछला, तो वही साँप डरकर फिर गोल लिपट गया, और आपकी बीवी को idea आ गया।",
+    "see": "Same moment in the courtyard: the wave from the tub slaps down on the snake, which lies stretched out beside it, longer than the tub is wide. It jerks and winds itself up tight, head on top, offended. The wife, a towel for Ramesh in her hand, stares at the snake, then at the broken long stick in the hero's hand, and draws a circle in the air with one finger"
+   },
+   {
+    "shot": "sleep",
+    "text": "आख़िरी रात आपने लंबी अगरबत्ती भी वैसे ही लपेट दी। अब वो हवा में लटकी नहीं थी, तो टूटी नहीं, और रात भर जलती रही।",
+    "see": "Third moon. Kitchen table, low and very close: the hero's hands lead a long, soft, fresh stick round and round, his hands cover the finished shape; he shakes the plate under it and nothing breaks. Cut to the guest room: the glowing tip creeps along one bend, low and steady on a small metal stand, the whole shape never seen. Behind it the wall clock passes forty minutes and runs on; a mosquito over Ramesh's pakora nose meets the smoke and drops, legs up, and he snores; the hero and the wife at the door breathe out"
+   },
+   {
+    "shot": "name",
+    "text": "वही मच्छर वाली coil है, और असल में भी उसे लपेटने का idea एक बीवी का था।",
+    "see": "The camera rises straight up from the glowing tip and for the first time shows the whole thing from above: the green spiral on its little stand, smoke rising. The wife steps in beside it, folds her arms and grins, and the hero bows his head to her"
+   },
+   {
+    "shot": "end",
+    "text": "सुबह boss promotion का letter दे ही रहा था कि वही मच्छर उसके गाल पर बैठा, और आपका हाथ फिर उठ गया।",
+    "see": "Morning at the bed: Ramesh, rested and beaming, sits up and holds out a letter with a big gold seal to the hero. In front the last bit of the coil has just gone out. The fat mosquito from the first shot lands on the cheek with the faded handprint. The hero's smile freezes, his palm slowly rises, the wife shakes her head in panic, and the hand swings at the lens: cut straight into frame 1"
+   }
+  ],
+  "reveal": "coil",
+  "sounds": {
+   "boss": "बॉस",
+   "paint": "पेंट",
+   "promotion": "प्रमोशन",
+   "powder": "पाउडर",
+   "minute": "मिनट",
+   "tub": "टब",
+   "idea": "आइडिया",
+   "coil": "कॉइल",
+   "letter": "लेटर"
+  },
+  "description": "Boss तीन रात आपके घर रुका है, और शर्त साफ़ है: वो चैन से सोया तो promotion, वरना नौकरी गई। आपके पास बस एक अगरबत्ती है, जो चालीस minute में बुझ जाती है।\nअसल में: जापान के Eiichiro Ueyama ने 1890 में सीधी मच्छर वाली stick बेची, 1895 में उनकी पत्नी Yuki ने उसे गोल लपेटने का idea दिया, और 1902 में coil बिकने लगी। साँप वाली बात सुनी-सुनाई है, और boss की कहानी हमारी है।\nरोज़ की चीज़ों के पीछे की ऐसी ही मज़ेदार 3D कहानियों के लिए Whats Beyond 3D को subscribe कीजिए।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#invention"
+  ],
+  "tags": [
+   "mosquito coil",
+   "machhar coil kaise bani",
+   "machhar agarbatti",
+   "mosquito coil invention",
+   "mosquito coil history hindi",
+   "मच्छर वाली coil",
+   "मच्छर अगरबत्ती की खोज",
+   "kaise bana",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "whats beyond 3d"
+  ],
+  "comment": "थप्पड़, साँप वाला तकिया या नाक का पकौड़ा 😂 boss की किस हालत पर आपको सबसे ज़्यादा हँसी आई? रोज़ की चीज़ें कैसे बनीं, ये ऐसी ही मज़ेदार 3D कहानियों में देखना हो तो subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3,
+   "why": "The palm on the boss's wobbling cheek, his eyes wide open and the fat mosquito getting away in front: the whole joke in one picture, without words"
+  }
+ },
+ "lane": "b",
+ "updated": "2026-12-27T15:31:07Z",
+ "judge": {
+  "hook": "आपने मच्छर मारा, पर थप्पड़ सोते हुए boss रमेश को पड़ गया।",
+  "score": 86,
+  "scores": [
+   86,
+   77,
+   64,
+   66,
+   69,
+   62,
+   56,
+   71,
+   63,
+   65
+  ],
+  "best": 0,
+  "story": 71,
+  "why": "A slap on the sleeping boss is understood in half a second even on mute, everyone knows the mosquito slap, and the boss makes the trouble instantly personal.",
+  "change": "Cut the job line to one short threat ('चैन से सोया तो promotion, वरना नौकरी गई') and spend the saved seconds on the coil payoff, naming the real Japanese wife, Yuki Ueyama, so that the ending feels true and worth sending.",
+  "problems": [
+   {
+    "shot": "job",
+    "what": "Too much setup in one breath: paint, three nights, promotion and job threat all come right after the slap, and it is odd that the boss just goes back to sleep there."
+   },
+   {
+    "shot": "smoke",
+    "what": "'गुलदाउदी जैसे सूखे फूलों का powder' is a mouthful that the mechanic and the student do not use, and it sounds like a school lesson dropped into a comedy."
+   },
+   {
+    "shot": "yard",
+    "what": "A boss choosing to sleep outside in the dark on a random soft pillow feels made up, and nobody says why he does not feel that it is a snake."
+   },
+   {
+    "shot": "forty",
+    "what": "The jump from burning powder to making an agarbatti has no reason given, and after the snake scream this stretch feels like a slower repeat."
+   },
+   {
+    "shot": "idea",
+    "what": "The same snake turning up again beside the tub and coiling on cue is too convenient, and the link from snake to coil goes by too fast to land."
+   },
+   {
+    "shot": "sleep",
+    "what": "The line explains three things at once (coiled, not hanging, did not break) but never clearly says that coiling fits a long stick into a small space, which is the real payoff."
+   },
+   {
+    "shot": "name",
+    "what": "'असल में भी idea एक बीवी का था' is the most shareable fact but it is vague, with no name, country or year, so it sounds invented."
+   }
+  ]
+ },
+ "note": "script under the bar: story 71 of the viewer panel (needs 80)"
+}
