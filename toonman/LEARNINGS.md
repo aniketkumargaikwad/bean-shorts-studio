@@ -25,6 +25,14 @@
   So seconds 5 to 12 decide. The trouble must get worse in lines 2 and 3; no explaining, no scene setting there.
 - Likes are low (YouTube's own count: X 6, roof 8, matka 9 per 1,000 views). The last beat needs a reason to like or send it on.
 
+## Day 4 (read 27 Dec 12:40 IST)
+- Hindi flooded roof: 12,352 views after 48 h, our best film ever; it got its big pushes at 24 to 29 h and at 34 h. Hindi X: 6,619.
+  Hindi Onoda: 2,253 after 20 h with 27 likes per 1,000 views, the best like rate so far (roof 3, X 5, matka 9): a true human story gets liked.
+- What kept people (YouTube Analytics): Hindi X 76 % watched, 79 % still there at 13 s, 56 % at the end. Matka 61 %, 63 % at 12 s, 40 %.
+  X is 36 s, matka 50 s: aim for 34 to 42 s unless the story is as strong as Onoda.
+- English: ashtrays 1,246, water trough 1,257, both stopped at the first test. X 429 although 88 % was watched, so on English the subject
+  counts most. Trough, a worldwide subject, did three times as well as the Indian X.
+
 ## Small channels that broke out with the same kind of video
 - "Why Though?" (2,300 subscribers): plain questions ("Why is Mars red?") had a median near 4,800 views, none over 40,000. After it changed to
   one shape, a person doing something that looks stupid, the median was near 29,600, ten passed 40,000 and one reached 4.6 million
