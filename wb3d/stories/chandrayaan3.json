@@ -1,0 +1,317 @@
+{
+ "id": "chandrayaan3",
+ "order": 4,
+ "status": "failed",
+ "shape": "fail_ladder",
+ "topic": "You are still handing out laddoos on live TV when your lander breaks on the moon behind you, so you test the next one on Earth, at the cost of Ramesh's lunch and his new bike, until it can stop in the air and choose where to land",
+ "why": "Everybody in India remembers both evenings, and everybody knows the shame of celebrating too early. Only two workshop fails, the second bigger than the first (lunch, then the new bike), and each fix (legs, camera, tank) is needed again in the last seconds above the moon. The laddoo box, shut this time and given to Ramesh to hold, keeps the fear up and gives the last laugh",
+ "evidence": "From wb3d/ideas.json (YouTube search, 27 Dec 2026): Hindi Shorts on Chandrayaan 1-2-3 467K, on the crash of Chandrayaan-2 164K, a new one 39K in 2 days",
+ "sources": [
+  "https://www.scientificamerican.com/article/chandrayaan-3-makes-historic-touchdown-on-the-moon/",
+  "https://www.space.com/india-loses-contact-with-vikram-moon-lander-chandrayaan-2.html",
+  "https://www.nasa.gov/image-article/vikram-lander-found/",
+  "https://en.wikipedia.org/wiki/Chandrayaan-3",
+  "https://en.wikipedia.org/wiki/Chandrayaan-2",
+  "https://thewire.in/space/india-moon-lander-damaged-chandrayaan-2-launch",
+  "https://www.newsx.com/chandrayaan-3-launch-moon-additional-fuel-safety-precautions/",
+  "https://thesouthfirst.com/pti/why-isro-chose-23-august-for-the-landing-of-chandrayaan-3/",
+  "https://jatan.space/moon-monday-issue-142/",
+  "https://arxiv.org/html/2511.03594",
+  "https://aviationweek.com/defense-space/space/india-aces-lunar-landing-after-russias-mission-crashes-moon",
+  "https://www.livescience.com/space/the-moon/india-lands-on-moon-chandrayaan-3-becomes-worlds-1st-spacecraft-to-land-near-lunar-south-pole",
+  "https://businesstoday.in/technology/news/story/youtube-ceo-neal-mohan-congratulates-isro-for-getting-more-than-8-mn-concurrent-viewers-for-chandrayaan-3-landing-398533-2023-09-15",
+  "https://jatan.space/chandrayaan-3-makes-historic-touchdown/",
+  "https://swarajyamag.com/insta/with-focus-on-thorough-testing-isro-to-create-artificial-lunar-craters-to-test-chandrayaan-3-landers-sensors",
+  "https://www.currentscience.ac.in/Volumes/129/03/0267.pdf",
+  "https://www.indiatvnews.com/news/india-live-streaming-telecast-doordarshan-historic-chandrayaan-2-moon-landing-isro-vikram-pragyan-547855",
+  "https://www.oneindia.com/india/isro-adopts-failure-based-design-for-chandrayaan-3-launch-heres-why-3583119.html",
+  "https://business-standard.com/india-news/isro-plans-proper-touchdown-of-vikram-lander-even-if-sensors-engines-fail-123080800876_1.html",
+  "https://aviationweek.com/defense-space/space/indias-chandrayaan-3-will-attempt-soft-lunar-landing",
+  "https://www.deccanherald.com/amp/story/science%2Fspace%2Fexplained-why-chandrayaan-3s-soft-landing-is-difficult-isros-plan-for-safety-2656687"
+ ],
+ "facts": [
+  "Chandrayaan-2's lander: the descent was normal down to 2.1 km, then contact was lost (ISRO statement, Space.com, NPR); it hit the moon and its pieces were found later (NASA, LROC). Some data still came from about 0.33 km (Space.com)",
+  "Cause: the braking engines gave more thrust than expected, errors built up, the lander turned very fast to correct them and was brought back too late (Scientific American; Somanath in NewsX). Wikipedia also cites the failure committee's 'software glitch'; the film only tells the engine part and calls the braking engine 'brake'. 'सिर के बल' is our picture of the lost control: its exact position when it hit is not known",
+  "Launched 14 July 2023, landed 23 August 2023: 40 days (Scientific American, Wikipedia)",
+  "Legs made stronger (Wikipedia) and tested on beds of artificial moon soil (Scientific American, ISRO); more fuel in a bigger tank so it could move to another spot (Scientific American, NewsX, Deccan Herald); hazard computer much faster than before (Scientific American, Deccan Herald)",
+  "Legs really were damaged in a drop test, but on the Chandrayaan-2 lander in February 2019, before the crash (Wikipedia, The Wire): the description says so",
+  "Not in the film any more: Russia's Luna-25 crashed into the moon on 19 Aug 2023, four days before (Aviation Week)",
+  "In the last phase the lander hovered at about 150 m for about half a minute, found the ground right below unsafe and moved to a safer place beside it (Scientific American, jatan.space; plan: arXiv 2511.03594). The sources say 'unsafe', not what lay there: the line says 'ठीक नीचे उतरना ख़तरनाक था', the crater and rocks are only in our picture",
+  "Touchdown at about 0.98 m/s = 3.5 km/h (jatan.space; planned 1 m/s: arXiv 2511.03594); normal walking is about 5 km/h",
+  "India was the first country to land near the lunar south pole (Live Science, CBS). Only in the description. Always say 'near': the site is at about 69 degrees south",
+  "8 million people watched at the same time on YouTube (YouTube's CEO, Business Today): the line says 'YouTube पर'; some outlets give other peaks",
+  "ISRO dug artificial moon craters at Challakere to test Chandrayaan-3's sensors (Swarajya, Gizbot), and tested the lander's systems hanging from a tower crane (Current Science, pradx.in). The tank running dry in a test is our story: it shows why the bigger tank was needed",
+  "The first landing attempt was carried live on TV: Doordarshan's channels and others (India TV, TechRadar)",
+  "Our story, not history: the laddoos, Ramesh, his tiffin and his bike, the nights on the roof, the order of the tests. The crash seen on TV is our picture: in the real broadcast only the data stopped",
+  "Chandrayaan-3 was built 'failure-based': ISRO planned for engines and sensors going wrong again, so that it would still land (S. Somanath: Oneindia, Business Standard). Its legs were made for a touchdown at 3 m/s instead of 2 m/s (Aviation Week)",
+  "The lander steered itself in the last phase and its hazard camera looked for ground without boulders or deep craters (Scientific American, Business Today)"
+ ],
+ "hi": {
+  "title": "Live TV पर आपका lander चाँद में जा घुसा 🌕",
+  "title_gloss": "Your Lander Crashed Into the Moon on Live TV",
+  "pick": 0,
+  "reveal": "Chandrayaan-3",
+  "sounds": {
+   "lander": "लैंडर",
+   "Chandrayaan-3": "चंद्रयान थ्री",
+   "live": "लाइव",
+   "TV": "टीवी",
+   "tiffin": "टिफ़िन",
+   "brake": "ब्रेक",
+   "balance": "बैलेंस",
+   "rocket": "रॉकेट",
+   "fuel": "फ़्यूल",
+   "camera": "कैमरा",
+   "YouTube": "यूट्यूब",
+   "bike": "बाइक"
+  },
+  "hooks": [
+   {
+    "text": "आपका lander टूट गया, पर आप live TV पर जीत के लड्डू बाँटते रहे।",
+    "gloss": "Your lander broke, but you kept handing out victory laddoos on live TV.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; right in front of it the hero, his back to the screen, beams and pushes a laddoo at the lens; Ramesh beside him has seen it and freezes, mouth open",
+    "face": "the hero, proud clueless joy; Ramesh, horror",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपने live TV पर लड्डू बाँटे, और पीछे सब सिर पकड़कर बैठे थे।",
+    "gloss": "You handed out laddoos on live TV, and behind you everybody sat holding their heads.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; everybody in the room grabs their head, only the hero beams and pushes a laddoo at the lens",
+    "face": "the hero, clueless joy; everybody else, horror",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपके मुँह में जीत का लड्डू था, और live TV पर आपका lander टूट गया।",
+    "gloss": "The victory laddoo was in your mouth, and your lander broke on live TV.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; the hero spins round to it, a whole laddoo stuck in his cheek, crumbs fly at the lens",
+    "face": "the hero, cheeks full, eyes wide",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash, a choked gulp"
+   },
+   {
+    "text": "आपका lander चाँद पर टूट गया, पर आप live TV पर लड्डू बाँटते रहे।",
+    "gloss": "Your lander broke on the moon, but you kept handing out laddoos on live TV.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; right in front of it the hero, his back to the screen, beams and holds a laddoo out to a TV camera at the lens; he has noticed nothing",
+    "face": "the hero, proud clueless joy, then horror",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपका lander चाँद पर टूट गया, और आपको छोड़कर पूरे देश ने देख लिया।",
+    "gloss": "Your lander broke on the moon, and the whole country saw it except you.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; the hero waves into the TV camera with his back to it, everybody behind him holds their head",
+    "face": "the hero, a wide clueless smile",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपका lander चाँद पर टूटा, और आपका लड्डू live TV पर गले में अटक गया।",
+    "gloss": "Your lander broke on the moon, and your laddoo got stuck in your throat on live TV.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; the hero spins round and chokes, a hand on his throat, crumbs fly at the lens",
+    "face": "the hero, cheeks full, eyes wide",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash, a choked gulp"
+   },
+   {
+    "text": "आपका lander चाँद पर टूटा, और आपका दोस्त live TV पर लड्डू बाँटता रहा।",
+    "gloss": "Your lander broke on the moon, and your friend kept handing out laddoos on live TV.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; right in front of it the friend beams and holds a laddoo out to a TV camera, while the hero beside him grabs his own head, mouth open",
+    "face": "the hero, horror and shame; the friend, clueless joy",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपका lander आपके दोस्त रमेश की नई bike पर जा गिरा।",
+    "gloss": "Your lander fell on your friend Ramesh's new bike.",
+    "picture": "The lander drops out of the sky and slams onto a shiny new motorbike right at the lens, the bike folds flat, a wheel rolls at the lens; Ramesh stands beside it with the key in his hand",
+    "face": "Ramesh, mouth open, close to tears",
+    "thing": "the lander on the crushed bike",
+    "sound": "metal crunch and a dying horn"
+   },
+   {
+    "text": "आपने live TV पर माला पहनी ही थी कि आपका lander चाँद पर टूट गया।",
+    "gloss": "You had just put on the victory garland on live TV when your lander broke on the moon.",
+    "picture": "On the giant wall screen the lander slams nose first into the grey moon ground, a leg and dust fly at the lens; the hero spins round, marigolds fly off his garland",
+    "face": "the hero, a proud smile that turns into horror",
+    "thing": "the lander breaking on the moon, filling the upper half of the frame",
+    "sound": "metal crash with a deep thud"
+   },
+   {
+    "text": "आपका lander टूटकर रमेश के tiffin पर आ गिरा।",
+    "gloss": "Your lander broke and fell on Ramesh's lunch box.",
+    "picture": "The lander tips over and slams onto an open tiffin right at the lens, dal splashes over Ramesh's face, a roti still in his hand",
+    "face": "Ramesh, shock",
+    "thing": "the lander on the crushed tiffin",
+    "sound": "metal clang and a wet splat"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपका lander टूट गया, पर आप live TV पर जीत के लड्डू बाँटते रहे।",
+    "see": "Control room. From the first frame the giant wall screen, like a window onto the moon, shows the old lander slamming nose first into grey ground: dust bursts, one leg flies at the lens. Right in front of it the hero, his back to the screen, a laddoo box under his arm, beams and pushes a laddoo at the TV camera; Ramesh beside him stares at the screen, mouth open. The hero turns his head, sees the wreck, and the laddoo drops from his hand"
+   },
+   {
+    "shot": "push",
+    "text": "चाँद पर उतरते वक़्त उसका brake ज़्यादा ज़ोर से लगा, balance बिगड़ा, और वो सिर के बल जा गिरा।",
+    "see": "Seconds earlier, above the moon: the flame under the old lander, its brake, flares far too big; the lander jerks and tilts, small side flames fight in vain, its nose drops and it dives at the ground, ending in the same nose-first pose as in the first shot"
+   },
+   {
+    "shot": "earth",
+    "text": "तो अगला lander आपने पहले धरती पर ही गिराकर देखा, और वो सीधा खड़ा हो गया।",
+    "see": "Workshop yard on Earth, hot bright sun, a floor of grey test dust. The hero pulls a rope: a bare metal test lander on four thin legs drops from a crane hook, lands and stands; he raises both arms"
+   },
+   {
+    "shot": "tiffin",
+    "text": "आपका दोस्त रमेश उसकी छाँव में खाना खाने बैठा, तभी टाँग टूटी, और lander उसके tiffin पर आ गिरा।",
+    "see": "Ramesh, wiping sweat, sits down happily in the shadow of the standing lander, his open tiffin beside him; one thin leg bends and snaps, he leans away just in time, the lander tips onto the tiffin and dal splashes over his face, a roti still in his hand"
+   },
+   {
+    "shot": "camera",
+    "text": "आपने टाँगें मोटी कीं, और नीचे camera लगाया, ताकि वो गड्ढा देखते ही ख़ुद हट जाए।",
+    "see": "The hero bolts on thick legs, sparks fly, then screws a big camera under the lander's belly; he holds a moon photo full of craters under it and its lamp turns red at once. Behind him Ramesh pushes his shiny new bike to the far end of the yard, to be safe"
+   },
+   {
+    "shot": "bike",
+    "text": "वो गड्ढे से हट तो गया, पर हटते-हटते fuel ख़त्म हुआ, और वो रमेश की नई bike पर जा गिरा।",
+    "see": "The lander comes down over a dug crater, its lamp flashes red, it swings aside on its flames and drifts on across the yard; the level in its clear tank hits the bottom, the flames cough and die, and it drops like a stone onto Ramesh's new bike, which folds flat; a wheel rolls past Ramesh, the key still in his hand"
+   },
+   {
+    "shot": "tank",
+    "text": "तो आपने टंकी इतनी बड़ी कर दी कि वो हवा में रुककर भी साफ़ जगह ढूँढ सके।",
+    "see": "The hero slides a much bigger clear tank into the lander, full to the top. The lander hangs still in the air on its flames, its lamp sweeps left and right; below it Ramesh, a helmet on his head, hugs the one wheel he has left"
+   },
+   {
+    "shot": "launch",
+    "text": "फिर rocket उड़ा, और आपने चालीस रातें चाँद को देखते हुए काटीं।",
+    "see": "The rocket lifts off and fills the whole frame, fire and smoke roll at the lens. Then night in the same yard: the hero sits alone on the ground, chin on his knees, and looks up at the moon, a tiny light creeping towards it"
+   },
+   {
+    "shot": "box",
+    "text": "इस बार आपने लड्डू का डिब्बा बंद रखा, और रमेश को पकड़ा दिया।",
+    "see": "Control room, the TV camera is back. The hero looks at the open laddoo box, presses the lid shut and puts it into Ramesh's arms; Ramesh hugs it and looks down at it a little too long"
+   },
+   {
+    "shot": "down",
+    "text": "YouTube पर अस्सी लाख लोग एक साथ देख रहे थे, और इस बार lander सीधा रहा।",
+    "see": "Above the moon: the new lander, only a dark shape against the sun, comes down; its flame burns small and steady where the old one flared, and it stays upright. Control room: the hero grips the table edge, his face lit by the screen"
+   },
+   {
+    "shot": "stop",
+    "text": "पर camera ने देखा कि ठीक नीचे उतरना ख़तरनाक था, और वो हवा में ही रुक गया।",
+    "see": "From the lander's belly looking down: a dark crater and rocks right below, the lamp flashes red. The flames hold it still in the air, dust streams away. Control room: everybody freezes, Ramesh's hand stops on the lid of the box"
+   },
+   {
+    "shot": "touch",
+    "text": "किसी ने साँस तक नहीं ली। वो धीरे से बगल में खिसका, और अपनी मोटी टाँगों पर खड़ा हो गया।",
+    "see": "One full beat of silence: frozen faces in the control room. The lander slides sideways, its shadow creeps over the crater rim while the level in the big tank sinks; the lamp turns green, the thick legs sink into the dust, squeeze and hold, the flame goes out"
+   },
+   {
+    "shot": "name",
+    "text": "वो Chandrayaan-3 था, और पूरा देश एक साथ उछल पड़ा।",
+    "see": "The camera pulls back and for the first time the whole golden lander stands upright in the low sun, the Earth above the horizon; in the control room everybody jumps up, the hero with both arms in the air"
+   },
+   {
+    "shot": "end",
+    "text": "फिर आपने live TV पर डिब्बा खोला, तो वो ख़ाली था, और रमेश के गाल फूले हुए थे।",
+    "see": "Control room, the same TV camera light and place as in the first shot. The hero proudly opens the laddoo box to the camera: only crumbs. He slowly turns his head: Ramesh stands there with full round cheeks, chews once and stops. Everybody laughs; behind them on the wall screen the golden lander stands upright, exactly where the first shot showed the crash"
+   }
+  ],
+  "description": "आप live TV पर लड्डू बाँट रहे थे, और पीछे आपका lander चाँद पर टूट गया। इसलिए अगला वाला आपने पहले धरती पर ही गिराकर देखा।\nअसल में: Chandrayaan-3 को ISRO की team ने बनाया, और वो 23 August 2023 को चाँद के south pole के पास उतरा। Lander की टाँगें test में सच में ख़राब हुई थीं, पर 2019 में, Chandrayaan-2 के उड़ने से पहले। लड्डू, tiffin, bike, रमेश और test के हादसे हमारी कहानी के हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "hashtags": [
+   "#shorts",
+   "#chandrayaan3",
+   "#isro",
+   "#3danimation",
+   "#hindifacts"
+  ],
+  "tags": [
+   "chandrayaan 3 hindi",
+   "chandrayaan 3 landing",
+   "chandrayaan 2 crash",
+   "isro hindi",
+   "vikram lander",
+   "chandrayaan 3 story hindi",
+   "moon landing india",
+   "chandrayaan 2 vs 3",
+   "3d animation hindi",
+   "space facts hindi",
+   "चंद्रयान 3",
+   "चाँद पर भारत",
+   "whats beyond 3d"
+  ],
+  "comment": "Chandrayaan-3 जब चाँद पर उतरा, तब आप कहाँ थे? 🌕 यहाँ रोज़ एक नई 3D कहानी आती है, और हर कहानी में सब कुछ आप ही करते हैं, इसलिए अच्छी लगी तो subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3,
+   "why": "the breaking lander fills the picture while the hero, his back to it, still smiles with his laddoo: the joke is understood without a word"
+  }
+ },
+ "lane": "b",
+ "updated": "2026-12-27T08:31:09Z",
+ "judge": {
+  "hook": "आपका lander टूट गया, पर आप live TV पर जीत के लड्डू बाँटते रहे।",
+  "score": 70,
+  "scores": [
+   70,
+   58,
+   66,
+   75,
+   68,
+   60,
+   55,
+   73,
+   52,
+   64
+  ],
+  "best": 3,
+  "story": 71,
+  "why": "Handing out victory laddoos in front of your own crash is instantly funny and embarrassing, but without the word चाँद the picture has to do the explaining, so number 3 is the same joke told more clearly.",
+  "change": "Switch to hook 3 and show a crater tipping the lander over in a test before the camera is added, so every fix answers a failure we saw and the hover at the end feels earned.",
+  "problems": [
+   {
+    "shot": "hook",
+    "what": "The line never says चाँद, so the mother in Pune hears the English word 'lander' and does not know what broke until the second sentence."
+   },
+   {
+    "shot": "push",
+    "what": "Brake, balance and falling head first are packed into one sentence right after the joke, and it sounds like a news explainer just when a thumb is ready to swipe."
+   },
+   {
+    "shot": "earth",
+    "what": "The lander stands up fine on the first test, so there is no tension, and 'धरती पर ही गिराकर देखा' does not say how or from where it was dropped."
+   },
+   {
+    "shot": "tiffin",
+    "what": "A leg snapping by itself just as Ramesh sits down to eat feels made up for the joke, because nothing caused it."
+   },
+   {
+    "shot": "camera",
+    "what": "The camera is said to dodge a crater, but no crater has caused trouble yet, so this fix answers a problem we never saw."
+   },
+   {
+    "shot": "tank",
+    "what": "This is the third fix in a row with the same 'it broke, so you changed it' beat and no joke of its own, so the middle starts to feel like a list."
+   },
+   {
+    "shot": "launch",
+    "what": "Forty nights of looking at the moon is a flat pause with no gag or danger, and the student would swipe here."
+   },
+   {
+    "shot": "stop",
+    "what": "'ठीक नीचे उतरना ख़तरनाक था' is vague; say there was a big crater or rocks right below, so the earlier crater test pays off."
+   },
+   {
+    "shot": "name",
+    "what": "'वो Chandrayaan-3 था' lands as a school-lesson label, since most Indian viewers guessed it long before."
+   },
+   {
+    "shot": "end",
+    "what": "The empty box and Ramesh's full cheeks are a warm, funny payoff that people would share, but it works only if the box handover is clearly seen earlier."
+   }
+  ]
+ },
+ "note": "script under the bar: judge 70 (needs 80); story 71 of the viewer panel (needs 80)"
+}
