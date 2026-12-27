@@ -1,7 +1,7 @@
 {
  "id": "chickengun",
  "order": 12,
- "status": "rendering",
+ "status": "queued",
  "series": "planes",
  "topic": "Why engineers fire chickens at new planes",
  "why": "A chicken shot at a brand-new plane looks mad in the first second and needs no knowledge from any country. Everybody can feel the belly flop, and 'they really fire chickens at planes' is a fact people send to a friend. Our ashtray story, also about planes, held viewers well (68 % watched)",
@@ -167,7 +167,7 @@
   "comment": "Rob really should have checked the freezer 😅 What's the worst thing you ever forgot to thaw? Subscribe if you like strange jobs that turn out to have a good reason 🐔"
  },
  "listened": "2026-12-27T01:19:30Z",
- "updated": "2026-12-27T02:49:51Z",
+ "updated": "2026-12-27T04:27:45Z",
  "voice_characters": {
   "en": 749
  },
@@ -249,14 +249,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -333,6 +325,149 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 85,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 86,
+    "story": 87,
+    "picture": 86,
+    "detail": 82,
+    "sound": 85,
+    "subtitles": 85
+   },
+   "why": [],
+   "verdict": "Publishable: the hook is strong and on-topic, the mechanism is clear, the joke loops, and I found no hard-rule break in the sampled frames, only small staging flaws. Sound is scored from the supplied measurements only.",
+   "best": "The opening puts a huge chicken, the cannon and the gift-wrapped new plane on screen from the first frame, and the frozen-chicken ending runs straight back into it.",
+   "improve": [
+    "Show the pink plastic bulging clearly from the side at 29 to 30 s, with the chicken pushed back, so the mechanism reads without the words.",
+    "Make the PLASTIC label at 24.75 s as large as the GLASS label and hold both longer.",
+    "Draw visible arms to the ice block at 35 to 36.5 s.",
+    "Give the chicken visible travel, spin or stretch during the first 1.2 s.",
+    "Keep the pale chicken clear of the small white subtitle words, or give those words a stronger dark outline."
+   ],
+   "faults": [
+    {
+     "t": 0.0,
+     "serious": false,
+     "rule": "H1",
+     "what": "The big chicken hangs in almost the same place in front of the cannon until about 1.2 s; only the smoke, faces and camera move, so the shot reads as a hover more than a blast."
+    },
+    {
+     "t": 0.2,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white words 'Bob fired a' sit on the lower edge of the pale chicken, so contrast is weak on the first words."
+    },
+    {
+     "t": 0.4,
+     "serious": false,
+     "rule": "C3",
+     "what": "The small white words 'Bob fired a' sit on the lower edge of the pale chicken, which weakens their contrast."
+    },
+    {
+     "t": 0.6,
+     "serious": false,
+     "rule": "H4",
+     "what": "The chicken hangs in almost the same place and pose from 0.0 to about 1.2 s while only the smoke, faces and camera move, so the shot feels briefly paused instead of explosive."
+    },
+    {
+     "t": 7.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The chicken hovers with its wing tip touching Rob while the board reads 350 miles an hour; the wind effect sells the speed, but it looks more like a poke than a fast bird."
+    },
+    {
+     "t": 7.5,
+     "serious": false,
+     "rule": "P3",
+     "what": "The chicken doing 350 miles an hour floats level with its wing tip touching Rob for over a second; only wind lines and blown hair suggest speed."
+    },
+    {
+     "t": 14.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "The pilot's legs are hidden by the seat and only small feet stick out at its sides, so the sitting pose looks slightly wrong."
+    },
+    {
+     "t": 24.75,
+     "serious": false,
+     "rule": "P9",
+     "what": "The PLASTIC label is tiny beside the GLASS label, although the plastic is the key to the explanation."
+    },
+    {
+     "t": 24.75,
+     "serious": false,
+     "rule": "C3",
+     "what": "The PLASTIC label is much smaller than the GLASS label and hard to read on a phone, although plastic is the key to the explanation."
+    },
+    {
+     "t": 29.25,
+     "serious": false,
+     "rule": "P4",
+     "what": "On 'the plastic stretches' the squashed chicken and front frame hide most of the pink layer, so the bulge that explains the trick is hard to see."
+    },
+    {
+     "t": 31.5,
+     "serious": false,
+     "rule": "P9",
+     "what": "The subtitle 'And by law' overlaps the bottom edge of the rule book, making the middle of the frame crowded."
+    },
+    {
+     "t": 36.0,
+     "serious": false,
+     "rule": "P3",
+     "what": "Rob's black hands sit at the edges of the ice block with no clear arms joining them to his body, so they look slightly detached."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 10.58 vs median 6.05 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "26 cuts, longest shot 3.2s, cuts in first 2 s: 2"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [85 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1272 frames, black patches at: none"
+    }
+   },
+   "seconds": 42.43,
+   "at": "2026-12-27T04:27:45Z"
   }
  }
 }
