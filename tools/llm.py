@@ -130,7 +130,7 @@ def ask(prompt, role="write", images=(), max_tokens=None, system=None):
             if code in (401, 402):
                 raise Unavailable(f"OpenRouter refused the key ({code}): {err[:200]}")
             last = f"{code} from {', '.join(g)}: {err[:200]}"
-            log(f"{role}: no answer from {', '.join(g)} ({code})")
+            log(f"{role}: no answer from {', '.join(g)} ({code}): {err[:160]}")
         if rnd < 3:
             time.sleep(45 * (rnd + 1))
     raise Unavailable(f"no free model answered ({last})")

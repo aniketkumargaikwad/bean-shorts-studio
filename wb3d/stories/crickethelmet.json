@@ -223,86 +223,23 @@
  "lane": "a",
  "updated": "2026-12-28T12:18:31Z",
  "build": {
-  "rounds": 7,
+  "rounds": 6,
   "fixes": 6,
-  "faults": [
-   "frame 15 (P4): Hero's face/glasses disappear or glitch during the cap snap animation.",
-   "frame 66 (P2): The hero's legs and body appear to clip through the ground or lack proper weight when falling.",
-   "frame 72 (P4): The hero is not wearing his glasses in this shot, breaking character continuity.",
-   "frame 141 (P4): The hero is missing glasses during the slow-motion ball hit.",
-   "frame 150 (P2): The hero's hands/arms are clipping through the red cap pieces.",
-   "frame 156 (P2): The hero's hands are floating near the cap without a solid grip connection.",
-   "frame 204 (P2): Extreme motion blur/glitch where the character's limbs are disconnected from the body.",
-   "frame 348 (P2): Extreme motion blur makes the character unidentifiable; looks like a rendering error.",
-   "frame 474 (P2): Character is flying/floating in mid-air without a natural physics trajectory; looks like a 'jump' rather than a fall.",
-   "frame 510 (P2): Body is awkwardly posed on the ground, looks like it's sinking into the pitch.",
-   "frame 636 (P2): The hero's hand is clipping through the pot while he lifts it.",
-   "frame 738 (P2): The hero's head/body is extremely blurred and lacks a clear connection to the movement.",
-   "frame 930 (P4): The character being helped (Ramesh) has no glasses, but the hero is inconsistent in his own appearance throughout the hospital scene.",
-   "frame 1038 (P2): The camera/shot is extremely blurry and poorly composed, looking like a mistake rather than a stylistic choice.",
-   "frame 1158 (P2): The character's arm is clipping through the orange cover while sawing.",
-   "frame 1260 (P2): The hero's legs/feet are not properly planted or are clipping through the ground during the walk.",
-   "frame 1446 (P2): The ball's movement/streak is disconnected from the physics of the scene.",
-   "frame 1524 (P2): The character in the background is floating/clipping through the stadium structure.",
-   "frame 1572 (P2): The ball hit effect is a flat 2D spark overlay that doesn't integrate with the 3D environment.",
-   "frame 1686 (P2): The camera is inside an object/highly distorted blur.",
-   "frame 1770 (P2): The hero's head/movement is extremely blurred, losing all facial expression/identity.",
-   "frame 1878 (P2): The character is floating/not properly grounded in the stadium shot.",
-   "frame 1914 (P2): The character in the background is floating/uncanny movement.",
-   "frame 1944 (P2): The background characters are clipping through the stadium railings.",
-   "frame 1956 (P2): The character is floating in the background.",
-   "hook scored 70, needs 82",
-   "picture scored 65, needs 78",
-   "people scored 60, needs 78"
-  ],
+  "faults": [],
   "last": {
    "scores": {
-    "hook": 70,
-    "story": 85,
-    "picture": 65,
-    "people": 60
+    "hook": 82,
+    "story": 80,
+    "picture": 78,
+    "people": 74
    },
    "faults": [
-    "frame 15 (P4): Hero's face/glasses disappear or glitch during the cap snap animation.",
-    "frame 66 (P2): The hero's legs and body appear to clip through the ground or lack proper weight when falling.",
-    "frame 72 (P4): The hero is not wearing his glasses in this shot, breaking character continuity.",
-    "frame 141 (P4): The hero is missing glasses during the slow-motion ball hit.",
-    "frame 150 (P2): The hero's hands/arms are clipping through the red cap pieces.",
-    "frame 156 (P2): The hero's hands are floating near the cap without a solid grip connection.",
-    "frame 204 (P2): Extreme motion blur/glitch where the character's limbs are disconnected from the body.",
-    "frame 348 (P2): Extreme motion blur makes the character unidentifiable; looks like a rendering error.",
-    "frame 474 (P2): Character is flying/floating in mid-air without a natural physics trajectory; looks like a 'jump' rather than a fall.",
-    "frame 510 (P2): Body is awkwardly posed on the ground, looks like it's sinking into the pitch.",
-    "frame 636 (P2): The hero's hand is clipping through the pot while he lifts it.",
-    "frame 738 (P2): The hero's head/body is extremely blurred and lacks a clear connection to the movement.",
-    "frame 930 (P4): The character being helped (Ramesh) has no glasses, but the hero is inconsistent in his own appearance throughout the hospital scene.",
-    "frame 1038 (P2): The camera/shot is extremely blurry and poorly composed, looking like a mistake rather than a stylistic choice.",
-    "frame 1158 (P2): The character's arm is clipping through the orange cover while sawing.",
-    "frame 1260 (P2): The hero's legs/feet are not properly planted or are clipping through the ground during the walk.",
-    "frame 1446 (P2): The ball's movement/streak is disconnected from the physics of the scene.",
-    "frame 1524 (P2): The character in the background is floating/clipping through the stadium structure.",
-    "frame 1572 (P2): The ball hit effect is a flat 2D spark overlay that doesn't integrate with the 3D environment.",
-    "frame 1686 (P2): The camera is inside an object/highly distorted blur.",
-    "frame 1770 (P2): The hero's head/movement is extremely blurred, losing all facial expression/identity.",
-    "frame 1878 (P2): The character is floating/not properly grounded in the stadium shot.",
-    "frame 1914 (P2): The character in the background is floating/uncanny movement.",
-    "frame 1944 (P2): The background characters are clipping through the stadium railings.",
-    "frame 1956 (P2): The character is floating in the background.",
-    "hook scored 70, needs 82",
-    "picture scored 65, needs 78",
-    "people scored 60, needs 78"
+    "people scored 74, needs 78"
    ],
    "minor": [],
-   "improve": [
-    "Fix character continuity: Ensure the hero wears his glasses in every single shot without exception.",
-    "Improve physics: Ground all characters properly so they do not appear to float or sink into the pitch/floor.",
-    "Clean up clipping: Fix the hands and objects (pot, cap, saw) clipping through the character's bodies.",
-    "Refine motion blur: Replace 'glitchy' motion blur with intentional, clean cinematic motion blur to avoid looking like a technical error.",
-    "Stabilize transitions: The jumps between scenes (like the hospital to the workshop) need smoother camera movements to maintain the 'flowing camera' rule."
-   ],
-   "verdict": "The visual narrative is strong and follows the script well, but significant character consistency and technical animation errors drag the quality down.",
-   "at": "2026-12-28T09:23:29Z"
+   "improve": [],
+   "verdict": "review 6; review 7 (a small model that could not read the sheets) was thrown away"
   },
-  "fix_first": true
+  "fix_first": false
  }
 }

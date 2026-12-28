@@ -221,30 +221,74 @@ def desk(s):
 STEP = 6
 
 
+def scene_keys(i):
+    """What the picture of each scene depends on: its own file, and everything the scenes share."""
+    J = FILM / f"3D-leg/films/{i}.json"; S = json.loads(J.read_text(encoding="utf-8"))["scenes"]; D = FILM / "3D-leg/blender"; own = {f"{x[0]}.py" for x in S}; h = hashlib.sha256(J.read_bytes())
+    for p in sorted(D.glob("*.py")):
+        if p.name not in own: h.update(p.name.encode() + p.read_bytes())
+    return {x[0]: [x[1], x[2], hashlib.sha256(h.digest() + (D / f"{x[0]}.py").read_bytes()).hexdigest()] for x in S}
+
+
+def stale(i, O, fr):
+    p = O / "keys.json"; old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; p.unlink(missing_ok=True); K = scene_keys(i)
+    same = [(a, z) for n, (a, z, k) in K.items() if old.get(n) == [a, z, k]]; new = [f for f in fr if not (any(a <= f <= z for a, z in same) and (O / f"{f:05d}.jpg").exists())]
+    for f in new: (O / f"{f:05d}.jpg").unlink(missing_ok=True)
+    return new
+
+
+def remember(i, O):
+    (O / "keys.json").write_text(json.dumps(scene_keys(i)), encoding="utf-8")
+
+
 def preview(s):
     """Every 6th frame, small, on sheets with the spoken words, for the reviewer."""
-    i = s["id"]; total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]; O = FILM / "out/preview"; shutil.rmtree(O, ignore_errors=True); fr = sorted(set(range(0, total, STEP)) | set(range(0, 48, 3))); t = time.monotonic()
-    sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", FILM / "3D-leg/blender/film_any.py", "--", "render", ",".join(map(str, fr)), 28, 8, O, env={"FILM": i}, timeout=int(max(600, left() - 25 * 60)))
-    log(f"preview: {len(fr)} frames in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
+    i = s["id"]; total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]; O = FILM / "out/preview"; O.mkdir(parents=True, exist_ok=True); fr = sorted(set(range(0, total, STEP)) | set(range(0, 48, 3))); t = time.monotonic()
+    want = stale(i, O, fr)   # frames of scenes that did not change since the last preview of this run are kept
+    if want: sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", FILM / "3D-leg/blender/film_any.py", "--", "render", ",".join(map(str, want)), 28, 8, O, env={"FILM": i}, timeout=int(max(600, left() - 25 * 60)))
+    remember(i, O); log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
     for a in range(0, len(fr), 20):
         n += 1; q = fr[a:a + 20]; sh("montage", *sum((["-label", str(f), str(O / f"{f:05d}.jpg")] for f in q), []), "-geometry", "300x533+4+4", "-tile", "5x", "-quality", 88, R / f"sheet{n}.jpg")
-    return R, n, B
+    rclone("copy", R, f"{WORK}/{i}/review", check=False)   # private: the sheets of the last preview, to look at
+    return R, [fr[a:a + 20] for a in range(0, len(fr), 20)], B
 
 
-def look(s, R, n, B):
-    says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B)
-    r = tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
-Look with Read at every sheet: {', '.join(f'sheet{k + 1}.jpg' for k in range(n))}. The frame number stands under each picture (30 frames = 1 second).
+PART = 5   # sheets per request: with all 17 in one the good free models refused (422) and a small one guessed 28 faults (28 Dec 2026)
+
+
+def look(s, R, sheets, B):
+    says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]; got = []
+    for no, part in enumerate(parts, 1):
+        of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]
+        got.append((a, z, len(part), tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
+Look with Read at every sheet: {', '.join(f'sheet{k + 1}.jpg' for k in part)}. You see part {no} of {of} of the film, frames {a} to {z}; other reviewers see the rest, so judge only what is on these sheets and never call something missing that belongs to other frames. The frame number stands under each picture (30 frames = 1 second).
 WHAT THE VOICE SAYS, with frames:
 {says}
 THE FAMOUS THING (must not be seen or hinted at before the last two lines): {s['hi'].get('reveal')}
 THE QUALITY BAR:
 {(HOME / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 Score 0-100: hook, story (does the picture tell it without sound), picture (rich places, light, composition), people (poses, hands, faces, nobody floats). 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Name every fault with its frame; "serious" = breaks a hard rule or a normal viewer notices it. No politeness, no invented faults.
-JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500)
-    sc = {c: int(r.get(c, 0)) for c in ("hook", "story", "picture", "people")}
-    F = [f"frame {f['frame']} ({f.get('rule', '')}): {f['what']}" for f in r.get("faults", []) if f.get("serious")] + [f"{c} scored {v}, needs {82 if c == 'hook' else 78}" for c, v in sc.items() if v < (82 if c == "hook" else 78)]
-    return {"scores": sc, "faults": F, "minor": [f"frame {f['frame']}: {f['what']}" for f in r.get("faults", []) if not f.get("serious")][:8], "improve": r.get("improve", []), "verdict": r.get("verdict")}
+JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500)))
+    return merge(got)
+
+
+def merge(got):
+    """One verdict out of the parts: the hook is judged where the film starts, the other scores are averaged by length, and a fault at a
+    frame that reviewer was not shown is dropped."""
+    n = sum(g[2] for g in got); sc = {c: round(sum(int(r.get(c) or 0) * k for _, _, k, r in got) / n) for c in ("story", "picture", "people")}; sc = {"hook": int(got[0][3].get("hook") or 0), **sc}
+    L = [f for a, z, _, r in got for f in r.get("faults") or [] if isinstance(f, dict) and f.get("what") and re.fullmatch(r"\d+", str(f.get("frame"))) and a <= int(f["frame"]) <= z]
+    F = [f"frame {f['frame']} ({f.get('rule', '')}): {f['what']}" for f in L if f.get("serious")] + [f"{c} scored {v}, needs {82 if c == 'hook' else 78}" for c, v in sc.items() if v < (82 if c == "hook" else 78)]
+    return {"scores": sc, "faults": F, "minor": [f"frame {f['frame']}: {f['what']}" for f in L if not f.get("serious")][:8], "improve": [x for *_, r in got for x in r.get("improve") or []][:8], "verdict": " | ".join(str(r.get("verdict") or "") for *_, r in got)}
+
+
+def keep_best(s, r):
+    """The best reviewed version stays on Drive; when a repair made the film clearly worse, the best one and its faults come back."""
+    i, b = s["id"], s["build"]; avg = sum(r["scores"].values()) / 4; best = b.get("best"); drop = best and best["avg"] - avg
+    if not best or avg >= best["avg"]:
+        pack(i); rclone("copyto", ROOT / "story.tgz", f"{WORK}/{i}/story-best.tgz"); b["best"] = {"avg": avg, "round": b["rounds"], "faults": r["faults"], "minor": r["minor"]}
+    elif drop >= 6:
+        rclone("copyto", f"{WORK}/{i}/story-best.tgz", ROOT / "best.tgz"); sh("tar", "xzf", ROOT / "best.tgz", "-C", FILM); log(f"the repair made it worse ({avg:.0f} after {best['avg']:.0f}): back to the version of review {best['round']}")
+        return best["faults"], best["minor"]
+    return r["faults"], r["minor"]
 
 
 EDIT = re.compile(r"<<<FIND>>>\r?\n(.*?)\r?\n<<<REPLACE>>>\r?\n(.*?)\r?\n?<<<END>>>", re.S)
@@ -317,8 +361,10 @@ def build(s):
         elif b.get("fix_first") and b["faults"]: faults = b["faults"]
         else:
             if left() < 75 * 60: pack(i); raise Limit("no time left for a preview, the next run carries on")
+            __import__("llm")._guard()   # no half hour of preview when nobody can review it today
             r = look(s, *preview(s)); b["rounds"] += 1; b["last"] = {**r, "at": now()}; faults = r["faults"]; log(f"review {b['rounds']}: {r['scores']}, {len(faults)} faults: {r['verdict']}")
             if not faults: b["faults"], b["fix_first"] = [], False; save(s); pack(i); return
+            faults, b["last"]["minor"] = keep_best(s, r)
         b["faults"], b["fix_first"] = faults, True; save(s); pack(i)
         if b["rounds"] >= MAX_ROUNDS or b["fixes"] >= 20:
             s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s); raise RuntimeError(s["note"])
