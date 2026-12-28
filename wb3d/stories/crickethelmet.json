@@ -221,62 +221,54 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-28T04:07:07Z",
+ "updated": "2026-12-28T05:41:43Z",
  "build": {
-  "rounds": 3,
-  "fixes": 3,
+  "rounds": 4,
+  "fixes": 4,
   "faults": [
-   "frame 1572 (P2): The incoming ball's thick red streak runs straight across the hero's cover and head. It reads as another hit on the head, not a ball met by the bat, and the ball never visibly touches the bat before the star burst at 1578.",
-   "frame 1938 (P2): 1938-1962: the blue helmet is not really held. A grey stump, apparently his forearm or sleeve, shows inside the shell, and the hand sits separately at the grille, so the arm seems to run through the helmet.",
-   "frame 1980 (P2): 1974-1986: in the closing close-up his cropped arm hangs in the upper left with a skin-coloured patch at the elbow, as if it breaks through the sleeve. The wrist is sharply bent over the gold bar. This is the last picture the viewer keeps.",
-   "frame 618 (P2): 588-630: his fingers appear on the inner wall of the pot while the hands are outside it, so they seem to go through the steel. At 618-624 the open pot faces the lens and this is in the centre of the picture.",
-   "frame 78 (S2): 78-108: the blurred spectator behind the woman in magenta seems to wear a round white shell with a red front, which reads as a white helmet long before the reveal. It is seen again at 1314-1332, where it looks more like a cap.",
-   "frame 1638 (P2): 1638-1680: the bowler stands so close that his foot and lower leg run into the hero's foot. The pose is held for over a second with the feet in full view.",
-   "hook scored 81, needs 82",
-   "picture scored 77, needs 78",
-   "people scored 68, needs 78"
+   "frame 870 (P2): From 870 to 900 the ball with its fire trail hangs almost still beside Ramesh's jaw for about a second while he looks at the lens. It reads as a frozen ball, not a fast one, and the hit loses its force.",
+   "frame 972 (S2): Suresh lifts an orange dome off his head right after a bike accident. With the bent wheel on his lap, this is plainly a bike helmet about 24 s before the reveal. The script needs the cover, but seeing it worn and taken off gives the answer away.",
+   "frame 1380 (P2): From 1380 to 1410 the hero's fist is held in front of his shoulder, beside or just below the strap end. It does not visibly grip or pull the strap, so the 'pulls it tight' action fails in a large close shot.",
+   "frame 1938 (P4): From 1938 to 1962 the hero's head is tipped back, with hair and glasses in a dark tangle over his eyes. The face looks distorted and the planned proud smile does not read in his last appearance.",
+   "people scored 72, needs 78"
   ],
   "last": {
    "scores": {
-    "hook": 81,
-    "story": 82,
-    "picture": 77,
-    "people": 68
+    "hook": 84,
+    "story": 84,
+    "picture": 80,
+    "people": 72
    },
    "faults": [
-    "frame 1572 (P2): The incoming ball's thick red streak runs straight across the hero's cover and head. It reads as another hit on the head, not a ball met by the bat, and the ball never visibly touches the bat before the star burst at 1578.",
-    "frame 1938 (P2): 1938-1962: the blue helmet is not really held. A grey stump, apparently his forearm or sleeve, shows inside the shell, and the hand sits separately at the grille, so the arm seems to run through the helmet.",
-    "frame 1980 (P2): 1974-1986: in the closing close-up his cropped arm hangs in the upper left with a skin-coloured patch at the elbow, as if it breaks through the sleeve. The wrist is sharply bent over the gold bar. This is the last picture the viewer keeps.",
-    "frame 618 (P2): 588-630: his fingers appear on the inner wall of the pot while the hands are outside it, so they seem to go through the steel. At 618-624 the open pot faces the lens and this is in the centre of the picture.",
-    "frame 78 (S2): 78-108: the blurred spectator behind the woman in magenta seems to wear a round white shell with a red front, which reads as a white helmet long before the reveal. It is seen again at 1314-1332, where it looks more like a cap.",
-    "frame 1638 (P2): 1638-1680: the bowler stands so close that his foot and lower leg run into the hero's foot. The pose is held for over a second with the feet in full view.",
-    "hook scored 81, needs 82",
-    "picture scored 77, needs 78",
-    "people scored 68, needs 78"
+    "frame 870 (P2): From 870 to 900 the ball with its fire trail hangs almost still beside Ramesh's jaw for about a second while he looks at the lens. It reads as a frozen ball, not a fast one, and the hit loses its force.",
+    "frame 972 (S2): Suresh lifts an orange dome off his head right after a bike accident. With the bent wheel on his lap, this is plainly a bike helmet about 24 s before the reveal. The script needs the cover, but seeing it worn and taken off gives the answer away.",
+    "frame 1380 (P2): From 1380 to 1410 the hero's fist is held in front of his shoulder, beside or just below the strap end. It does not visibly grip or pull the strap, so the 'pulls it tight' action fails in a large close shot.",
+    "frame 1938 (P4): From 1938 to 1962 the hero's head is tipped back, with hair and glasses in a dark tangle over his eyes. The face looks distorted and the planned proud smile does not read in his last appearance.",
+    "people scored 72, needs 78"
    ],
    "minor": [
-    "frame 534: 534-540: black bits of hair poke through the towel on his face and look like dirt or holes.",
-    "frame 666: 660-672: the bat blade sticks out behind his shoulder and the blue handle comes out in front at the waist, with no visible hand on it. It looks pushed through his body instead of resting on his shoulder.",
-    "frame 1014: 1008-1032: the bent wheel stands upright in front of Suresh with hardly any visible support. One hand is on his head or in the air, the other is cut off at the frame edge.",
-    "frame 132: 132-144: the ball hangs below the bowler's fingertips instead of lying in his hand, and the rubbing on the trousers is not readable.",
-    "frame 54: The cap halves fly out past the camera at 33-36, then one is back beside his head at 54 and drops to the pitch at 60. The flight path does not connect.",
-    "frame 1068: 1062-1086: the blow is a black and yellow striped block that rests on the cover for almost a second. It looks like a press, not a hit from a fall, and the crack looks like a black scribble lying on the shell.",
-    "frame 366: 360-462: once the cap is on, the towel is a smooth white ring without stripes or folds. It looks like a plastic rim, and the cap looks like a hard bowler hat, so the towel joke gets weaker.",
-    "frame 168: 162-198: the hero holds the two cap halves in almost the same pose for over a second, right after the nearly frozen crowd shot at 78-108. The pace drops directly after the hook."
+    "frame 15: The cap is split open at 9-12, looks almost whole again at 15 with hair poking through above the brim, and is in two flying halves at 18. The break jumps instead of flowing.",
+    "frame 18: From 18 to 27 the hero's open mouth shows small separate teeth like fangs and the face looks twisted. This is in the first second, where the face must carry the shock.",
+    "frame 78: The boy's orange flag stands upright at 78-84, is gone from his hand at 90 and is a blur at the lower right at 96. The drop is hard to read and looks like a vanishing prop.",
+    "frame 186: From 186 to 198 the hero's eyes are half closed and rolled, with bared teeth. He looks drowsy or angry, not shocked about his torn cap.",
+    "frame 276: From 276 to 288 the ball covers the bowler's face and then his whole upper body. It works as a fly-past, but the speed is not felt because there is no streak, although the plan asks for one.",
+    "frame 294: The cut from the giant ball lands on an extreme close view of towel and cap at the hero's belly, with no head in frame. For a moment the viewer does not know what is shown.",
+    "frame 456: From 450 to 462 the hero bares clenched teeth under half-closed eyes. The expression is unclear: neither proud nor afraid before the next ball.",
+    "frame 486: The hero is stretched out horizontally in the air at stump height, far above the ground, after a ball to the cap. The fall looks weightless, as if he were lifted on a wire."
    ],
    "improve": [
-    "Bring the ball at 1566-1578 in from the front, below head height, and show one clear frame of contact on the bat before the burst.",
-    "Rebuild the last scene: helmet clearly under the arm with the hand around the shell, the other arm relaxed and off the case, and no arm in the final close-up of the red mark.",
-    "Put the hands on the outside of the pot with only the thumbs over the rim.",
-    "Change the headgear of the blurred spectator to hair or a coloured turban, and give the woman in the stands a different face and clothes from the wife.",
-    "Move the bowler half a step away from the hero in the begging scene. Ramesh with his bandage could join the group to close his story.",
-    "Show the towel in the cap with stripes, folds and a loose hanging end.",
-    "Make the blow in the cutaway fast with an instant rebound, and draw the crack as a thin split that grows and stops.",
-    "Shorten the holds at 78-108, 162-198 and 1380-1410, or add a small action such as a trembling lip, a dropped flag or a visible tug on the strap.",
-    "Let Amiss walk in or tap his helmet from his first frame so the last line starts with movement."
+    "Bring the ball to Ramesh's jaw in 4 to 6 frames with a real streak, or make the slow motion obvious with clear ball movement and a growing look of fear. Keep the contact and the head snap in frame.",
+    "Do not show the orange cover on Suresh's head. Start with the bent wheel and his unhurt head, then reveal the scratched cover on the bed as an unknown lump.",
+    "Rebuild the last hero shot: head level, hair off the glasses, eyes open, a clear warm smile, and a closer frame with the case beside his face.",
+    "Close the fingers around the strap and move strap and hand together. Fix the grip on the pot and the hands on the fielder's thighs in the same way.",
+    "Repair the hero's mouth shapes at 18-27, 186-198, 450-462 and 1794-1818: a clean row of teeth, eyes fully open for shock, raised cheeks for a smile.",
+    "Let the cap split continuously from 6 to 18, without the nearly whole cap at 15.",
+    "Replace the striped block with a recognisable piece of road or kerb, and keep the head green once it has turned green.",
+    "Turn the hero's face towards the camera when he reaches Ramesh, so that his fear is visible.",
+    "Put Suresh in his khaki clothes into the begging group, frame it tighter, and add a new action about every second, such as a tug at the cover or the hero turning away."
    ],
-   "verdict": "The story is clear without sound, with a strong accident hook, four different fails and a good helmet reveal, but hands and props going through each other, a ball that seems to hit the hero's head before the six and a broken last scene keep it below the bar.",
-   "at": "2026-12-28T02:23:09Z"
+   "verdict": "A clear, varied story that reads without sound and has a strong first frame and reveal, but the ball hanging beside Ramesh's jaw, stiff or wrong faces and several hand and contact errors keep it below the bar.",
+   "at": "2026-12-28T05:00:13Z"
   },
   "fix_first": false
  }
