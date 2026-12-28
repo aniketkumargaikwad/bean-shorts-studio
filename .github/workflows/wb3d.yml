@@ -51,7 +51,7 @@ jobs:
     if: needs.make.outputs.render == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, max-parallel: 8, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # short jobs, 8 at a time per lane: posting and ToonMan soon get a machine
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # short jobs, 8 at a time per lane: posting and ToonMan soon get a machine
     env: {ID: "${{ needs.make.outputs.id }}", K: "${{ matrix.c.k }}", F: "${{ matrix.c.f }}"}
     steps:
       - uses: actions/checkout@v4

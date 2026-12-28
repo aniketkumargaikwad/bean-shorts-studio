@@ -20,7 +20,7 @@ ws = _load("wb_score", HOME / "score.py"); tb = _load("tb", ROOT / "toonman/buil
 log, sh, rclone, Limit, now, left = tb.log, tb.sh, tb.rclone, tb.Limit, tb.now, tb.left
 DRIVE, SLUG, WORK = tb.DRIVE, "whats-beyond-3d", tb.DRIVE + "/_work3d"
 LANE = os.environ.get("LANE") or "a"   # two production lines work side by side; a film stays in the lane that started it
-STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "4")), int(os.environ.get("SHARDS", "40")), 6
+STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "4")), int(os.environ.get("SHARDS", "40")), 10
 VOICE = ("AIA-58TP-ZDZK-V752", "hi-IN")   # Bunty V2, flat, locked by the owner
 BUILD_TOOLS = "Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(blender:*),Bash(bash look.sh:*),Bash(ls:*),Bash(cat:*),Bash(cd:*),Bash(mkdir:*),Bash(cp:*),Bash(grep:*),Bash(sed:*),Bash(montage:*)"
 P = lambda i: STORIES / f"{i}.json"
@@ -247,6 +247,63 @@ JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence",
     return {"scores": sc, "faults": F, "minor": [f"frame {f['frame']}: {f['what']}" for f in r.get("faults", []) if not f.get("serious")][:8], "improve": r.get("improve", []), "verdict": r.get("verdict")}
 
 
+EDIT = re.compile(r"<<<FIND>>>\r?\n(.*?)\r?\n<<<REPLACE>>>\r?\n(.*?)\r?\n?<<<END>>>", re.S)
+
+
+def edit(src, text):
+    """Small exact replacements from an answer: (new source, how many fitted, how many did not)."""
+    ok = no = 0
+    for a, b in EDIT.findall(text):
+        if a.strip() and src.count(a) == 1: src, ok = src.replace(a, b), ok + 1
+        else: no += 1
+    return src, ok, no
+
+
+def fix_scenes(s, faults, minor=()):
+    """Repairs scene by scene with free models: one request per faulty scene, exact small edits instead of whole files, and a scene that
+    no longer builds goes back to what it was (28 Dec 2026: the models never saw the scene files and would have rewritten them blind)."""
+    import llm
+    i = s["id"]; S = json.loads((FILM / f"3D-leg/films/{i}.json").read_text(encoding="utf-8"))["scenes"]; B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; G, rest = {}, []
+    for f in faults:
+        m = re.match(r"frame (\d+)", f); hit = [x[0] for x in S if x[1] <= int(m[1]) <= x[2]][:1] if m else [n for n in dict.fromkeys(re.findall(rf"s_{i}_\w+", f)) if (FILM / f"3D-leg/blender/{n}.py").exists()]
+        for n in hit: G.setdefault(n, []).append(f)
+        if not hit: rest.append(f)
+    for f in minor:
+        m = re.match(r"frame (\d+)", f); n = next((x[0] for x in S if m and x[1] <= int(m[1]) <= x[2]), None)
+        if n in G: G[n].append("(smaller) " + f)
+    if not G: G[S[0][0]] = []
+    kit = "\n\n".join(f"----- {n} -----\n" + (FILM / f"3D-leg/blender/{n}").read_text(encoding="utf-8") for n in ("kit.py", "person.py", *(["cricket.py"] if "cricket" in i else []), f"s_{i}_parts.py") if (FILM / f"3D-leg/blender/{n}").exists()); done = 0
+    for n, L in G.items():
+        p = FILM / f"3D-leg/blender/{n}.py"; old = p.read_text(encoding="utf-8"); a, z = next(((x[1], x[2]) for x in S if x[0] == n), (0, 0)); err = ""
+        for _ in range(2):
+            text = llm.ask(f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
+FAULTS A REVIEWER SAW (30 frames = 1 second; this scene is on at frames {a} to {z}):
+- """ + "\n- ".join(L + rest) + f"""
+{err}
+WHAT THE VOICE SAYS IN THIS SCENE:
+""" + "\n".join(f"frames {b['from']}-{b['to']}: {b['text']} [planned: {b['see']}]" for b in B if b["to"] >= a and b["from"] <= z) + f"""
+
+Answer with small exact edits only, never the whole file. For each edit:
+<<<FIND>>>
+(text copied character by character from {n}.py, long enough to occur exactly once)
+<<<REPLACE>>>
+(the new text)
+<<<END>>>
+Change only what the faults need: a pose, a time, a position, a size, a face. Keep names, indentation and all other lines. Times in kit functions are seconds (frame / 30). End with one line SUMMARY: what you changed.
+
+THE SCENE FILE {n}.py:
+{p.read_text(encoding='utf-8')}
+
+THE TOOLKIT IT USES (do not change it):
+{kit}""", "code")
+            new, ok, no = edit(p.read_text(encoding="utf-8"), text); log(f"{n}: {ok} edits fit, {no} did not | {(re.findall(r'SUMMARY:(.+)', text) or [''])[-1].strip()[:200]}")
+            if not ok: err = "YOUR LAST EDITS DID NOT FIT: the FIND text must be copied exactly and occur once."; continue
+            p.write_text(new, encoding="utf-8", newline="\n"); q = sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", p, "--", "build", check=False, timeout=900)
+            if not q.returncode: done += 1; break
+            err = "YOUR LAST EDITS BROKE THE SCENE AND WERE TAKEN BACK:\n" + "\n".join([l for l in (q.stdout + q.stderr).splitlines() if re.search(r"Error|line \d+|assert", l)][-6:]); p.write_text(old, encoding="utf-8", newline="\n"); log(f"{n}: does not build, taken back")
+    log(f"{done} of {len(G)} scenes repaired"); return done
+
+
 def build(s):
     i, b = s["id"], s.setdefault("build", {"rounds": 0, "fixes": 0, "faults": []}); total = desk(s); note = "\n\nThe text calls it the working folder: it is the folder you are in."
     if not (FILM / f"3D-leg/films/{i}.json").exists() or b.get("open"):
@@ -263,10 +320,10 @@ def build(s):
             r = look(s, *preview(s)); b["rounds"] += 1; b["last"] = {**r, "at": now()}; faults = r["faults"]; log(f"review {b['rounds']}: {r['scores']}, {len(faults)} faults: {r['verdict']}")
             if not faults: b["faults"], b["fix_first"] = [], False; save(s); pack(i); return
         b["faults"], b["fix_first"] = faults, True; save(s); pack(i)
-        if b["rounds"] >= MAX_ROUNDS or b["fixes"] >= 14:
+        if b["rounds"] >= MAX_ROUNDS or b["fixes"] >= 20:
             s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s); raise RuntimeError(s["note"])
         if left() < 60 * 60: raise Limit("no time left for another repair, the next run carries on")
-        L = b.get("last", {}); tb.claude(prompt("fix", id=i, faults="FAULTS TO FIX:\n- " + "\n- ".join(faults) + ("\nSMALLER REMARKS:\n- " + "\n- ".join(L.get("minor", []) + L.get("improve", [])) if L else "")) + note, min(80, left() / 60 - 40), tools=BUILD_TOOLS, cwd=FILM)
+        L = b.get("last", {}); fix_scenes(s, faults, L.get("minor", []))
         b["fix_first"], b["fixes"] = False, b["fixes"] + 1; save(s); pack(i)
 
 
@@ -281,6 +338,8 @@ def pick():
 def run():
     want = os.environ.get("STORY", "").strip(); n = sum(x.endswith(".mp4") for x in rclone("lsf", f"{DRIVE}/{SLUG}/queue", check=False).split()); log(f"{n} films wait in the queue, target {STOCK}")
     if not want and n >= STOCK: return out(render="false")
+    if not want and LANE != "a" and any(json.loads(p.read_text(encoding="utf-8")).get("status") in ("scripted", "voiced", "building", "rendering", "held") and json.loads(p.read_text(encoding="utf-8")).get("lane", "a") == "a" for p in STORIES.glob("*.json")):
+        log("the free AI requests of the day go to the film of lane a first"); return out(render="false")
     s = None
     try:
         s = load(want) if want else pick() or script(); i = s["id"]; log(f"film '{i}' ({s['status']})")
