@@ -213,7 +213,7 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-28T03:21:56Z",
+ "updated": "2026-12-28T05:55:15Z",
  "judge": {
   "hook": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
   "score": 83,
@@ -269,7 +269,7 @@
  "seconds": 63.13,
  "build": {
   "rounds": 5,
-  "fixes": 4,
+  "fixes": 5,
   "faults": [
    "frame 606 (P2): Frames 606-624: the front of the hero's face (nose, mouth, half the glasses) disappears inside the football. It reads as the head stuck in the ball, not the ball squashed flat against the face, and no cheek wobble is visible.",
    "frame 732 (P2): Frames 732-756: same fault in the slow-motion cutaway. The ball's flat side cuts off the hero's nose and mouth, in the shot that has to explain the idea.",
@@ -328,6 +328,6 @@
    "verdict": "A clear, funny, well-built story with a rich village set and distinct fails, but not ready to show: the football sinks the hero's face, the tooth floats on the tea like a toy, and several hand contacts and expressions are wrong.",
    "at": "2026-12-28T03:13:10Z"
   },
-  "fix_first": true
+  "fix_first": false
  }
 }
