@@ -1,7 +1,7 @@
 {
  "id": "backfire",
  "order": 14,
- "status": "building",
+ "status": "rendering",
  "series": "everyday",
  "topic": "Why firefighters light a second fire in front of a wildfire",
  "why": "A firefighter starting a fire looks mad in the first second, with a wall of flames and a town at risk, and needs no knowledge from any one country. Everybody has eaten the last slice so nobody else could, and everybody knows the words fight fire with fire, but few know that crews really do it: a reason to send it on",
@@ -164,13 +164,39 @@
   "comment": "Jim really thought Tim had joined the other team 🔥 Who in your house always takes the last slice of pizza? Subscribe if you like mad ideas that turn out to be clever 🍕"
  },
  "listened": "2026-12-27T19:18:46Z",
- "updated": "2026-12-27T19:19:52Z",
+ "updated": "2026-12-28T02:37:46Z",
  "voice_characters": {
   "en": 701
  },
  "build": {
-  "rounds": 0,
-  "faults": []
+  "rounds": 1,
+  "faults": [],
+  "last": {
+   "scores": {
+    "hook": 88,
+    "story": 87,
+    "picture": 84,
+    "detail": 79,
+    "subtitles": 86
+   },
+   "faults": [],
+   "minor": [
+    "at 24.0 s: A plain yellow ball sits on each fire's face, partly over the eye, from about 24.0 to 25.5 s. The fires do not have it in earlier shots, so it looks like a stray spark or a sudden nose at the climax.",
+    "at 9.0 s: Jim runs back with both arms spread wide while the brass nozzle stays at his belly with no hand on it. It can pass as tucked into his belt, but it looks loosely attached.",
+    "at 4.5 s: Jim holds his head with both hands while the hose nozzle hangs at his waist unheld.",
+    "at 15.75 s: Tim is pushed against the left edge with the top of his helmet cut off from about 15.0 to 16.5 s, and the lower third of the frame is empty road.",
+    "at 27.0 s: In the shot that proves crews really do this, the crew is small and the lower 40 % of the frame is blurry burnt ground. The third firefighter slides out of frame by 27.75 s.",
+    "at 7.5 s: The dotted bus outline is thin and pale against the bright yellow flames, so the size comparison is harder to read on a phone."
+   ],
+   "improve": [
+    "Remove the yellow balls from the fires' faces at 24.0 to 25.5 s, or make them small sparks that fly away.",
+    "Keep the nozzle in Jim's hand at 4.5 and 9.0 s, or show him dropping it before he runs.",
+    "Move the camera closer to the crew at 27 s and keep all three in frame, with less empty burnt ground.",
+    "Give the bus outline a dark edge or a solid silhouette so it stands out from the flames."
+   ],
+   "verdict": "Publishable: the hook is instant, the backfire mechanism is clear and accurate, and the pizza joke loops back to the first line, with only small prop and overlay slips.",
+   "at": "2026-12-28T02:37:27Z"
+  }
  },
  "scores": {
   "en": {
