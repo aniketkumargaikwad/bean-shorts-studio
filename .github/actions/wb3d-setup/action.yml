@@ -1,16 +1,15 @@
-# Whats Beyond 3D: Blender, fonts, ffmpeg, Drive, the private film engine and (when asked) Claude Code, Node and Whisper.
+# Whats Beyond 3D: Blender, fonts, ffmpeg, Drive, the private film engine and (when asked) Node and Whisper. (AI: tools/llm.py, free OpenRouter models.)
 name: wb3d-setup
 inputs:
   rclone_conf: {required: true, description: Google Drive login}
   story: {default: "", description: "story id: its sources are unpacked over the engine"}
   blender: {default: "true", description: install Blender}
-  claude: {default: "false", description: install Claude Code}
   node: {default: "false", description: install the subtitle renderer}
   whisper: {default: "false", description: install faster-whisper}
 runs:
   using: composite
   steps:
-    - if: inputs.claude == 'true' || inputs.node == 'true'
+    - if: inputs.node == 'true'
       uses: actions/setup-node@v4
       with: {node-version: 22}
     - uses: actions/setup-python@v5
@@ -22,7 +21,7 @@ runs:
       uses: actions/cache@v4
       with: {path: ~/.cache/huggingface, key: whisper-small-medium-v2}
     - shell: bash
-      env: {RCLONE_CONF: "${{ inputs.rclone_conf }}", STORY: "${{ inputs.story }}", B: "${{ inputs.blender }}", C: "${{ inputs.claude }}", N: "${{ inputs.node }}", W: "${{ inputs.whisper }}", SHA: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe}
+      env: {RCLONE_CONF: "${{ inputs.rclone_conf }}", STORY: "${{ inputs.story }}", B: "${{ inputs.blender }}", N: "${{ inputs.node }}", W: "${{ inputs.whisper }}", SHA: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe}
       run: |
         set -e; D=gdrive:YoutubeAutomation/StudioShorts
         (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick fonts-dejavu fonts-noto-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1) >/tmp/apt.log 2>&1 &
@@ -38,6 +37,5 @@ runs:
           mkdir -p ~/b && tar -xf ~/blender.tar.xz -C ~/b --strip-components=1; echo "$HOME/b" >> "$GITHUB_PATH"
         fi
         pip install -q numpy scipy pillow $([ "$W" = true ] && echo faster-whisper)
-        if [ "$C" = true ]; then npm install -g --silent @anthropic-ai/claude-code; fi
         if [ "$N" = true ]; then (cd film/code && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure >/dev/null); fi
         wait || { tail -5 /tmp/apt.log; exit 1; }

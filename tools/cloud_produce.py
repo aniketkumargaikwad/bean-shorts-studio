@@ -14,7 +14,7 @@ Each run:
     python tools/cloud_produce.py --force 1    make 1 topic even if the queue is full
     python tools/cloud_produce.py --dry-run    only report the queue
 Env: DRIVE_REMOTE (gdrive), STUDIO_DRIVE_ROOT (YoutubeAutomation/StudioShorts), PER_DAY (2),
-     TARGET_DAYS (5), MAX_TOPICS (2), CLAUDE_CODE_OAUTH_TOKEN, REMOTION_GL=swangle.
+     TARGET_DAYS (5), MAX_TOPICS (2), OPENROUTER_API_KEY, REMOTION_GL=swangle.
 """
 import argparse, datetime as dt, json, os, subprocess, sys, tempfile, time
 from pathlib import Path

@@ -267,7 +267,7 @@ def brain(dry=False):
         print(prompt[:1500], "\n...\n", json.dumps(pack["progress"]), json.dumps(pack["arms"]))
         return
     before = {f: f.read_text(encoding="utf-8") if f.exists() else None for f in (PLAN, EXPS, LEARN, SCORES, NEW_TOPICS)}
-    ap.claude(prompt, timeout=50 * 60)
+    ap.claude(prompt, research=False)   # numbers in, decisions out: no web needed
     # experiments.json belongs to the producer (which arm each episode was written with): never the brain's to change
     if before[EXPS] is None:
         EXPS.unlink(missing_ok=True)

@@ -69,29 +69,20 @@ def report(status, msg):
 
 
 class Limit(RuntimeError):
-    """Claude's usage limit or login: not the story's fault, the next run carries on."""
+    """No free AI right now (today's free requests used up or kept for other jobs): not the story's fault, the next run carries on."""
 
 
-def claude(prompt, minutes, tools=TOOLS, cwd=ROOT):
-    """The writer/builder. Every login is kept away from it: not in its environment, Drive's file moved aside."""
-    conf = Path.home() / ".config/rclone/rclone.conf"; away = conf.with_suffix(".away")
-    env = {k: v for k, v in os.environ.items() if not re.search(r"RCLONE|GITHUB_TOKEN|GH_TOKEN|AIAWAAZ|ELEVEN|YT_|ACTIONS_", k)}
-    blob = conf.read_bytes() if conf.exists() else None
-    if blob:
-        conf.unlink()
+def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
+    """The writer/builder: a free OpenRouter model (tools/llm.py), owner's rule of 28 Dec 2026: nothing on the Claude plan.
+    The whole job goes in ONE request (every file it needs in, every file it writes back in full); `check` runs free after
+    it and only a failure costs another request. A task that searches the web gets Wikipedia notes first (one request).
+    The name stays `claude` because wb3d/make.py calls it; `minutes` is kept for those calls and no longer used."""
+    import llm
     try:
-        p = subprocess.run(["claude", "-p", "--model", os.environ.get("BUILD_MODEL", "opus"), "--permission-mode", "acceptEdits", "--allowedTools", tools, "--max-turns", "400"],
-                           input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=minutes * 60, env=env)
-    except subprocess.TimeoutExpired:
-        log(f"claude stopped after {minutes:.0f} min; carrying on with what it made")
-        return ""
-    finally:
-        if blob:
-            conf.write_bytes(blob)
-    out = (p.stdout or "").strip(); log(f"claude ({p.returncode}): {out[-400:]}")
-    if p.returncode and re.search(r"limit|overloaded|authenticat|OAuth|/login", out + p.stderr, re.I):
-        raise Limit(f"Claude is not available right now ({(out or p.stderr)[-160:]})")
-    return out
+        return llm.work(prompt, cwd, role="code" if Path(cwd) != ROOT else "write", research_first="WebSearch" in tools,
+                        check=check, rounds=rounds)
+    except llm.Unavailable as e:
+        raise Limit(str(e)) from e
 
 
 # ---------------------------------------------------------------- cues: one scene source for two voices
@@ -254,7 +245,7 @@ def listen(s):
             s["listened"] = now(); return s
         if n < 2:
             claude(f"A listener heard the story in `{f}` read by ONE voice and got stuck here: {json.dumps(bad, ensure_ascii=False)}. Rewrite those lines (and their neighbours when the flow "
-                   f"needs it) by the rules in toonman/prompts/write.md, keep the `shot` names, the facts and the hook in `hooks[pick]` equal to line 1. Then run `python toonman/score.py {f}` until it passes. Change only that file.", 25)
+                   f"needs it) by the rules in toonman/prompts/write.md, keep the `shot` names, the facts and the hook in `hooks[pick]` equal to line 1. Then run `python toonman/score.py {f}` until it passes. Change only that file.", check=[sys.executable, "toonman/score.py", f])
             s = load(s["id"]); under = score(s)[L]["under"]
             if under:
                 raise RuntimeError(f"script under the bar after the listener's rewrite: {under}")
@@ -330,7 +321,7 @@ def build(s):
     i, L = s["id"], langs(s)[0]; b = s.setdefault("build", {"rounds": 0, "faults": []}); desk(s)
     if not (CODE / f"src/videos/{i}_{L}/takes.ts").exists():
         s["status"] = "building"; save(s)
-        claude(prompt("build", s) + HERE, min(150, left() / 60 - 60), cwd=CODE); pack(i)
+        claude(prompt("build", s) + HERE, cwd=CODE, check=[sys.executable, TM / "build.py", "check", i], rounds=2); pack(i)
         if not (CODE / f"src/videos/{i}_{L}/takes.ts").exists():
             raise Limit("the scene isn't finished yet, the next run carries on")
     while True:
@@ -357,7 +348,7 @@ def build(s):
             raise Limit("no time left for another repair, the next run carries on")
         extra = b.get("last", {})
         claude(prompt("fix", s, faults="FAULTS TO FIX:\n- " + "\n- ".join(faults) + ("\nSMALLER REMARKS:\n- " + "\n- ".join(extra.get("minor", []) + extra.get("improve", [])) if extra else "")) + HERE,
-               min(75, left() / 60 - 50), cwd=CODE)
+               cwd=CODE, check=[sys.executable, TM / "build.py", "check", i])
         b["fix_first"] = False; b["fixes"] = b.get("fixes", 0) + 1; save(s); pack(i)
 
 
@@ -413,7 +404,7 @@ def run():
         from score import score
         r = score(s); bad = [f"{l}: {', '.join(x['under'])}" for l, x in r.items() if not x["pass"]]
         if bad and s["status"] == "scripted":
-            claude(f"`python toonman/score.py toonman/stories/{s['id']}.json` does not pass: {bad}. Rewrite the hook and lines (rules: toonman/prompts/write.md) until it passes. Change only that file.", 25)
+            claude(f"`python toonman/score.py toonman/stories/{s['id']}.json` does not pass: {bad}. Rewrite the hook and lines (rules: toonman/prompts/write.md) until it passes. Change only that file.", check=[sys.executable, "toonman/score.py", f"toonman/stories/{s['id']}.json"])
             s = load(s["id"]); bad = [l for l, x in score(s).items() if not x["pass"]]
             if bad:
                 raise RuntimeError(f"script still under the bar: {bad}")
@@ -444,7 +435,7 @@ def run():
             m += [{"lang": l, "k": f"{k:02d}", "r": f"{a}-{min(tot, a + step) - 1}"} for k, a in enumerate(range(0, tot, step))]
         report("ok", f"'{s[LANG]['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
         out(render="true", id=s["id"], matrix=json.dumps(m), langs=json.dumps(todo))
-    except Limit as e:
+    except (Limit, __import__("llm").Unavailable) as e:   # Unavailable: gate.py's reviewer had no free answer
         report("warn", f"'{s['id'] if s else 'new story'}': {e}"); out(render="false")
     except Exception as e:  # noqa: BLE001
         report("error", f"'{s['id'] if s else 'new story'}': {str(e)[:240]}"); out(render="false"); raise

@@ -294,7 +294,7 @@ def run():
         total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]
         report("ok", f"'{s['hi']['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
         out(render="true", id=i, matrix=json.dumps([{"k": f"{k:02d}", "f": ",".join(map(str, range(k, total, SHARDS)))} for k in range(SHARDS)]))
-    except Limit as e:
+    except (Limit, __import__("llm").Unavailable) as e:   # Unavailable: no free OpenRouter answer left today
         report("warn", f"'{s['id'] if s else 'new film'}': {e}"); out(render="false")
     except Exception as e:  # noqa: BLE001
         report("error", f"'{s['id'] if s else 'new film'}': {str(e)[:240]}"); out(render="false"); raise

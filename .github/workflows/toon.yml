@@ -10,7 +10,17 @@ on:
       story: {description: "one story id (empty = next one)", default: ""}
 permissions: {contents: write}
 concurrency: {group: "toon-${{ inputs.lang }}", cancel-in-progress: false}
-env: {PYTHONUTF8: "1", DRIVE: "gdrive:YoutubeAutomation/StudioShorts"}
+env:
+  PYTHONUTF8: "1"
+  DRIVE: "gdrive:YoutubeAutomation/StudioShorts"
+  # AI: free OpenRouter models only (tools/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
+  # LLM_RESERVE = free requests this workflow leaves for the other jobs (50 a day for the whole account).
+  # To change a role's models, set the repo Variable LLM_CODE / LLM_WRITE / LLM_VISION (comma-separated model ids).
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  LLM_CODE: ${{ vars.LLM_CODE }}
+  LLM_WRITE: ${{ vars.LLM_WRITE }}
+  LLM_VISION: ${{ vars.LLM_VISION }}
+  LLM_RESERVE: "20"
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -24,7 +34,7 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - id: b
-        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
+        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
         run: python toonman/build.py run
       - name: Save the story, its scores and its state
         if: always()
@@ -52,7 +62,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: ./.github/actions/toon-setup
-        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false", whisper: "false"}
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "false"}
       - name: Render these frames at double size (sharp after reducing)
         run: |
           T=$(rclone lsf --format t "$DRIVE/_work/$ID/story.tgz"); P=$(rclone lsf --format t "$DRIVE/_work/$ID/parts/$L/c$K.mp4" 2>/dev/null || true)
@@ -77,7 +87,10 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - name: Join, check every frame, gate, queue
-        env: {CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", CHUNKS: "9", WAIT_MIN: "300"}
+        env:
+          CHUNKS: "9"
+          WAIT_MIN: "300"
+          LLM_RESERVE: "8"   # the gate: one free request per review
         run: |
           mkdir -p code out && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code
           rclone copy "$DRIVE/_work/$ID/parts/$L" parts --retries 5
@@ -97,7 +110,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/toon-setup
-        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false", whisper: "false"}
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "false"}
       - uses: actions/download-artifact@v4
         with: {pattern: "report-*", path: reports, merge-multiple: true}
       - run: |

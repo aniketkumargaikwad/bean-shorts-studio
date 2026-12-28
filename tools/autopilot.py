@@ -119,24 +119,22 @@ def save_topics(t):
 
 
 class ClaudeLoginError(RuntimeError):
-    """Claude Code can't sign in (expired login): not the topic's fault, retry it next run."""
+    """No free AI right now (today's free OpenRouter requests used up or kept for other jobs): retry the topic next run.
+    (Old name, kept for cloud_produce.py.)"""
 
 
-def claude(prompt, timeout=CLAUDE_TIMEOUT):
-    exe = "claude.cmd" if os.name == "nt" else "claude"
-    # the writer browses the web: keep Drive/GitHub credentials out of its environment
-    env = {k: v for k, v in os.environ.items() if k not in ("RCLONE_CONF", "RCLONE_CONFIG", "GITHUB_TOKEN", "GH_TOKEN")}
-    p = run([exe, "-p", "--permission-mode", "acceptEdits", "--allowedTools", ALLOWED, "--max-turns", "150",
-             "--output-format", "text"], input=prompt, timeout=timeout, check=False, env=env)
-    out = (p.stdout or "").strip()
-    log(f"claude exit {p.returncode}: {out[-300:]}")
-    text = out + (p.stderr or "")
-    if p.returncode != 0 and re.search(r"hit your .{0,20}limit|usage limit|rate.?limit|overloaded", text, re.I):
-        raise ClaudeLoginError(f"Claude usage limit reached, retrying next run ({out[-120:]})")
-    if p.returncode != 0 and re.search(r"authenticat|OAuth|/login|API key", text, re.I):
-        raise ClaudeLoginError("Claude Code login expired. Fix once: run `claude setup-token` and save the token as "
-                               "the GitHub secret CLAUDE_CODE_OAUTH_TOKEN of bean-shorts-studio (see README)")
-    return p.returncode, out
+def claude(prompt, timeout=None, research=True):
+    """The writer: a free OpenRouter model (tools/llm.py), owner's rule of 28 Dec 2026: nothing on the Claude plan.
+    Research is one request (then Wikipedia, read for free), the writing one more: every file it needs goes in, every file
+    it writes comes back whole. Returns (0, summary) like the old CLI call did."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import llm
+    try:
+        out = llm.work(prompt, ROOT, role="write", research_first=research, rounds=0)
+    except llm.Unavailable as e:
+        raise ClaudeLoginError(f"no free AI right now, retrying next run ({e})") from e
+    log(f"writer: {out[-300:]}")
+    return 0, out
 
 
 # Set by tools/cloud_produce.py from StudioShorts/_performance.json (tools/perf_brief.py): how our published

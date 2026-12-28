@@ -17,7 +17,14 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  # AI: free OpenRouter models only (tools/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
+  # LLM_RESERVE = free requests this workflow leaves for the other jobs (50 a day for the whole account).
+  # To change a role's models, set the repo Variable LLM_CODE / LLM_WRITE / LLM_VISION (comma-separated model ids).
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  LLM_CODE: ${{ vars.LLM_CODE }}
+  LLM_WRITE: ${{ vars.LLM_WRITE }}
+  LLM_VISION: ${{ vars.LLM_VISION }}
+  LLM_RESERVE: "10"
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
 
@@ -38,8 +45,6 @@ jobs:
           cache: pip
       - name: Python packages
         run: pip install -q -r requirements.txt
-      - name: Claude Code
-        run: npm install -g --silent @anthropic-ai/claude-code
       - name: rclone (Google Drive)
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}

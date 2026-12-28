@@ -4,10 +4,10 @@
 
 1. Measured checks (exact, on every frame): file, loudness, voice re-heard word by word against the script, dead air,
    black patches, frozen frames, cuts, movement in the first 2 s, picture detail/contrast/light against the 1M+ references.
-2. Looked-at checks: Claude looks at the first 2.4 s frame by frame and at the whole video, against toonman/QUALITY_BAR.md,
+2. Looked-at checks: a free OpenRouter vision model looks at the first 2.4 s frame by frame and at the whole video, against toonman/QUALITY_BAR.md,
    and scores hook, story, picture, detail and subtitles. Each serious fault must name a second; those frames are then
    looked at again at full size, and only confirmed faults count.
-Two independent reviews; their scores are averaged and their confirmed faults added up.
+A second, independent review when the first is close to the line; scores are averaged and their confirmed faults added up.
 Pass = no measured FAIL, no confirmed serious fault, every category at 75 or more, average at 80 or more.
 """
 import argparse, datetime as dt, json, os, re, subprocess, sys, tempfile, time
@@ -31,35 +31,25 @@ def tiles(video, out, start, step, n, cols, w=360):
        "-frames:v", 1, "-q:v", 3, out)
 
 
-def until_reset(text):
-    """Seconds until Claude's 5-hour limit ends ("resets 4:10pm (UTC)"), or None when the text says nothing like that."""
-    m = re.search(r"limit.{0,20}resets (\d{1,2})(?::(\d\d))?\s*(am|pm) \(UTC\)", text)
-    if not m:
-        return None
-    now = dt.datetime.now(dt.timezone.utc); h = int(m[1]) % 12 + (12 if m[3] == "pm" else 0)
-    at = now.replace(hour=h, minute=int(m[2] or 0), second=0, microsecond=0)
-    if at < now - dt.timedelta(minutes=30):
-        at += dt.timedelta(days=1)
-    return max(60, (at - now).total_seconds() + 120)
-
-
-def claude(prompt, cwd, timeout=900):
-    env = {k: v for k, v in os.environ.items() if not re.search(r"RCLONE|GITHUB_TOKEN|GH_TOKEN|AIAWAAZ|ELEVEN|YT_", k)}
-    attempt, waits = 0, 0
-    while attempt < 2:
-        p = subprocess.run(["claude", "-p", "--model", os.environ.get("REVIEW_MODEL", "opus"), "--allowedTools", "Read", "--max-turns", "40"],
-                           input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout, env=env)
-        m = re.search(r"\{.*\}", p.stdout, re.S)
-        if m:
-            try:
-                return json.loads(m.group(0))
-            except ValueError:
-                pass
-        w = until_reset(p.stdout + p.stderr)   # jobs that only check a finished film wait for the limit to end (WAIT_MIN)
-        if w and waits < 3 and w <= 60 * float(os.environ.get("WAIT_MIN", "0")):
-            print(f"Claude's limit is reached: waiting {w / 60:.0f} min", flush=True); time.sleep(w); waits += 1; continue
-        attempt += 1
-        print(f"reviewer answer {attempt} not usable (exit {p.returncode}): {(p.stdout + p.stderr)[-300:]}", flush=True)
+def claude(prompt, cwd, timeout=None):
+    """The reviewer: a free OpenRouter vision model (tools/llm.py), owner's rule of 28 Dec 2026: nothing on the Claude plan.
+    Every picture the prompt names goes into ONE request, so one review costs one of the day's free requests.
+    The name stays `claude` because build.py and wb3d/make.py call it."""
+    import llm
+    cwd = Path(cwd)
+    names = [n for n in dict.fromkeys(re.findall(r"[\w.-]+\.(?:jpg|jpeg|png)", prompt)) if (cwd / n).is_file()]
+    if "f<number>_" in prompt:
+        names += sorted(x.name for x in cwd.glob("f*_*.jpg"))
+    names = list(dict.fromkeys(names))[:20]
+    head = (f"The pictures are attached to this message in this order: {', '.join(names)}. Where the text says to Read or look at "
+            "an image, look at the attached picture with that name.\n\n") if names else ""
+    for attempt in (1, 2):
+        try:
+            return llm.ask_json(head + prompt, "vision" if names else "write", images=[cwd / n for n in names])
+        except llm.Unavailable:
+            raise   # the builders treat it like their own Limit: the next run carries on
+        except ValueError as e:
+            print(f"reviewer answer {attempt} not usable: {e}", flush=True)
     raise RuntimeError("the reviewer gave no usable answer")
 
 
@@ -167,10 +157,15 @@ def main():
         print(f"{v['status']:5} {k}: {v['note']}", flush=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     # two reviewers who don't see each other's notes: one alone gave the same video 80 and 82, held and passed (23 Dec 2026)
+    # A second reviewer only when the first is close to the line (within 6 points): a clear pass or a clear fail is not
+    # changed by a second opinion, and every review is one of the day's 50 free requests (28 Dec 2026).
     views = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as tmp:
             views.append(look(a.video, dur, story, a.lang, m, Path(tmp)))
+        sc = [int(views[0].get(c, 0)) for c in CATS]
+        if not (abs(sum(sc) / len(sc) - MIN_AVG) <= 6 or any(abs(x - MIN_CAT) <= 6 for x in sc)):
+            break
     r = min(views, key=lambda v: sum(int(v.get(c, 0)) for c in CATS))   # the stricter one speaks
     for f in (f for v in views if v is not r for f in v.get("faults", [])):
         near = [g for g in r["faults"] if abs(float(g["t"]) - float(f["t"])) < 1 and g.get("confirmed")]

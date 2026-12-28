@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/toon-setup
-        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", claude: "false"}
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - env: {I: "${{ inputs.story }}"}
         run: |
           [[ "$I" =~ ^[a-z0-9_]+$ ]]; python - <<'PY'
