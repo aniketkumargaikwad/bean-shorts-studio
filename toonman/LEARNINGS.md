@@ -5,7 +5,7 @@
   all stopped there. The best Bean video ever reached 2,094 views.
 - In 67 of our own Shorts, the share of viewers who don't swipe away is the only number linked to views (0.46). Length is not (0.03).
 - First ToonMan day: matka 1,361 views, 59 % engaged, 61 % watched; ashtrays 1,234 views, 57 % engaged, 68 % watched. Bean's median: 54 %.
-- Viewers wrote: "Last line was so funny", "Never thought this earlier", "Is it even real? Color blocks pores?".
+- Comments under our films are nearly all from the owner's own accounts: never use them as evidence of what viewers like (checked 28 Dec 2026).
 
 ## Day 2: the X story (posted 24 Dec, read 25 Dec 11:45 IST)
 - Hindi 1,783 views after 16 h: best ToonMan film so far, second best of all 89 Shorts, and still growing. It got a second push
@@ -32,6 +32,15 @@
   X is 36 s, matka 50 s: aim for 34 to 42 s unless the story is as strong as Onoda.
 - English: ashtrays 1,246, water trough 1,257, both stopped at the first test. X 429 although 88 % was watched, so on English the subject
   counts most. Trough, a worldwide subject, did three times as well as the Indian X.
+
+## Day 5 (read 28 Dec 11:40 IST)
+- Views follow how much of the film people watch. Hindi: matka 61 % watched, 1,398 views; X 80 %, 6,677; roof 85 %, 14,088. At 13 s: matka 61 %,
+  X 85 %, roof 91 % still there. Roof loses nobody until the last fifth. So: no line may explain before the trouble is felt.
+- The two winners are about something the viewer owns or uses (the new roof of a house, their own train) with one odd act anybody can judge.
+- Onoda: 24 likes per 1,000 views, 5 to 10 times the others: one real person, a feeling, 75 s.
+- Three films were never tested by YouTube at all: Hindi trough 26 views, English roof 11, English icetrees 4. Nothing to learn about the story from those.
+  Two of them were the second copy of a film already on our other channel (of 46 such pairs, 7 second copies and 1 first copy stayed under 50 views).
+  One film for one channel only (the rule since 25 Dec) ends that. Our English Bean channel also had 2 to 9 views on its first five films, then about 1,000 each.
 
 ## Small channels that broke out with the same kind of video
 - "Why Though?" (2,300 subscribers): plain questions ("Why is Mars red?") had a median near 4,800 views, none over 40,000. After it changed to
