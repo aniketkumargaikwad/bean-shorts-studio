@@ -213,7 +213,7 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T21:16:27Z",
+ "updated": "2026-12-28T03:13:10Z",
  "judge": {
   "hook": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
   "score": 83,
@@ -268,9 +268,66 @@
  "voice_characters": 1011,
  "seconds": 63.13,
  "build": {
-  "rounds": 0,
-  "fixes": 0,
-  "faults": [],
-  "open": false
+  "rounds": 5,
+  "fixes": 4,
+  "faults": [
+   "frame 606 (P2): Frames 606-624: the front of the hero's face (nose, mouth, half the glasses) disappears inside the football. It reads as the head stuck in the ball, not the ball squashed flat against the face, and no cheek wobble is visible.",
+   "frame 732 (P2): Frames 732-756: same fault in the slow-motion cutaway. The ball's flat side cuts off the hero's nose and mouth, in the shot that has to explain the idea.",
+   "frame 54 (P2): Frames 48-60: the tooth stands upright, roots up, on top of the tea as if on a solid surface; at 60 it sits in front of his nose. It should bob half sunk or go under.",
+   "frame 84 (P2): Frames 84-90 and 114: the empty glass is almost invisible, so Ramesh seems to hold his fingers around nothing.",
+   "frame 348 (P2): Frames 348-360: the string ends are stiff, bent rods lying over or under flat open hands. The hero does not grip them, so the tying is not believable.",
+   "frame 1092 (P2): Frames 1074-1122: the scissors lie under a flat, spread hand with no fingers in the handles, and the boot gets shorter without a visible cut.",
+   "frame 1218 (P2): Frames 1218-1236: the thorn in Ramesh's foot is as long as the foot and hangs at its edge like a tusk; it does not match the small thorns on the road at 942 and looks stuck on.",
+   "frame 1824 (P2): Frames 1824-1848: a small green patch shows at Ramesh's cheek beside the moustache, apparently background paint or a stray object touching the face.",
+   "hook scored 78, needs 82",
+   "people scored 71, needs 78"
+  ],
+  "open": false,
+  "last": {
+   "scores": {
+    "hook": 78,
+    "story": 83,
+    "picture": 80,
+    "people": 71
+   },
+   "faults": [
+    "frame 606 (P2): Frames 606-624: the front of the hero's face (nose, mouth, half the glasses) disappears inside the football. It reads as the head stuck in the ball, not the ball squashed flat against the face, and no cheek wobble is visible.",
+    "frame 732 (P2): Frames 732-756: same fault in the slow-motion cutaway. The ball's flat side cuts off the hero's nose and mouth, in the shot that has to explain the idea.",
+    "frame 54 (P2): Frames 48-60: the tooth stands upright, roots up, on top of the tea as if on a solid surface; at 60 it sits in front of his nose. It should bob half sunk or go under.",
+    "frame 84 (P2): Frames 84-90 and 114: the empty glass is almost invisible, so Ramesh seems to hold his fingers around nothing.",
+    "frame 348 (P2): Frames 348-360: the string ends are stiff, bent rods lying over or under flat open hands. The hero does not grip them, so the tying is not believable.",
+    "frame 1092 (P2): Frames 1074-1122: the scissors lie under a flat, spread hand with no fingers in the handles, and the boot gets shorter without a visible cut.",
+    "frame 1218 (P2): Frames 1218-1236: the thorn in Ramesh's foot is as long as the foot and hangs at its edge like a tusk; it does not match the small thorns on the road at 942 and looks stuck on.",
+    "frame 1824 (P2): Frames 1824-1848: a small green patch shows at Ramesh's cheek beside the moustache, apparently background paint or a stray object touching the face.",
+    "hook scored 78, needs 82",
+    "people scored 71, needs 78"
+   ],
+   "minor": [
+    "frame 0: Frames 0-6: the stone is cut off at the bottom edge and the tricycle hangs beside it, so the cause of the jump is hard to read. The boy's face is small for a first frame.",
+    "frame 3: Frames 0-18: the flying tooth is a molar with two roots, as large as the boy's head, while the gap is a front tooth. It is readable but looks like a different object.",
+    "frame 27: Frames 24-33: Ramesh already looks startled before the tooth arrives, which weakens the surprise. He should be sipping contentedly.",
+    "frame 126: Frames 126-162: about 1.2 s of the boy sitting with an open mouth while the voice speaks of iron wheels; the wheel is only large from 168.",
+    "frame 204: Frames 198-222: the orange shock rings float as loose flat hoops around the frame and the boy's chest and never reach his head; they read as hula hoops, not a shock travelling upward.",
+    "frame 294: Frames 294-312: a nearly still wide shot for over half a second, with the hero small, the last pillow perched on the handlebar and his hands idle.",
+    "frame 426: Frames 420-456: the hero's face is overexposed and pale and his glasses almost vanish, so he looks like another man.",
+    "frame 564: Frames 564-576: Ramesh stands in stiff profile holding the ball with a blank white face; the anger the voice names is not visible."
+   ],
+   "improve": [
+    "Football hit, both shots: stop the ball at the skin, flatten the ball instead of the head, keep the glasses and one cheek visible and let the cheek wobble.",
+    "Use one clean front-tooth model for both the boy and Ramesh, and let it splash, sink and bob half under the tea.",
+    "Give the empty glass a visible rim, reflections and a trace of tea at the bottom.",
+    "Rework the grips: fingers closed round the string, fingers through the scissor handles, both hands guiding the pipe, a curled palm over the glass.",
+    "Frame 0: move closer to the boy's face and show the whole stone directly under the front wheel.",
+    "Snake joke: let the loose pipe end wriggle and hiss behind Ramesh and have him look back at it before he jumps to the roof.",
+    "Exaggerate the wheel dent on the stone to two or three times its present depth and hold it for half a second.",
+    "Shrink the thorn in Ramesh's foot to the size of those on the road and seat it in the sole.",
+    "Correct the expressions: anger before the throw, open relief at 1464, a soft closed-mouth smile in the hug.",
+    "Tilt up or widen the reveal at 1584-1620 so the hero's face watches the wheel turn black.",
+    "End on an action: Ramesh finds something in the last strainer or covers the glass when the boy grins, with the glass fully in frame."
+   ],
+   "verdict": "A clear, funny, well-built story with a rich village set and distinct fails, but not ready to show: the football sinks the hero's face, the tooth floats on the tea like a toy, and several hand contacts and expressions are wrong.",
+   "at": "2026-12-28T03:13:10Z"
+  },
+  "fix_first": true
  }
 }
