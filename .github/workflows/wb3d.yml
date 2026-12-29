@@ -41,7 +41,7 @@ jobs:
     outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with: {ref: main, persist-credentials: false}   # main as it is now: a run that waited behind another one must see its scores and faults
       - uses: ./.github/actions/wb3d-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "true"}
       - run: python wb3d/engine/setup.py
