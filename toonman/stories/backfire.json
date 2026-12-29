@@ -1,7 +1,7 @@
 {
  "id": "backfire",
  "order": 14,
- "status": "rendering",
+ "status": "queued",
  "series": "everyday",
  "topic": "Why firefighters light a second fire in front of a wildfire",
  "why": "A firefighter starting a fire looks mad in the first second, with a wall of flames and a town at risk, and needs no knowledge from any one country. Everybody has eaten the last slice so nobody else could, and everybody knows the words fight fire with fire, but few know that crews really do it: a reason to send it on",
@@ -164,7 +164,7 @@
   "comment": "Jim really thought Tim had joined the other team 🔥 Who in your house always takes the last slice of pizza? Subscribe if you like mad ideas that turn out to be clever 🍕"
  },
  "listened": "2026-12-27T19:18:46Z",
- "updated": "2026-12-29T01:35:20Z",
+ "updated": "2026-12-29T01:45:23Z",
  "voice_characters": {
   "en": 701
  },
@@ -243,14 +243,6 @@
       "an everyday comparison the viewer has felt": true,
       "a surprise or joke in the last 6 s, and the last line runs into line 1": true
      }
-    },
-    "narrator": {
-     "score": 100,
-     "issues": []
-    },
-    "comment": {
-     "score": 100,
-     "issues": []
     }
    },
    "hooks": [
@@ -327,6 +319,99 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 89,
+   "pass": true,
+   "owner_approved": false,
+   "scores": {
+    "hook": 92,
+    "story": 88,
+    "picture": 86,
+    "detail": 88,
+    "sound": 92,
+    "subtitles": 90
+   },
+   "why": [],
+   "verdict": "Publish: the hook shows Tim's odd act at once, the backfire idea is explained cleanly on screen, and the pizza joke loops back to the opening; only minor continuity and prop flaws hold it below outstanding.",
+   "best": "The two-fire air-suction diagram (20-24 s) with the arrows and the 'last slice of pizza' running gag make the mechanism and the payoff land together, with Tim and Jim named from the very first line.",
+   "improve": [
+    "Lock Jim's hair and face to one design across every shot so he never changes mid-story.",
+    "Replace the dotted bus outline with a clean drawn bus silhouette so the 'taller than a bus' beat looks intentional.",
+    "Trim the single 3.6 s shot to stay under the 3.5 s cut limit and make the last sentence lead naturally into 'Tim lit a fire...'"
+   ],
+   "faults": [
+    {
+     "t": 5.25,
+     "serious": false,
+     "rule": "P3",
+     "what": "Jim's design drifts: at 5.25-6.0 and again at 22.5 the red-helmet firefighter has orange hair and a different face, then at 23.25 he is back to the plain white head, so he looks like a different person for three shots."
+    },
+    {
+     "t": 7.5,
+     "serious": false,
+     "rule": "P4",
+     "what": "The 'bus' comparison is a white dotted wireframe outline drawn over the flames with a messy red patch; it reads as an overlay glitch rather than a drawn prop."
+    },
+    {
+     "t": 16.5,
+     "serious": false,
+     "rule": "C1",
+     "what": "A tiny stray 'oo' glyph sits next to the small flame, looking like leftover text or an effect label rather than a planned element."
+    },
+    {
+     "t": 36.3,
+     "serious": false,
+     "rule": "S8",
+     "what": "'Before Jim could swallow...' runs into 'Tim lit a fire' as a cut, not as a continuation, so the loop works by picture rather than by the last line following the first."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.6 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 15.52 vs median 8.69 after 2 s"
+    },
+    "cuts": {
+     "status": "WARN",
+     "note": "22 cuts, longest shot 3.6s, cuts in first 2 s: 1"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [75 frames]"
+    },
+    "every frame": {
+     "status": "PASS",
+     "note": "1118 frames, black patches at: none"
+    }
+   },
+   "seconds": 37.27,
+   "at": "2026-12-29T01:45:23Z"
   }
  }
 }
