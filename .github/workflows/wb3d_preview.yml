@@ -1,0 +1,57 @@
+# By hand: the film as it is now, as a small video with voice, subtitles and sound, for the owner to judge. No AI, no cost.
+# The result goes to the owner's Drive only (_work3d/<id>/show/): this repo is public. The producer is not disturbed: it works on a copy of the story.
+name: wb3d preview video
+on:
+  workflow_dispatch:
+    inputs: {story: {description: story id, required: true}, scale: {description: percent of 1080x1920, default: "50"}}
+permissions: {contents: read}
+concurrency: {group: "wb3d-preview-${{ inputs.story }}", cancel-in-progress: true}
+env: {PYTHONUTF8: "1", ID: "${{ inputs.story }}", W: "gdrive:YoutubeAutomation/StudioShorts/_work3d/${{ inputs.story }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: {matrix: "${{ steps.p.outputs.matrix }}", total: "${{ steps.p.outputs.total }}"}
+    steps:
+      - id: p
+        env: {RCLONE_CONF: "${{ secrets.RCLONE_CONF }}"}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null; mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          rclone purge "$W/show" 2>/dev/null || true; rclone copyto "$W/story.tgz" s.tgz && rclone copyto s.tgz "$W/show/story.tgz" && tar xzf s.tgz
+          python3 -I - >> "$GITHUB_OUTPUT" <<'P'
+          import json, pathlib
+          n = json.loads(next(pathlib.Path('.').rglob('beats.json')).read_text())['total']; K = 42; e = [round(i * n / K) for i in range(K + 1)]
+          print(f"total={n}"); print('matrix=' + json.dumps([{"k": f"{i:02d}", "f": ",".join(map(str, range(e[i], e[i + 1])))} for i in range(K)]))
+          P
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: true, max-parallel: 14, matrix: {c: "${{ fromJSON(needs.plan.outputs.matrix) }}"}}
+    env: {K: "${{ matrix.c.k }}", F: "${{ matrix.c.f }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
+      - run: |
+          rclone copyto "$W/show/story.tgz" s.tgz && tar xzf s.tgz -C film; python wb3d/engine/setup.py
+          FILM=$ID blender -b --factory-startup --python-exit-code 1 -P film/3D-leg/blender/film_any.py -- render "$F" ${{ inputs.scale }} 8 "$PWD/frames" 2>&1 | tee /tmp/r.log | grep -aE "Error" | tail -20 || true
+          [ "$(ls frames | wc -l)" -eq "$(echo "$F" | tr ',' '\n' | wc -l)" ] || { tail -30 /tmp/r.log; exit 1; }
+          tar cf "$K.tar" -C frames . && rclone copyto "$K.tar" "$W/show/frames/$K.tar" --retries 5
+  film:   # subtitles and sound are made while the pictures are rendered
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env: {T: "${{ needs.plan.outputs.total }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/wb3d-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", blender: "false", node: "true"}
+      - run: |
+          rclone copyto "$W/show/story.tgz" s.tgz && tar xzf s.tgz -C film; python wb3d/engine/setup.py; L=$((T - 1))
+          (cd film/code && VIDEO=$ID npx remotion render src/captions3d/any.tsx Cap out/cap --sequence --image-format=png --frames=0-$L --concurrency=$(nproc) > /tmp/cap.log 2>&1) || { tail -20 /tmp/cap.log; exit 1; }
+          (cd film && python 3D-leg/tools/mix3d.py "$ID" "$ID" "$(python -c "print($T / 30)")" "$PWD/../mix.wav" | tail -3)
+          for n in $(seq 1 240); do [ "$(rclone lsf "$W/show/frames" 2>/dev/null | wc -l)" -ge 42 ] && break; sleep 25; done
+          mkdir -p parts frames; rclone copy "$W/show/frames" parts --retries 5; for t in parts/*.tar; do tar xf "$t" -C frames; done; ls frames | wc -l
+          (cd film && FILM=$ID python 3D-leg/tools/compose3d.py "$PWD/../frames" code/out/cap 0-$L ../mix.wav ../out)
+          rclone copyto out/film.mp4 "$W/show/film.mp4" --retries 5; for s in out/sheet_*.jpg; do rclone copyto "$s" "$W/show/$(basename "$s")"; done; ls -la out | awk '{print $5,$9}'
