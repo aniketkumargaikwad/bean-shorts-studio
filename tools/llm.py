@@ -11,7 +11,8 @@ that takes hundreds of small turns, each job makes a few BIG requests:
 
 Environment: OPENROUTER_API_KEY (the GitHub secret). Optional: LLM_RESERVE = free requests this job must leave for the
 others (it stops when fewer remain); LLM_CODE / LLM_WRITE / LLM_VISION / LLM_REASON = comma-separated model ids that
-replace a role's list (set them as repo Variables). Stdlib only, so every venv can import it. Never prints the key.
+replace a role's list (set them as repo Variables). GEMINI_API_KEY = Google's free Gemini API is asked first and OpenRouter
+is the backup; only the workflows of Whats Beyond 3D pass it (owner, 29 Dec 2026). Stdlib only, so every venv can import it. Never prints the key.
 """
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
@@ -89,6 +90,93 @@ def _guard():
                           f"they return at 00:00 UTC")
 
 
+# ---------------------------------------------------------------- Google Gemini, free tier
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/"
+_gem = {"models": None, "out": {}}   # the models this key can use, best first; "out": model -> why it is not asked again in this run
+
+
+def _gemini_http(path, body=None, timeout=900):
+    req = urllib.request.Request(GEMINI + path, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode("utf-8", "replace"))
+        except ValueError:
+            return e.code, {"error": {"message": str(e)}}
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        return 599, {"error": {"message": f"network: {e}"}}
+
+
+def _rank(name):
+    """Sort key of a full-size text model (newest first), or None: small, picture, voice and live models are not for this work."""
+    m = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-(flash|hydrogen)(-preview)?", name)
+    return (-float(m[1]), bool(m[3]), name) if m else None
+
+
+def gemini_models():
+    if not os.environ.get("GEMINI_API_KEY", "").strip():
+        return []
+    if _gem["models"] is None:
+        own = os.environ.get("LLM_GEMINI", "").strip()
+        code, d = (200, {}) if own else _gemini_http("models?pageSize=1000", timeout=60)
+        if code != 200:
+            log(f"gemini: the list of models did not come ({code}): {str((d.get('error') or {}).get('message'))[:160]}")
+            return []
+        N = [m["name"].split("/")[-1] for m in d.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+        _gem["models"] = [m.strip() for m in own.split(",") if m.strip()] if own else sorted(filter(_rank, N), key=_rank)
+    return [m for m in _gem["models"] if m not in _gem["out"]]
+
+
+def _quota(d):
+    """What a 429 says: (is the day used up, seconds to wait)."""
+    ids, wait = [], 30.0
+    for x in (d.get("error") or {}).get("details") or []:
+        ids += [v.get("quotaId", "") for v in x.get("violations") or []]
+        if re.fullmatch(r"[\d.]+s", str(x.get("retryDelay", ""))):
+            wait = float(x["retryDelay"][:-1])
+    return any("PerDay" in i for i in ids), min(wait + 2, 70)
+
+
+def _gemini(prompt, images, mt, system, role):
+    """The answer of the first free Gemini model that gives one, or None: then OpenRouter is asked."""
+    parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/png" if Path(p).suffix.lower() == ".png" else "image/jpeg",
+                                                   "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
+    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"maxOutputTokens": mt}}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    for m in gemini_models():
+        for _ in range(3):
+            code, d = _gemini_http(f"models/{m}:generateContent", body); why = str((d.get("error") or {}).get("message", ""))[:160]
+            if code == 200:
+                c = (d.get("candidates") or [{}])[0]; u = d.get("usageMetadata") or {}
+                text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts") or [] if not p.get("thought")).strip()
+                log(f"{role}: answered by {m} ({u.get('promptTokenCount', '?')} in, {u.get('candidatesTokenCount', 0)} + "
+                    f"{u.get('thoughtsTokenCount', 0)} thinking out, {c.get('finishReason')})")
+                if text:
+                    return text if c.get("finishReason") != "MAX_TOKENS" else text + "\n<<<CUT>>>"
+                break
+            if code == 429:
+                day, wait = _quota(d)
+                if day:
+                    _gem["out"][m] = "used up today"; log(f"{role}: {m} is used up for today"); break
+                time.sleep(wait); continue
+            if code in (400, 403, 404):
+                log(f"{role}: {m} refused ({code}): {why}")
+                if code != 400: _gem["out"][m] = f"refused {code}"
+                break
+            log(f"{role}: no answer from {m} ({code}): {why}"); time.sleep(20)
+    return None
+
+
+def ready():
+    """Raises Unavailable when no free model can be asked now (checked before long work that needs an answer)."""
+    if not gemini_models():
+        _guard()
+
+
 def _err(d):
     e = d.get("error") or {}
     raw = ((e.get("metadata") or {}).get("raw") or "") if isinstance(e, dict) else ""
@@ -103,6 +191,11 @@ def _image(p):
 def ask(prompt, role="write", images=(), max_tokens=None, system=None):
     """One request (3 models tried inside it); if every model of every group is busy, waits and goes round again.
     Requests that fail are not counted by OpenRouter, so going round costs nothing."""
+    if gemini_models():
+        text = _gemini(prompt, images, min(max_tokens or MAX_TOKENS[role] * (1 if role == "code" else 2), 64000), system, role)
+        if text:
+            return text
+        log(f"{role}: no free Gemini model answered, asking OpenRouter")
     _guard()
     content = [{"type": "text", "text": prompt}, *map(_image, images)] if images else prompt
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]

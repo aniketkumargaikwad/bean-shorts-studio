@@ -361,7 +361,7 @@ def build(s):
         elif b.get("fix_first") and b["faults"]: faults = b["faults"]
         else:
             if left() < 75 * 60: pack(i); raise Limit("no time left for a preview, the next run carries on")
-            __import__("llm")._guard()   # no half hour of preview when nobody can review it today
+            __import__("llm").ready()   # no half hour of preview when nobody can review it today
             r = look(s, *preview(s)); b["rounds"] += 1; b["last"] = {**r, "at": now()}; faults = r["faults"]; log(f"review {b['rounds']}: {r['scores']}, {len(faults)} faults: {r['verdict']}")
             if not faults: b["faults"], b["fix_first"] = [], False; save(s); pack(i); return
             faults, b["last"]["minor"] = keep_best(s, r)

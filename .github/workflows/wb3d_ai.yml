@@ -1,0 +1,12 @@
+name: wb3d ai check
+# By hand: which free Gemini models the key can use. One tiny request to each, no film material.
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/gemini_check.py
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
