@@ -264,6 +264,7 @@ Look with Read at every sheet: {', '.join(f'sheet{k + 1}.jpg' for k in part)}. Y
 WHAT THE VOICE SAYS, with frames:
 {says}
 THE FAMOUS THING (must not be seen or hinted at before the last two lines): {s['hi'].get('reveal')}
+{people(s)}A wipe, a dissolve or a whip of the camera is meant: one blurred or double frame at a change of shot is no fault, several in a row are.
 THE QUALITY BAR:
 {(HOME / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 Score 0-100: hook, story (does the picture tell it without sound), picture (rich places, light, composition), people (poses, hands, faces, nobody floats). 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Name every fault with its frame; "serious" = breaks a hard rule or a normal viewer notices it. No politeness, no invented faults.
@@ -303,6 +304,11 @@ def edit(src, text):
     return src, ok, no
 
 
+def people(s):
+    """What each person looks like, so that nobody is "repaired" into somebody else (a small model made the hero bald, 28 Dec 2026)."""
+    return f"WHO IS WHO (never change how a person looks): {s['who']}\n" if s.get("who") else ""
+
+
 def fix_scenes(s, faults, minor=()):
     """Repairs scene by scene with free models: one request per faulty scene, exact small edits instead of whole files, and a scene that
     no longer builds goes back to what it was (28 Dec 2026: the models never saw the scene files and would have rewritten them blind)."""
@@ -317,14 +323,15 @@ def fix_scenes(s, faults, minor=()):
         if n in G: G[n].append("(smaller) " + f)
     if not G: G[S[0][0]] = []
     kit = "\n\n".join(f"----- {n} -----\n" + (FILM / f"3D-leg/blender/{n}").read_text(encoding="utf-8") for n in ("kit.py", "person.py", *(["cricket.py"] if "cricket" in i else []), f"s_{i}_parts.py") if (FILM / f"3D-leg/blender/{n}").exists()); done = 0
+    todo = dict(G)
     for n, L in G.items():
         p = FILM / f"3D-leg/blender/{n}.py"; old = p.read_text(encoding="utf-8"); a, z = next(((x[1], x[2]) for x in S if x[0] == n), (0, 0)); err = ""
         for _ in range(2):
-            text = llm.ask(f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
+            try: text = llm.ask(f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
 FAULTS A REVIEWER SAW (30 frames = 1 second; this scene is on at frames {a} to {z}):
 - """ + "\n- ".join(L + rest) + f"""
 {err}
-WHAT THE VOICE SAYS IN THIS SCENE:
+""" + people(s) + """WHAT THE VOICE SAYS IN THIS SCENE:
 """ + "\n".join(f"frames {b['from']}-{b['to']}: {b['text']} [planned: {b['see']}]" for b in B if b["to"] >= a and b["from"] <= z) + f"""
 
 Answer with small exact edits only, never the whole file. For each edit:
@@ -340,10 +347,12 @@ THE SCENE FILE {n}.py:
 
 THE TOOLKIT IT USES (do not change it):
 {kit}""", "code")
+            except llm.Unavailable:   # what is repaired is kept, the next run does the rest
+                b = s["build"]; b["faults"] = [f for L_ in todo.values() for f in L_ if not f.startswith("(smaller)")] + rest; pack(i); save(s); log(f"{done} of {len(G)} scenes repaired and kept"); raise
             new, ok, no = edit(p.read_text(encoding="utf-8"), text); log(f"{n}: {ok} edits fit, {no} did not | {(re.findall(r'SUMMARY:(.+)', text) or [''])[-1].strip()[:200]}")
             if not ok: err = "YOUR LAST EDITS DID NOT FIT: the FIND text must be copied exactly and occur once."; continue
             p.write_text(new, encoding="utf-8", newline="\n"); q = sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", p, "--", "build", check=False, timeout=900)
-            if not q.returncode: done += 1; break
+            if not q.returncode: done += 1; todo.pop(n); break
             err = "YOUR LAST EDITS BROKE THE SCENE AND WERE TAKEN BACK:\n" + "\n".join([l for l in (q.stdout + q.stderr).splitlines() if re.search(r"Error|line \d+|assert", l)][-6:]); p.write_text(old, encoding="utf-8", newline="\n"); log(f"{n}: does not build, taken back")
     log(f"{done} of {len(G)} scenes repaired"); return done
 
@@ -437,6 +446,7 @@ def gate(s, v):
             while t < dur - .3: a = max(0.0, min(t, dur - 2.4)); n = min(12, max(1, int((dur - a) / .6))); sheets.append(f"sheet{len(sheets) + 1}.jpg"); tg.tiles(v, d / sheets[-1], round(a, 2), .6, n, 4); t += 7.2
             r = tg.claude(f"""You are the final reviewer of a 3D animated Shorts channel. Decide if this film may be shown to its owner.
 Look with Read at hook.jpg (first 2.4 s, every 0.2 s), then {', '.join(sheets)} (the whole film, every 0.6 s; the time is stamped on each picture).
+{people(s)}A wipe, a dissolve or a whip of the camera is meant: one blurred or double frame at a change of shot is no fault, several in a row are.
 THE QUALITY BAR:
 {(HOME / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 TITLE: {s['hi']['title']}

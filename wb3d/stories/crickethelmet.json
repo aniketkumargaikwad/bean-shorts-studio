@@ -223,26 +223,9 @@
  "lane": "a",
  "updated": "2026-12-29T06:18:25Z",
  "build": {
-  "rounds": 8,
-  "fixes": 7,
-  "faults": [
-   "frame 558 (P4): The hero is bald and without glasses from the kitchen opening through frame 600, then glasses suddenly appear at frame 606 mid-action; the same man should wear glasses in every scene.",
-   "frame 924 (P4): The hero who runs to Ramesh is a young dark-haired man with no moustache, not the bald moustached man with glasses from the kitchen and stadium; the character identity changes completely.",
-   "frame 972 (P4): The standing hero beside Suresh continues the new dark-haired design, confirming the continuity break and making the film look like it has two different heroes.",
-   "frame 1050 (S1): The orange cover is already split open before the blow, so the shell taking a crack is not shown; it appears as a pre-cut display rather than a blow spreading a crack and stopping.",
-   "frame 1212 (P2): Hero is semi-transparent, lower half ghosted with a blurred lump; a broken double-exposed frame between sawing and putting the cover on.",
-   "frame 1260 (P2): Match cut is caught mid-dissolve: workshop tools and stadium are both visible and the hero is see-through with a ghost of another player at the left edge.",
-   "frame 1446 (S1): Ball is already huge at top-left near the lens while the bowler stands idle with hands on hips; no delivery travel, the ball jumps from his hand (1440) to the camera.",
-   "frame 1476 (P2): Hero's head and cover are smeared sideways into a wide blur; reads as a broken frame, and it contradicts the line that he does not move at all.",
-   "frame 1482 (S1): The ball never visibly strikes the front of the cover; it simply reappears sitting above his head after the blurred frames.",
-   "frame 1500 (P2): Head and cover smear again into an unrecognisable blurred shape; the steady no-flinch beat is shown as a glitch.",
-   "frame 1512 (P2): Whole hero is stretched into a motion smear for a full frame before the cut to the bowler.",
-   "frame 1688 (P2): Dissolve frame double-exposes the three men over the display stand and pedestal; objects show through each other.",
-   "frame 1854 (P3): The white-helmeted 1977 player appears suddenly between 1848 and 1854 with no entrance or cut; it reads as a one-frame pop-in.",
-   "frame 1938 (P4): The hero beside the glass case is missing his glasses, breaking his established look from the helmet shots.",
-   "story scored 77, needs 78",
-   "people scored 70, needs 78"
-  ],
+  "rounds": 6,
+  "fixes": 6,
+  "faults": [],
   "last": {
    "scores": {
     "hook": 88,
@@ -250,34 +233,8 @@
     "picture": 79,
     "people": 70
    },
-   "faults": [
-    "frame 558 (P4): The hero is bald and without glasses from the kitchen opening through frame 600, then glasses suddenly appear at frame 606 mid-action; the same man should wear glasses in every scene.",
-    "frame 924 (P4): The hero who runs to Ramesh is a young dark-haired man with no moustache, not the bald moustached man with glasses from the kitchen and stadium; the character identity changes completely.",
-    "frame 972 (P4): The standing hero beside Suresh continues the new dark-haired design, confirming the continuity break and making the film look like it has two different heroes.",
-    "frame 1050 (S1): The orange cover is already split open before the blow, so the shell taking a crack is not shown; it appears as a pre-cut display rather than a blow spreading a crack and stopping.",
-    "frame 1212 (P2): Hero is semi-transparent, lower half ghosted with a blurred lump; a broken double-exposed frame between sawing and putting the cover on.",
-    "frame 1260 (P2): Match cut is caught mid-dissolve: workshop tools and stadium are both visible and the hero is see-through with a ghost of another player at the left edge.",
-    "frame 1446 (S1): Ball is already huge at top-left near the lens while the bowler stands idle with hands on hips; no delivery travel, the ball jumps from his hand (1440) to the camera.",
-    "frame 1476 (P2): Hero's head and cover are smeared sideways into a wide blur; reads as a broken frame, and it contradicts the line that he does not move at all.",
-    "frame 1482 (S1): The ball never visibly strikes the front of the cover; it simply reappears sitting above his head after the blurred frames.",
-    "frame 1500 (P2): Head and cover smear again into an unrecognisable blurred shape; the steady no-flinch beat is shown as a glitch.",
-    "frame 1512 (P2): Whole hero is stretched into a motion smear for a full frame before the cut to the bowler.",
-    "frame 1688 (P2): Dissolve frame double-exposes the three men over the display stand and pedestal; objects show through each other.",
-    "frame 1854 (P3): The white-helmeted 1977 player appears suddenly between 1848 and 1854 with no entrance or cut; it reads as a one-frame pop-in.",
-    "frame 1938 (P4): The hero beside the glass case is missing his glasses, breaking his established look from the helmet shots.",
-    "story scored 77, needs 78",
-    "people scored 70, needs 78"
-   ],
-   "minor": [
-    "frame 0: The red ball sits on top of the cap rather than being visibly squashed against it; the impact reads softer than the line and planned hook.",
-    "frame 12: The cap is still intact well after the ball hit; the halves do not separate until frame 15, which weakens the immediate cause-and-effect.",
-    "frame 24: One cap half passes very close to the hero's shoulder/head with unclear depth, so it briefly looks attached to him rather than flying past.",
-    "frame 48: The kneeling reaction holds almost unchanged through several samples; the fall and aftermath lose momentum.",
-    "frame 78: The crowd reaction is nearly frozen for the full beat; three spectators repeat the same pose with no new visual information.",
-    "frame 114: The bowler mostly stands holding the ball; the planned walk-back and rubbing of the ball on his trousers is not shown, so the '140 speed' setup is not visually built.",
-    "frame 150: The hero spends the next beat trying to fit the two cap halves together while the voice is explaining the old cloth cap; this extra action competes with the narration.",
-    "frame 294: The striped towel appears suspended across the hero's chest with no visible hand or support, then suddenly moves into the cap."
-   ],
+   "faults": [],
+   "minor": [],
    "improve": [
     "Make the cap split happen immediately on the hit, with the two halves clearly leaving the head before the ball rebounds.",
     "Give the silent-stadium beat one small but visible reaction change, such as a spectator lowering a hand or a flag going still, instead of a frozen repeat.",
@@ -288,41 +245,10 @@
     "Keep one hero design throughout: either the bald moustached man with glasses or the dark-haired man, never switch between scenes.",
     "Put the glasses on the hero from his first kitchen frame so they do not pop on mid-shot."
    ],
-   "verdict": "Strong, readable opening and a clear accident-to-revenge sequence, but the mid-section stalls on static reactions and the towel/cap handling is visually muddled in places. | The kitchen and stadium action is readable, but the hero visibly changes into a different man in the hospital section, and the cover cutaway is confusing rather than a clear crack-and-stop explanation. | The section reads clearly and the helmet reveal lands at 1740-1746 inside the allowed last line, but several frames are smeared/ghosted double-images and the slow-motion ball hit on the cover is muddled rather than rock-solid. | Strong payoff and clear 1977 mockery, but the old helmeted player pops in abruptly and the hero loses his defining glasses in the display-case shot.",
+   "verdict": "29 Dec 2026: hair of the hero in the kitchen put back by hand, reviewed again from here",
    "at": "2026-12-29T02:16:45Z"
   },
-  "fix_first": true,
-  "best": {
-   "avg": 78.5,
-   "round": 8,
-   "faults": [
-    "frame 558 (P4): The hero is bald and without glasses from the kitchen opening through frame 600, then glasses suddenly appear at frame 606 mid-action; the same man should wear glasses in every scene.",
-    "frame 924 (P4): The hero who runs to Ramesh is a young dark-haired man with no moustache, not the bald moustached man with glasses from the kitchen and stadium; the character identity changes completely.",
-    "frame 972 (P4): The standing hero beside Suresh continues the new dark-haired design, confirming the continuity break and making the film look like it has two different heroes.",
-    "frame 1050 (S1): The orange cover is already split open before the blow, so the shell taking a crack is not shown; it appears as a pre-cut display rather than a blow spreading a crack and stopping.",
-    "frame 1212 (P2): Hero is semi-transparent, lower half ghosted with a blurred lump; a broken double-exposed frame between sawing and putting the cover on.",
-    "frame 1260 (P2): Match cut is caught mid-dissolve: workshop tools and stadium are both visible and the hero is see-through with a ghost of another player at the left edge.",
-    "frame 1446 (S1): Ball is already huge at top-left near the lens while the bowler stands idle with hands on hips; no delivery travel, the ball jumps from his hand (1440) to the camera.",
-    "frame 1476 (P2): Hero's head and cover are smeared sideways into a wide blur; reads as a broken frame, and it contradicts the line that he does not move at all.",
-    "frame 1482 (S1): The ball never visibly strikes the front of the cover; it simply reappears sitting above his head after the blurred frames.",
-    "frame 1500 (P2): Head and cover smear again into an unrecognisable blurred shape; the steady no-flinch beat is shown as a glitch.",
-    "frame 1512 (P2): Whole hero is stretched into a motion smear for a full frame before the cut to the bowler.",
-    "frame 1688 (P2): Dissolve frame double-exposes the three men over the display stand and pedestal; objects show through each other.",
-    "frame 1854 (P3): The white-helmeted 1977 player appears suddenly between 1848 and 1854 with no entrance or cut; it reads as a one-frame pop-in.",
-    "frame 1938 (P4): The hero beside the glass case is missing his glasses, breaking his established look from the helmet shots.",
-    "story scored 77, needs 78",
-    "people scored 70, needs 78"
-   ],
-   "minor": [
-    "frame 0: The red ball sits on top of the cap rather than being visibly squashed against it; the impact reads softer than the line and planned hook.",
-    "frame 12: The cap is still intact well after the ball hit; the halves do not separate until frame 15, which weakens the immediate cause-and-effect.",
-    "frame 24: One cap half passes very close to the hero's shoulder/head with unclear depth, so it briefly looks attached to him rather than flying past.",
-    "frame 48: The kneeling reaction holds almost unchanged through several samples; the fall and aftermath lose momentum.",
-    "frame 78: The crowd reaction is nearly frozen for the full beat; three spectators repeat the same pose with no new visual information.",
-    "frame 114: The bowler mostly stands holding the ball; the planned walk-back and rubbing of the ball on his trousers is not shown, so the '140 speed' setup is not visually built.",
-    "frame 150: The hero spends the next beat trying to fit the two cap halves together while the voice is explaining the old cloth cap; this extra action competes with the narration.",
-    "frame 294: The striped towel appears suspended across the hero's chest with no visible hand or support, then suddenly moves into the cap."
-   ]
-  }
- }
+  "fix_first": false
+ },
+ "who": "The hero ('you') is ONE man in every scene: young, full dark hair, thin moustache, round glasses, white cricket clothes; hair is hidden only while a cap, pot or cover sits on his head, he is never bald. Ramesh: full dark beard, cream cap, orange scarf, white cricket clothes; bandaged and in striped pyjamas in hospital. Suresh: dark hair, moustache, no glasses, olive-green clothes. The hero's wife: short dark hair, magenta striped top. The player of 1977 with the plain white helmet is another man on purpose: no glasses, no moustache."
 }

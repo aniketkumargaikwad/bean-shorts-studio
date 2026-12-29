@@ -113,7 +113,7 @@ def _gemini_http(path, body=None, timeout=900):
 def _rank(name):
     """Sort key of a full-size text model (newest first), or None: small, picture, voice and live models are not for this work."""
     m = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-(flash|hydrogen)(-preview)?", name)
-    return (-float(m[1]), bool(m[3]), name) if m else None
+    return (bool(m[3]), -float(m[1]), name) if m and float(m[1]) >= 3 else None
 
 
 def gemini_models():
@@ -147,9 +147,13 @@ def _gemini(prompt, images, mt, system, role):
     body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"maxOutputTokens": mt}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
-    for m in gemini_models():
-        for _ in range(3):
-            code, d = _gemini_http(f"models/{m}:generateContent", body); why = str((d.get("error") or {}).get("message", ""))[:160]
+    TURNS, bad = 6, set()   # a busy model costs nothing: go round the good ones for a while, an older "-preview" model is asked in the last turns
+    for turn in range(TURNS):
+        M = [m for m in gemini_models() if m not in bad]
+        if not M:
+            return None
+        for m in [m for m in M if turn >= TURNS - 2 or not m.endswith("-preview")]:
+            code, d = _gemini_http(f"models/{m}:generateContent", body); why = str((d.get("error") or {}).get("message", ""))[:120]
             if code == 200:
                 c = (d.get("candidates") or [{}])[0]; u = d.get("usageMetadata") or {}
                 text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts") or [] if not p.get("thought")).strip()
@@ -157,17 +161,16 @@ def _gemini(prompt, images, mt, system, role):
                     f"{u.get('thoughtsTokenCount', 0)} thinking out, {c.get('finishReason')})")
                 if text:
                     return text if c.get("finishReason") != "MAX_TOKENS" else text + "\n<<<CUT>>>"
-                break
-            if code == 429:
-                day, wait = _quota(d)
-                if day:
-                    _gem["out"][m] = "used up today"; log(f"{role}: {m} is used up for today"); break
-                time.sleep(wait); continue
-            if code in (400, 403, 404):
-                log(f"{role}: {m} refused ({code}): {why}")
+                bad.add(m); continue
+            if code == 429 and _quota(d)[0]:
+                _gem["out"][m] = "used up today"; log(f"{role}: {m} is used up for today")
+            elif code in (400, 403, 404):
+                log(f"{role}: {m} refused ({code}): {why}"); bad.add(m)
                 if code != 400: _gem["out"][m] = f"refused {code}"
-                break
-            log(f"{role}: no answer from {m} ({code}): {why}"); time.sleep(20)
+            else:
+                log(f"{role}: {m} is busy ({code})")
+        if turn < TURNS - 1:
+            time.sleep(60 + 45 * turn)
     return None
 
 
