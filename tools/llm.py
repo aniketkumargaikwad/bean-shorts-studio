@@ -10,7 +10,7 @@ that takes hundreds of small turns, each job makes a few BIG requests:
   research(task)              one request for search queries; Wikipedia is then read for free and the notes go into the job
 
 Environment: OPENROUTER_API_KEY (the GitHub secret). Optional: LLM_RESERVE = free requests this job must leave for the
-others (it stops when fewer remain); LLM_CODE / LLM_WRITE / LLM_VISION / LLM_REASON = comma-separated model ids that
+others (it stops when fewer remain); LLM_EYES=1 = an answer about pictures counts only when the model really read them; LLM_CODE / LLM_WRITE / LLM_VISION / LLM_REASON = comma-separated model ids that
 replace a role's list (set them as repo Variables). GEMINI_API_KEY = Google's free Gemini API is asked first and OpenRouter
 is the backup; only the workflows of Whats Beyond 3D pass it (owner, 29 Dec 2026). Stdlib only, so every venv can import it. Never prints the key.
 """
@@ -218,6 +218,9 @@ def ask(prompt, role="write", images=(), max_tokens=None, system=None):
                 u = d.get("usage") or {}
                 log(f"{role}: answered by {d.get('model')} ({u.get('prompt_tokens', '?')} in, {u.get('completion_tokens', '?')} out, "
                     f"{ch.get('finish_reason')})")
+                blind = images and os.environ.get("LLM_EYES") and (u.get("prompt_tokens") or 0) - len(prompt) / 3 < 500 * len(images)
+                if blind:   # it got the pictures so small that it guesses (28 faults that were not there, 28 Dec 2026)
+                    log(f"{role}: {d.get('model')} hardly saw the {len(images)} pictures, its answer does not count"); last = "only models that hardly see the pictures"; continue
                 if text:
                     return text if ch.get("finish_reason") != "length" else text + "\n<<<CUT>>>"
                 last = f"{d.get('model')} gave an empty answer ({ch.get('finish_reason')})"; continue

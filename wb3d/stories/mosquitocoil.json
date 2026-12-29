@@ -1,7 +1,7 @@
 {
  "id": "mosquitocoil",
  "order": 7,
- "status": "failed",
+ "status": "scripted",
  "shape": "deadline",
  "topic": "You swat a mosquito and slap your sleeping boss, who stays three nights: one good night's sleep means a promotion, otherwise your job is gone, so you have until the last night to make a smoke stick that lasts till morning",
  "why": "Everybody in India has slapped at a mosquito at night; slapping the sleeping boss is understood without sound, one plain threat and three nights are a clock that runs, every failure hits the boss in a new way, and the last picture runs straight into the first",
@@ -208,56 +208,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T15:31:07Z",
- "judge": {
-  "hook": "आपने मच्छर मारा, पर थप्पड़ सोते हुए boss रमेश को पड़ गया।",
-  "score": 86,
-  "scores": [
-   86,
-   77,
-   64,
-   66,
-   69,
-   62,
-   56,
-   71,
-   63,
-   65
-  ],
-  "best": 0,
-  "story": 71,
-  "why": "A slap on the sleeping boss is understood in half a second even on mute, everyone knows the mosquito slap, and the boss makes the trouble instantly personal.",
-  "change": "Cut the job line to one short threat ('चैन से सोया तो promotion, वरना नौकरी गई') and spend the saved seconds on the coil payoff, naming the real Japanese wife, Yuki Ueyama, so that the ending feels true and worth sending.",
-  "problems": [
-   {
-    "shot": "job",
-    "what": "Too much setup in one breath: paint, three nights, promotion and job threat all come right after the slap, and it is odd that the boss just goes back to sleep there."
-   },
-   {
-    "shot": "smoke",
-    "what": "'गुलदाउदी जैसे सूखे फूलों का powder' is a mouthful that the mechanic and the student do not use, and it sounds like a school lesson dropped into a comedy."
-   },
-   {
-    "shot": "yard",
-    "what": "A boss choosing to sleep outside in the dark on a random soft pillow feels made up, and nobody says why he does not feel that it is a snake."
-   },
-   {
-    "shot": "forty",
-    "what": "The jump from burning powder to making an agarbatti has no reason given, and after the snake scream this stretch feels like a slower repeat."
-   },
-   {
-    "shot": "idea",
-    "what": "The same snake turning up again beside the tub and coiling on cue is too convenient, and the link from snake to coil goes by too fast to land."
-   },
-   {
-    "shot": "sleep",
-    "what": "The line explains three things at once (coiled, not hanging, did not break) but never clearly says that coiling fits a long stick into a small space, which is the real payoff."
-   },
-   {
-    "shot": "name",
-    "what": "'असल में भी idea एक बीवी का था' is the most shareable fact but it is vague, with no name, country or year, so it sounds invented."
-   }
-  ]
- },
- "note": "script under the bar: story 71 of the viewer panel (needs 80)"
+ "updated": "2026-12-27T15:31:07Z"
 }

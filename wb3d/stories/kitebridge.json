@@ -1,7 +1,7 @@
 {
  "id": "kitebridge",
  "order": 8,
- "status": "failed",
+ "status": "scripted",
  "shape": "small_to_giant",
  "topic": "The bridge washes away and across the river your friend Ramesh eats your biryani spoon by spoon; new posts, rope, basket and bamboo all fail, until the thread of your son's kite grows into a giant hanging bridge",
  "why": "Everybody understands lunch on the wrong side of a river without sound; a friend who eats it spoon by spoon is a clock that keeps running; thread to cord to rope to wire to giant bridge is the small-to-giant shape that beats plain invention films in Hindi; and the oddest step, the kite, is the true one people will repeat",
@@ -211,52 +211,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T17:30:22Z",
- "judge": {
-  "hook": "आपकी biryani दो कदम दूर थी कि पुल टूटा, और आप नदी में जा गिरे।",
-  "score": 80,
-  "scores": [
-   80,
-   77,
-   62,
-   64,
-   74,
-   68,
-   73,
-   60,
-   57,
-   63
-  ],
-  "best": 0,
-  "story": 74,
-  "why": "Biryani two steps away and then a sudden fall gives food, loss and danger in one easy sentence, and all three understand it without sound, though a collapsing bridge is a familiar sight and the river fall alone is not new.",
-  "change": "Merge tower and road into one short, visual fail-and-fix beat with Ramesh's spoon count still running (last few bites left), so the middle stays a race for the biryani and not a bridge-building lesson.",
-  "problems": [
-   {
-    "shot": "tower",
-    "what": "Two failures and fixes are crammed into one line, and Ramesh's eating gag vanishes just as he somehow has time to build stone towers, so the biryani race stops feeling real."
-   },
-   {
-    "shot": "road",
-    "what": "'सबको आपस में जोड़ दिया' is vague and sounds like an engineering lesson; the mother and the student won't see what was joined or why the swinging stopped, and there is no joke or danger to hold them."
-   },
-   {
-    "shot": "cord",
-    "what": "The second kite comes from nowhere, and thread, cord, rope and iron wire go by in one breath, so the cleverest idea in the story is easy to miss."
-   },
-   {
-    "shot": "snap",
-    "what": "It is not clear that the rope's weight broke the thread, so the reason for starting with a thin cord does not land."
-   },
-   {
-    "shot": "flood",
-    "what": "The flood should be the big payoff, but it is over in one calm sentence with nobody in danger on the bridge."
-   },
-   {
-    "shot": "name",
-    "what": "After the funny empty-box ending, 'America और Canada के बीच Niagara की खाई' turns into a school fact, and the boy gets no name, age or prize to make it worth sharing."
-   }
-  ]
- },
- "note": "script under the bar: story 74 of the viewer panel (needs 80)"
+ "updated": "2026-12-27T17:30:22Z"
 }

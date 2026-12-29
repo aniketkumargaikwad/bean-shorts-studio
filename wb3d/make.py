@@ -20,7 +20,7 @@ ws = _load("wb_score", HOME / "score.py"); tb = _load("tb", ROOT / "toonman/buil
 log, sh, rclone, Limit, now, left = tb.log, tb.sh, tb.rclone, tb.Limit, tb.now, tb.left
 DRIVE, SLUG, WORK = tb.DRIVE, "whats-beyond-3d", tb.DRIVE + "/_work3d"
 LANE = os.environ.get("LANE") or "a"   # two production lines work side by side; a film stays in the lane that started it
-STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "4")), int(os.environ.get("SHARDS", "40")), 10
+STOCK, SHARDS, MAX_ROUNDS = int(os.environ.get("STOCK", "5")), int(os.environ.get("SHARDS", "40")), 10
 VOICE = ("AIA-58TP-ZDZK-V752", "hi-IN")   # Bunty V2, flat, locked by the owner
 BUILD_TOOLS = "Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(blender:*),Bash(bash look.sh:*),Bash(ls:*),Bash(cat:*),Bash(cd:*),Bash(mkdir:*),Bash(cp:*),Bash(grep:*),Bash(sed:*),Bash(montage:*)"
 P = lambda i: STORIES / f"{i}.json"
@@ -55,7 +55,7 @@ def numbers():
     """How our own Shorts did, for the researcher and the writer."""
     try:
         d = json.loads(rclone("cat", f"{DRIVE}/_performance.json", check=False) or "{}")
-        d = {k: {c: x for c, x in v.items() if c == "whatsbeyond3d"} for k, v in d.items() if isinstance(v, dict)}
+        d = {k: [x for x in v if isinstance(x, dict) and x.get("channel") == "whatsbeyond3d"] if isinstance(v, list) else {c: x for c, x in v.items() if c == "whatsbeyond3d"} for k, v in d.items() if isinstance(v, (dict, list))}   # "shorts" is a list: every film with its views and how long people watched
         t = json.dumps({k: v for k, v in d.items() if v}, ensure_ascii=False)[:6000]
         return "How our posted films did (YouTube Analytics; make more of what kept viewers watching and brought subscribers): " + t if len(t) > 5 else ""
     except ValueError:
@@ -77,8 +77,8 @@ def judge(s):
     h = s["hi"]["hooks"]
     r = tg.claude(prompt("judge", hooks="\n".join(f"{n}: {x['text']} | seen: {x.get('picture', '')}" for n, x in enumerate(h)), pick=s["hi"].get("pick", 0), title=s["hi"]["title"],
                          story="\n".join(f"{l['shot']}: {l['text']}" for l in s["hi"]["lines"])), ROOT)
-    p = s["hi"].get("pick", 0); s["judge"] = {"hook": h[p]["text"], "score": int(r["scores"][p]), "scores": r["scores"], "best": r["best"], "story": int(r["story"]), "why": r.get("why"), "change": r.get("change"), "problems": r.get("problems", [])}
-    log(f"panel: picked hook {r['scores'][p]}, best is {r['best']} with {max(r['scores'])}, story {r['story']}; {r.get('change')}"); return s
+    p = s["hi"].get("pick", 0); s["judge"] = {"hook": h[p]["text"], "score": int(r["scores"][p]), "scores": r["scores"], "best": r["best"], "story": int(r["story"]), "retention": int(r.get("retention") or 0), "comments": int(r.get("comments") or 0), "drop": r.get("drop"), "would_comment": r.get("would_comment"), "why": r.get("why"), "change": r.get("change"), "problems": r.get("problems", [])}
+    log(f"panel: picked hook {r['scores'][p]}, best is {r['best']} with {max(r['scores'])}, story {r['story']}, retention {r.get('retention')}, comments {r.get('comments')}; {r.get('change')}"); return s
 
 
 def script():
@@ -90,6 +90,22 @@ def script():
     s = load(new[0]); s["lane"] = LANE; save(s); return s
 
 
+PANEL = {"story": 80, "retention": 80, "comments": 75}   # on top of the hook (80); retention = they stay to the end, comments = they write something
+
+
+def facts(s):
+    """The finished script against Wikipedia: only what is clearly wrong comes back (an own request, not the writer's memory)."""
+    import llm
+    told = json.dumps({k: s.get(k) for k in ("topic", "facts", "sources")} | {"lines": {l["shot"]: l["text"] for l in s["hi"]["lines"]}, "title": s["hi"]["title"], "description": s["hi"]["description"]}, ensure_ascii=False)
+    r = llm.ask_json(f"""You check the facts of a Hindi Short before it is made. The viewer ("आप") plays the inventor on purpose, small everyday scenes are invented on purpose, and a legend may be told with "कहते हैं": none of that is an error.
+Wrong is: a false claim about how the real thing came to be, a wrong number, date, name or country, a cause that is not the real cause, physics that does not work, a description that credits the wrong person.
+{llm.research("Check every claim of this story: " + told)}
+THE STORY:
+{told}
+JSON only: {{"wrong": [{{"shot": "<name, title or description>", "claim": "...", "truth": "..."}}]}}. Only what the notes or certain knowledge prove wrong; an empty list when all is right.""", "write")
+    W = [f"{x.get('shot')}: {x.get('claim')} (true: {x.get('truth')})" for x in r.get("wrong") or [] if isinstance(x, dict)]; s["facts_checked"] = {"at": now(), "wrong": W}; log(f"fact check: {len(W)} wrong"); return W
+
+
 def approve_script(s):
     """Skill scorers + rules + viewer panel. Up to five rewrites, then the film waits for a person."""
     for n in range(6):
@@ -97,16 +113,18 @@ def approve_script(s):
         if r["pass"] and not r["judged"]:
             s = judge(s); save(s); r = ws.score(s)
         j = s.get("judge") or {}; bad = list(r["under"])
-        if r["judged"] and j["story"] < 80: bad.append(f"story {j['story']} of the viewer panel (needs 80)")
+        if r["judged"]:
+            bad += [f"{k} {j.get(k, 0)} of the viewer panel (needs {v})" for k, v in PANEL.items() if j.get(k, 0) < v]
+            if not bad: bad = [f"not true: {x}" for x in facts(s)]
         log(f"script {n + 1}: overall {r['overall']}, hook {r['parts']['hook']['score']}, panel {j.get('score')}: {bad or 'passes'}")
         if not bad and r["judged"]:
             s["script_ok"] = now(); save(s); return s
         if n == 5:
-            s["status"], s["note"] = "failed", "script under the bar: " + "; ".join(bad)[:300]; save(s); raise RuntimeError(s["note"])
-        note = f"The viewer panel's words: {json.dumps({k: j.get(k) for k in ('scores', 'best', 'why', 'change', 'problems')}, ensure_ascii=False)}. If hook number {j.get('best')} is better, pick it and make line 1 the same; when none reaches 80, write new hooks with a stronger accident." if r["judged"] else ""
+            s["status"], s["note"] = "failed", "script under the bar: " + "; ".join(bad)[:300]; save(s); raise Limit(s["note"])
+        note = f"The viewer panel's words: {json.dumps({k: j.get(k) for k in ('scores', 'best', 'why', 'change', 'problems', 'drop', 'would_comment')}, ensure_ascii=False)}. If hook number {j.get('best')} is better, pick it and make line 1 the same; when none reaches 80, write new hooks with a stronger accident." if r["judged"] else ""
         tb.claude(f"The script `wb3d/stories/{s['id']}.json` does not pass: {json.dumps(bad, ensure_ascii=False)}. {note} Rewrite it by the rules in wb3d/prompts/write.md; keep id, order and the facts true. Then run `python wb3d/score.py wb3d/stories/{s['id']}.json`. Change only that file.",
                   25, tools="Read,Write,Edit,Bash(python:*),Bash(python3:*),WebSearch")
-        s = load(s["id"])
+        s = load(s["id"]); s.pop("judge", None); save(s)   # a new text gets a new panel: the old story score stayed until 29 Dec 2026, so no rewrite could pass
 
 
 # ---------------------------------------------------------------- voice
@@ -218,7 +236,7 @@ def desk(s):
     (FILM / "BUILD_RULES.md").write_text(prompt("build", id=i, total=total), encoding="utf-8"); return total
 
 
-STEP = 6
+STEP, SHEET = 6, 6   # every 6th frame, 6 pictures a sheet: a reviewer gets about 1,100 tokens a sheet, and with 20 on one he missed hands and faces
 
 
 def scene_keys(i):
@@ -242,17 +260,21 @@ def remember(i, O):
 
 def preview(s):
     """Every 6th frame, small, on sheets with the spoken words, for the reviewer."""
-    i = s["id"]; total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]; O = FILM / "out/preview"; O.mkdir(parents=True, exist_ok=True); fr = sorted(set(range(0, total, STEP)) | set(range(0, 48, 3))); t = time.monotonic()
+    i = s["id"]; total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]; O = FILM / "out/preview"; O.mkdir(parents=True, exist_ok=True); far = f"{WORK}/{i}/preview.tar"
+    if not (O / "keys.json").exists() and rclone("lsf", far, check=False).strip(): rclone("copyto", far, ROOT / "preview.tar", check=False); sh("tar", "xf", ROOT / "preview.tar", "-C", O, check=False)
+    fr = sorted(set(range(0, total, STEP)) | set(range(0, 48, 3))); t = time.monotonic()
     want = stale(i, O, fr)   # frames of scenes that did not change since the last preview of this run are kept
     if want: sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", FILM / "3D-leg/blender/film_any.py", "--", "render", ",".join(map(str, want)), 28, 8, O, env={"FILM": i}, timeout=int(max(600, left() - 25 * 60)))
-    remember(i, O); log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
-    for a in range(0, len(fr), 20):
-        n += 1; q = fr[a:a + 20]; sh("montage", *sum((["-label", str(f), str(O / f"{f:05d}.jpg")] for f in q), []), "-geometry", "300x533+4+4", "-tile", "5x", "-quality", 88, R / f"sheet{n}.jpg")
-    rclone("copy", R, f"{WORK}/{i}/review", check=False)   # private: the sheets of the last preview, to look at
-    return R, [fr[a:a + 20] for a in range(0, len(fr), 20)], B
+    remember(i, O)
+    if want: sh("tar", "cf", ROOT / "preview.tar", "-C", O, "."); rclone("copyto", ROOT / "preview.tar", far, check=False)
+    log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
+    for a in range(0, len(fr), SHEET):
+        n += 1; q = fr[a:a + SHEET]; sh("montage", *sum((["-label", str(f), str(O / f"{f:05d}.jpg")] for f in q), []), "-geometry", "360x640+4+4", "-tile", "3x", "-quality", 88, R / f"sheet{n}.jpg")
+    rclone("sync", R, f"{WORK}/{i}/review", check=False)   # private: the sheets of the last preview, to look at
+    return R, [fr[a:a + SHEET] for a in range(0, len(fr), SHEET)], B
 
 
-PART = 5   # sheets per request: with all 17 in one the good free models refused (422) and a small one guessed 28 faults (28 Dec 2026)
+PART = 15   # sheets per request: with all 17 in one the good free models refused (422) and a small one guessed 28 faults (28 Dec 2026)
 
 
 def look(s, R, sheets, B):
@@ -376,7 +398,7 @@ def build(s):
             faults, b["last"]["minor"] = keep_best(s, r)
         b["faults"], b["fix_first"] = faults, True; save(s); pack(i)
         if b["rounds"] >= MAX_ROUNDS or b["fixes"] >= 20:
-            s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s); raise RuntimeError(s["note"])
+            s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s); raise Limit(s["note"])   # not a bug of the producer: no code repair, the next run starts another film
         if left() < 60 * 60: raise Limit("no time left for another repair, the next run carries on")
         L = b.get("last", {}); fix_scenes(s, faults, L.get("minor", []))
         b["fix_first"], b["fixes"] = False, b["fixes"] + 1; save(s); pack(i)
@@ -390,11 +412,25 @@ def pick():
             if s["status"] == st and s.get("lane", "a") == LANE and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS): return s
 
 
+OPEN = ("scripted", "voiced", "building", "rendering", "held")   # films that are being made
+
+
+def waiting():
+    """Finished films the owner has not approved yet (29 Dec 2026: at 5 or more nothing new is made). APPROVED = ids approved but not posted yet."""
+    ok = set(os.environ.get("APPROVED", "").split(",")); return [x[:-4] for x in rclone("lsf", f"{DRIVE}/{SLUG}/queue", check=False).splitlines() if x.endswith(".mp4") and x[:-4] not in ok]
+
+
+def state(lane=None):
+    S = [json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")]; return [s for s in S if s.get("status") in OPEN and (s["status"] != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and (lane is None or s.get("lane", "a") == lane)]
+
+
 def run():
-    want = os.environ.get("STORY", "").strip(); n = sum(x.endswith(".mp4") for x in rclone("lsf", f"{DRIVE}/{SLUG}/queue", check=False).split()); log(f"{n} films wait in the queue, target {STOCK}")
+    want = os.environ.get("STORY", "").strip(); n = len(waiting()); log(f"{n} films are not approved yet; at {STOCK} nothing new is made")
     if not want and n >= STOCK: return out(render="false")
-    if not want and LANE != "a" and any(json.loads(p.read_text(encoding="utf-8")).get("status") in ("scripted", "voiced", "building", "rendering", "held") and json.loads(p.read_text(encoding="utf-8")).get("lane", "a") == "a" for p in STORIES.glob("*.json")):
+    if not want and LANE != "a" and any(s["status"] != "rendering" for s in state("a")):   # a render needs no AI
         log("the free AI requests of the day go to the film of lane a first"); return out(render="false")
+    if not want and not pick() and n + len(state()) >= STOCK:
+        log(f"{n} not approved and {len(state())} being made: no new film is started"); return out(render="false")
     s = None
     try:
         s = load(want) if want else pick() or script(); i = s["id"]; log(f"film '{i}' ({s['status']})")
@@ -439,11 +475,11 @@ def gate(s, v):
     import tempfile
     vq = tg.vq; dur = float(vq.probe(v)["format"]["duration"]); text = " ".join(l["text"] for l in s["hi"]["lines"])
     m = {"file": vq.check_spec(vq.probe(v), False), "loudness": vq.check_loudness(v), "dead air": vq.check_silence(v), "voice": tg.check_voice(v, text, "hi", s["hi"].get("sounds")), "black screens": vq.check_black(v), "frozen picture": vq.check_frozen(v), "first 2 s move": vq.check_hook_motion(v, dur)}
-    m = {k: {"status": a, "note": b} for k, (a, b) in m.items()}; [print(f"{x['status']:5} {k}: {x['note']}", flush=True) for k, x in m.items()]; V = []; C = ("hook", "story", "picture", "detail", "sound", "subtitles")
+    m = {k: {"status": a, "note": b} for k, (a, b) in m.items()}; [print(f"{x['status']:5} {k}: {x['note']}", flush=True) for k, x in m.items()]; V = []; C = ("hook", "story", "retention", "picture", "detail", "sound", "subtitles")
     for _ in range(2):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp); tg.tiles(v, d / "hook.jpg", 0, .2, 12, 4); sheets, t = [], 0.0
-            while t < dur - .3: a = max(0.0, min(t, dur - 2.4)); n = min(12, max(1, int((dur - a) / .6))); sheets.append(f"sheet{len(sheets) + 1}.jpg"); tg.tiles(v, d / sheets[-1], round(a, 2), .6, n, 4); t += 7.2
+            while t < dur - .3: a = max(0.0, min(t, dur - 2.4)); n = min(6, max(1, int((dur - a) / .6))); sheets.append(f"sheet{len(sheets) + 1}.jpg"); tg.tiles(v, d / sheets[-1], round(a, 2), .6, n, 3); t += 3.6
             r = tg.claude(f"""You are the final reviewer of a 3D animated Shorts channel. Decide if this film may be shown to its owner.
 Look with Read at hook.jpg (first 2.4 s, every 0.2 s), then {', '.join(sheets)} (the whole film, every 0.6 s; the time is stamped on each picture).
 {people(s)}A wipe, a dissolve or a whip of the camera is meant: one blurred or double frame at a change of shot is no fault, several in a row are.
@@ -453,8 +489,8 @@ TITLE: {s['hi']['title']}
 SPOKEN WORDS (subtitles show the same words, one after the other):
 {chr(10).join(l['text'] for l in s['hi']['lines'])}
 MEASURED (you cannot hear; use it for the sound score): {json.dumps(m, ensure_ascii=False)}
-Score 0-100: hook, story, picture, detail, sound, subtitles. 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Motion blur and half-drawn subtitle words are style, not faults. "serious" = breaks a hard rule or a normal viewer notices and dislikes it. Honest, no invented faults.
-JSON only: {{"hook":0,"story":0,"picture":0,"detail":0,"sound":0,"subtitles":0,"verdict":"one sentence","faults":[{{"t":0.0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", d, timeout=1500)
+Score 0-100: hook, story, retention (would a scrolling viewer stay to the last second? Look for a stretch over 2 s in which nothing new happens, a payoff given away early, a weak second 5 to 12, a slow end), picture, detail, sound, subtitles. 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Motion blur and half-drawn subtitle words are style, not faults. "serious" = breaks a hard rule or a normal viewer notices and dislikes it. Honest, no invented faults.
+JSON only: {{"hook":0,"story":0,"retention":0,"picture":0,"detail":0,"sound":0,"subtitles":0,"verdict":"one sentence","faults":[{{"t":0.0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", d, timeout=1500)
             sr = [f for f in r.get("faults", []) if f.get("serious")][:6]
             for n, f in enumerate(sr):
                 for j, o in enumerate((-.2, 0, .2)): tg.ff("-ss", max(0, min(dur - .1, float(f["t"]) + o)), "-i", v, "-frames:v", 1, "-vf", "scale=720:-2", "-q:v", 3, d / f"f{n}_{j}.jpg")

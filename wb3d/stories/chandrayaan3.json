@@ -1,7 +1,7 @@
 {
  "id": "chandrayaan3",
  "order": 4,
- "status": "failed",
+ "status": "scripted",
  "shape": "fail_ladder",
  "topic": "You are still handing out laddoos on live TV when your lander breaks on the moon behind you, so you test the next one on Earth, at the cost of Ramesh's lunch and his new bike, until it can stop in the air and choose where to land",
  "why": "Everybody in India remembers both evenings, and everybody knows the shame of celebrating too early. Only two workshop fails, the second bigger than the first (lunch, then the new bike), and each fix (legs, camera, tank) is needed again in the last seconds above the moon. The laddoo box, shut this time and given to Ramesh to hold, keeps the fear up and gives the last laugh",
@@ -250,68 +250,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T08:31:09Z",
- "judge": {
-  "hook": "आपका lander टूट गया, पर आप live TV पर जीत के लड्डू बाँटते रहे।",
-  "score": 70,
-  "scores": [
-   70,
-   58,
-   66,
-   75,
-   68,
-   60,
-   55,
-   73,
-   52,
-   64
-  ],
-  "best": 3,
-  "story": 71,
-  "why": "Handing out victory laddoos in front of your own crash is instantly funny and embarrassing, but without the word चाँद the picture has to do the explaining, so number 3 is the same joke told more clearly.",
-  "change": "Switch to hook 3 and show a crater tipping the lander over in a test before the camera is added, so every fix answers a failure we saw and the hover at the end feels earned.",
-  "problems": [
-   {
-    "shot": "hook",
-    "what": "The line never says चाँद, so the mother in Pune hears the English word 'lander' and does not know what broke until the second sentence."
-   },
-   {
-    "shot": "push",
-    "what": "Brake, balance and falling head first are packed into one sentence right after the joke, and it sounds like a news explainer just when a thumb is ready to swipe."
-   },
-   {
-    "shot": "earth",
-    "what": "The lander stands up fine on the first test, so there is no tension, and 'धरती पर ही गिराकर देखा' does not say how or from where it was dropped."
-   },
-   {
-    "shot": "tiffin",
-    "what": "A leg snapping by itself just as Ramesh sits down to eat feels made up for the joke, because nothing caused it."
-   },
-   {
-    "shot": "camera",
-    "what": "The camera is said to dodge a crater, but no crater has caused trouble yet, so this fix answers a problem we never saw."
-   },
-   {
-    "shot": "tank",
-    "what": "This is the third fix in a row with the same 'it broke, so you changed it' beat and no joke of its own, so the middle starts to feel like a list."
-   },
-   {
-    "shot": "launch",
-    "what": "Forty nights of looking at the moon is a flat pause with no gag or danger, and the student would swipe here."
-   },
-   {
-    "shot": "stop",
-    "what": "'ठीक नीचे उतरना ख़तरनाक था' is vague; say there was a big crater or rocks right below, so the earlier crater test pays off."
-   },
-   {
-    "shot": "name",
-    "what": "'वो Chandrayaan-3 था' lands as a school-lesson label, since most Indian viewers guessed it long before."
-   },
-   {
-    "shot": "end",
-    "what": "The empty box and Ramesh's full cheeks are a warm, funny payoff that people would share, but it works only if the box handover is clearly seen earlier."
-   }
-  ]
- },
- "note": "script under the bar: judge 70 (needs 80); story 71 of the viewer panel (needs 80)"
+ "updated": "2026-12-27T08:31:09Z"
 }

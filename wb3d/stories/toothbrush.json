@@ -1,7 +1,7 @@
 {
  "id": "toothbrush",
  "order": 5,
- "status": "failed",
+ "status": "scripted",
  "shape": "wrong_use",
  "topic": "Your black teeth scare your bride away at your own wedding, and in jail you put a floor broom, a dinner bone and half of Ramesh's moustache in your mouth, until one of them brings her back",
  "why": "The trouble is seen without sound in one second (a groom's huge black smile, a bride running) and everybody fears it: a wedding, a smile, all guests watching. Every step uses the wrong thing on the teeth, and each one causes the next: he scared the bride, so her policeman brother locks him up until his teeth are white; the broom is too wide, so he builds a small one from a bone; Ramesh sleeps hugging the broom, so his moustache is cut instead; it is too soft and sticks to the groom's own lip, so Ramesh throws that same broom at him, it breaks and brings the right hair. The soot leaves the groom's teeth and lands on Ramesh's face. White teeth meet the condition, so the wedding happens. Then the true and disgusting fact people tell their friends makes the bride run again, and the film loops into its first line",
@@ -217,60 +217,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T09:31:07Z",
- "judge": {
-  "hook": "आपने शादी में बत्तीसी दिखाई, पर वो काली थी, और दुल्हन भाग गई।",
-  "score": 82,
-  "scores": [
-   82,
-   60,
-   71,
-   66,
-   62,
-   68,
-   58,
-   52,
-   73,
-   64
-  ],
-  "best": 0,
-  "story": 71,
-  "why": "A black grin at a wedding and a bride running away is understood in one second by all three viewers even without sound, though the word 'बत्तीसी' and three separate beats make the sentence a little slow.",
-  "change": "Cut the 'सौ साल पहले' fact from the name shot and plant a quick hint in the jail that the broom's hairs came from some animal, so the story runs straight from the second wedding into the pig hair twist and the twist feels earned.",
-  "problems": [
-   {
-    "shot": "soot",
-    "what": "It explains the black teeth like a history note right after the chaos, and nobody understands why he rubbed a whole tin for the wedding if soot was supposed to clean teeth."
-   },
-   {
-    "shot": "jail",
-    "what": "Jail 'until the teeth turn white' is a funny idea, but the sentence packs in sister, bride, police, brother, Ramesh and the condition, so a fast scroller loses who is who."
-   },
-   {
-    "shot": "clue",
-    "what": "'सख़्त बालों ने फ़र्श का जमा मैल उखाड़ दिया' sounds like a textbook line, and the energy drops right after the jail joke."
-   },
-   {
-    "shot": "bone",
-    "what": "Making a small brush handle from a food bone with a nail comes too suddenly, and it is not said that the holes are there to hold the hairs."
-   },
-   {
-    "shot": "soft",
-    "what": "Hairs coming loose from the bone and sticking on his own lip sounds made up, because nothing says what makes them stick."
-   },
-   {
-    "shot": "clean",
-    "what": "Dry bristles making all the soot fly onto Ramesh's face is cartoon logic, though the visual payoff is good."
-   },
-   {
-    "shot": "name",
-    "what": "The 'सौ साल पहले ज़्यादातर brush' fact stops the story like a school lesson just before the last joke, and the claim sounds doubtful."
-   },
-   {
-    "shot": "end",
-    "what": "The pig hair twist is strong and shareable, but the broom was never shown as pig hair earlier, so it feels pulled from nowhere, and it may put off some family viewers."
-   }
-  ]
- },
- "note": "script under the bar: story 71 of the viewer panel (needs 80)"
+ "updated": "2026-12-27T09:31:07Z"
 }

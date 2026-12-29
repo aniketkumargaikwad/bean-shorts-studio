@@ -17,6 +17,9 @@ The bar is the owner's approved film (3D penicillin, 27 Dec 2026): `3D-leg/` in 
 - P4: faces show the feeling; at least 4 different ones. The hero wears glasses in every scene and is the same man.
 - P5: the subject is large and in the upper half of the frame; at arm's length on a phone it is clear what it is.
 - P6: something new every 1 to 2 seconds.
+- R1: no stretch over 2 s in which nothing new happens; seconds 5 to 12 hold a fail or a turn; a second hook near the middle.
+- R2: the end is short: solution, name, one fact. The last picture may lead back into the first (loop).
+- R3: one moment people want to comment on or send to a friend.
 ## Words and sound
 - C1 hard: every Hindi mark is complete (नहीं, पाई), spelling matches the voice, English words stand in English letters.
 - C2 hard: subtitles at 65 to 70 % from the top, never over a face.

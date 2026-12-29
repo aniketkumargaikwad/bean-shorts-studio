@@ -1,7 +1,7 @@
 {
  "id": "waterslide",
  "order": 6,
- "status": "failed",
+ "status": "scripted",
  "shape": "small_to_giant",
  "topic": "A hot tin slide eats your trousers and drops you in Ramesh's lap, one bucket of water makes it far too fast, and every fix makes it bigger and wilder, until your yard is a giant water park and Ramesh's tea costs you your trousers again",
  "why": "The trouble is seen without sound in one second and everybody has sat on a hot slide. Each step causes the next: water cools the tin but makes it slippery, the pit catches you but the sun dries the tin, the pump keeps it wet but takes the plug of Ramesh's kettle and leaves his tea cold, happy Suresh breaks the small slide and gets a long one with a bend, he flies out of the bend, so it is closed into a pipe, the fright makes him wear a ring and it jams, the water behind him bursts out as a wave, Ramesh loves it and forgets his tea, so the wave pool is built, he sells tickets, and that money pays for the sixteen-floor slide. The plug and the cold tea are planted in the middle and pay off in the last line: Ramesh remembers his tea, the slide dries and eats your trousers again, in the words of the first line. Small to giant is the shape that did best in Hindi",
@@ -233,52 +233,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-27T13:32:47Z",
- "judge": {
-  "hook": "आपकी pant गरम slide खा गई, पर आपको रमेश की गोद में जाकर पता चला।",
-  "score": 80,
-  "scores": [
-   80,
-   66,
-   77,
-   74,
-   62,
-   73,
-   70,
-   68,
-   64,
-   60
-  ],
-  "best": 0,
-  "story": 76,
-  "why": "The slide 'eating' the pants is instantly visual, and finding out in Ramesh's lap adds a second laugh and a character who matters later, though the sentence is a little long and the picture must show the stuck trousers at once.",
-  "change": "Merge wave, ticket and name into two quick lines with one real joke, such as Ramesh selling tickets from his floating chair, so the story races to the strong ending where he pulls the plug and the slide eats your pants again.",
-  "problems": [
-   {
-    "shot": "turn",
-    "what": "The bend was never mentioned when the new slide went up, and 'वो' does not say it is Suresh, so a fast scroller loses who flew off and why."
-   },
-   {
-    "shot": "pit",
-    "what": "'मज़ा आने लगा' is a flat summary with no joke or mishap, so the energy drops right after the dung gag."
-   },
-   {
-    "shot": "stuck",
-    "what": "Covering the slide, making a pipe, a scared Suresh, a swimming ring and getting stuck are five ideas in one breath, too much for the mother and the mechanic to follow at speed."
-   },
-   {
-    "shot": "wave",
-    "what": "Ramesh simply liking it and you then building a wave pool feels made up for convenience, and the pool is never used again."
-   },
-   {
-    "shot": "ticket",
-    "what": "The whole city turning up is a stock success step with no joke, and together with the next line it sounds like a business summary."
-   },
-   {
-    "shot": "name",
-    "what": "Jumping from a home courtyard to a sixteen-storey slide on ticket money is a big leap, and it is stated rather than made funny."
-   }
-  ]
- },
- "note": "script under the bar: story 76 of the viewer panel (needs 80)"
+ "updated": "2026-12-27T13:32:47Z"
 }

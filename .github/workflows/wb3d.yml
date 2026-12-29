@@ -21,8 +21,21 @@ env:
   LLM_WRITE: ${{ vars.LLM_WRITE }}
   LLM_VISION: ${{ vars.LLM_VISION }}
   LLM_RESERVE: "20"
+  LLM_EYES: "1"   # a review by a model that hardly sees the pictures does not count
 jobs:
+  stock:   # only the ids of films the owner has approved and that are not posted yet; a job of its own, so that no scene code runs beside the private repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {approved: "${{ steps.a.outputs.approved }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: aniketkumargaikwad/YTAutomation, ref: main, ssh-key: "${{ secrets.YTA_DEPLOY_KEY }}", persist-credentials: false, sparse-checkout: state}
+      - id: a
+        run: |
+          python3 -I -c "import json;q=json.load(open('state/queue.json'));print('approved='+','.join(x.get('episode') or '' for x in q if x.get('channel')=='whatsbeyond3d' and x.get('review')=='approved'))" >> "$GITHUB_OUTPUT"
   make:
+    needs: stock
+    if: ${{ !cancelled() }}   # when the list cannot be read, every finished film counts as not approved
     runs-on: ubuntu-latest
     timeout-minutes: 358
     outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}"}
@@ -33,7 +46,7 @@ jobs:
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "true"}
       - run: python wb3d/engine/setup.py
       - id: b
-        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", BUDGET_MIN: "338"}
+        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", APPROVED: "${{ needs.stock.outputs.approved }}", BUDGET_MIN: "338"}
         run: |
           set -o pipefail; python wb3d/make.py run 2>&1 | tee /tmp/run.log
       - uses: actions/upload-artifact@v4
@@ -49,7 +62,7 @@ jobs:
           for n in 1 2 3 4 5; do git push -q "$PUSH_URL" HEAD:main && exit 0; git pull -q --rebase -X theirs "$PUSH_URL" main || git rebase --abort || true; sleep $((n * 4)); done; exit 1
   render:
     needs: make
-    if: needs.make.outputs.render == 'true'
+    if: ${{ !cancelled() && needs.make.result == 'success' && needs.make.outputs.render == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy: {fail-fast: false, max-parallel: 12, matrix: {c: "${{ fromJSON(needs.make.outputs.matrix) }}"}}   # short jobs, 8 at a time per lane: posting and ToonMan soon get a machine
@@ -128,7 +141,7 @@ jobs:
           git clean -fdq
           git diff --quiet && { echo "nothing to repair in the code"; exit 0; }
           # a repair that touches the bar, the gate's limits, the voice or the place where films wait for the owner is thrown away
-          if git diff -U0 | grep -E '^[-+][^-+]' | grep -qE 'BAR *=|WEIGHT|needs (75|78|80|82)|< *(75|78|80|82)|"pass"|not why|MAX_ROUNDS|VOICE|SLUG|script_ok|AIA-|auto_approve'; then echo "the repair touches a limit: thrown away"; git checkout -- .; exit 0; fi
+          if git diff -U0 | grep -E '^[-+][^-+]' | grep -qE 'BAR *=|WEIGHT|needs (75|78|80|82)|< *(75|78|80|82)|"pass"|not why|MAX_ROUNDS|VOICE|SLUG|script_ok|AIA-|auto_approve|STOCK|PANEL|LLM_EYES|def facts'; then echo "the repair touches a limit: thrown away"; git checkout -- .; exit 0; fi
           python -m py_compile wb3d/make.py wb3d/score.py wb3d/engine/film_any.py wb3d/engine/setup.py || { git checkout -- .; exit 0; }
           git diff --stat
       - env: {PUSH_URL: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"}
