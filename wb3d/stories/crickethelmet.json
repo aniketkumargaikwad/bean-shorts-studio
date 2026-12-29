@@ -221,34 +221,110 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-29T06:25:39Z",
+ "updated": "2026-12-29T11:55:43Z",
  "build": {
-  "rounds": 6,
-  "fixes": 6,
-  "faults": [],
+  "rounds": 8,
+  "fixes": 7,
+  "faults": [
+   "frame 114 (P2): The cricket ball is partially sunk into the bowler's hand/palm mesh.",
+   "frame 336 (P2): The towel mesh is intersecting and clipping through the fingers and the red cap mesh while being stuffed.",
+   "frame 420 (P2): The hero's right-hand fingers are sinking deeply into the wood of the cricket bat handle.",
+   "frame 570 (P2): The hero's fingers are sinking into the mesh of the steel pot.",
+   "frame 756 (P2): The stumps and ball are floating statically in the air without realistic physics or motion blur.",
+   "frame 930 (P2): The hero's feet and knees are sinking through the pitch surface.",
+   "frame 972 (P2): Suresh's fingers are clipping directly through the solid metal rim of the bike wheel.",
+   "frame 1008 (P2): Suresh's right shoulder and armpit area have a collapsed/broken mesh as he raises his arm.",
+   "frame 1152 (P2): The hero's fingers are passing through the mesh of the orange cover while he picks it up.",
+   "frame 1416 (P2): The bowler exhibits a 'skating' effect where the feet slide across the pitch texture during the run-up.",
+   "frame 1524 (P2): The bowler's fingers are significantly sunk into his own head mesh while showing shock.",
+   "frame 1638 (P2): The hero's left thumb is sunk deep into the geometry of the orange cover.",
+   "frame 1800 (C2): Framing is too close; subtitles at 65-70% height will cover the hero's mouth and chin, breaking the rule to never cover a face.",
+   "frame 1854 (P2): The white helmet clips through the head and hair of the 1977 player as it is placed on him.",
+   "frame 1938 (P2): The hero's left elbow and forearm clip through the brass frame of the glass display case.",
+   "picture scored 73, needs 78",
+   "people scored 63, needs 78"
+  ],
   "last": {
    "scores": {
-    "hook": 88,
-    "story": 77,
-    "picture": 79,
-    "people": 70
+    "hook": 95,
+    "story": 89,
+    "picture": 73,
+    "people": 63
    },
-   "faults": [],
-   "minor": [],
-   "improve": [
-    "Make the cap split happen immediately on the hit, with the two halves clearly leaving the head before the ball rebounds.",
-    "Give the silent-stadium beat one small but visible reaction change, such as a spectator lowering a hand or a flag going still, instead of a frozen repeat.",
-    "Show the bowler actually rubbing the red ball on his trousers and use that beat to sell the old-era pace.",
-    "Keep the towel physically in the hero's hands from the first frame; show it being lifted, stuffed, and compressed into the cap.",
-    "Stage the later fall closer and higher in the frame so the body, legs, and towel landing stay large and readable.",
-    "Cut a few frames from the legs-up hold and use the time to clarify the towel landing on the face.",
-    "Keep one hero design throughout: either the bald moustached man with glasses or the dark-haired man, never switch between scenes.",
-    "Put the glasses on the hero from his first kitchen frame so they do not pop on mid-shot."
+   "faults": [
+    "frame 114 (P2): The cricket ball is partially sunk into the bowler's hand/palm mesh.",
+    "frame 336 (P2): The towel mesh is intersecting and clipping through the fingers and the red cap mesh while being stuffed.",
+    "frame 420 (P2): The hero's right-hand fingers are sinking deeply into the wood of the cricket bat handle.",
+    "frame 570 (P2): The hero's fingers are sinking into the mesh of the steel pot.",
+    "frame 756 (P2): The stumps and ball are floating statically in the air without realistic physics or motion blur.",
+    "frame 930 (P2): The hero's feet and knees are sinking through the pitch surface.",
+    "frame 972 (P2): Suresh's fingers are clipping directly through the solid metal rim of the bike wheel.",
+    "frame 1008 (P2): Suresh's right shoulder and armpit area have a collapsed/broken mesh as he raises his arm.",
+    "frame 1152 (P2): The hero's fingers are passing through the mesh of the orange cover while he picks it up.",
+    "frame 1416 (P2): The bowler exhibits a 'skating' effect where the feet slide across the pitch texture during the run-up.",
+    "frame 1524 (P2): The bowler's fingers are significantly sunk into his own head mesh while showing shock.",
+    "frame 1638 (P2): The hero's left thumb is sunk deep into the geometry of the orange cover.",
+    "frame 1800 (C2): Framing is too close; subtitles at 65-70% height will cover the hero's mouth and chin, breaking the rule to never cover a face.",
+    "frame 1854 (P2): The white helmet clips through the head and hair of the 1977 player as it is placed on him.",
+    "frame 1938 (P2): The hero's left elbow and forearm clip through the brass frame of the glass display case.",
+    "picture scored 73, needs 78",
+    "people scored 63, needs 78"
    ],
-   "verdict": "29 Dec 2026: hair of the hero in the kitchen put back by hand, reviewed again from here",
-   "at": "2026-12-29T02:16:45Z"
+   "minor": [
+    "frame 486: The hero's pose during the fall is extremely stiff/frozen, lacking the weight or 'limpness' of a hit character.",
+    "frame 702: The hero's mouth interior looks like an empty black void with disconnected teeth meshes.",
+    "frame 822: The bowler's hands are not realistically interacting with the ball during the juggling motion; it looks like the ball is just floating near them.",
+    "frame 1014: The hero's hand is floating in the air instead of appearing to touch or gesture toward Suresh's head.",
+    "frame 1302: The hero's thin moustache looks like a floating flat texture or sticker rather than being attached to the lip mesh.",
+    "frame 1482: The motion streak behind the ball looks like a flat, white 2D triangle rather than a integrated 3D effect.",
+    "frame 1806: The moustache is a flat black plane that appears to float in front of the lip rather than being attached to the skin."
+   ],
+   "improve": [
+    "Fix hand constraints so fingers wrap around the bat handle instead of passing through it.",
+    "Adjust the collision or animation of the towel so it deforms against the cap instead of clipping through the mesh.",
+    "Ensure the ball sits on top of the bowler's palm/fingers rather than intersecting the hand geometry.",
+    "Add more secondary motion to the hero's limbs during the fall in frame 486 to make it look less like a rigid statue.",
+    "Fix the skin weighting on Suresh's shoulders to prevent the mesh from collapsing when he moves his arms.",
+    "Ensure all hand interactions (with the pot, the bat, and the bike wheel) use proper contact points instead of clipping through the models.",
+    "Apply better lighting and shadows to the stadium and hospital scenes to meet the Quality Bar; currently, it looks very flat.",
+    "Fix the character's floor contact so they don't sink into the ground when kneeling."
+   ],
+   "verdict": "The film starts with a high-impact hook and tells the story clearly without sound, but frequent mesh clipping and poor hand-object interaction violate basic 3D rules. | The story is clear and follows the script well, but serious 3D defects like limbs passing through objects and broken meshes make it look unfinished. | The story is very clearly told through the actions, but the animation suffers from several technical intersections and inconsistent facial assets. | The sequence follows the narrative perfectly, but technical execution is marred by multiple instances of object clipping and framing that ignores subtitle placement rules.",
+   "at": "2026-12-29T11:55:38Z"
   },
-  "fix_first": false
+  "fix_first": true,
+  "best": {
+   "avg": 80.0,
+   "round": 8,
+   "faults": [
+    "frame 114 (P2): The cricket ball is partially sunk into the bowler's hand/palm mesh.",
+    "frame 336 (P2): The towel mesh is intersecting and clipping through the fingers and the red cap mesh while being stuffed.",
+    "frame 420 (P2): The hero's right-hand fingers are sinking deeply into the wood of the cricket bat handle.",
+    "frame 570 (P2): The hero's fingers are sinking into the mesh of the steel pot.",
+    "frame 756 (P2): The stumps and ball are floating statically in the air without realistic physics or motion blur.",
+    "frame 930 (P2): The hero's feet and knees are sinking through the pitch surface.",
+    "frame 972 (P2): Suresh's fingers are clipping directly through the solid metal rim of the bike wheel.",
+    "frame 1008 (P2): Suresh's right shoulder and armpit area have a collapsed/broken mesh as he raises his arm.",
+    "frame 1152 (P2): The hero's fingers are passing through the mesh of the orange cover while he picks it up.",
+    "frame 1416 (P2): The bowler exhibits a 'skating' effect where the feet slide across the pitch texture during the run-up.",
+    "frame 1524 (P2): The bowler's fingers are significantly sunk into his own head mesh while showing shock.",
+    "frame 1638 (P2): The hero's left thumb is sunk deep into the geometry of the orange cover.",
+    "frame 1800 (C2): Framing is too close; subtitles at 65-70% height will cover the hero's mouth and chin, breaking the rule to never cover a face.",
+    "frame 1854 (P2): The white helmet clips through the head and hair of the 1977 player as it is placed on him.",
+    "frame 1938 (P2): The hero's left elbow and forearm clip through the brass frame of the glass display case.",
+    "picture scored 73, needs 78",
+    "people scored 63, needs 78"
+   ],
+   "minor": [
+    "frame 486: The hero's pose during the fall is extremely stiff/frozen, lacking the weight or 'limpness' of a hit character.",
+    "frame 702: The hero's mouth interior looks like an empty black void with disconnected teeth meshes.",
+    "frame 822: The bowler's hands are not realistically interacting with the ball during the juggling motion; it looks like the ball is just floating near them.",
+    "frame 1014: The hero's hand is floating in the air instead of appearing to touch or gesture toward Suresh's head.",
+    "frame 1302: The hero's thin moustache looks like a floating flat texture or sticker rather than being attached to the lip mesh.",
+    "frame 1482: The motion streak behind the ball looks like a flat, white 2D triangle rather than a integrated 3D effect.",
+    "frame 1806: The moustache is a flat black plane that appears to float in front of the lip rather than being attached to the skin."
+   ]
+  }
  },
  "who": "The hero ('you') is ONE man in every scene: young, full dark hair, thin moustache, round glasses, white cricket clothes; hair is hidden only while a cap, pot or cover sits on his head, he is never bald. Ramesh: full dark beard, cream cap, orange scarf, white cricket clothes; bandaged and in striped pyjamas in hospital. Suresh: dark hair, moustache, no glasses, olive-green clothes. The hero's wife: short dark hair, magenta striped top. The player of 1977 with the plain white helmet is another man on purpose: no glasses, no moustache."
 }
