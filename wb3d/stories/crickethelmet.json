@@ -221,10 +221,10 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-29T20:02:40Z",
+ "updated": "2026-12-29T20:27:53Z",
  "build": {
   "rounds": 9,
-  "fixes": 8,
+  "fixes": 9,
   "faults": [
    "frame 1854 (P2): The background character's left arm is passing directly through the 1977 player's right shoulder and arm.",
    "frame 1854 (P2): The white helmet clips through the player's head and neck as it is placed on.",
@@ -283,7 +283,7 @@
    "verdict": "The comedic pacing and hook work well, but hard technical errors—a vanishing bat, floating cap pieces, missing hair geometry, and body clipping through the wickets—ruin the delivery. | Strong visual storytelling and expressive characters across three rich 3D sets, held back by a foot-through-bedpost clip in the hospital, a double-swing cutback, and brief stiff character holds. | Story beats mostly track the narration, but the hero turning bald from frame 1302 onward, multiple body/prop clipping errors, frozen crowd/reaction poses, and an unnatural batting stance break continuity and realism. | The sequence delivers the story arc to the final museum reveal, but suffers from severe model errors including glasses popping in and out on the hero, hand penetration through the helmet, and broken wrist rigging.",
    "at": "2026-12-29T19:11:09Z"
   },
-  "fix_first": true,
+  "fix_first": false,
   "best": {
    "avg": 79.25,
    "round": 7,
