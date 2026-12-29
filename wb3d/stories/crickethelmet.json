@@ -221,15 +221,11 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-29T16:04:14Z",
+ "updated": "2026-12-29T16:40:31Z",
  "build": {
   "rounds": 8,
   "fixes": 7,
   "faults": [
-   "frame 972 (P2): Missing contact shadows for Suresh's boots and the hospital bed legs make them appear to float above the checkered floor.",
-   "frame 1008 (P2): Suresh's right arm is unnaturally thin and stretched at the shoulder joint, indicating a rigging or weight-painting error.",
-   "frame 1140 (P2): The hero's left foot is floating significantly above the checkered floor.",
-   "frame 1152 (P2): The hero's left foot is hovering in the air as he lifts the cover.",
    "frame 1272 (P2): The hero is walking on air; his feet do not touch the pitch surface.",
    "frame 1572 (WHO IS WHO): Hero's hair is visible under the cover; instructions state hair must be hidden while a cover sits on his head.",
    "frame 1608 (P4): Hero is missing his round glasses.",
