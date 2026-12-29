@@ -150,6 +150,8 @@ def _gemini(prompt, images, mt, system, role):
     TURNS, bad = 6, set()   # a busy model costs nothing: go round the good ones for a while, an older "-preview" model is asked in the last turns
     for turn in range(TURNS):
         M = [m for m in gemini_models() if m not in bad]
+        if role == "code":   # on long scene files it thinks until its answer is cut off (29 Dec 2026): it is for reviews and texts, here only the last choice
+            M.sort(key=lambda m: "hydrogen" in m)
         if not M:
             return None
         for m in [m for m in M if turn >= TURNS - 2 or not m.endswith("-preview")]:
