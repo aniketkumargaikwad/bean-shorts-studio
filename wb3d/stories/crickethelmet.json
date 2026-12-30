@@ -1,7 +1,7 @@
 {
  "id": "crickethelmet",
  "order": 3,
- "status": "voiced",
+ "status": "failed",
  "shape": "someone_hurt",
  "topic": "Cricket helmet: a ball knocks you down, and what you put on your head makes the whole stadium laugh",
  "why": "Cricket: everybody in India has an opinion; Indian Shorts on the same story reached 519K and 262K",
@@ -221,69 +221,65 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-29T22:16:33Z",
+ "updated": "2026-12-30T00:50:34Z",
  "build": {
-  "rounds": 9,
+  "rounds": 10,
   "fixes": 9,
   "faults": [
-   "frame 1854 (P2): The background character's left arm is passing directly through the 1977 player's right shoulder and arm.",
-   "frame 1854 (P2): The white helmet clips through the player's head and neck as it is placed on.",
-   "frame 1938 (P2): The hero's left hand and fingers are clipping through the gold frame of the display case.",
-   "picture scored 75, needs 78",
-   "people scored 67, needs 78"
+   "frame 132 (P2): The bowler's right hand is sunk deep into his right thigh while walking back.",
+   "frame 246 (P2): The bowler is floating in mid-air during his run-up; his feet do not touch the pitch.",
+   "frame 318 (P2): The orange striped towel is clipping through the hero's white shirt and chest.",
+   "frame 348 (P2): The cap and towel are floating above the hero's head without being held by his hands.",
+   "frame 480 (P2): The hero is floating high above the ground while falling; there is no contact with the pitch or realistic gravity.",
+   "frame 486 (P1): The pitch and outfield are very plain sets with flat green textures and missing shadows for the floating hero and bat.",
+   "frame 1608 (P3): Ramesh appears in the background in white clothes with no cream cap, no orange scarf and no jaw bandage, so his established look changes.",
+   "frame 1626 (P2): The men reaching for the cover have hands that overlap and sink into the cover and the hero's shirt in the cluster around the chest.",
+   "picture scored 74, needs 78",
+   "people scored 68, needs 78"
   ],
   "last": {
    "scores": {
     "hook": 85,
-    "story": 75,
-    "picture": 68,
-    "people": 62
+    "story": 85,
+    "picture": 74,
+    "people": 68
    },
    "faults": [
-    "frame 12 (P2): When the cap splits open, the hero's hair mesh is missing, revealing a bald grey scalp dome that pops into full hair at frame 15.",
-    "frame 186 (P2): The two halves of the torn cap float unsupported in mid-air in front of the hero's open palms across frames 186 to 198.",
-    "frame 444 (P2): The cricket bat completely vanishes from the hero's hands between frames 444 and 462 while he faces the bowler.",
-    "frame 480 (P2): The hero's body clips directly through the upright wooden stumps without knocking them down, and levitates horizontally in mid-air in frame 486.",
-    "frame 762 (P2): Continuity jump cuts back to the hero swinging again after the stumps already flew apart at frame 756.",
-    "frame 972 (P2): Hero's right shoe clips directly through the white metal bedpost (frames 972-1008).",
-    "frame 1122 (P2): An unexplained dark grey striped object intrudes at the top-left corner of the cutaway shot and vanishes in the next frames.",
-    "frame 1140 (P5): The hero's head is completely cropped out above the top edge of the frame across 1140-1152 while picking up the cover, and at 1152 the cover hovers awkwardly above the table.",
-    "frame 1290 (P2): The hero's left foot clips directly into the base of the cricket stumps as he walks past them.",
-    "frame 1302 (P2): The hero is completely bald inside the cut-open cover across 1302-1308, 1362-1410, 1452-1512, and 1548-1566, breaking the character rule and contradicting his visible dark hair in 1224-1254.",
-    "frame 1314 (P2): Across 1314-1332 the foreground spectators are frozen; the woman in green has a rigid yellow U-shaped piece clipping around her head and her arms intersect with the man and boy beside her.",
-    "frame 1356 (P2): The laughing player's right hand sinks into his white trouser leg.",
-    "frame 1386 (P2): Across 1386-1410 the hero's left fist hovers beside his collar instead of gripping the green-and-white chin strap.",
-    "frame 1608 (P4): The hero is missing his round glasses; they abruptly pop back onto his face at frame 1620.",
-    "frame 1626 (P4): Ramesh completely violates his character design: he lacks his dark beard, cream cap, and orange scarf, and has a bizarre white collar/loop mesh hovering around his head.",
-    "frame 1776 (P2): The hero's right fingers clip through the blue helmet shell, penetrating the 3D geometry.",
-    "frame 1908 (P2): Dennis Amiss's left wrist is severely broken and dislocated, bending backwards at an unnatural 90-degree angle.",
-    "frame 1938 (P4): The hero is missing his glasses again, which pop onto his face out of nowhere at frame 1944.",
-    "story scored 75, needs 78",
-    "picture scored 68, needs 78",
-    "people scored 62, needs 78"
+    "frame 132 (P2): The bowler's right hand is sunk deep into his right thigh while walking back.",
+    "frame 246 (P2): The bowler is floating in mid-air during his run-up; his feet do not touch the pitch.",
+    "frame 318 (P2): The orange striped towel is clipping through the hero's white shirt and chest.",
+    "frame 348 (P2): The cap and towel are floating above the hero's head without being held by his hands.",
+    "frame 480 (P2): The hero is floating high above the ground while falling; there is no contact with the pitch or realistic gravity.",
+    "frame 486 (P1): The pitch and outfield are very plain sets with flat green textures and missing shadows for the floating hero and bat.",
+    "frame 1608 (P3): Ramesh appears in the background in white clothes with no cream cap, no orange scarf and no jaw bandage, so his established look changes.",
+    "frame 1626 (P2): The men reaching for the cover have hands that overlap and sink into the cover and the hero's shirt in the cluster around the chest.",
+    "picture scored 74, needs 78",
+    "people scored 68, needs 78"
    ],
    "minor": [
-    "frame 588: The hero's fingers appear to clip through the rim of the steel pot rather than gripping it.",
-    "frame 642: The wife's facial expression and mouth shape appear frozen and unnatural during the hero's action.",
-    "frame 822: The sequence of the bowler juggling the ball (822-846) is a narrative stretch that doesn't advance the story or show the 'torn cap' mentioned in the plan.",
-    "frame 900: The ball hits Ramesh's head, but the impact physics look disconnected; the ball bounces off before his head reacts.",
-    "frame 972: Suresh is sitting on the hospital bed, but there is no contact shadow or deformation, making him look like he is floating above the mattress.",
-    "frame 1914: The background character on the left has his hand buried inside his own torso."
+    "frame 492: The hero is on the ground without his round glasses; they are missing through the fall and towel land at 516-540, breaking his established look.",
+    "frame 972: The hospital beat with Suresh is held too static from 972 to 1008; Suresh and the bent wheel barely change, so the new information arrives late.",
+    "frame 930: Ramesh's jaw-holding pose is slightly stiff and his hands overlap the scarf/beard area unclearly, though it reads as holding his jaw.",
+    "frame 1050: The cutaway of the cracked cover and green head stays almost unchanged from 1050 to 1128, so the 'blow, crack spreads, lining gives way' beat reads slow and repetitive.",
+    "frame 1140: The hero reaches toward the cover on the table, but the pickup is unclear before the hard cut to the workshop; a viewer cannot tell whether he takes it or is only touching it.",
+    "frame 1260: The match cut has a visible ghosted double exposure of two locations; it is acceptable as a transition, but the overlay is heavy.",
+    "frame 1362: The strap-tightening action from 1362 to 1410 is mostly the same stiff pose with only the hand moving, weakening the emotional beat before the ball.",
+    "frame 1518: The shocked bowler fills the foreground and partly hides the hero and the cover, so the subject of the beat becomes small and obscured."
    ],
    "improve": [
-    "Un-hide the hair mesh under the cap from frame 0 so no bald grey dome appears when the cap splits.",
-    "Parent the cap halves correctly to the hero's fingers or animate them falling to the pitch instead of pinning them to mid-air during the gesture.",
-    "Keep the cricket bat gripped in the batsman's hands during frames 444-462 as he awaits the ball.",
-    "Animate the wickets breaking apart on contact at frame 480 and allow the hero's body to land fully flat on the turf.",
-    "Move the hero slightly right in the hospital shot so his shoe clears the bedpost, and plant Suresh's feet firmly on the floor.",
-    "Remove the redundant swing shot at frames 762-768 so the action flows cleanly from the shattered stumps to Ramesh.",
-    "Lower the bike wheel in Suresh's hands so his face stays clear, and add subtle idle motion to avoid static holds.",
-    "Restore the hero's dark hair under the cut-open cover in all stadium shots (1302-1566) to match frames 1224-1254."
+    "Ensure all characters' feet make firm contact with the ground (IK rigging) to prevent floating.",
+    "Fix collision/clipping between the towel and the character's clothing.",
+    "Add contact shadows on the pitch so the hero and objects don't look like they are levitating.",
+    "Add more detail to the stadium and grass textures to avoid a 'plain set' look.",
+    "Keep the hero's glasses visible or clearly accounted for during the 492-540 fall so he remains the same man in every scene.",
+    "Speed up the Suresh hospital reveal: move the hero in to check Suresh's head sooner and make Suresh turn or lift his head to show it is unmarked.",
+    "Give Ramesh one clearer reaction beat after the jaw impact before the hero reaches him, so the pain and turn read more strongly.",
+    "Shorten the cutaway and add clearer progression in the crack and lining failure so each second shows a new stage."
    ],
-   "verdict": "The comedic pacing and hook work well, but hard technical errors—a vanishing bat, floating cap pieces, missing hair geometry, and body clipping through the wickets—ruin the delivery. | Strong visual storytelling and expressive characters across three rich 3D sets, held back by a foot-through-bedpost clip in the hospital, a double-swing cutback, and brief stiff character holds. | Story beats mostly track the narration, but the hero turning bald from frame 1302 onward, multiple body/prop clipping errors, frozen crowd/reaction poses, and an unnatural batting stance break continuity and realism. | The sequence delivers the story arc to the final museum reveal, but suffers from severe model errors including glasses popping in and out on the hero, hand penetration through the helmet, and broken wrist rigging.",
-   "at": "2026-12-29T19:11:09Z"
+   "verdict": "The animation has a strong, clear hook and consistent character design, but is severely held back by major technical errors including floating characters, lack of shadows, and objects clipping through bodies. | A clear, well-staged Part 2 with readable action and good sets, but the hero loses his glasses during the fall and the middle hospital beat is visually static. | The section clearly tells the cover-test story and the hit-and-no-move beat, but the long static cutaway and several stiff or crowded poses keep it below a fully polished preview. | A strong, clear final part: the six, the crowd grabbing for the cover, the cover becoming the blue helmet and the 1977 mockery all read well, but a few character and hand-continuity faults weaken the people score.",
+   "at": "2026-12-30T00:50:29Z"
   },
-  "fix_first": false,
+  "fix_first": true,
   "best": {
    "avg": 79.25,
    "round": 7,
@@ -319,5 +315,6 @@
    ]
   }
  },
- "who": "The hero ('you') is ONE man in every scene: young, full dark hair, thin moustache, round glasses, white cricket clothes; hair is hidden only while a cap, pot or cover sits on his head, he is never bald. Ramesh: full dark beard, cream cap, orange scarf, white cricket clothes; bandaged and in striped pyjamas in hospital. Suresh: dark hair, moustache, no glasses, olive-green clothes. The hero's wife: short dark hair, magenta striped top. The player of 1977 with the plain white helmet is another man on purpose: no glasses, no moustache."
+ "who": "The hero ('you') is ONE man in every scene: young, full dark hair, thin moustache, round glasses, white cricket clothes; hair is hidden only while a cap, pot or cover sits on his head, he is never bald. Ramesh: full dark beard, cream cap, orange scarf, white cricket clothes; bandaged and in striped pyjamas in hospital. Suresh: dark hair, moustache, no glasses, olive-green clothes. The hero's wife: short dark hair, magenta striped top. The player of 1977 with the plain white helmet is another man on purpose: no glasses, no moustache.",
+ "note": "Not good enough after several rounds: frame 132 (P2): The bowler's right hand is sunk deep into his right thigh while walking back.; frame 246 (P2): The bowler is floating in mid-air during his run-up; his feet do not touch the pitch.; frame 318 (P2): The orange striped towel is clipping through the hero's white shirt and chest.; frame "
 }
