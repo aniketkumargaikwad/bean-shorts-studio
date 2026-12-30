@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "gdrive:YoutubeAutomation/StudioShorts/_live"
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
 cut = lambda s, n=420: s.strip() if len(s.strip()) <= n else s.strip()[:n].rsplit(" ", 1)[0] + " …"
-STEP = {"topic": "topic", "script": "script", "facts": "script", "listen": "script", "voice": "voice", "spoken": "voice", "subs": "subs", "scenes": "scenes", "preview": "preview", "review": "preview", "fix": "preview", "fixed": "preview", "render": "render", "check": "check"}
+STEP = {"topic": "topic", "script": "script", "facts": "script", "listen": "script", "rewrite": "script", "voice": "voice", "spoken": "voice", "subs": "subs", "scenes": "scenes", "preview": "preview", "review": "preview", "fix": "preview", "fixed": "preview", "render": "render", "check": "check"}
 
 
 def lit(t):
@@ -19,13 +19,13 @@ def lit(t):
 
 def parse(lines):
     """[(time, text)] of one job -> {"film", "events", "now"}. `text` is the line without the [ 12.3 min] in front."""
-    film, E, wait, panel, now, fix = None, [], [], {}, None, None
+    film, E, wait, panel, now, fix, built = None, [], [], {}, None, None, False
     def add(at, k, **v):
         nonlocal now
         E.append({"k": k, "st": STEP.get(k), "at": at, **{a: b for a, b in v.items() if b not in (None, "", [])}}); now = None
     for at, t in lines:
         t = t.rstrip()
-        if m := re.match(r"(?:story|film) '([\w-]+)' \((\w+)\)", t): film = m[1]; add(at, "start", was=m[2])
+        if m := re.match(r"(?:story|film) '([\w-]+)' \((\w+)\)", t): film = m[1]; built = m[2] != "scripted"; add(at, "start", was=m[2])
         elif m := re.match(r"now: (\w+) (.+)", t): now = {"st": m[1], "text": m[2], "at": at}
         elif m := re.match(r"(\d+) ideas; best", t): add(at, "topic", text=f"{m[1]} ideas on the list")
         elif t == "topic research": now = {"st": "topic", "text": "Looking for topics people comment on", "at": at}
@@ -36,7 +36,7 @@ def parse(lines):
         elif m := re.match(r"fact check: (\d+) wrong", t): add(at, "facts", wrong=int(m[1]), ok=m[1] == "0")
         elif m := re.match(r"listener (\d+): (\d+) line", t): add(at, "listen", n=int(m[2]), ok=m[2] == "0", text=cut(t.split(":", 2)[-1], 300) if m[2] != "0" else None)
         elif m := re.match(r"voice(?: \w\w)?: (\d+) characters(?:, take (\d+) swings ([\d.]+)|, pitch swing ([\d.]+))?", t): add(at, "voice", chars=int(m[1]), swing=float(m[3] or m[4] or 0) or None)
-        elif m := re.match(r"voice(?: \w\w)?:? ([\d.]+) s, (\d+) words", t): add(at, "spoken", sec=float(m[1]), words=int(m[2]))
+        elif m := re.match(r"voice(?: \w\w)?:? ([\d.]+) s, (\d+) words", t): built = True; add(at, "spoken", sec=float(m[1]), words=int(m[2]))
         elif m := re.match(r"(\d+) subtitle moments", t): add(at, "subs", n=int(m[1]))
         elif m := re.match(r"preview(?: \w\w)?(?:: (\d+)(?: of (\d+))? frames(?: new)? in| rendered in) (\d+) min", t): add(at, "preview", min=int(m[3]), new=int(m[1]) if m[1] else None, of=int(m[2]) if m[2] else None)
         elif m := re.match(r"review (\d+): (\{.*?\}),? (?:(\d+) faults|faults: (\d+)): ?(.*)", t):
@@ -46,9 +46,9 @@ def parse(lines):
         elif m := re.match(r"(\d+) of (\d+) scenes repaired", t): add(at, "fixed", n=int(m[1]), of=int(m[2]))
         elif re.match(r"the repair made it worse", t): add(at, "fixed", back=True, text="The repair made it worse, so the best earlier version came back")
         elif m := re.match(r"claude \(\d+\): ?(.*)", t):
-            if film and len(m[1]) > 30: add(at, "scenes", text=cut(m[1], 500))
+            if film and len(m[1]) > 30: add(at, "scenes" if built else "rewrite", text=cut(m[1], 500))
         elif m := re.match(r"(warn|error): (.*)", t): add(at, "stop", bad=m[1] == "error", text=cut(re.sub(r"^Whats Beyond 3D: ", "", m[2]), 360))
-        elif m := re.match(r"(PASS|WARN|FAIL|SKIP)\s+([^:]{2,30}): (.*)", t): wait.append([m[1], m[2], cut(m[3], 220)])
+        elif (m := re.match(r"(PASS|WARN|FAIL|SKIP)\s+([^:{]{2,30}): (.*)", t)): wait.append([m[1], m[2], cut(m[3], 220)])
         elif m := re.match(r"(PASS|HELD)\s+average (\d+)\s+(\{.*\})", t): add(at, "check", score=int(m[2]), scores=lit(m[3]), ok=m[1] == "PASS", checks=wait); wait = []
         elif (m := re.match(r"  - (.*)", t)) and E and E[-1]["k"] == "check": E[-1].setdefault("why", []).append(cut(m[1], 260))
     return {"film": film, "events": E, "now": now}
@@ -148,7 +148,7 @@ def media():
 
 def build(out):
     from concurrent.futures import ThreadPoolExecutor
-    f = Path(out); D = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}; R = {r["id"]: r for r in D.get("runs", [])} if D.get("v") == 2 else {}; todo = []
+    f = Path(out); D = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}; R = {r["id"]: r for r in D.get("runs", [])} if D.get("v") == 3 else {}; todo = []
     for wf, pages in (("toon.yml", 3), ("wb3d.yml", 3), ("toon_gate.yml", 1)):
         for p in range(1, (pages if len(R) < 20 else 1) + 1):
             for r in api(f"actions/workflows/{wf}/runs?per_page=100&page={p}&created=%3E2026-12-20").get("workflow_runs", []):
@@ -168,7 +168,7 @@ def build(out):
                               "lines": [x["text"] for x in s[l].get("lines", [])], "media": M.get(i, []), "events": E, "bar": {"hook": 82, "story": 78, "picture": 78, "people": 78} if ch else None,
                               "script": {k: ((s.get("scores") or {}).get(l) or {}).get(k) for k in ("overall", "hook")} if s.get("scores") else None, "qa": {k: ((s.get("qa") or {}).get(l) or {}).get(k) for k in ("score", "scores", "pass", "why", "verdict", "at", "owner_approved")} if (s.get("qa") or {}).get(l) else None})
     keep = sorted(R.values(), key=lambda r: r["from"], reverse=True)[:500]
-    f.write_text(json.dumps({"v": 2, "updated": iso(dt.datetime.now(dt.timezone.utc)), "films": films, "runs": keep}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    f.write_text(json.dumps({"v": 3, "updated": iso(dt.datetime.now(dt.timezone.utc)), "films": films, "runs": keep}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(todo)} new runs, {len(films)} films, {sum(len(x['events']) for x in films)} events, {f.stat().st_size // 1024} KB")
 
 
