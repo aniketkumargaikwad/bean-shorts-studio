@@ -76,11 +76,20 @@ def _loop():
 
 
 # ---------------------------------------------------------------- finished runs
+class _Bare(urllib.request.HTTPRedirectHandler):
+    """Logs are handed out by another server, which refuses a request that still carries GitHub's login."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return urllib.request.Request(newurl, headers={"User-Agent": "timeline"})
+
+
+_open = urllib.request.build_opener(_Bare).open
+
+
 def api(path, raw=False):
     r = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "User-Agent": "timeline"})
     for n in range(3):
         try:
-            with urllib.request.urlopen(r, timeout=90) as x: return x.read().decode("utf-8", "replace") if raw else json.load(x)
+            with _open(r, timeout=90) as x: return x.read().decode("utf-8", "replace") if raw else json.load(x)
         except Exception:   # noqa: BLE001  (an old log that is gone, or a hiccup)
             if n == 2: return "" if raw else {}
             time.sleep(3)
@@ -139,12 +148,12 @@ def media():
 
 def build(out):
     from concurrent.futures import ThreadPoolExecutor
-    f = Path(out); D = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}; R = {r["id"]: r for r in D.get("runs", [])}; todo = []
+    f = Path(out); D = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}; R = {r["id"]: r for r in D.get("runs", [])} if D.get("v") == 2 else {}; todo = []
     for wf, pages in (("toon.yml", 3), ("wb3d.yml", 3), ("toon_gate.yml", 1)):
         for p in range(1, (pages if len(R) < 20 else 1) + 1):
             for r in api(f"actions/workflows/{wf}/runs?per_page=100&page={p}&created=%3E2026-12-20").get("workflow_runs", []):
                 if r["status"] == "completed" and r["id"] not in R and r["conclusion"] != "skipped": todo.append((r, wf[:-4]))
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for x in ex.map(lambda a: one(*a), todo): R[x["id"]] = x
     M, films = media(), []
     for ch, folder in ((None, "toonman"), ("whatsbeyond3d", "wb3d")):
@@ -155,11 +164,11 @@ def build(out):
                     near = min(V, key=lambda t: abs(secs(t) - secs(e["at"])), default=None)
                     if near and abs(secs(near) - secs(e["at"])) < 240: e.update({k: v for k, v in V[near].items() if v})
             for l in [x for x in ("hi", "en") if s.get(x)]:
-                films.append({"id": i, "lang": l, "channel": ch or ("toonmanexplainshindi" if l == "hi" else "toonmanexplains"), "title": s[l].get("title"), "topic": s.get("topic"), "why": s.get("why"), "status": s.get("status"), "note": s.get("note"), "order": s.get("order") or 0, "updated": s.get("updated"),
+                films.append({"id": i, "lang": l, "channel": ch or ("toonmanexplainshindi" if l == "hi" else "toonmanexplains"), "title": s[l].get("title"), "topic": s.get("topic"), "why": s.get("why"), "status": s.get("status"), "note": s.get("note"), "order": s.get("order") or 0, "lane": s.get("lane"), "updated": s.get("updated"),
                               "lines": [x["text"] for x in s[l].get("lines", [])], "media": M.get(i, []), "events": E, "bar": {"hook": 82, "story": 78, "picture": 78, "people": 78} if ch else None,
                               "script": {k: ((s.get("scores") or {}).get(l) or {}).get(k) for k in ("overall", "hook")} if s.get("scores") else None, "qa": {k: ((s.get("qa") or {}).get(l) or {}).get(k) for k in ("score", "scores", "pass", "why", "verdict", "at", "owner_approved")} if (s.get("qa") or {}).get(l) else None})
     keep = sorted(R.values(), key=lambda r: r["from"], reverse=True)[:500]
-    f.write_text(json.dumps({"updated": iso(dt.datetime.now(dt.timezone.utc)), "films": films, "runs": keep}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    f.write_text(json.dumps({"v": 2, "updated": iso(dt.datetime.now(dt.timezone.utc)), "films": films, "runs": keep}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(todo)} new runs, {len(films)} films, {sum(len(x['events']) for x in films)} events, {f.stat().st_size // 1024} KB")
 
 
