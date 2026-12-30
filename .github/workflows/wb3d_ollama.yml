@@ -2,14 +2,14 @@
 name: wb3d ollama test
 on:
   workflow_dispatch:
-    inputs: {story: {description: story id, default: crickethelmet}, models: {description: JSON list, default: '["gpt-oss:20b","gemma4:12b","qwen3.5:9b"]'}}
+    inputs: {story: {description: story id, default: crickethelmet}, models: {description: JSON list, default: '["gpt-oss:20b","gemma4:12b","qwen3.5:9b"]'}, where: {description: github or kaggle, type: choice, options: [github, kaggle], default: github}}
 permissions: {contents: read}
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy: {fail-fast: false, matrix: {model: "${{ fromJSON(inputs.models) }}"}}
-    env: {PYTHONUTF8: "1", MODEL: "${{ matrix.model }}", STORY: "${{ inputs.story }}", OLLAMA_FLASH_ATTENTION: "1", OLLAMA_KV_CACHE_TYPE: q8_0, OLLAMA_NUM_PARALLEL: "1", OLLAMA_KEEP_ALIVE: "-1"}
+    env: {PYTHONUTF8: "1", MODEL: "${{ matrix.model }}", STORY: "${{ inputs.story }}", WHERE: "${{ inputs.where }}", OLLAMA_FLASH_ATTENTION: "1", OLLAMA_KV_CACHE_TYPE: q8_0, OLLAMA_NUM_PARALLEL: "1", OLLAMA_KEEP_ALIVE: "-1"}
     steps:
       - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1; free -g | head -2; nproc
       - uses: actions/checkout@v4
@@ -17,8 +17,10 @@ jobs:
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", story: "${{ inputs.story }}"}
       - run: |
           python wb3d/engine/setup.py
+          if [ "$WHERE" = kaggle ]; then pip install -q kaggle; exit 0; fi
           curl -fsSL https://ollama.com/install.sh | sh >/tmp/o.log 2>&1 || { tail -5 /tmp/o.log; exit 1; }
           sudo systemctl stop ollama 2>/dev/null || true; (ollama serve >/tmp/serve.log 2>&1 &); sleep 4; ollama pull "$MODEL" >/dev/null 2>&1; ollama list
-      - run: python wb3d/ollama_test.py || { grep -iE "error|memory" /tmp/serve.log | tail -5; exit 1; }
+      - env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
+        run: python wb3d/ollama_test.py || { grep -iE "error|memory" /tmp/serve.log | tail -5; exit 1; }
       - if: always()
-        run: rm -rf ollama_out/before ollama_out/after; [ -d ollama_out ] && rclone copy ollama_out "gdrive:YoutubeAutomation/StudioShorts/_work3d/$STORY/ollama/$(echo "$MODEL" | tr ':/' '__')" || true
+        run: rm -rf ollama_out/before ollama_out/after ollama_out/kernel ollama_out/kout; [ -d ollama_out ] && rclone copy ollama_out "gdrive:YoutubeAutomation/StudioShorts/_work3d/$STORY/ollama/$WHERE-$(echo "$MODEL" | tr ':/' '__')" || true
