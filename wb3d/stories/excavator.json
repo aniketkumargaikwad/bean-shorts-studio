@@ -1,0 +1,219 @@
+{
+ "id": "excavator",
+ "order": 10,
+ "status": "scripted",
+ "shape": "small_to_giant",
+ "topic": "Floodwater creeps into Ramesh's shop while your shovel snaps on your head and wet mud keeps filling the ditch; a hanging bucket, an iron pole and even a three-joint steel arm fail one by one, until a steam engine powers your copied arm into a giant digging machine",
+ "why": "A broken shovel hitting your head and mud dumping over Ramesh are understood in one second without sound. Every step uses a clear physical fix for the fail before it (loose rope swings -> stiff pole snaps and flings Suresh -> human three-joint arm curls dirt -> human strength stalls -> steam engine powers the steel arm), making the small-to-giant progression feel earned while tapping into India's huge familiarity with JCB",
+ "evidence": "From wb3d/ideas.json and wb3d/LEARNINGS.md: Engineer Explain in hindi, Rope over a Branch -> Tower Crane (2.5M) shows small-to-giant construction transformations win in Hindi; Bing video search (27 Dec 2026) showed shovel-to-tool Shorts at 1.5M, 1.2M and 355.6K on QuickForgeDIY, while plain excavator clips are 1K to 28K and no shovel-to-excavator story was found. Skipped in order 9 only because order 8 (kitebridge) shared small_to_giant; order 9 (airtyre) is someone_hurt so excavator is now the top-scoring eligible idea",
+ "sources": [
+  "https://en.wikipedia.org/wiki/William_Otis",
+  "https://patents.google.com/patent/US1089",
+  "https://en.wikipedia.org/wiki/Steam_shovel",
+  "https://en.wikipedia.org/wiki/Excavator"
+ ],
+ "facts": [
+  "William Smith Otis, a young American engineer, built the first single-bucket steam excavator (steam shovel) in the mid-1830s (sources give 1835 or 1836) and received US Patent 1,089 on 24 February 1839",
+  "Otis died in 1839 at age 26, and only about seven of his machines had been built by then",
+  "Earlier steam-powered digging machines (such as Grimshaw's 1796 steam dredger) existed before Otis, so the script specifies the first single-bucket steam excavator",
+  "Otis's machine used a steam engine, chains/cables, a swinging boom and a dipper arm with a bucket—not hydraulic cylinders, which came much later—so no hydraulics are shown on the early machine",
+  "JCB is a brand founded much later (1945) and did not invent the excavator; it is mentioned only as the everyday word used in India, with no logo shown",
+  "Our story, not history: Ramesh's shop, the flood ditch, the mud burial hook, the pulley bucket, Suresh flung by the iron pole, and the hero copying his own arm in steel"
+ ],
+ "hi": {
+  "title": "टूटे फावड़े से बनी दुनिया की सबसे ताक़तवर machine 💪",
+  "title_gloss": "The World's Strongest Arm Born from a Broken Shovel",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "आपने गड्ढा खोदा, पर अचानक गीली मिट्टी धँसी और आप गले तक दब गए।",
+    "gloss": "You dug a ditch, but the wet mud suddenly collapsed and buried you neck-deep in a disaster.",
+    "picture": "Muddy ditch walls collapse inward right at the lens and trap the hero up to his neck in wet earth, his glasses crooked in panic",
+    "face": "the hero, wide-eyed panic",
+    "thing": "the caving mud wall burying his neck",
+    "sound": "heavy mud slump and gasp"
+   },
+   {
+    "text": "आपने फावड़ा चलाया, पर वो टूटकर आपके सिर पर धड़ाम से लगा।",
+    "gloss": "You swung the shovel hard, but it snapped and smashed straight into your head.",
+    "picture": "The hero swings his only shovel into a buried rock, the wooden handle snaps in half and the heavy iron blade bounces up and smashes straight onto his head, knocking his glasses crooked",
+    "face": "the hero, sudden pain and shock",
+    "thing": "the snapped shovel crashing onto the hero's head",
+    "sound": "loud wood crack and hollow metallic bonk"
+   },
+   {
+    "text": "आपने फावड़ा मारा, और वो पत्थर से टकराकर सीधे आपकी आँख में लगा।",
+    "gloss": "You struck hard with your shovel, and the handle snapped and hit your eye.",
+    "picture": "The shovel blade hits a rock and the wooden handle splits, with one jagged end flying up and hitting the hero's glasses",
+    "face": "the hero, wincing pain",
+    "thing": "the flying wood fragment",
+    "sound": "sharp crack and plastic click"
+   },
+   {
+    "text": "आपने पत्थर हटाया, पर वो फिसलकर सीधे आपके पैर पर गिरा।",
+    "gloss": "You rolled a huge boulder away, but it slipped and crushed straight down onto your foot.",
+    "picture": "A round muddy boulder rolls down the pit wall right at the lens and squashes onto the hero's boot",
+    "face": "the hero, wincing pain",
+    "thing": "the rolling boulder",
+    "sound": "rumble and heavy thud"
+   },
+   {
+    "text": "आपने मिट्टी फेंकी, पर वो हवा से उड़कर सीधे आपके मुँह में भर गई।",
+    "gloss": "You tossed the mud away, but the wind blew it back and filled your mouth with dirt.",
+    "picture": "A shovelful of dry dirt flies back at the lens and hits the hero's open mouth as he coughs",
+    "face": "the hero, coughing disgust",
+    "thing": "the flying dry dirt",
+    "sound": "whoosh and dry splat"
+   },
+   {
+    "text": "आपने भारी पत्थर उठाया, पर आपके कंधे की हड्डी चटक गई।",
+    "gloss": "You tried to lift a heavy rock, and suddenly your shoulder bone made a loud pop.",
+    "picture": "The hero pulls hard on a buried rock, and a glowing orange circle appears on his shoulder joint as it makes a loud pop",
+    "face": "the hero, sudden agony",
+    "thing": "the glowing shoulder joint",
+    "sound": "loud bone pop and groan"
+   },
+   {
+    "text": "आपने कीचड़ निकाला, पर वो फिसलकर फिर आपके जूतों में भर गया।",
+    "gloss": "You pulled the mud out, but it slipped back and filled your shoes completely.",
+    "picture": "A huge slab of grey mud slides off the shovel and falls straight into the hero's open boots",
+    "face": "the hero, annoyed frustration",
+    "thing": "the falling mud slab",
+    "sound": "squelch and wet splash"
+   },
+   {
+    "text": "आपने फावड़ा पटका, पर वो उछलकर सीधे आपके चश्मे पर लगा।",
+    "gloss": "You threw the shovel down in anger, but it bounced and hit your glasses.",
+    "picture": "The shovel hits the ground, bounces up at the lens and knocks the hero's glasses flying off his face",
+    "face": "the hero, startled shock",
+    "thing": "the bouncing shovel",
+    "sound": "metallic bang and plastic clatter"
+   },
+   {
+    "text": "आपने ज़ोर लगाया, और फावड़े का डंडा टूटकर आपकी नाक पर लगा।",
+    "gloss": "You pushed with all your strength, and the shovel handle snapped and hit your nose.",
+    "picture": "The wooden handle snaps right at the lens and the jagged end pokes the hero's nose, making his eyes water",
+    "face": "the hero, tearful pain",
+    "thing": "the snapped wooden handle",
+    "sound": "wood snap and soft thud"
+   },
+   {
+    "text": "आपने फावड़ा चलाया, और उसका लोहा निकलकर रमेश की चाय में गिरा।",
+    "gloss": "You swung your shovel, but the sharp iron head flew off and splashed into Ramesh's hot tea.",
+    "picture": "The loose iron blade shoots off the wooden handle past the lens and splashes straight into Ramesh's tea pot",
+    "face": "Ramesh, frozen disbelief",
+    "thing": "the flying iron shovel blade",
+    "sound": "clang and splash"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपने गड्ढा खोदा, पर अचानक गीली मिट्टी धँसी और आप गले तक दब गए।",
+    "see": "A muddy ditch beside Ramesh's tea shop under a grey sky. Frame 0: the hero in round glasses is chest-deep in a ditch when the walls collapse inward, burying him up to his neck in wet earth right at the lens."
+   },
+   {
+    "shot": "water",
+    "text": "पानी रमेश की दुकान में घुसने लगा, और आपका इकलौता फावड़ा पत्थर पर लगकर टूट गया।",
+    "see": "Muddy rainwater pours over the doorstep of Ramesh's shop; Ramesh jumps onto a bench hugging his kettle. The hero pulls himself out of the mud, but his wooden shovel snaps against a rock in the ditch."
+   },
+   {
+    "shot": "pulley",
+    "text": "आपने एक ऊँची लकड़ी पर pulley बाँधकर एक heavy bucket लटकाई, और कीचड़ को ऊपर खींचने लगे।",
+    "see": "The hero lashes an iron pulley to a wooden post over the ditch. He hauls a rope, lifting a heavy bucket full of mud; for a second it works perfectly as mud rises out of the hole."
+   },
+   {
+    "shot": "dump",
+    "text": "पर रस्सी हवा में घूमी, और कीचड़ से भरी वो heavy bucket बेचारे रमेश पर पलट गई।",
+    "see": "The bucket swings like a pendulum, spins over Ramesh's shop doorstep, and flips upside down. A thick load of wet mud dumps straight onto Ramesh, who freezes holding his kettle, covered in grey slime."
+   },
+   {
+    "shot": "rod",
+    "text": "आपने डगमगाती रस्सी हटाकर लोहे का मज़बूत डंडा लगाया, और सुरेश के साथ मिट्टी काटी।",
+    "see": "The hero replaces the rope with a stiff iron pole bolted to the bucket. His friend Suresh joins him; together they push the pole hard into the mud, successfully slicing out a large chunk."
+   },
+   {
+    "shot": "fling",
+    "text": "पर डंडा एक पत्थर में अटका, मुड़ा और सुरेश को सीधे पास के गंदे नाले में फेंक दिया।",
+    "see": "The iron pole hits a buried rock and bends like a bow. It suddenly snaps back with a twang, catapulting Suresh high into the air and dropping him into a dirty drain puddle next to Ramesh."
+   },
+   {
+    "shot": "arm",
+    "text": "तब आपने अपनी बाँह को ध्यान से देखा, जहाँ shoulder, elbow और wrist मिलकर मिट्टी उठाते हैं।",
+    "see": "Sitting by the ditch, the hero scoops a handful of mud with his bare arm in slow motion. Glowing orange lines trace his shoulder, elbow, and wrist joints bending in unison; his eyes light up."
+   },
+   {
+    "shot": "steel",
+    "text": "आपने steel के तीन joints वाली एक मज़बूत बाँह बनाई, और भारी chain खींचकर खुदाई शुरू की।",
+    "see": "In a small shed, the hero bolts three steel beams together with heavy round hinges and chains, copying his arm's structure. Back at the ditch, he pulls the chain and the steel arm scoops mud cleanly."
+   },
+   {
+    "shot": "stall",
+    "text": "पर बड़े पत्थरों के सामने आपकी और सुरेश की पूरी ताक़त कम पड़ गई और वो बाँह अटक गई।",
+    "see": "The steel bucket hits hard boulders at the bottom. The hero and mud-caked Suresh tug the chains with all their might, but the steel arm shudders and stops as water rises higher in the ditch."
+   },
+   {
+    "shot": "steam",
+    "text": "तब आपने उसमें एक ताक़तवर steam engine जोड़ा, जिसने मिनटों में गहरा नाला खोद दिया।",
+    "see": "The hero bolts a puffing iron steam boiler and winch to the base of the steel arm. Thick white steam shoots out, and the machine effortlessly rips boulders from the earth to carve a deep trench."
+   },
+   {
+    "shot": "name",
+    "text": "आज पूरी दुनिया इसी machine को excavator कहती है, जिसे भारत में लोग JCB भी कहते हैं।",
+    "see": "The chain-and-steam machine transforms into a giant modern yellow excavator with no logo. It stands whole on a construction site, its massive arm towering smoothly into the sky in golden sunlight."
+   },
+   {
+    "shot": "end",
+    "text": "पहली steam excavator करीब दो सौ साल पहले बनी थी, पर आप आज भी मिट्टी में दबे हुए हैं।",
+    "see": "Beside the giant excavator, the hero is back in his small muddy ditch digging a flower hole. Suddenly, the walls collapse exactly like frame 1, burying him up to his neck as the film loops."
+   }
+  ],
+  "reveal": "excavator",
+  "sounds": {
+   "pulley": "पुली",
+   "heavy": "हैवी",
+   "bucket": "बकेट",
+   "shoulder": "शोल्डर",
+   "elbow": "एल्बो",
+   "wrist": "रिस्ट",
+   "joints": "जॉइंट्स",
+   "steel": "स्टील",
+   "chain": "चेन",
+   "steam": "स्टीम",
+   "engine": "इंजन",
+   "machine": "मशीन",
+   "excavator": "एक्सकेवेटर",
+   "JCB": "जेसीबी"
+  },
+  "description": "दुकान में पानी भर रहा था और आप कीचड़ में दब गए। फिर अपनी बाँह की नकल और steam engine से आपने बनाई दुनिया की सबसे ताक़तवर machine।\nअसल में: William Smith Otis ने 1835 में पहली single-bucket steam excavator बनाई थी।\nऐसी ही और 3D कहानियों के लिए subscribe करें।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#excavator",
+   "#jcb"
+  ],
+  "tags": [
+   "excavator kaise bana",
+   "jcb ki kahani",
+   "jcb kaise bana",
+   "excavator history hindi",
+   "william otis steam shovel",
+   "jcb 3d animation",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "kaise bana",
+   "जेसीबी की कहानी",
+   "खुदाई वाली मशीन",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश पर कीचड़ गिरा या सुरेश हवा में उड़ा, आपको सबसे ज़्यादा हँसी किस पर आई? 😂 रोज़ की चीज़ें कैसे बनीं, ऐसी कहानियाँ देखने के लिए subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.4
+  }
+ },
+ "lane": "a",
+ "updated": "2026-12-30T19:11:50Z"
+}
