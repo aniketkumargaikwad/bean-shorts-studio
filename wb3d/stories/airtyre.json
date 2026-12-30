@@ -1,7 +1,7 @@
 {
  "id": "airtyre",
  "order": 9,
- "status": "building",
+ "status": "failed",
  "shape": "someone_hurt",
  "topic": "Your son's cycle hits a stone and Ramesh drinks his milk tooth with the tea; pillows and a thorn go wrong until air goes around the wheel and saves the last front tooth",
  "why": "A man drinking a child's tooth with his tea is understood without sound in one second, and every parent and every child has lived a wobbly milk tooth. One simple stake runs through the film from the second line: the last front tooth. Each try fails for its own reason (cotton tears, a thorn lets the air out) and each time Ramesh pays in a new way, until his own anger, the football in your face, gives the idea, so the reason why air works is felt and not lectured. The same stone and the same tea come back at the end, now with Ramesh's hand over the glass, the father doing it for his son is true, and the last laugh belongs to Ramesh",
@@ -213,7 +213,7 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-30T07:16:35Z",
+ "updated": "2026-12-30T11:19:25Z",
  "judge": {
   "hook": "आपके बेटे का दाँत टूटा, और रमेश उसे चाय के साथ पी गया।",
   "score": 83,
@@ -268,62 +268,61 @@
  "voice_characters": 1011,
  "seconds": 63.13,
  "build": {
-  "rounds": 8,
-  "fixes": 8,
+  "rounds": 10,
+  "fixes": 9,
   "faults": [
-   "frame 36 (S1): Tea splashes up out of the glass onto Ramesh's face with no action by him; it reads as him spitting the tea out, which contradicts 'he drank it with the tea'.",
-   "frame 84 (S1): Ramesh grins with two dark gaps in his own front teeth, so the missing tooth reads as his, not the son's; nobody should lose a tooth here but the boy.",
-   "frame 348 (S1): The white string appears as loose loops floating round the fork and handlebar and never wraps a pillow; all three pillows are already fully installed at frame 288, so the 'tying the last pillow' is not actually shown.",
-   "frame 384 (P2): The father stands bolt upright directly behind the tricycle, arms hanging, no walk cycle and no legs visible, sliding along the road rather than walking beside it.",
-   "frame 456 (P4): The hero in the blue suit behind the boy is clean-shaven and has no glasses in 456-480, but later he is clearly the round-glasses, moustached man (588 onward); the hero is not the same man / does not wear glasses in every scene.",
-   "frame 714 (P1): The ball cutaway is a flat 2D disc with painted blue dots and orange ring floating in front of the hero's face; it reads as a drawn graphic pasted into the 3D scene, not a 3D object.",
-   "frame 1890 (F1): The final frame number shows the film ends at frame 1890, i.e. 1891 frames = 63 s at 30 fps, over the 35–60 s hard limit.",
+   "frame 456 (P4): The hero in the blue suit is shown without his glasses in frames 456-480, breaking his established look.",
+   "frame 1170 (S2): The thick segmented brown wheel reads visually as a tyre/tread before the final reveal, risking an early hint of the famous thing.",
+   "frame 1482 (S2): The wheel is already covered by a thick, rounded rubber hoop that reads as a tyre long before the black tyre reveal at 1602.",
+   "frame 1530 (P2): The grey pebble appears lodged between Ramesh's lips instead of bouncing off his tooth; then a white tooth exits his mouth at 1536. The impact object and tooth are visually confused.",
    "hook scored 78, needs 82",
-   "people scored 76, needs 78"
+   "people scored 77, needs 78"
   ],
   "open": false,
   "last": {
    "scores": {
-    "hook": 78,
-    "story": 78,
-    "picture": 80,
-    "people": 76
+    "hook": 64,
+    "story": 68,
+    "picture": 63,
+    "people": 61
    },
    "faults": [
-    "frame 36 (S1): Tea splashes up out of the glass onto Ramesh's face with no action by him; it reads as him spitting the tea out, which contradicts 'he drank it with the tea'.",
-    "frame 84 (S1): Ramesh grins with two dark gaps in his own front teeth, so the missing tooth reads as his, not the son's; nobody should lose a tooth here but the boy.",
-    "frame 348 (S1): The white string appears as loose loops floating round the fork and handlebar and never wraps a pillow; all three pillows are already fully installed at frame 288, so the 'tying the last pillow' is not actually shown.",
-    "frame 384 (P2): The father stands bolt upright directly behind the tricycle, arms hanging, no walk cycle and no legs visible, sliding along the road rather than walking beside it.",
-    "frame 456 (P4): The hero in the blue suit behind the boy is clean-shaven and has no glasses in 456-480, but later he is clearly the round-glasses, moustached man (588 onward); the hero is not the same man / does not wear glasses in every scene.",
-    "frame 714 (P1): The ball cutaway is a flat 2D disc with painted blue dots and orange ring floating in front of the hero's face; it reads as a drawn graphic pasted into the 3D scene, not a 3D object.",
-    "frame 1890 (F1): The final frame number shows the film ends at frame 1890, i.e. 1891 frames = 63 s at 30 fps, over the 35–60 s hard limit.",
-    "hook scored 78, needs 82",
-    "people scored 76, needs 78"
+    "frame 228 (P2): Disembodied arm in yellow sweater floats behind the boy on the counter.",
+    "frame 780 (P2): Ghosting and double image artifact present across shot transition.",
+    "frame 1068 (P2): Ramesh's open mouth exhibits clipped, floating oral geometry.",
+    "frame 1602 (P2): Hero's hands rest motionless directly on the spinning, sparking wheel.",
+    "frame 1680 (P2): Son's head clips slightly against hero's glasses during the long static hug.",
+    "frame 1824 (P2): Ramesh's missing front tooth reappears while pouring tea and again at frame 1884.",
+    "frame 1860 (P1): Counter stove has flat, 2D-looking yellow cutout flames.",
+    "hook scored 64, needs 82",
+    "story scored 68, needs 78",
+    "picture scored 63, needs 78",
+    "people scored 61, needs 78"
    ],
    "minor": [
-    "frame 0: The tooth is a flat white teardrop blob; at phone size it reads as a scrap of paper, not a tooth.",
-    "frame 162: In the low wheel shot the bottom of the iron rim is cut off by the soil plane, so the wheel looks sunk into the ground.",
-    "frame 228: Son's mouth is open with a black gap at 228-246 and the single front tooth only appears at 252; a missing part flickers.",
-    "frame 192: The shock ring is drawn as a thick orange tube lying around the wheel, reading as a physical object rather than an energy ring, and it stops at the fork.",
-    "frame 468: During the pillow burst the striped pillow strips and cotton blobs pass through the boy's arms and the tricycle frame; at 474-480 the cotton is a solid white blob clipping through the front wheel and the boy's leg.",
-    "frame 540: Ramesh grabs the football from the basket while standing behind the boy, but the basket is in the boy's lap and Ramesh's hand reaches through the boy's back/saddle area; the grab is cramped and partly hidden.",
-    "frame 564: Ramesh holds and winds up the football with both hands, but at 570-576 the ball clips into his chest/forearm and his fingers sink into the ball.",
-    "frame 606: The ball flattens against the hero's face but the entire head is swallowed by the ball at 612-624; the ball intersects the nose/glasses rather than visibly squashing on the surface."
+    "frame 0: The hook is soft: the boy's face is small and mid-frame, the big stone is a small rock at the very bottom edge, and the flying tooth (the thing the line names) is a tiny white speck near Ramesh's chest, not large at the lens.",
+    "frame 372: Three blurred frames in a row (366, 372, 378, with 372 fully smeared into colour slabs) at the workshop-to-road cut; the earlier move 9 to 21 is also several blurred frames in a row.",
+    "frame 342: The hero is already holding a white string loop that appears from nowhere between 336 and 342; the pillows are fully tied from the first frame of the yard (288), so the tying action is only mimed.",
+    "frame 432: In the whip to the stall the tricycle is already past the big stone while the next shot (438 to 450) shows it still approaching it, a jump in position across the cut.",
+    "frame 870: Frames 870, 876 and 882 are a run of heavily blurred frames, and 876 shows only empty road, making the shot change look like a rendering fault rather than a clean whip.",
+    "frame 672: The hero holds the same finger-to-teeth pose from 672 to 690 with almost no new action for nearly a second.",
+    "frame 588: The football's travel from Ramesh's hand to the hero is spatially unclear: it is high behind Ramesh at 588, still near his raised hand at 594, then suddenly on the hero's face at 600.",
+    "frame 1062: Heavy blur continues through 1068, so two sampled frames in a row are unreadable at the roof-to-workshop change."
    ],
    "improve": [
-    "Keep the tooth a clear, slightly curved white tooth with a root and rim light so it reads instantly from frame 0 through the glass.",
-    "Rework frames 36-60: no upward tea splash; show him swallow, look at the empty glass, then the tooth sitting at the bottom/rim, then the slow freeze.",
-    "Remove the missing-tooth gaps from Ramesh's mouth at 84-90; he must show a full set until the late pebble gag.",
-    "Show the tying properly: one pillow left half off the wheel at 288, string pulled round wheel and pillow with hands in contact, knot pulled tight, and no loose string loops in the air.",
-    "Give the father a real walk cycle beside the tricycle in 378-430, hands free at his sides or one on the handlebar, visible stepping legs.",
-    "Make the hero's face, glasses and moustache consistent from 456 onward; if the opening shot was rendered with an older model, re-render or hide his face.",
-    "Use a real 3D half-ball cutaway with thickness and inner geometry instead of a flat painted disc; keep it clear of the hero's nose.",
-    "Keep the squash contact on the ball surface instead of swallowing the hero's head; let the face and glasses deform visibly."
+    "Clean up rogue character rigs and floating limbs visible behind close-ups.",
+    "Add proper contact deformation when pillows press against metal rims and fork tubes.",
+    "Improve walk cycle dynamics for the father while escorting the tricycle.",
+    "Refine impact deformation on face to prevent geometry clipping.",
+    "Clean up transition frames to remove ghosting artifacts.",
+    "Enhance facial expression transitions during high-action moments.",
+    "Clean up Ramesh's mouth cavity and teeth rigging during surprised expressions.",
+    "Smooth out child character's posture animation during impact with the stone."
    ],
-   "verdict": "A bold, readable opening and a well-built village world, but the key beat of the tooth being swallowed is muddled, Ramesh appears toothless in his own smile, the pillow-tying is faked with floating string, and the father glides rigidly behind the trike instead of walking. | A busy, readable cotton-and-football section with good squash and nice workshop detail, but the hero changes appearance in the opening shot, the ball cutaway reads as a flat disc stuck to the face, and a few transitions and prop placements are sloppy. | Solid, clear cartoon storytelling with consistent characters and rich sets, but a few continuity slips and one heavy ghost-dissolve hold it back from top marks. | A strong, readable finale — the tooth splash, the black tyre transformation and the plane touchdown land well — but the film runs past the 60-second file limit and the reveal's transformation is done with sparkles instead of the planned turning wheel.",
-   "at": "2026-12-30T04:20:53Z"
+   "verdict": "Clear narrative progression and correct gag timing, but undermined by staging clipping, unnatural character sliding, and background rig artifacts. | Solid visual narrative of the football impact and hose modification, though minor clipping and motion blur artifacts are present. | The sequence follows the narrative beats clearly, though character rigging and facial interiors show recurring mechanical roughness. | Part 4 tells the ending clearly without sound, but tooth continuity errors, hand/wheel clipping, and flat stove flames weaken the finish.",
+   "at": "2026-12-30T11:19:17Z"
   },
-  "fix_first": false,
+  "fix_first": true,
   "best": {
    "avg": 79.75,
    "round": 7,
@@ -346,5 +345,6 @@
     "frame 1062: Heavy blur continues through 1068, so two sampled frames in a row are unreadable at the roof-to-workshop change."
    ]
   }
- }
+ },
+ "note": "Not good enough after several rounds: frame 456 (P4): The hero in the blue suit is shown without his glasses in frames 456-480, breaking his established look.; frame 1170 (S2): The thick segmented brown wheel reads visually as a tyre/tread before the final reveal, risking an early hint of the famous thing.; frame 1482 (S2): The wheel is"
 }
