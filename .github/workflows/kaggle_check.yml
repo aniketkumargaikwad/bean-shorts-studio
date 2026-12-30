@@ -1,0 +1,29 @@
+# By hand: why does Ollama not start on Kaggle? A private notebook without GPU looks at the internet and the installation. No film material.
+name: kaggle check
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
+    steps:
+      - run: |
+          pip install -q kaggle; hide() { sed "s/$KAGGLE_USERNAME/<user>/g"; }
+          kaggle kernels output "$KAGGLE_USERNAME/wb3d-ai-test-qwen3-6-35b" -p old >/dev/null 2>&1 || true
+          python - <<'P' | hide
+          import json, pathlib
+          p = pathlib.Path('old/answer.json')
+          if p.exists(): d = json.loads(p.read_text()); d.pop('text', None); print('OLD', json.dumps(d)[:900])
+          for f in pathlib.Path('old').glob('*.log'): print('OLDLOG', f.read_text(errors='replace')[-700:])
+          P
+          mkdir k && cat > k/run.py <<'P'
+          import subprocess
+          sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True, timeout=240)
+          for n, c in {"net": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://ollama.com", "gh": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://github.com", "tools": "which zstd curl systemctl; nproc; free -g | sed -n 2p; df -h /tmp /kaggle/working | tail -2", "apt": "apt-get install -y -qq zstd", "install": "curl -fsSL https://ollama.com/install.sh | sh", "version": "ollama --version", "id": "id -u; python3 --version"}.items():
+              try: r = sh(c); print("CHECK", n, r.returncode, (r.stdout + r.stderr)[-420:].replace("\n", " | "), flush=True)
+              except Exception as e: print("CHECK", n, "ERR", str(e)[:200], flush=True)
+          P
+          printf '{"id":"%s/wb3d-ai-check","title":"wb3d-ai-check","code_file":"run.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":false,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[]}' "$KAGGLE_USERNAME" > k/kernel-metadata.json
+          kaggle kernels push -p k 2>&1 | hide; for n in $(seq 1 50); do sleep 12; S=$(kaggle kernels status "$KAGGLE_USERNAME/wb3d-ai-check" 2>&1); case "$S" in *omplete*|*COMPLETE*|*rror*|*ERROR*) break;; esac; done; echo "$S" | hide
+          kaggle kernels output "$KAGGLE_USERNAME/wb3d-ai-check" -p out >/dev/null 2>&1 || true; cat out/*.log 2>/dev/null | hide | grep -oE 'CHECK [^"]*' | cut -c1-520
