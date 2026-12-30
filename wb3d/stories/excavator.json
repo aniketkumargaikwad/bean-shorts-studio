@@ -24,146 +24,146 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "आपने गड्ढा खोदा, पर गीली मिट्टी धँसी और आप ज़िंदा दफ़न हो गए।",
-    "gloss": "You dug a pit, but the wet mud collapsed and buried you alive in a disaster.",
-    "picture": "Wet mud walls explode inward at the lens, burying the hero up to his neck while he screams in panic",
-    "face": "the hero, screaming panic",
-    "thing": "the collapsing mud wall",
-    "sound": "heavy mud slump and wet slap"
+    "text": "आपने भारी फावड़ा चलाया, पर उसका लोहा आपकी आँख में धँस गया।",
+    "gloss": "You swung a heavy iron shovel but the sharp blade snapped and pierced your eyeball.",
+    "picture": "The iron blade flies off the handle mid-swing, zooming directly at the lens and piercing the hero's eye",
+    "face": "the hero, screaming agony",
+    "thing": "the flying iron blade",
+    "sound": "sharp metallic snap and wet thud"
    },
    {
-    "text": "आपने फावड़ा चलाया, पर वो पत्थर से टकराकर सीधे आपकी आँख पर लगा।",
-    "gloss": "You swung the shovel, but it hit a rock and smashed your eye in a painful accident.",
-    "picture": "The hero swings his shovel, the handle snaps and the iron blade bounces up to smash into his eye socket",
-    "face": "the hero, sudden agony",
-    "thing": "the snapped shovel blade",
-    "sound": "loud wood crack and metallic thud"
-   },
-   {
-    "text": "आपने गड्ढा खोदा, पर पाइप फटने से आप कीचड़ में डूबने लगे।",
-    "gloss": "You dug a ditch, but a pipe burst and you started drowning in thick mud.",
-    "picture": "A water pipe at the bottom of the pit explodes, shooting a jet of brown water that quickly submerges the hero's chin",
-    "face": "the hero, sputtering panic",
-    "thing": "the bursting water pipe",
-    "sound": "loud water hiss and gurgle"
-   },
-   {
-    "text": "आपने पत्थर हटाया, पर वो फिसलकर आपके पैर की उंगलियाँ कुचल गया।",
-    "gloss": "You moved a stone, but it slipped and crushed your toes in agonizing pain.",
-    "picture": "A jagged muddy boulder slips from the hero's hands and falls directly onto his bare toes in the mud",
-    "face": "the hero, wincing in agony",
-    "thing": "the falling boulder",
-    "sound": "heavy wet thud and bone crunch"
-   },
-   {
-    "text": "आपने फावड़ा पटका, पर लोहा निकलकर आपके घुटने में ज़ोर से धँस गया।",
-    "gloss": "You threw the shovel, but the iron blade flew off and stabbed your knee.",
-    "picture": "The shovel head slides off the handle as it hits the ground, flying up and hitting the hero's knee cap with a sharp edge",
-    "face": "the hero, screaming shock",
-    "thing": "the flying shovel head",
-    "sound": "metallic clang and sharp thud"
-   },
-   {
-    "text": "आपने कीचड़ फेंका, पर वो हवा से उड़कर आपकी पूरी आँखों में भर गया।",
-    "gloss": "You tossed the mud, but the wind blew it back and blinded your eyes with dirt.",
-    "picture": "A shovelful of grey mud flies back at the lens, splatting across the hero's glasses and into his open mouth",
-    "face": "the hero, gagging disgust",
-    "thing": "the flying mud splat",
-    "sound": "wet whoosh and splat"
-   },
-   {
-    "text": "आपने ज़ोर लगाया, और फावड़े का लकड़ी का हैंडल टूटकर आपकी नाक पर लगा।",
-    "gloss": "You pushed hard, and the wooden handle snapped and smashed your nose.",
-    "picture": "The wooden handle pokes the hero's nose as it snaps under pressure, making his eyes water instantly",
-    "face": "the hero, tearful pain",
-    "thing": "the snapped wooden handle",
-    "sound": "sharp wood snap and thud"
-   },
-   {
-    "text": "आपने पत्थर धकेला, पर वो पलटकर आपकी छाती पर ज़ोर से गिरा।",
-    "gloss": "You pushed a boulder, but it rolled back and crushed your chest.",
-    "picture": "The hero pushes a rock uphill, it rolls back over him, pinning his chest against the muddy floor",
+    "text": "आपने पत्थर हटाया, पर पूरी दीवार गिरकर आपकी छाती पर आ टिकी।",
+    "gloss": "You moved a stone but the entire wet wall collapsed and crushed your chest.",
+    "picture": "A massive grey stone wall buckles and falls toward the lens, pinning the hero's chest to the ground",
     "face": "the hero, gasping for air",
-    "thing": "the rolling rock",
-    "sound": "low rumble and heavy thud"
+    "thing": "the collapsing stone wall",
+    "sound": "heavy rumble and stone crash"
    },
    {
-    "text": "आपने कीचड़ निकाला, पर वो फिसलकर आपके कपड़ों के अंदर भर गया।",
-    "gloss": "You pulled out the mud, but it slipped and filled your clothes with grey slime.",
-    "picture": "A huge slab of wet slime slides off the shovel and falls down the back of the hero's shirt",
-    "face": "the hero, shivering disgust",
-    "thing": "the falling mud slab",
-    "sound": "wet squelch and gasp"
+    "text": "आपने कीचड़ खोदा, पर ज़हरीली गैस ने तुरंत आपका दम घोंट दिया।",
+    "gloss": "You were digging mud but toxic gas leaked and choked you instantly.",
+    "picture": "Greenish gas bubbles up from thick mud, hitting the hero's face as he clutches his throat",
+    "face": "the hero, bulging eyes and gasping",
+    "thing": "the bubbling toxic gas",
+    "sound": "wet bubble pop and choking hiss"
    },
    {
-    "text": "आपने फावड़ा मारा, पर वो उछलकर सीधे आपके चश्मे के आर-पार हो गया।",
-    "gloss": "You struck with the shovel, but it bounced and smashed through your glasses.",
-    "picture": "The shovel bounces off a rock and the handle end flies into the hero's face, shattering his glasses into the mud",
-    "face": "the hero, blinded shock",
-    "thing": "the bouncing shovel handle",
-    "sound": "metallic bang and glass shatter"
+    "text": "आपने फावड़ा पटका, पर उसका पैना लोहा आपके पैर में धँस गया।",
+    "gloss": "You slammed your shovel but the sharp blade sliced deep into your foot.",
+    "picture": "A heavy iron shovel blade bites into the hero's muddy boot, blood spurting out against the wood handle",
+    "face": "the hero, wincing in shock",
+    "thing": "the sharp shovel blade",
+    "sound": "metallic thud and liquid squelch"
+   },
+   {
+    "text": "आपने पाइप खोदा, पर वो फट गया और आप कीचड़ में डूब गए।",
+    "gloss": "You dug into a pipe but it exploded and you drowned in thick sludge.",
+    "picture": "A high-pressure water pipe bursts, blasting a fountain of thick brown sludge over the hero's head",
+    "face": "the hero, sputtering and drowning",
+    "thing": "the bursting water pipe",
+    "sound": "loud explosion and water roar"
+   },
+   {
+    "text": "आपने भारी पत्थर उठाया, पर उसने आपके हाथ की उँगलियाँ कुचल दीं।",
+    "gloss": "You lifted a heavy rock but it slipped and crushed your fingers completely.",
+    "picture": "A jagged rock slips from the hero's grip and crashes down onto his fingers against another stone",
+    "face": "the hero, screaming pain",
+    "thing": "the falling heavy rock",
+    "sound": "bone crunch and heavy thud"
+   },
+   {
+    "text": "आपने नाली साफ़ की, पर गंदा पानी आपके मुँह में भर गया।",
+    "gloss": "You cleaned a drain but filthy sewage water sprayed directly into your mouth.",
+    "picture": "A shovelful of black sewage water splashes back from a rock, hitting the hero's open mouth and glasses",
+    "face": "the hero, gagging in disgust",
+    "thing": "the black sewage water",
+    "sound": "wet splash and gagging sound"
+   },
+   {
+    "text": "आपने ज़ोर से फावड़ा मारा, पर उसका लकड़ी का हैंडल नाक पर लगा।",
+    "gloss": "You struck a rock with your shovel but the wooden handle snapped and smashed your nose.",
+    "picture": "The wooden handle snaps violently on a stone, the jagged end kicking up and smashing into the hero's nose",
+    "face": "the hero, bleeding and crying",
+    "thing": "the snapped wooden handle",
+    "sound": "loud wood crack and fleshy thud"
+   },
+   {
+    "text": "आपने मिट्टी फेंकी, पर तेज़ हवा ने मलबा आपकी आँखों में भर दिया।",
+    "gloss": "You threw dirt but a wind gust blinded you with heavy wet mud.",
+    "picture": "A shovelful of wet grey mud flies backward in a gust, splattering across the hero's eyes and glasses",
+    "face": "the hero, blinded and shivering",
+    "thing": "the flying wet mud",
+    "sound": "wind whoosh and wet splat"
+   },
+   {
+    "text": "आपने गड्ढा खोदा, पर ज़मीन धँसी और आप ज़िंदा दफ़न हो गए।",
+    "gloss": "You dug a trench but the ground collapsed and buried you alive.",
+    "picture": "The walls of a deep trench slide inward, burying the hero up to his chin in heavy wet earth",
+    "face": "the hero, wide-eyed panic",
+    "thing": "the collapsing earth walls",
+    "sound": "heavy sliding earth and muffled scream"
    }
   ],
   "lines": [
    {
     "shot": "hook",
-    "text": "आपने गड्ढा खोदा, पर गीली मिट्टी धँसी और आप ज़िंदा दफ़न हो गए।",
-    "see": "Wet mud walls explode inward at the lens, burying the hero up to his neck while he screams in panic."
+    "text": "आपने भारी फावड़ा चलाया, पर उसका लोहा आपकी आँख में धँस गया।",
+    "see": "The iron blade flies off the handle mid-swing, zooming directly at the lens and piercing the hero's eye."
    },
    {
     "shot": "water",
-    "text": "दुकान में पानी भरने लगा, और मिट्टी खोदते हुए आपका फावड़ा पत्थर पर लगकर टूट गया।",
-    "see": "Rainwater floods Ramesh's floor. The hero pulls himself from the mud, but his wooden shovel handle snaps against a buried stone."
+    "text": "दुकान में बारिश का पानी भरने लगा, और मिट्टी हटाते हुए आपका फावड़ा पत्थर से टकराकर टूट गया।",
+    "see": "Rainwater floods Ramesh's shop floor. The hero tries to shovel it out, but the handle snaps against a buried stone."
    },
    {
     "shot": "pulley",
-    "text": "आपने पेड़ पर एक pulley बाँधी, और रस्सी से bucket खींचकर कीचड़ निकालने लगे।",
-    "see": "The hero ties a pulley to a branch. He pulls a rope to lift a metal bucket full of heavy mud out of the deep ditch."
+    "text": "आपने पेड़ पर एक pulley बाँधी, और रस्सी के सहारे bucket से कीचड़ निकालने लगे।",
+    "see": "The hero ties a pulley to a tree branch. He pulls a rope to lift a metal bucket of mud out of a deep ditch."
    },
    {
     "shot": "dump",
-    "text": "पर रस्सी हवा में घूमी, और कीचड़ से भरी bucket सीधे रमेश पर पलट गई।",
-    "see": "The swinging bucket flips over in mid-air. A thick load of wet slime dumps right onto Ramesh, covering his head completely."
+    "text": "पर रस्सी हवा में घूमी, और कीचड़ से भरी bucket सीधे रमेश के सिर पर पलट गई।",
+    "see": "The swinging bucket flips over. A thick load of wet slime dumps right onto Ramesh's head."
    },
    {
     "shot": "rod",
-    "text": "आपने रस्सी हटाकर लोहे का डंडा लगाया, और सुरेश के साथ मिलकर मिट्टी काटी।",
-    "see": "The hero bolts a stiff iron pole to the bucket. He and Suresh push the pole hard to drive the bucket into the thick mud."
+    "text": "आपने रस्सी हटाकर bucket में लोहे का डंडा लगाया, और उसे ज़ोर से कीचड़ में धकेला।",
+    "see": "The hero replaces the rope with a stiff iron pole. He pushes the pole to drive the bucket into the mud."
    },
    {
     "shot": "fling",
-    "text": "पर डंडा पत्थर में अटका, मुड़ा और सुरेश को पास के नाले में फेंक दिया।",
-    "see": "The iron pole hits a rock and bends. It snaps back like a catapult, launching Suresh high into the air and into a dirty drain."
+    "text": "पर डंडा मुड़ा और सुरेश को गुलेल की तरह नाले में फेंक दिया।",
+    "see": "The pole hits a rock and bends. It snaps back, launching Suresh high into the air and into a dirty drain."
    },
    {
     "shot": "arm",
     "text": "तब आपने अपनी बाँह को ध्यान से देखा, जहाँ shoulder, elbow और wrist मिलकर काम करते हैं।",
-    "see": "The hero scoops mud with his hand. X-ray lines show his shoulder, elbow, and wrist joints bending together as he watches in wonder."
+    "see": "The hero scoops mud with his hand. X-ray lines show his shoulder, elbow, and wrist joints working together."
    },
    {
     "shot": "steel",
     "text": "आपने steel के joints वाली एक मज़बूत बाँह बनाई, और chains से खुदाई शुरू की।",
-    "see": "In a workshop, the hero assembles three steel beams with heavy hinges. He pulls a chain and the steel arm scoops up a load of dirt."
+    "see": "The hero builds a large steel arm with three joints. He pulls chains to make it scoop dirt."
    },
    {
     "shot": "stall",
-    "text": "पर बड़े पत्थरों के सामने आपकी और सुरेश की पूरी ताक़त कम पड़ गई।",
-    "see": "The steel bucket hits a massive boulder. The hero and Suresh pull the chains with all their weight, but the arm doesn't move."
+    "text": "पर भारी पत्थरों के सामने आपकी और सुरेश की पूरी ताक़त कम पड़ गई।",
+    "see": "The steel bucket hits a massive boulder. The hero and Suresh pull the chains, but the arm stalls."
    },
    {
     "shot": "steam",
-    "text": "तब आपने उसमें एक ताक़तवर steam engine जोड़ा, जिसने भारी पत्थर भी खिलौनों की तरह हटा दिए।",
-    "see": "The hero attaches a puffing iron boiler. Steam jets out, and the powered arm effortlessly rips huge boulders out of the muddy ground."
+    "text": "तब आपने उसमें एक ताक़तवर steam engine जोड़ा, जिसने भारी पहाड़ों को भी मिट्टी बना दिया।",
+    "see": "The hero adds a puffing steam engine. The powered arm effortlessly rips huge boulders out of the ground."
    },
    {
     "shot": "name",
-    "text": "आज पूरी दुनिया इसी machine को excavator कहती है, जिसे भारत में JCB भी कहते हैं।",
-    "see": "The old machine morphs into a giant modern yellow excavator. It towers over the site, its hydraulic arm moving with smooth power."
+    "text": "आज इसी machine को पूरी दुनिया excavator कहती है, जिसे भारत में JCB भी कहते हैं।",
+    "see": "The old machine morphs into a giant modern yellow excavator (JCB) at a construction site."
    },
    {
     "shot": "end",
-    "text": "पहली steam excavator 1835 में बनी थी, पर आप आज भी कीचड़ में दबे हुए हैं।",
-    "see": "Beside the giant machine, the hero is back in the small pit. The mud walls explode inward exactly like frame 1, burying him again."
+    "text": "William Otis ने पहली steam excavator 1835 में बनाई थी, पर आप आज भी कीचड़ में दबे हुए हैं।",
+    "see": "The hero is back in the small pit. The mud walls explode inward, burying him up to his neck as the loop restarts."
    }
   ],
   "reveal": "excavator",
@@ -180,7 +180,9 @@
    "engine": "इंजन",
    "machine": "मशीन",
    "excavator": "एक्सकेवेटर",
-   "JCB": "जेसीबी"
+   "JCB": "जेसीबी",
+   "William": "विलियम",
+   "Otis": "ओटिस"
   },
   "description": "दुकान में पानी भर रहा था और आप कीचड़ में दब गए। फिर अपनी बाँह की नकल और steam engine से आपने बनाई दुनिया की सबसे ताक़तवर machine।\nअसल में: William Smith Otis ने 1835 में पहली steam excavator बनाई थी।\nऐसी ही और 3D कहानियों के लिए subscribe करें।",
   "hashtags": [
@@ -212,5 +214,5 @@
   }
  },
  "lane": "a",
- "updated": "2026-12-30T20:44:43Z"
+ "updated": "2026-12-30T22:46:58Z"
 }
