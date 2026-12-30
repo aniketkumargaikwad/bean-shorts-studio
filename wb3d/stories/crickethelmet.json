@@ -1,7 +1,7 @@
 {
  "id": "crickethelmet",
  "order": 3,
- "status": "failed",
+ "status": "rendering",
  "shape": "someone_hurt",
  "topic": "Cricket helmet: a ball knocks you down, and what you put on your head makes the whole stadium laugh",
  "why": "Cricket: everybody in India has an opinion; Indian Shorts on the same story reached 519K and 262K",
@@ -208,7 +208,8 @@
    "shot": "potfail",
    "offset": 0.6,
    "why": "the pot on his head is the odd, funny picture"
-  }
+  },
+  "owner_approved": true
  },
  "notes": [
   "The owner approved this script and this voice on 27 Dec 2026. Use the ready cricket kit: 3D-leg/blender/cricket.py (read it first): ground() = pitch, striped grass, full stadium with a crowd (so the crowd is allowed here); stumps(), bat(), ball(), cap(), cap_halves(), towel_cap(), towel(), pot(), shell(2.05) = closed cover, shell() = cut open, helmet() = the modern one, only in the last two lines; wear(person, objects) puts them on a head and they follow it; bald_top(person) before pot, shell and helmet. cricket_test.py shows how each is used.",
@@ -225,18 +226,7 @@
  "build": {
   "rounds": 10,
   "fixes": 9,
-  "faults": [
-   "frame 132 (P2): The bowler's right hand is sunk deep into his right thigh while walking back.",
-   "frame 246 (P2): The bowler is floating in mid-air during his run-up; his feet do not touch the pitch.",
-   "frame 318 (P2): The orange striped towel is clipping through the hero's white shirt and chest.",
-   "frame 348 (P2): The cap and towel are floating above the hero's head without being held by his hands.",
-   "frame 480 (P2): The hero is floating high above the ground while falling; there is no contact with the pitch or realistic gravity.",
-   "frame 486 (P1): The pitch and outfield are very plain sets with flat green textures and missing shadows for the floating hero and bat.",
-   "frame 1608 (P3): Ramesh appears in the background in white clothes with no cream cap, no orange scarf and no jaw bandage, so his established look changes.",
-   "frame 1626 (P2): The men reaching for the cover have hands that overlap and sink into the cover and the hero's shirt in the cluster around the chest.",
-   "picture scored 74, needs 78",
-   "people scored 68, needs 78"
-  ],
+  "faults": [],
   "last": {
    "scores": {
     "hook": 85,
@@ -279,7 +269,7 @@
    "verdict": "The animation has a strong, clear hook and consistent character design, but is severely held back by major technical errors including floating characters, lack of shadows, and objects clipping through bodies. | A clear, well-staged Part 2 with readable action and good sets, but the hero loses his glasses during the fall and the middle hospital beat is visually static. | The section clearly tells the cover-test story and the hit-and-no-move beat, but the long static cutaway and several stiff or crowded poses keep it below a fully polished preview. | A strong, clear final part: the six, the crowd grabbing for the cover, the cover becoming the blue helmet and the 1977 mockery all read well, but a few character and hand-continuity faults weaken the people score.",
    "at": "2026-12-30T00:50:29Z"
   },
-  "fix_first": true,
+  "fix_first": false,
   "best": {
    "avg": 79.25,
    "round": 7,
@@ -316,5 +306,11 @@
   }
  },
  "who": "The hero ('you') is ONE man in every scene: young, full dark hair, thin moustache, round glasses, white cricket clothes; hair is hidden only while a cap, pot or cover sits on his head, he is never bald. Ramesh: full dark beard, cream cap, orange scarf, white cricket clothes; bandaged and in striped pyjamas in hospital. Suresh: dark hair, moustache, no glasses, olive-green clothes. The hero's wife: short dark hair, magenta striped top. The player of 1977 with the plain white helmet is another man on purpose: no glasses, no moustache.",
- "note": "Not good enough after several rounds: frame 132 (P2): The bowler's right hand is sunk deep into his right thigh while walking back.; frame 246 (P2): The bowler is floating in mid-air during his run-up; his feet do not touch the pitch.; frame 318 (P2): The orange striped towel is clipping through the hero's white shirt and chest.; frame "
+ "owner": {
+  "at": "2026-12-30T08:10:44Z",
+  "step": "preview",
+  "choice": "accept",
+  "v": "20261230T005029Z"
+ },
+ "owner_approved": true
 }
