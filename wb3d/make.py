@@ -82,7 +82,7 @@ def judge(s):
 
 
 def script():
-    have = {p.stem for p in STORIES.glob("*.json")}; research()
+    have = {p.stem for p in STORIES.glob("*.json")}; research(); log("now: script Writing a new script")
     tb.claude(prompt("write", perf=numbers()), 50, tools="Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(python:*),Bash(python3:*),Bash(ls:*),Bash(cat:*)")
     new = sorted({p.stem for p in STORIES.glob("*.json")} - have)
     if not new:
@@ -111,7 +111,7 @@ def approve_script(s):
     for n in range(6):
         r = ws.score(s)
         if r["pass"] and not r["judged"]:
-            s = judge(s); save(s); r = ws.score(s)
+            log("now: script The viewer panel reads the script"); s = judge(s); save(s); r = ws.score(s)
         j = s.get("judge") or {}; bad = list(r["under"])
         if r["judged"]:
             bad += [f"{k} {j.get(k, 0)} of the viewer panel (needs {v})" for k, v in PANEL.items() if j.get(k, 0) < v]
@@ -137,6 +137,7 @@ def voice(s):
     mp3, far = pub / "voice.mp3", f"{WORK}/{i}/voice.{key}.mp3"; mp3.unlink(missing_ok=True); rclone("copyto", far, mp3, check=False)
     if not mp3.exists():
         from aiawaaz_tts import synth_mcp
+        log("now: voice Recording the voice")
         synth_mcp(spoken, str(mp3), VOICE[0], "v2", VOICE[1]); rclone("copyto", mp3, far); s["voice_characters"] = s.get("voice_characters", 0) + len(spoken); log(f"voice: {len(spoken)} characters, pitch swing {tb.swing(mp3):.1f} semitones")
     wav = pub / "voice.wav"; sh("ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", "loudnorm=I=-16:TP=-2:LRA=11", "-ar", 48000, "-ac", 1, "-c:a", "pcm_s16le", wav)
     from aiawaaz_tts import align_whisper, PUNCT
@@ -264,8 +265,10 @@ def preview(s):
     if not (O / "keys.json").exists() and rclone("lsf", far, check=False).strip(): rclone("copyto", far, ROOT / "preview.tar", check=False); sh("tar", "xf", ROOT / "preview.tar", "-C", O, check=False)
     fr = sorted(set(range(0, total, STEP)) | set(range(0, 48, 3))); t = time.monotonic()
     want = stale(i, O, fr)   # frames of scenes that did not change since the last preview of this run are kept
+    if want: log(f"now: preview Drawing the preview ({len(want)} pictures)")
     if want: sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", FILM / "3D-leg/blender/film_any.py", "--", "render", ",".join(map(str, want)), 28, 8, O, env={"FILM": i}, timeout=int(max(600, left() - 25 * 60)))
     remember(i, O)
+    pick12 = [fr[round(k * (len(fr) - 1) / 11)] for k in range(12)]; sh("montage", *[O / f"{f:05d}.jpg" for f in pick12], "-geometry", "180x320+3+3", "-tile", "6x", "-quality", 82, ROOT / "shot.jpg", check=False); rclone("copyto", ROOT / "shot.jpg", f"{WORK}/{i}/shots/{now().replace(':', '')}.jpg", check=False)   # for the dashboard
     if want: sh("tar", "cf", ROOT / "preview.tar", "-C", O, "."); rclone("copyto", ROOT / "preview.tar", far, check=False)
     log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
     for a in range(0, len(fr), SHEET):
@@ -278,7 +281,7 @@ PART = 15   # sheets per request: with all 17 in one the good free models refuse
 
 
 def look(s, R, sheets, B):
-    says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]; got = []
+    log("now: preview The reviewer looks at the preview"); says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]; got = []
     for no, part in enumerate(parts, 1):
         of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]
         got.append((a, z, len(part), tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
@@ -347,7 +350,7 @@ def fix_scenes(s, faults, minor=()):
     kit = "\n\n".join(f"----- {n} -----\n" + (FILM / f"3D-leg/blender/{n}").read_text(encoding="utf-8") for n in ("kit.py", "person.py", *(["cricket.py"] if "cricket" in i else []), f"s_{i}_parts.py") if (FILM / f"3D-leg/blender/{n}").exists()); done = 0
     todo = dict(G)
     for n, L in G.items():
-        p = FILM / f"3D-leg/blender/{n}.py"; old = p.read_text(encoding="utf-8"); a, z = next(((x[1], x[2]) for x in S if x[0] == n), (0, 0)); err = ""
+        p = FILM / f"3D-leg/blender/{n}.py"; old = p.read_text(encoding="utf-8"); log(f"now: preview Repairing scene {n.rsplit('_', 1)[-1]} ({len(G) - len(todo) + 1} of {len(G)})"); a, z = next(((x[1], x[2]) for x in S if x[0] == n), (0, 0)); err = ""
         for _ in range(2):
             try: text = llm.ask(f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
 FAULTS A REVIEWER SAW (30 frames = 1 second; this scene is on at frames {a} to {z}):
@@ -387,7 +390,7 @@ def build(s):
         if not (FILM / f"3D-leg/films/{i}.json").exists(): raise Limit("the scenes are not finished yet, the next run carries on")
         b["open"] = False; save(s)
     while True:
-        bad = checks(i)
+        log("now: scenes Checking that every scene builds"); bad = checks(i)
         if bad: faults = ["The checks fail:\n" + "\n".join(bad)]
         elif b.get("fix_first") and b["faults"]: faults = b["faults"]
         else:

@@ -30,6 +30,10 @@ now = lambda: dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 def log(m):
     print(f"[{(time.monotonic() - T0) / 60:5.1f} min] {m}", flush=True)
+    try:   # the dashboard's Production tab (tools/timeline.py); never disturbs the work
+        __import__("timeline").live(str(m))
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def sh(*a, cwd=ROOT, check=True, env=None, timeout=None):

@@ -1,0 +1,21 @@
+# The dashboard's Production tab: after every production run its log is read into timeline.json (branch "timeline", always one commit). No AI.
+name: timeline
+on:
+  workflow_run: {workflows: [toon, wb3d, "toon gate"], types: [completed]}
+  workflow_dispatch:
+permissions: {contents: write, actions: read}
+concurrency: {group: timeline, cancel-in-progress: false}
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", RCLONE_CONF: "${{ secrets.RCLONE_CONF }}"}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null; mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          mkdir -p /tmp/t; git show origin/timeline:timeline.json > /tmp/t/timeline.json 2>/dev/null || rm -f /tmp/t/timeline.json
+          python3 tools/timeline.py build /tmp/t/timeline.json
+          cd /tmp/t && git init -q -b timeline && git config user.name timeline-bot && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add timeline.json && git commit -qm "production timeline" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}.git" timeline
