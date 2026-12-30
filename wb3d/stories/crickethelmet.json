@@ -1,7 +1,7 @@
 {
  "id": "crickethelmet",
  "order": 3,
- "status": "rendering",
+ "status": "queued",
  "shape": "someone_hurt",
  "topic": "Cricket helmet: a ball knocks you down, and what you put on your head makes the whole stadium laugh",
  "why": "Cricket: everybody in India has an opinion; Indian Shorts on the same story reached 519K and 262K",
@@ -222,7 +222,7 @@
  "script_ok": "2026-12-27T08:00:00Z",
  "judge": {},
  "lane": "a",
- "updated": "2026-12-30T08:14:17Z",
+ "updated": "2026-12-30T15:07:52Z",
  "build": {
   "rounds": 10,
   "fixes": 9,
@@ -312,5 +312,107 @@
   "choice": "accept",
   "v": "20261230T005029Z"
  },
- "owner_approved": true
+ "owner_approved": true,
+ "qa": {
+  "hi": {
+   "score": 63,
+   "pass": true,
+   "owner_approved": true,
+   "scores": {
+    "hook": 70,
+    "story": 66,
+    "retention": 64,
+    "picture": 52,
+    "detail": 59,
+    "sound": 70,
+    "subtitles": 62
+   },
+   "why": [
+    "61.2 s: Duplicate character model clips inside Dennis Amiss.",
+    "60.6 s: Two players overlap and clip through each other, with a second head merging inside the white helmet at 61.2s.",
+    "65.8 s: Runtime reaches about 66s, exceeding the 35-60s limit.",
+    "hook scored 70, needs 75",
+    "story scored 66, needs 75",
+    "retention scored 64, needs 75",
+    "picture scored 52, needs 75",
+    "detail scored 59, needs 75",
+    "sound scored 70, needs 75",
+    "subtitles scored 62, needs 75",
+    "average 63, needs 80"
+   ],
+   "verdict": "The film cannot be shown to the owner due to a character clipping glitch and a subtitle spelling error.",
+   "improve": [
+    "Fix duplicate mesh overlap on Dennis Amiss at 01:01.200.",
+    "Correct subtitle typo 'डरपाक' to 'डरपोक' at 45.6s."
+   ],
+   "faults": [
+    {
+     "t": 45.6,
+     "serious": true,
+     "rule": "C1",
+     "what": "Subtitle misspells 'डरपोक' as 'डरपाक'.",
+     "confirmed": false
+    },
+    {
+     "t": 61.2,
+     "serious": true,
+     "rule": "P2",
+     "what": "Duplicate character model clips inside Dennis Amiss.",
+     "confirmed": true
+    },
+    {
+     "t": 60.6,
+     "serious": true,
+     "rule": "P2",
+     "what": "Two players overlap and clip through each other, with a second head merging inside the white helmet at 61.2s.",
+     "confirmed": true
+    },
+    {
+     "t": 65.8,
+     "serious": true,
+     "rule": "F1",
+     "what": "Runtime reaches about 66s, exceeding the 35-60s limit.",
+     "confirmed": true
+    },
+    {
+     "t": 37.8,
+     "serious": false,
+     "rule": "P2",
+     "what": "Orange cover briefly floats above the table as hero grabs it."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-13.9 LUFS, true peak -1.2 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "88% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 12.41 vs median 6.41 after 2 s"
+    }
+   },
+   "seconds": 66.4,
+   "at": "2026-12-30T15:07:52Z"
+  }
+ }
 }
