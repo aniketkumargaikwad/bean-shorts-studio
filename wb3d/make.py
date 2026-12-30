@@ -116,6 +116,8 @@ def approve_script(s):
         if r["judged"]:
             bad += [f"{k} {j.get(k, 0)} of the viewer panel (needs {v})" for k, v in PANEL.items() if j.get(k, 0) < v]
             if not bad: bad = [f"not true: {x}" for x in facts(s)]
+        w = (s.get("owner") or {}).pop("wish", None)
+        if w: bad.append(f"the owner wants this changed, it comes first: {w}"); s.pop("judge", None); save(s)
         log(f"script {n + 1}: overall {r['overall']}, hook {r['parts']['hook']['score']}, panel {j.get('score')}: {bad or 'passes'}")
         if not bad and r["judged"]:
             s["script_ok"] = now(); save(s); return s
@@ -240,6 +242,17 @@ def desk(s):
 STEP, SHEET = 6, 6   # every 6th frame, 6 pictures a sheet: a reviewer gets about 1,100 tokens a sheet, and with 20 on one he missed hands and faces
 
 
+def keep_version(i, O):
+    """Every preview stays: a small video for the owner to watch at once, and the scenes as they were, so that he can still choose it later."""
+    v = now().replace("-", "").replace(":", ""); far = f"{WORK}/{i}/versions/{v}"
+    try:
+        import quick_video, timeline
+        pack(i); rclone("copyto", ROOT / "story.tgz", f"{far}.tgz"); quick_video.make(O, CODE / f"public/{i}/voice.wav", ROOT / "quick.mp4"); rclone("copyto", ROOT / "quick.mp4", f"{far}.mp4")
+        timeline.keep("preview", f"{far}.mp4", v); timeline.keep("version", f"{far}.tgz", v)
+    except Exception as e: log(f"the preview video could not be kept: {str(e)[:160]}"); return   # noqa: BLE001  the film matters more
+    return v
+
+
 def scene_keys(i):
     """What the picture of each scene depends on: its own file, and everything the scenes share."""
     J = FILM / f"3D-leg/films/{i}.json"; S = json.loads(J.read_text(encoding="utf-8"))["scenes"]; D = FILM / "3D-leg/blender"; own = {f"{x[0]}.py" for x in S}; h = hashlib.sha256(J.read_bytes())
@@ -268,9 +281,12 @@ def preview(s):
     if want: log(f"now: preview Drawing the preview ({len(want)} pictures)")
     if want: sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", FILM / "3D-leg/blender/film_any.py", "--", "render", ",".join(map(str, want)), 28, 8, O, env={"FILM": i}, timeout=int(max(600, left() - 25 * 60)))
     remember(i, O)
+    kept = keep_version(i, O)
     pick12 = [fr[round(k * (len(fr) - 1) / 11)] for k in range(12)]; sh("montage", *[O / f"{f:05d}.jpg" for f in pick12], "-geometry", "180x320+3+3", "-tile", "6x", "-quality", 82, ROOT / "shot.jpg", check=False); rclone("copyto", ROOT / "shot.jpg", f"{WORK}/{i}/shots/{now().replace(':', '')}.jpg", check=False)   # for the dashboard
     if want: sh("tar", "cf", ROOT / "preview.tar", "-C", O, "."); rclone("copyto", ROOT / "preview.tar", far, check=False)
-    log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min"); R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
+    log(f"preview: {len(want)} of {len(fr)} frames new in {(time.monotonic() - t) / 60:.0f} min")
+    if kept: log(f"preview kept as {kept}")
+    R = FILM / "review"; shutil.rmtree(R, ignore_errors=True); R.mkdir(); B = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["lines"]; n = 0
     for a in range(0, len(fr), SHEET):
         n += 1; q = fr[a:a + SHEET]; sh("montage", *sum((["-label", str(f), str(O / f"{f:05d}.jpg")] for f in q), []), "-geometry", "360x640+4+4", "-tile", "3x", "-quality", 88, R / f"sheet{n}.jpg")
     rclone("sync", R, f"{WORK}/{i}/review", check=False)   # private: the sheets of the last preview, to look at
@@ -346,7 +362,7 @@ def fix_scenes(s, faults, minor=()):
     for f in minor:
         m = re.match(r"frame (\d+)", f); n = next((x[0] for x in S if m and x[1] <= int(m[1]) <= x[2]), None)
         if n in G: G[n].append("(smaller) " + f)
-    if not G: G[S[0][0]] = []
+    if not G: G.update({x[0]: [] for x in S} if any("(owner)" in f for f in rest) else {S[0][0]: []})   # a wish of the owner without a time is for every scene
     kit = "\n\n".join(f"----- {n} -----\n" + (FILM / f"3D-leg/blender/{n}").read_text(encoding="utf-8") for n in ("kit.py", "person.py", *(["cricket.py"] if "cricket" in i else []), f"s_{i}_parts.py") if (FILM / f"3D-leg/blender/{n}").exists()); done = 0
     todo = dict(G)
     for n, L in G.items():
@@ -503,8 +519,9 @@ JSON only: {{"hook":0,"story":0,"retention":0,"picture":0,"detail":0,"sound":0,"
             V.append(r)
     sc = {c: round(sum(int(r.get(c, 0)) for r in V) / 2) for c in C}; avg = round(sum(sc.values()) / len(C)); F = [f for r in V for f in r.get("faults", [])]
     why = [f"{k}: {x['note']}" for k, x in m.items() if x["status"] == "FAIL"] + [f"{f['t']} s: {f['what']}" for f in F if f.get("confirmed")] + [f"{c} scored {x}, needs 75" for c, x in sc.items() if x < 75] + ([f"average {avg}, needs 80"] if avg < 80 else [])
-    print(f"{'PASS' if not why else 'HELD'} average {avg} {sc}\n" + "\n".join("  - " + w for w in why)); w = min(V, key=lambda r: sum(int(r.get(c, 0)) for c in C))
-    return {"score": avg, "pass": not why, "scores": sc, "why": why, "verdict": w.get("verdict"), "improve": w.get("improve", []), "faults": F, "measured": m, "seconds": round(dur, 2)}
+    owner = bool(s.get("owner_approved")); stop = [w for w in why if w.startswith(("file:", "loudness:", "voice:", "black screens:"))] if owner else why   # he chose this version himself: only a broken file stops it
+    print(f"{'PASS' if not stop else 'HELD'} average {avg} {sc}\n" + "\n".join("  - " + w for w in why)); w = min(V, key=lambda r: sum(int(r.get(c, 0)) for c in C))
+    return {"score": avg, "pass": not stop, "owner_approved": owner, "scores": sc, "why": why, "verdict": w.get("verdict"), "improve": w.get("improve", []), "faults": F, "measured": m, "seconds": round(dur, 2)}
 
 
 def save_report(f):

@@ -39,6 +39,7 @@ def parse(lines):
         elif m := re.match(r"voice(?: \w\w)?:? ([\d.]+) s, (\d+) words", t): built = True; add(at, "spoken", sec=float(m[1]), words=int(m[2]))
         elif m := re.match(r"(\d+) subtitle moments", t): add(at, "subs", n=int(m[1]))
         elif m := re.match(r"preview(?: \w\w)?(?:: (\d+)(?: of (\d+))? frames(?: new)? in| rendered in) (\d+) min", t): add(at, "preview", min=int(m[3]), new=int(m[1]) if m[1] else None, of=int(m[2]) if m[2] else None)
+        elif (m := re.match(r"preview kept as (\w+)", t)) and E: E[-1]["v"] = m[1]
         elif m := re.match(r"review (\d+): (\{.*?\}),? (?:(\d+) faults|faults: (\d+)): ?(.*)", t):
             n = int(m[3] or m[4]); add(at, "review", scores=lit(m[2]), n=n, ok=n == 0, verdict=cut(m[5], 700))
         elif m := re.match(r"(s_\w+): (\d+) edits fit, (\d+) did not \| ?(.*)", t): add(at, "fix", scene=re.sub(r"^s_.+_(\w+)$", r"\1", m[1]), fits=int(m[2]), text=cut(m[4], 500), ok=int(m[2]) > 0); fix = E[-1]
@@ -55,7 +56,7 @@ def parse(lines):
 
 
 # ---------------------------------------------------------------- the running film
-_L = {"lines": [], "sent": 0.0, "busy": None}
+_L = {"lines": [], "sent": 0.0, "busy": None, "media": []}
 
 
 def live(text):
@@ -65,12 +66,18 @@ def live(text):
     if _L["busy"] is None: _L["busy"] = threading.Thread(target=_loop, daemon=True); _L["busy"].start()
 
 
+def keep(kind, path, v=None, lang=None):
+    """A file on Drive the dashboard may show at once, not only after the run (previews while the rework is already going on)."""
+    r = subprocess.run(["rclone", "lsjson", path], capture_output=True, text=True, timeout=60); x = json.loads(r.stdout or "[]")
+    if x: _L["media"].append({"kind": kind, "id": x[0]["ID"], "at": x[0]["ModTime"][:19] + "Z", "v": v, **({"lang": lang} if lang else {})}); _L["lines"].append((iso(dt.datetime.now(dt.timezone.utc)), ""))
+
+
 def _loop():
     name = f"{'wb3d' if os.environ.get('LANE') else 'toon'}-{os.environ.get('LANE') or os.environ.get('TOON_LANG') or 'x'}.json"; f = Path(tempfile.gettempdir()) / name; seen = -1
     while True:
         n = len(_L["lines"])
         if n != seen:
-            seen = n; d = parse(list(_L["lines"])); f.write_text(json.dumps({**d, "run": os.environ["GITHUB_RUN_ID"], "at": iso(dt.datetime.now(dt.timezone.utc))}, ensure_ascii=False), encoding="utf-8")
+            seen = n; d = parse(list(_L["lines"])); f.write_text(json.dumps({**d, "media": _L["media"], "run": os.environ["GITHUB_RUN_ID"], "at": iso(dt.datetime.now(dt.timezone.utc))}, ensure_ascii=False), encoding="utf-8")
             subprocess.run(["rclone", "copyto", str(f), f"{LIVE}/{name}"], capture_output=True, timeout=90)
         time.sleep(30)
 
@@ -139,10 +146,10 @@ def media():
     """Voices, preview videos and preview pictures on Drive, by film."""
     out = {}
     for base in ("_work3d", "_work"):
-        r = subprocess.run(["rclone", "lsjson", "-R", "--files-only", f"gdrive:YoutubeAutomation/StudioShorts/{base}", "--include", "*/voice*.mp3", "--include", "*/show/film.mp4", "--include", "*/shots/*.jpg"], capture_output=True, text=True)
+        r = subprocess.run(["rclone", "lsjson", "-R", "--files-only", f"gdrive:YoutubeAutomation/StudioShorts/{base}", "--include", "*/voice*.mp3", "--include", "*/show/film.mp4", "--include", "*/shots/*.jpg", "--include", "*/versions/*"], capture_output=True, text=True)
         for x in json.loads(r.stdout or "[]"):
-            film, name = x["Path"].split("/", 1); kind = "voice" if name.endswith(".mp3") else "video" if name.endswith(".mp4") else "shot"
-            out.setdefault(film, []).append({"kind": kind, "id": x["ID"], "at": x["ModTime"][:19] + "Z", "name": Path(name).name})
+            film, name = x["Path"].split("/", 1); kind = ("version" if name.endswith(".tgz") else "smooth" if ".smooth." in name else "preview") if name.startswith("versions/") else "voice" if name.endswith(".mp3") else "video" if name.endswith(".mp4") else "shot"
+            out.setdefault(film, []).append({"kind": kind, "id": x["ID"], "at": x["ModTime"][:19] + "Z", "name": Path(name).name, **({"v": Path(name).name.split(".")[0]} if name.startswith("versions/") else {}), **({"lang": name.split(".")[1]} if re.search(r"\.(en|hi)\.mp4$", name) else {})})
     return out
 
 
@@ -164,7 +171,7 @@ def build(out):
                     near = min(V, key=lambda t: abs(secs(t) - secs(e["at"])), default=None)
                     if near and abs(secs(near) - secs(e["at"])) < 240: e.update({k: v for k, v in V[near].items() if v})
             for l in [x for x in ("hi", "en") if s.get(x)]:
-                films.append({"id": i, "lang": l, "channel": ch or ("toonmanexplainshindi" if l == "hi" else "toonmanexplains"), "title": s[l].get("title"), "topic": s.get("topic"), "why": s.get("why"), "status": s.get("status"), "note": s.get("note"), "order": s.get("order") or 0, "lane": s.get("lane"), "updated": s.get("updated"),
+                films.append({"id": i, "lang": l, "channel": ch or ("toonmanexplainshindi" if l == "hi" else "toonmanexplains"), "title": s[l].get("title"), "topic": s.get("topic"), "why": s.get("why"), "status": s.get("status"), "note": s.get("note"), "order": s.get("order") or 0, "lane": s.get("lane"), "owner": s.get("owner"), "updated": s.get("updated"),
                               "lines": [x["text"] for x in s[l].get("lines", [])], "media": M.get(i, []), "events": E, "bar": {"hook": 82, "story": 78, "picture": 78, "people": 78} if ch else None,
                               "script": {k: ((s.get("scores") or {}).get(l) or {}).get(k) for k in ("overall", "hook")} if s.get("scores") else None, "qa": {k: ((s.get("qa") or {}).get(l) or {}).get(k) for k in ("score", "scores", "pass", "why", "verdict", "at", "owner_approved")} if (s.get("qa") or {}).get(l) else None})
     keep = sorted(R.values(), key=lambda r: r["from"], reverse=True)[:500]

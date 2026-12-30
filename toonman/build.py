@@ -290,6 +290,12 @@ def preview(s, lang):
     sh(sys.executable, TM / "mix.py", CODE, i, lang)
     sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-i", CODE / f"public/{i}_{lang}/mix.wav", "-c:v", "copy", "-c:a", "aac", "-shortest", mp4)
     rclone("copyto", mp4, f"{DRIVE}/_work/{i}/preview_{lang}.mp4", check=False)
+    try:   # every preview stays: its video for the owner to watch at once, and the scenes as they were, so that he can still choose it later
+        import timeline
+        v = now().replace("-", "").replace(":", ""); far = f"{DRIVE}/_work/{i}/versions/{v}"; pack(i); rclone("copyto", ROOT / "story.tgz", f"{far}.tgz"); rclone("copyto", mp4, f"{far}.{lang}.mp4")
+        log(f"preview kept as {v}"); timeline.keep("preview", f"{far}.{lang}.mp4", v, lang); timeline.keep("version", f"{far}.tgz", v)
+    except Exception as e:  # noqa: BLE001
+        log(f"the preview video could not be kept: {str(e)[:160]}")
     rv = CODE / "review"; shutil.rmtree(rv, ignore_errors=True); rv.mkdir()
     dur = tl(CODE / f"src/videos/{i}_{lang}")[2] / 30
     m = {k: {"status": a, "note": b} for k, (a, b) in {"frozen picture": gate.vq.check_frozen(str(mp4)), "black screens": gate.vq.check_black(str(mp4)),
@@ -407,7 +413,10 @@ def run():
         log(f"story '{s['id']}' ({s['status']})")
         from score import score
         r = score(s); bad = [f"{l}: {', '.join(x['under'])}" for l, x in r.items() if not x["pass"]]
-        if bad and s["status"] == "scripted":
+        w = (s.get("owner") or {}).pop("wish", None)
+        if w:
+            bad.append(f"the owner wants this changed, it comes first: {w}"); save(s)
+        if bad and s["status"] == "scripted" and not (s.get("owner") or {}).get("script"):   # the owner may accept a script himself
             claude(f"`python toonman/score.py toonman/stories/{s['id']}.json` does not pass: {bad}. Rewrite the hook and lines (rules: toonman/prompts/write.md) until it passes. Change only that file.", check=[sys.executable, "toonman/score.py", f"toonman/stories/{s['id']}.json"])
             s = load(s["id"]); bad = [l for l, x in score(s).items() if not x["pass"]]
             if bad:

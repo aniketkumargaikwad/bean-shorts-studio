@@ -1,7 +1,7 @@
 # The dashboard's Production tab: after every production run its log is read into timeline.json (branch "timeline", always one commit). No AI.
 name: timeline
 on:
-  workflow_run: {workflows: [toon, wb3d, "toon gate"], types: [completed]}
+  workflow_run: {workflows: [toon, wb3d, "toon gate", decide, "wb3d preview video", "recover previews"], types: [completed]}
   workflow_dispatch:
 permissions: {contents: write, actions: read}
 concurrency: {group: timeline, cancel-in-progress: false}
