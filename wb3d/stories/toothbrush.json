@@ -1,10 +1,10 @@
 {
  "id": "toothbrush",
  "order": 5,
- "status": "scripted",
+ "status": "building",
  "shape": "wrong_use",
- "topic": "Your black teeth scare your bride away at your own wedding, and in jail you put a floor broom, a dinner bone and half of Ramesh's moustache in your mouth, until one of them brings her back",
- "why": "The trouble is seen without sound in one second (a groom's huge black smile, a bride running) and everybody fears it: a wedding, a smile, all guests watching. Every step uses the wrong thing on the teeth, and each one causes the next: he scared the bride, so her policeman brother locks him up until his teeth are white; the broom is too wide, so he builds a small one from a bone; Ramesh sleeps hugging the broom, so his moustache is cut instead; it is too soft and sticks to the groom's own lip, so Ramesh throws that same broom at him, it breaks and brings the right hair. The soot leaves the groom's teeth and lands on Ramesh's face. White teeth meet the condition, so the wedding happens. Then the true and disgusting fact people tell their friends makes the bride run again, and the film loops into its first line",
+ "topic": "Your black teeth scare your bride away at your own wedding, and in jail you use a pig-bristle floor broom and a dinner bone to clean them, until she comes back",
+ "why": "The trouble is seen without sound in one second (a groom's huge black smile, a bride running) and everybody fears it: a wedding, a smile, all guests watching. Every step uses the wrong thing on the teeth, and each one causes the next: he scared the bride, so her policeman brother locks him up until his teeth are white; the prison broom is made of stiff pig hair and cleans the floor dirt just like tooth soot, but it is too wide; when Ramesh throws it away, he drills holes in a dinner bone and uses those same pig bristles to make a small brush. White teeth meet the condition, so the wedding happens. Then telling her those bristles are pig hair makes the bride run again, looping into the first line",
  "evidence": "From wb3d/ideas.json (Bing video search, 27 Dec 2026): animal bones made into toothbrushes, KNOW THIS, YouTube, 6M in about 1 month; funny history of the toothbrush, oddtilt, TikTok, 1.3M; toothbrush history, napkinsmusic, TikTok, 1M; miswak clip, howitworkssss, TikTok, 2M",
  "sources": [
   "https://en.wikipedia.org/wiki/Toothbrush",
@@ -21,7 +21,7 @@
   "Addis is believed to have made the first mass-produced toothbrush, around 1780, and he died rich (Wikipedia, History.com, Dentistry.co.uk)",
   "He was not the first: brushes with hog bristles on bone or bamboo were made in China centuries earlier (Library of Congress and Smithsonian: 1498; Wikipedia: Tang dynasty)",
   "Boar bristles were the usual material until nylon; the first nylon toothbrush went on sale on 24 February 1938 (Library of Congress, Wikipedia, Smithsonian). Some brushes used horse or badger hair, so the line says 'ज़्यादातर'; 'a hundred years ago' is about 1926, before nylon",
-  "Our story, not history: the wedding, the bride, Ramesh as her brother and policeman, the jail and its condition of white teeth, his moustache, the pig-hair broom on the teeth, the shoe nail, the sneeze, the soot on Ramesh's face, the second wedding. That a whole tin of soot stays between the teeth and turns the smile black is our comic picture"
+  "Our story, not history: the wedding, the bride, Ramesh as her brother and policeman, the jail and its condition of white teeth, the pig-hair broom on the teeth, the shoe nail, the sneeze, the soot on Ramesh's face, the second wedding. That a whole tin of soot stays between the teeth and turns the smile black is our comic picture"
  ],
  "hi": {
   "title": "आपकी smile देखकर दुल्हन शादी से भाग गई 😬",
@@ -37,12 +37,12 @@
     "sound": "a scream and a shehnai that breaks off"
    },
    {
-    "text": "आपने गंदे कपड़े से दाँत घिसे, और सारे दाँत काले हो गए।",
-    "gloss": "You rubbed your teeth with a dirty rag, and all your teeth turned black.",
-    "picture": "He pulls a sooty rag out of his mouth at the lens and black teeth appear",
+    "text": "आपने दाँतों पर कालिख घिस ली, और दुल्हन शादी छोड़कर भाग गई।",
+    "gloss": "You rubbed soot on your teeth, and the bride ran away from the wedding.",
+    "picture": "He pulls a sooty rag out of his mouth at the lens and black teeth appear as the bride screams",
     "face": "the hero, shock",
     "thing": "the black teeth",
-    "sound": "a wet squeak"
+    "sound": "a wet squeak and a scream"
    },
    {
     "text": "आपने दाँतों पर झाड़ू चलाई, और वो सीधा नाक में घुस गई।",
@@ -53,141 +53,132 @@
     "sound": "a scratch and a sneeze"
    },
    {
-    "text": "आपने photo के लिए दाँत दिखाए, और photo वाला डरकर गिर गया।",
-    "gloss": "You showed your teeth for a photo, and the photographer fell over in fear.",
-    "picture": "He smiles black at the lens, the photographer falls backwards with his camera",
-    "face": "the photographer, fear",
-    "thing": "the black teeth",
-    "sound": "a flash pop and a crash"
+    "text": "आपने दुल्हन को बत्तीसी दिखाई, और उसने police वाले भाई से जेल भिजवा दिया।",
+    "gloss": "You showed 32 teeth to the bride, and she had her cop brother lock you in jail.",
+    "picture": "He smiles black at the lens, the cop brother grabs his collar and bars slam shut",
+    "face": "Ramesh, anger",
+    "thing": "the iron cell bars",
+    "sound": "a heavy iron clang"
    },
    {
-    "text": "आपने दोस्त की आधी मूँछ काटी, और उससे अपने दाँत घिस लिए।",
-    "gloss": "You cut off half of your friend's moustache and scrubbed your teeth with it.",
-    "picture": "Scissors snap at the lens and half a moustache drops into his palm",
-    "face": "Ramesh, asleep and happy",
-    "thing": "half a moustache",
-    "sound": "a sharp snip"
+    "text": "आपने जेल की सूअर वाली झाड़ू मुँह में डाली, और ज़ोरदार छींक आ गई।",
+    "gloss": "You put the prison pig broom in your mouth, and a big sneeze burst out.",
+    "picture": "A stiff bristle broom turns in his mouth and a huge sneeze blows through the cell bars",
+    "face": "the hero, sneezing",
+    "thing": "the pig hair broom",
+    "sound": "a loud sneeze"
    },
    {
-    "text": "आपके मुँह की बदबू से दुल्हन मंडप में ही बेहोश हो गई।",
-    "gloss": "The stink from your mouth knocked your bride out at the wedding.",
-    "picture": "He breathes out a green cloud and the bride falls backwards into the flowers",
-    "face": "the bride, disgust",
-    "thing": "the green breath",
-    "sound": "a thud into flowers"
-   },
-   {
-    "text": "आप हँसे, और आपके काले दाँत देखकर बच्चा ज़ोर से रो पड़ा।",
-    "gloss": "You laughed, and a child saw your black teeth and burst into tears.",
-    "picture": "He leans over a child with a black smile, the child screams at the lens",
-    "face": "the child, terror",
-    "thing": "the black teeth",
-    "sound": "a child's scream"
-   },
-   {
-    "text": "आपने जूते की polish से दाँत घिसे, और होंठ भी काले हो गए।",
-    "gloss": "You scrubbed your teeth with shoe polish, and your lips turned black too.",
-    "picture": "He grabs the wrong tin, rubs, and black runs over his lips",
-    "face": "the hero, horror",
-    "thing": "the shoe polish tin",
-    "sound": "a tin lid clatter"
-   },
-   {
-    "text": "आपने दुखता दाँत दरवाज़े से बाँधा, और पूरा दरवाज़ा उखड़ गया।",
-    "gloss": "You tied your aching tooth to a door, and the whole door came off.",
-    "picture": "He pulls his head back, the door tears out of the wall and falls at the lens",
+    "text": "आपने खाने की हड्डी दाँत पर घिसी, और वो मुँह में ही अटक गई।",
+    "gloss": "You scrubbed a dinner bone on your teeth, and it got stuck in your mouth.",
+    "picture": "A white bone jammed sideways between his teeth pops at the lens",
     "face": "the hero, pain",
-    "thing": "the tooth on a string",
-    "sound": "a door cracking"
+    "thing": "the animal bone",
+    "sound": "a bone crack"
    },
    {
-    "text": "आपने सेब काटा, और आपका काला दाँत सेब में ही रह गया।",
-    "gloss": "You bit an apple, and your black tooth stayed stuck in it.",
-    "picture": "He pulls the apple away from his mouth and a black tooth sticks in it",
-    "face": "the hero, shock",
-    "thing": "the tooth in the apple",
-    "sound": "a crunch"
+    "text": "आपने शादी में काले दाँत दिखाए, तो दुल्हन ने वरमाला ज़मीन पर फेंक दी।",
+    "gloss": "You showed black teeth at the wedding, so the bride threw the garland on the floor.",
+    "picture": "He smiles black at the lens, the bride tears off the marigold garland and hurls it down",
+    "face": "the bride, disgust",
+    "thing": "the marigold garland",
+    "sound": "a garland thud"
+   },
+   {
+    "text": "आपने सूअर के सख़्त बालों से दाँत साफ़ किए, तो कालिख सिपाही पर जा लगी।",
+    "gloss": "You cleaned teeth with stiff pig hair, and soot blew all over the guard.",
+    "picture": "A black cloud bursts out of his mouth and covers the policeman's face completely",
+    "face": "Ramesh, shocked eyes blinking",
+    "thing": "the soot cloud",
+    "sound": "a puff splat"
+   },
+   {
+    "text": "आपने दाँतों की कालिख साफ़ की, पर सूअर का नाम सुनते ही दुल्हन भाग गई।",
+    "gloss": "You cleaned the soot off your teeth, but hearing the pig's name made the bride run.",
+    "picture": "He points to a bristly pig outside the window, the bride screams and runs",
+    "face": "the bride, terror",
+    "thing": "the pig at the window",
+    "sound": "a pig oink and a scream"
+   },
+   {
+    "text": "आपने कालिख भरे दाँत दिखाए, और मंडप में चीख़-पुकार मच गई।",
+    "gloss": "You showed soot-covered teeth, and screaming broke out at the wedding stage.",
+    "picture": "He opens his mouth wide at the wedding, guests scatter in panic",
+    "face": "the wedding guests, panic",
+    "thing": "the black teeth",
+    "sound": "crowd screaming"
    }
   ],
   "lines": [
    {
     "shot": "hook",
     "text": "आपने शादी में बत्तीसी दिखाई, पर वो काली थी, और दुल्हन भाग गई।",
-    "see": "Wedding stage at night, marigolds and lights. From frame 1 the hero, a groom in turban and glasses, laughs right at the lens with a wide row of black teeth, the largest thing in the picture. Behind the couple stands Ramesh, the bride's brother, in a khaki uniform without lettering, a garland round his neck, proudly twirling his huge curled moustache. The bride (wife) turns, sees the teeth, screams, throws her garland over the hero's face and runs off, her red skirt lifted in both hands; his smile drops and Ramesh's hand stops on his moustache"
+    "see": "Wedding stage at night, marigolds and lights. From frame 1 the hero, a groom in turban and glasses, laughs right at the lens with a wide row of black teeth, the largest thing in the picture. Behind the couple stands Ramesh, the bride's brother, in a khaki uniform without lettering, a garland round his neck. The bride turns, sees the teeth, screams, throws her garland over the hero's face and runs off, her red skirt lifted in both hands; his smile drops and Ramesh freezes in anger"
    },
    {
     "shot": "soot",
     "text": "उस ज़माने में लोग कालिख से दाँत साफ़ करते थे, और आपने शादी के लिए पूरा डिब्बा घिस लिया था।",
-    "see": "Same wedding stage, no flashback: the hero, garland hanging over his glasses, pulls a sooty rag and a big round tin out of his groom's coat, points proudly at his teeth, then turns the tin over: empty, one last puff of black soot falls on his shoes. Very close for a moment: soot packed into the gaps between his teeth. An oil lamp and an old brass mirror beside him show that this is long ago"
+    "see": "Same wedding stage: the hero, garland hanging over his glasses, pulls a sooty rag and a big round tin out of his groom's coat, points proudly at his teeth, then turns the tin over: empty, one last puff of black soot falls on his shoes. Very close for a moment: soot packed into the gaps between his teeth. An oil lamp and an old brass mirror beside him show that this is long ago"
    },
    {
     "shot": "jail",
-    "text": "बहन को डराने पर दुल्हन के police वाले भाई रमेश ने आपको जेल में डाल दिया, दाँत सफ़ेद होने तक।",
-    "see": "Ramesh, the man with the huge moustache from the first shot, looks after his screaming sister, goes red in the face and lifts the hero off the stage by the collar. Whip pan: iron bars slam shut in front of the hero, still in his groom's clothes, his turban crooked. Ramesh holds a small brass mirror up to the black teeth, points at them, then at the big key on his belt"
+    "text": "दुल्हन के police वाले भाई रमेश ने आपको जेल में डाल दिया, दाँत सफ़ेद होने तक।",
+    "see": "Ramesh looks after his screaming sister, goes red in the face and lifts the hero off the stage by the collar. Whip pan: iron bars slam shut in front of the hero, still in his groom's clothes, his turban crooked. Ramesh holds a small brass mirror up to the black teeth, points at them, then at the big key on his belt"
    },
    {
     "shot": "clue",
-    "text": "जेल की झाड़ू के सख़्त बालों ने फ़र्श का जमा मैल उखाड़ दिया, तो आपने वही दाँतों पर चला दी।",
-    "see": "The cell, morning light: the hero, sulking, sweeps the stone floor with a wide wooden broom of thick, dark, stiff hair, clearly not a soft grass broom; he touches the hairs and pulls his pricked finger back. Behind the barred window a bristly dark pig trots past in the yard, unexplained. Very close: the hairs dive between the stones and throw black dirt out, the stones look just like his teeth. He stops, touches his teeth, turns the broom round and pushes it into his mouth"
+    "text": "जेल की झाड़ू सूअर के सख़्त बालों से बनी थी, जिसने फ़र्श की जमा कालिख उखाड़ दी।",
+    "see": "The cell, morning light: the hero sweeps the stone floor with a wide wooden broom made of thick, dark, stiff pig hair. In the yard outside, a bristly dark pig trots past the window. Very close: the stiff hairs dive between the stones and flick black dirt out, the stone gaps looking just like his teeth. He stops, touches his teeth, then turns the broom around"
    },
    {
     "shot": "broom",
-    "text": "एक दाँत चमका, पर चौड़ी झाड़ू नाक में घुस गई, और आपने रमेश पर छींक दिया।",
-    "see": "One tooth flashes white and he beams; on the next stroke the far too wide broom slides up, its long hairs go into his nose, his eyes water, and a giant sneeze through the bars blows Ramesh's cap off and his moustache flat. Ramesh wipes his face and angrily pulls the broom out through the bars"
+    "text": "आपने दाँतों पर झाड़ू चलाई, तो एक दाँत चमका, पर चौड़ी झाड़ू नाक में घुस गई।",
+    "see": "One tooth flashes white and he beams; on the next stroke the far too wide broom slides up, its long stiff hairs go into his nose, his eyes water, and he sneezes through the bars"
+   },
+   {
+    "shot": "drop",
+    "text": "रमेश पर ज़ोरदार छींक पड़ी, तो उसने ग़ुस्से में झाड़ू छीनकर बाहर फेंक दी।",
+    "see": "The sneeze blows Ramesh's cop hat off and his face gets sprayed. Ramesh angrily snatches the broom out through the cell bars and hurls it away into the yard outside; it snaps against a wall, dark pig bristles scattering"
    },
    {
     "shot": "bone",
-    "text": "उसने झाड़ू छीन ली, तो आपने छोटी झाड़ू के लिए खाने की हड्डी में कील से छेद किए।",
-    "see": "Evening: Ramesh sits down outside the bars with the big broom in his arms. The hero measures the wide broom with his fingers, then his mouth, and shakes his head; he picks a clean, white, finger-long bone from his finished tin plate and slides it into his cheek: it fits. He pulls a loose iron nail out of his wedding shoe and turns small round holes into one end; white dust falls, the holes are seen only from very close"
+    "text": "आपने छोटी झाड़ू के लिए खाने की हड्डी में जूते की कील से छेद किए।",
+    "see": "Evening: the hero measures his mouth with fingers and shakes his head at the wide broom size. He picks a clean, finger-long white bone from his finished tin plate, slides it into his cheek: it fits. He pulls a loose iron nail out of his shoe and drills small round holes into one end of the bone"
    },
    {
-    "shot": "moustache",
-    "text": "रमेश झाड़ू से लिपटकर सोया था, तो बालों के लिए आपने उसकी आधी मूँछ काट ली।",
-    "see": "Night, blue moonlight: Ramesh sleeps sitting against the bars, hugging the big broom with both arms like a pillow, and snores, his moustache lifting with every breath. The hero tugs at the broom, Ramesh hugs it tighter. The hero looks at the empty holes, then slowly at the moustache. He takes the small scissors from Ramesh's shirt pocket, snip: one half drops into his palm; he pushes the hairs into the holes, his fist hiding the rest"
-   },
-   {
-    "shot": "soft",
-    "text": "पर वो बाल नरम थे, और उखड़कर आपके ही होंठ पर चिपक गए।",
-    "see": "Close at the hero's mouth, his fist hides the handle: it slides in easily and he nods, pleased; then the soft curly hairs bend flat, slip out of their holes and stick to his wet upper lip in one piece. He takes his hand away: he is wearing half of Ramesh's curled moustache, his teeth still black except for one"
-   },
-   {
-    "shot": "throw",
-    "text": "सुबह रमेश ने अपनी मूँछ आपके मुँह पर देखी, और वही झाड़ू आप पर दे मारी।",
-    "see": "Morning sun: Ramesh wakes, the big broom still in his arms, goes to twirl his moustache and his fingers grab air on one side; he looks up and sees the missing half on the hero's lip, twitching; his face turns red and he hurls the broom like a spear. The hero ducks"
-   },
-   {
-    "shot": "fix",
-    "text": "झाड़ू टूट गई, और आपने उसके सख़्त बाल काटकर हड्डी में कस दिए।",
-    "see": "The broom hits the bars and snaps in two; a bundle of long, stiff dark hairs lands in the hero's lap. He bends one with a finger, it springs back straight, and he grins. Very close, one step at a time: the scissors cut the bundle short in one snip, then he pulls tight, short tufts through the holes one after another, the handle hidden in his fist"
+    "shot": "hair",
+    "text": "फिर बाहर टूटी झाड़ू से वही सूअर के सख़्त बाल निकालकर हड्डी में कस दिए।",
+    "see": "Night: through the bars, the hero reaches for the snapped broom lying outside, pulls out a bundle of the stiff dark pig bristles, snips them short with small scissors, and firmly stuffed short tufts into the bone holes"
    },
    {
     "shot": "clean",
-    "text": "इस बार बाल दाँतों के बीच घुसे, और सारी कालिख उड़कर रमेश के मुँह पर जा लगी।",
-    "see": "Cutaway at the teeth, very large: the short stiff hairs stay well below the nose, every one dives into a gap, as the broom did between the floor stones, and flicks the soot out; tooth after tooth turns white. Then the soot shoots out through the bars in one black burst, splat: Ramesh, with half a moustache, stands there with a completely black face, only his blinking eyes white. The hero gives him a dazzling white smile, his fist hiding the handle"
+    "text": "इस बार सख़्त बाल दाँतों के बीच घुसे, और सारी कालिख उड़कर रमेश के चेहरे पर जा पड़ी।",
+    "see": "Cutaway at his teeth, very large: the short stiff bristles stay well below his nose, diving into every gap like between floor stones, flicking soot out. A black soot puff shoots through the bars: Ramesh standing guard gets a full black face, only his blinking eyes white. The hero smiles white"
    },
    {
     "shot": "back",
-    "text": "दाँत सफ़ेद थे, तो रमेश को ख़ुद शादी करवानी पड़ी, और इस बार दुल्हन नहीं भागी।",
-    "see": "Ramesh, face still sooty, holds the brass mirror up to the white teeth, sighs, and turns the big key. The wedding stage, set up again with fresh flowers: Ramesh, washed, with half a moustache, pushes the hero beside his sister; the hero smiles carefully, then wide, all white with one bright flash; she leans in, checks, laughs and puts the garland round his neck"
+    "text": "दाँत सफ़ेद थे, तो रमेश ने जेल खोली, और मंडप में दुल्हन ने फिर वरमाला पहना दी।",
+    "see": "Ramesh, face sooty, checks the white teeth in the brass mirror, sighs, and unlocks the cell. Back on the wedding stage with fresh marigolds: the hero shows a wide, brilliant white smile; the bride smiles back, relieved, and places the garland round his neck"
    },
    {
     "shot": "name",
     "text": "फिर वो भी आपके toothbrush से दाँत घिसने लगी। सौ साल पहले ज़्यादातर brush ऐसे ही बालों से बनते थे।",
-    "see": "The hero's home, the wash basin by the window: he opens his fist and for the first time the whole old toothbrush is seen, white bone handle and dark hairs, large and turning. The bride takes it from his hand and brushes happily, foam on her lips, humming; the camera glides close to the dark hairs. The window behind her is still closed by a curtain"
+    "see": "The hero's home, wash basin by the window: he holds up the completed vintage toothbrush—white bone handle, dark pig bristles. The bride happily takes it and brushes her teeth. The window curtain sways"
    },
    {
     "shot": "end",
-    "text": "पर जब आपने बताया कि वो बाल सूअर के हैं, तो दुल्हन फिर भाग गई।",
-    "see": "The same wash basin: the hero, proud, pulls the curtain aside: the cheerful pig from the jail yard stands at the window and pushes its bristly back into the picture, the same dark hair. Her eyes go from the pig's back to the brush, she freezes, screams, foam flies at the lens, and she runs off with her skirt lifted, exactly as in the first shot; his white smile slowly drops"
+    "text": "पर जब आपने बताया कि वो सख़्त बाल सूअर के ही हैं, तो दुल्हन फिर भाग गई।",
+    "see": "The hero proudly pulls open the window curtain: the bristly dark pig from the prison yard is standing right outside, pushing its back near the window. The bride looks from the pig to her mouth, freezes, screams, foam flies, and she runs away lifting her dress, exactly looping to shot 1"
    }
   ],
   "reveal": "toothbrush",
   "sounds": {
    "toothbrush": "टूथब्रश",
    "smile": "स्माइल",
-   "brush": "ब्रश"
+   "brush": "ब्रश",
+   "police": "पुलिस"
   },
-  "description": "शादी में आपके काले दाँत देखकर दुल्हन भाग गई। फिर जेल में झाड़ू, हड्डी और रमेश की आधी मूँछ, सब आपके मुँह में गए।\nअसल में: कहते हैं कि England के William Addis ने जेल में हड्डी और सख़्त बालों से toothbrush बनाया, और करीब 1780 से उसे बड़े पैमाने पर बेचा। China में ऐसे brush उनसे सदियों पहले बन चुके थे। 1938 में nylon आने से पहले ज़्यादातर brush सूअर के बालों से बनते थे। शादी, रमेश और मूँछ हमारी कहानी के हैं।\nघर की मामूली चीज़ों के पीछे की ऐसी 3D कहानियों के लिए subscribe कीजिए Whats Beyond 3D।",
+  "description": "शादी में आपके काले दाँत देखकर दुल्हन भाग गई। फिर जेल में सूअर के बालों की झाड़ू और खाने की हड्डी से आपने दाँत साफ़ किए।\nअसल में: कहते हैं कि England के William Addis ने जेल में हड्डी और सख़्त बालों से toothbrush बनाया, और करीब 1780 से उसे बड़े पैमाने पर बेचा। China में ऐसे brush उनसे सदियों पहले बन चुके थे। 1938 में nylon आने से पहले ज़्यादातर brush सूअर के बालों से बनते थे। शादी, रमेश और भागने का दृश्य हमारी कहानी के हैं।\nघर की मामूली चीज़ों के पीछे की ऐसी 3D कहानियाँ पसंद हैं तो subscribe कर लीजिए।",
   "hashtags": [
    "#shorts",
    "#3danimation",
@@ -209,13 +200,67 @@
    "काले दाँत",
    "whats beyond 3d"
   ],
-  "comment": "रमेश बेचारा आज भी आधी मूँछ लेकर घूम रहा है 😂 झाड़ू और मूँछ में से आप मजबूरी में किससे दाँत घिसते? घर की चीज़ों के पीछे की ऐसी मज़ेदार 3D कहानियाँ पसंद हैं तो subscribe कर लीजिए।",
+  "comment": "झाड़ू और सूअर के बालों में से आप मजबूरी में किससे दाँत घिसते? 😂 घर की चीज़ों के पीछे की ऐसी मज़ेदार 3D कहानियाँ पसंद हैं तो subscribe कर लीजिए।",
   "thumb": {
-   "shot": "hook",
    "offset": 0.4,
+   "shot": "hook",
    "why": "the groom's huge black smile fills the picture while the bride behind him is already running: a face, the trouble and the joke are clear without a word"
   }
  },
  "lane": "b",
- "updated": "2026-12-27T09:31:07Z"
+ "updated": "2026-12-30T14:04:34Z",
+ "judge": {
+  "hook": "आपने शादी में बत्तीसी दिखाई, पर वो काली थी, और दुल्हन भाग गई।",
+  "score": 88,
+  "scores": [
+   88,
+   68,
+   55,
+   78,
+   50,
+   42,
+   80,
+   48,
+   52,
+   75
+  ],
+  "best": 0,
+  "story": 82,
+  "retention": 81,
+  "comments": 80,
+  "drop": {
+   "shot": "name",
+   "why": "The sudden educational trivia line breaks the comedic rhythm right before the climax punchline."
+  },
+  "would_comment": [
+   "Suar ke baal sunte hi dulhan ka fuse ud gaya bhai 😂",
+   "Hahaha pehle ke log sach me aisi cheezen use karte the kya! 😅",
+   "Police wale Ramesh ki kismat hi kharab thi poore video me 💀"
+  ],
+  "why": "Hook 0 works best because an absurd visual of black teeth at an Indian wedding combined with a runaway bride instantly creates curiosity and comedic stakes.",
+  "change": "Remove the documentary tone in 'name' and weave the historical pig hair reveal directly into the dialogue so the ending punch lands without losing momentum.",
+  "problems": [
+   {
+    "shot": "jail",
+    "what": "Putting someone in jail just for having black teeth sounds a bit too cartoonish without clarifying it was the cop brother misusing his power."
+   },
+   {
+    "shot": "name",
+    "what": "The sentence 'सौ साल पहले...' sounds like a textbook line inserted into an otherwise funny street-style story."
+   }
+  ]
+ },
+ "facts_checked": {
+  "at": "2026-12-30T14:01:36Z",
+  "wrong": []
+ },
+ "script_ok": "2026-12-30T14:01:36Z",
+ "voice_characters": 922,
+ "seconds": 57.57,
+ "build": {
+  "rounds": 0,
+  "fixes": 0,
+  "faults": [],
+  "open": true
+ }
 }
