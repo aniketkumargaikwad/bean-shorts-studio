@@ -34,7 +34,8 @@ def plan():
         w = f"{D}/_work3d/{f['id']}"; X = {x["Name"]: x["ID"] for x in files(w, r"story\.tgz|preview\.tar")}; S = revs(X["story.tgz"]); P = revs(X["preview.tar"]) if "preview.tar" in X else []; have = rc("lsf", w, "--include", "versions/*", "-R")
         for n, a in enumerate(A):
             s = min(S, key=lambda r: abs(r[0] - a)); v = stamp(time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(a)))
-            if abs(s[0] - a) > 150 or f"versions/{v}.mp4" in have: print(f["id"], v, "skipped"); continue
+            if abs(s[0] - a) > 150 or f"versions/{v}.mp4" in have or f"versions/{v}.smooth.mp4" in have: print(f["id"], v, "skipped"); continue
+            if f"versions/{v}.tgz" in have: todo.append({"film": f["id"], "v": v}); continue
             drive(f"files/{X['story.tgz']}/revisions/{s[1]}?alt=media", "/tmp/s.tgz"); rc("copyto", "/tmp/s.tgz", f"{w}/versions/{v}.tgz"); p = [r for r in P if (A[n - 1] if n else 0) - 3000 < r[0] < a]
             if p:
                 import quick_video
@@ -43,7 +44,9 @@ def plan():
             else: todo.append({"film": f["id"], "v": v}); print(f["id"], v, "has to be drawn again")
     for film in rc("lsf", "--dirs-only", f"{D}/_work").split():
         for x in files(f"{D}/_work/{film}", r"preview_(en|hi)\.mp4"):
+            have = rc("lsf", f"{D}/_work/{film}", "--include", "versions/*", "-R")
             for _, rid, t in revs(x["ID"]):
+                if stamp(t) in have: continue
                 drive(f"files/{x['ID']}/revisions/{rid}?alt=media", "/tmp/p.mp4"); rc("copyto", "/tmp/p.mp4", f"{D}/_work/{film}versions/{stamp(t)}.{x['Name'][8:10]}.mp4"); print(film, stamp(t), "old video copied")
     with open(os.environ["GITHUB_OUTPUT"], "a") as o: o.write("todo=" + json.dumps(todo) + "\n")
 

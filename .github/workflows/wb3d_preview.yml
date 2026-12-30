@@ -27,7 +27,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: {fail-fast: true, max-parallel: 14, matrix: {c: "${{ fromJSON(needs.plan.outputs.matrix) }}"}}
+    strategy: {fail-fast: true, max-parallel: 6, matrix: {c: "${{ fromJSON(needs.plan.outputs.matrix) }}"}}
     env: {K: "${{ matrix.c.k }}", F: "${{ matrix.c.f }}"}
     steps:
       - uses: actions/checkout@v4

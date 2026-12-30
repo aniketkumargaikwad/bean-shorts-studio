@@ -19,7 +19,7 @@ jobs:
     if: needs.plan.outputs.todo != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy: {fail-fast: false, max-parallel: 8, matrix: {t: "${{ fromJSON(needs.plan.outputs.todo) }}"}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {t: "${{ fromJSON(needs.plan.outputs.todo) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/wb3d-setup
