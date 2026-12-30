@@ -10,9 +10,11 @@ M, I = os.environ["MODEL"], os.environ["STORY"]; res = {"model": M, "calls": []}
 KERNEL = '''import base64, json, os, subprocess, time, urllib.request
 sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True)
 R = {"gpu": sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader").stdout.strip()}; t = time.time()
-sh("apt-get install -y -qq zstd"); R["install"] = sh("curl -fsSL https://ollama.com/install.sh | sh").returncode
+sh("apt-get update -qq; apt-get install -y -qq zstd pciutils"); r = sh("curl -fsSL https://ollama.com/install.sh | sh"); R["install"] = r.returncode   # without the update the package is not found (30 Dec 2026)
+if r.returncode:
+    open("answer.json", "w").write(json.dumps({"text": "", "error": "Ollama was not installed: " + (r.stdout + r.stderr)[-300:], **R})); raise SystemExit(0)
 os.environ.update(OLLAMA_FLASH_ATTENTION="1", OLLAMA_KV_CACHE_TYPE="q8_0", OLLAMA_NUM_PARALLEL="1", OLLAMA_KEEP_ALIVE="-1", OLLAMA_MODELS="/tmp/models")
-subprocess.Popen("ollama serve > /tmp/serve.log 2>&1", shell=True); time.sleep(6); R["pull"] = sh("ollama pull @@M").returncode; R["ready_min"] = round((time.time() - t) / 60, 1); d = {}; text = ""
+subprocess.Popen("ollama serve > /tmp/serve.log 2>&1", shell=True); time.sleep(8); R["pull"] = sh("ollama pull @@M || (sleep 20; ollama pull @@M)").returncode; R["ready_min"] = round((time.time() - t) / 60, 1); d = {}; text = ""
 try:
     body = {"model": "@@M", "stream": True, "think": True, "messages": [{"role": "user", "content": base64.b64decode("@@P").decode()}], "options": {"num_ctx": 81920, "num_predict": 22000}}
     with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=7200) as r:
@@ -40,7 +42,7 @@ def kaggle(q):
     o = OUT / "kout"; shutil.rmtree(o, ignore_errors=True); k("output", f"{u}/{slug}", "-p", str(o)); f = o / "answer.json"
     if not f.exists(): print(st.replace(u, "<user>")[-300:], "".join(x.read_text(errors="replace")[-1200:] for x in o.glob("*.log")).replace(u, "<user>")); raise RuntimeError("no answer from Kaggle")
     a = json.loads(f.read_text()); L = a.get("last") or {}; g = lambda n, t_: round(L.get(n, 0) / max(1e-9, L.get(t_, 1) / 1e9), 1)
-    c = {"where": "kaggle", "gpu": a.get("gpu"), "in": L.get("prompt_eval_count"), "out": L.get("eval_count"), "in_per_s": g("prompt_eval_count", "prompt_eval_duration"), "out_per_s": g("eval_count", "eval_duration"), "ready_min": a.get("ready_min"), "minutes": round((time.time() - t) / 60, 1), "end": L.get("done_reason"), "edits": len(m.EDIT.findall(a["text"])), "error": a.get("error"), "split": (a.get("split") or "")[-160:]}
+    c = {"where": "kaggle", "install": a.get("install"), "pull": a.get("pull"), "gpu": a.get("gpu"), "in": L.get("prompt_eval_count"), "out": L.get("eval_count"), "in_per_s": g("prompt_eval_count", "prompt_eval_duration"), "out_per_s": g("eval_count", "eval_duration"), "ready_min": a.get("ready_min"), "minutes": round((time.time() - t) / 60, 1), "end": L.get("done_reason"), "edits": len(m.EDIT.findall(a["text"])), "error": a.get("error"), "split": (a.get("split") or "")[-160:]}
     res["calls"].append(c); print(c, flush=True)
     if a.get("error"): raise RuntimeError(a["error"][:200])
     return a["text"]

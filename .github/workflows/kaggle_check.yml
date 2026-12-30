@@ -20,7 +20,7 @@ jobs:
           mkdir k && cat > k/run.py <<'P'
           import subprocess
           sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True, timeout=240)
-          for n, c in {"net": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://ollama.com", "gh": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://github.com", "tools": "which zstd curl systemctl; nproc; free -g | sed -n 2p; df -h /tmp /kaggle/working | tail -2", "apt": "apt-get install -y -qq zstd", "install": "curl -fsSL https://ollama.com/install.sh | sh", "version": "ollama --version", "id": "id -u; python3 --version"}.items():
+          for n, c in {"net": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://ollama.com", "gh": "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://github.com", "tools": "which zstd curl systemctl; nproc; free -g | sed -n 2p; df -h /tmp /kaggle/working | tail -2", "apt": "apt-get update -qq; apt-get install -y -qq zstd pciutils", "install": "curl -fsSL https://ollama.com/install.sh | sh", "version": "ollama --version", "id": "id -u; python3 --version"}.items():
               try: r = sh(c); print("CHECK", n, r.returncode, (r.stdout + r.stderr)[-420:].replace("\n", " | "), flush=True)
               except Exception as e: print("CHECK", n, "ERR", str(e)[:200], flush=True)
           P
