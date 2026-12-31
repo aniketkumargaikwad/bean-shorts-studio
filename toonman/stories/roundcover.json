@@ -1,0 +1,290 @@
+{
+ "id": "roundcover",
+ "order": 15,
+ "status": "building",
+ "series": "everyday",
+ "topic": "Why a manhole cover is cut round, not square",
+ "why": "Almost everyone has stepped over a manhole cover, and cutting a brand-new one into a circle looks like vandalism in the first second. The reason can be checked on any street: a round cover cannot drop through its own round opening, but a square cover can slip through corner-first. The famous interview puzzle gets a person, a failure and a funny ending, and the subject works for viewers in the US, the UK and everywhere else.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Manhole_cover",
+  "https://en.wikipedia.org/wiki/Manhole"
+ ],
+ "facts": [
+  "A round manhole cover cannot fall through its circular opening, whereas a square cover might fall in if it were inserted diagonally in the hole (Wikipedia, Manhole cover).",
+  "Other reasons listed for round covers: a round cover matches the round tube below, needs less material for the same width, and does not need rotating to line up.",
+  "The question was made famous by IBM, which asked it of job applicants starting in the 1960s, and Microsoft also asked it as a job-interview question (Wikipedia, Manhole cover).",
+  "A lip under a cover means the hole is often smaller than the lid, so other shapes can work. UK covers are usually square or rectangular, and Nashua had triangular ones. Fred's square cover falling is a what-if, shown on a frame without a lip.",
+  "Ted, Fred and the rat dinner are invented; no real incident is shown."
+ ],
+ "en": {
+  "title": "Why He Cuts a Brand-New Manhole Cover Into a Circle 🕳️",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Ted cut a brand-new manhole cover into a circle. Fred was sure Ted had ruined it.",
+    "screen": "A circle?",
+    "picture": "Ted's angle grinder bites into a huge brand-new square manhole cover right at the lens, sparks fly past his calm face, Fred grabs his own head behind him with a tape measure in his hand",
+    "sound": "angle grinder screech"
+   },
+   {
+    "text": "Ted sliced the corners off a brand-new manhole cover. Fred thought Ted was making a frisbee.",
+    "screen": "A frisbee?",
+    "picture": "Ted grinds a corner off at the lens, the hot offcut spins past Fred's nose and Fred holds out a hand to catch it",
+    "sound": "angle grinder screech"
+   },
+   {
+    "text": "Ted rolled a giant manhole cover down the street. Fred thought Ted had stolen it.",
+    "screen": "Stolen?",
+    "picture": "Ted rolls a huge round cover straight at the lens, Fred runs behind him holding up a phone",
+    "sound": "metal rolling rumble"
+   },
+   {
+    "text": "Ted sawed a new manhole cover in half. Fred brought a bin to catch the pieces.",
+    "screen": "All of it?",
+    "picture": "sparks burst from a new cover at the lens, Fred holds an open bin under it",
+    "sound": "saw screech"
+   },
+   {
+    "text": "Ted turned a square manhole cover into a circle. Fred held his tape measure and shook his head.",
+    "screen": "Won't fit",
+    "picture": "Ted grinds the cover round at the lens while Fred measures it against a square frame",
+    "sound": "grinder screech"
+   },
+   {
+    "text": "Ted cut a brand-new cover round. Fred was sure it would roll away down the street.",
+    "screen": "Roll away?",
+    "picture": "Ted spins the round cover at the lens and Fred points at the road behind it",
+    "sound": "metal ring"
+   },
+   {
+    "text": "Ted threw a brand-new square cover into the air. Fred thought it was a very heavy coin.",
+    "screen": "Heavy coin",
+    "picture": "Ted flips a huge iron cover at the lens, Fred catches it and his knees buckle",
+    "sound": "metal clang"
+   },
+   {
+    "text": "Ted put a brand-new manhole cover on the grinder. Fred thought Ted was sharpening a pizza.",
+    "screen": "Pizza?",
+    "picture": "sparks fly off a spinning cover at the lens while Fred holds up an empty pizza box",
+    "sound": "grinder screech"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Ted cut a brand-new manhole cover into a circle. Fred was sure Ted had ruined it.",
+    "see": "Sunny pavement. A brand-new square iron cover fills the picture; Ted in goggles grinds its corners away, sparks fly past the lens, and the square turns into a circle. Fred runs up holding a tape measure and grabs his head"
+   },
+   {
+    "shot": "rival",
+    "text": "Fred kept his own cover square, and polished it every Sunday.",
+    "see": "Fred proudly buffs his own square cover with a cloth, then sets it neatly into its square frame in the pavement. Ted watches with folded arms as Fred dusts his hands"
+   },
+   {
+    "shot": "trouble",
+    "text": "Then a truck wheel clipped one corner, and the square cover dropped down its own hole.",
+    "see": "A truck wheel clips one corner of Fred's square cover and flips it into the air; it turns corner-first and drops straight down its own hole. Fred dives after it and comes up holding a single bolt"
+   },
+   {
+    "shot": "reason",
+    "text": "Because a square lid can go through its own hole corner-first.",
+    "see": "Cutaway from above: Fred's square cover slides diagonally into the square hole, its corners lining up with the opening, and disappears. A dotted arrow shows the long corner-to-corner width"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever pushed a square table through a door? Turn it corner-first and it slips through.",
+    "see": "Ted's workshop doorway: Fred pushes a square table at the door, it jams, then he turns it corner-first and it pops straight through. Fred's face lights up"
+   },
+   {
+    "shot": "round",
+    "text": "A round cover is as wide every way you turn it, so it cannot fall in.",
+    "see": "Over the round hole, Ted spins his round cover like a coin; it stays on the rim at every angle. Two arrows show the same width across it, while a tiny square cover drops through beside it"
+   },
+   {
+    "shot": "proof",
+    "text": "IBM and Microsoft have both asked this in job interviews.",
+    "see": "An office interview: a nervous candidate in a tie points at a photo of a round manhole cover. The interviewer holds a clipboard marked IBM and Microsoft"
+   },
+   {
+    "shot": "right",
+    "text": "Fred had to admit Ted's round cover was right.",
+    "see": "Back on the street, Fred, muddy and dripping, stares at Ted's round cover sitting perfectly in its hole. Fred gives a small thumbs up"
+   },
+   {
+    "shot": "loop",
+    "text": "That night, Fred's square cover became a rat table, so Ted grabbed the next one and...",
+    "see": "Inside the sewer, two rats sit at Fred's square cover like a dinner table with tiny cups. Above ground Ted picks up the next brand-new square cover and switches on the grinder, sparks flying toward the lens"
+   }
+  ],
+  "description": "Cutting a brand-new manhole cover into a circle looks like vandalism. The shape is the point.\n\nA round cover cannot drop through its own round opening, while a square cover can slip through corner-first if it is turned diagonally. Fred's square cover is a what-if: many square covers sit on a lip and stay put, and British covers are often square. The question became famous after IBM asked it in job interviews, and Microsoft did too.\n\nTed and Fred are invented for this story. The round-cover reason is real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#science",
+   "#everyday"
+  ],
+  "tags": [
+   "why manhole covers are round",
+   "square manhole cover",
+   "why are manhole covers round interview",
+   "manhole cover facts",
+   "how manhole covers work",
+   "everyday engineering",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "loop"
+  },
+  "cast": [
+   "Ted",
+   "Fred"
+  ],
+  "roles": {
+   "Ted": "the calm grinder man with goggles who turns a new square cover into a circle",
+   "Fred": "the proud square-cover man with a tape measure and a polishing cloth"
+  },
+  "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
+ },
+ "listened": "2026-12-31T01:31:16Z",
+ "updated": "2026-12-31T01:32:49Z",
+ "voice_characters": {
+  "en": 641
+ },
+ "build": {
+  "rounds": 0,
+  "faults": []
+ },
+ "scores": {
+  "en": {
+   "overall": 81,
+   "pass": true,
+   "under": [],
+   "hook": "Ted cut a brand-new manhole cover into a circle. Fred was sure Ted had ruined it.",
+   "parts": {
+    "hook": {
+     "score": 45
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 39.5,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why He Cuts a Brand-New Manhole Cover...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 46,
+     "note": "FLAGGED"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Ted cut a brand-new manhole cover into a circle. Fred was sure Ted had ruined it.",
+     "gloss": null,
+     "score": 45,
+     "yt": 35,
+     "ig": 56,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Ted cut a brand-new cover round. Fred was sure it would roll away down the street.",
+     "gloss": null,
+     "score": 43,
+     "yt": 34,
+     "ig": 53,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted rolled a giant manhole cover down the street. Fred thought Ted had stolen it.",
+     "gloss": null,
+     "score": 42,
+     "yt": 35,
+     "ig": 50,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted sliced the corners off a brand-new manhole cover. Fred thought Ted was making a frisbee.",
+     "gloss": null,
+     "score": 35,
+     "yt": 35,
+     "ig": 36,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted sawed a new manhole cover in half. Fred brought a bin to catch the pieces.",
+     "gloss": null,
+     "score": 35,
+     "yt": 34,
+     "ig": 37,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted put a brand-new manhole cover on the grinder. Fred thought Ted was sharpening a pizza.",
+     "gloss": null,
+     "score": 35,
+     "yt": 35,
+     "ig": 36,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted threw a brand-new square cover into the air. Fred thought it was a very heavy coin.",
+     "gloss": null,
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Ted turned a square manhole cover into a circle. Fred held his tape measure and shook his head.",
+     "gloss": null,
+     "score": 32,
+     "yt": 34,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
