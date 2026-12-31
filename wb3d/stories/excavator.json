@@ -1,7 +1,7 @@
 {
  "id": "excavator",
  "order": 10,
- "status": "scripted",
+ "status": "failed",
  "shape": "small_to_giant",
  "topic": "Floodwater creeps into Ramesh's shop while your shovel snaps on your head and wet mud keeps filling the ditch; a hanging bucket, an iron pole and even a three-joint steel arm fail one by one, until a steam engine powers your copied arm into a giant digging machine",
  "why": "A broken shovel hitting your head and mud dumping over Ramesh are understood in one second without sound. Every step uses a clear physical fix for the fail before it (loose rope swings -> stiff pole snaps and flings Suresh -> human three-joint arm curls dirt -> human strength stalls -> steam engine powers the steel arm), making the small-to-giant progression feel earned while tapping into India's huge familiarity with JCB",
@@ -19,96 +19,96 @@
   "The modern word 'excavator' covers these machines, which in India are colloquially known by the brand name JCB (founded 1945)"
  ],
  "hi": {
-  "title": "टूटे फावड़े से बनी दुनिया की सबसे ताक़तवर machine 💪",
-  "title_gloss": "The World's Strongest machine Born from a Broken Shovel",
+  "title": "टूटा फावड़ा बना दुनिया की सबसे ताक़तवर machine 💪",
+  "title_gloss": "A Broken Shovel Became the World's Strongest Excavator",
   "pick": 0,
   "hooks": [
    {
-    "text": "आपका फावड़ा पत्थर से टकराकर टूटा, और सीधे मुँह पर आ लगा।",
-    "gloss": "Your shovel struck a buried stone, snapped in half, and smashed into your face.",
-    "picture": "The wooden shovel handle snaps against a buried stone, whipping back and smashing straight into the hero's face",
-    "face": "the hero, eyes wide and wincing in sudden pain",
-    "thing": "the splintered wooden shovel handle",
-    "sound": "sharp wood crack and dull face thud"
+    "text": "आपका फावड़ा पत्थर पर टूटा, साँला सीधे आँख में धँस गया।",
+    "gloss": "Your shovel slams hard into solid rock and cracks in half — a sharp splinter kicks straight back and stabs deep into your eye, bone crunching, hot blood spraying thick and fast across your face, skin splitting open wide.",
+    "picture": "The wooden shovel handle cracks hard on buried stone, a sharp splinter whipping backward and driving deep into the hero's eye, blood spraying thick",
+    "face": "the hero, one eye clamped shut, a thick hot line of blood running from the corner, jaw tight in pain",
+    "thing": "the sharp splintered wooden shard driven deep into the eye",
+    "sound": "a dry hard wood crack and a wet heavy thud into the eye"
    },
    {
-    "text": "आपकी कुल्हाड़ी लोहे से टकराई, और ब्लेड टूटकर माथे में धँस गया।",
-    "gloss": "Your axe struck buried iron, shattered, and the sharp blade sliced into your forehead.",
-    "picture": "The sharp axe blade hits buried metal, shatters into pieces, and slices directly toward the hero's forehead",
-    "face": "the hero, gasping in sudden shock",
-    "thing": "the flying axe blade fragment",
-    "sound": "loud metal clatter and sharp cut impact"
+    "text": "आपकी कुल्हाड़ी लोहे से टूटी, ब्लेड सीधे माथे में धँस गया।",
+    "gloss": "Your axe slams into hidden steel and shatters hard — a sharp blade fragment drills straight deep into your forehead, bone cracking, hot blood streaming thick down your face, your hands shaking.",
+    "picture": "The axe blade strikes buried steel, shatters hard, and the sharp steel fragment drills deep into the hero's forehead, blood running thick",
+    "face": "the hero, mouth open in a silent scream, hot blood streaming down, eyes rolling",
+    "thing": "the buried sharp steel axe blade fragment",
+    "sound": "a loud hard metal ring and a heavy wet bone crunch"
    },
    {
-    "text": "आपका भारी फावड़ा कीचड़ में फँसा, और मुड़ा हुआ हैंडल सीने पर लगा।",
-    "gloss": "Your heavy shovel got stuck in thick mud, snapped back, and crushed your chest.",
-    "picture": "The iron shovel handle bends under extreme strain and springs back violently into the hero's chest",
-    "face": "the hero, winded and gasping for air",
-    "thing": "the springing iron handle",
-    "sound": "heavy spring twang and dull chest thud"
+    "text": "आपकी लोहे की रॉड पत्थर से झटके में सीधे गाल चीर गई।",
+    "gloss": "Your iron pry bar snaps off a heavy boulder and whips hard upward — a sharp edge slices a hot red line straight across your jaw, blood dripping thick down your chin, your hand shaking.",
+    "picture": "The tensioned iron pry bar slips off a boulder, whips hard upward and slices a hot red line across the hero's jaw, blood dripping thick",
+    "face": "the hero, jaw split open, thick hot blood running down the chin, teeth bared in pain",
+    "thing": "the whipping sharp iron bar",
+    "sound": "a loud metallic crack and a hot wet slice through skin"
    },
    {
-    "text": "आपकी लोहे की रॉड अचानक मुड़ी, और उड़कर सीधे आपकी आँख पर लगी।",
-    "gloss": "Your iron digging bar bent under pressure and whipped straight into your eye.",
-    "picture": "The tensioned iron pry bar slips off a boulder, whipping upwards directly into the hero's face",
-    "face": "the hero, recoiling in intense pain",
-    "thing": "the whipping iron pry bar",
-    "sound": "metallic whip crack and sharp face impact"
+    "text": "आपने भारी पत्थर उठाया, और वो घूमकर सीधे सिर पर आ गिरा।",
+    "gloss": "You heave a heavy solid boulder — it rolls and slams hard straight into the back of your head, bone cracking loud, your eyes rolling white, hot blood thin on your scalp, your knees buckling.",
+    "picture": "A heavy solid boulder slips off the shovel edge and slams hard directly onto the back of the hero's head, his body jerking",
+    "face": "the hero, dazed, one eye swollen shut, hot blood thin on the scalp, lips trembling",
+    "thing": "the rolling heavy solid boulder",
+    "sound": "a heavy solid stone thud and a loud dull bone crack"
    },
    {
-    "text": "आपकी खोदी मिट्टी धँस गई, और गीला नाला आपके पैरों पर आ गिरा।",
-    "gloss": "Your dug ditch caved in, crushing your legs under heavy wet dirt.",
-    "picture": "A massive mud wall collapses suddenly, pinning the hero's legs under heavy wet soil",
-    "face": "the hero, wide-eyed in horror",
-    "thing": "the collapsing mud wall",
-    "sound": "heavy dirt rumble and wet thud"
+    "text": "आपका पैर गीली मिट्टी में धँसा, और दीवार सीने पर ढह गई।",
+    "gloss": "Your boot sinks hard into thick wet clay — the whole heavy mud wall collapses and crushes your chest, air bursting from your lungs in a loud hard gasp, your fingers clawing the ground.",
+    "picture": "The hero's boot gets pulled under thick wet mud, the entire heavy dirt wall collapsing and crushing his chest, mud splashing hard",
+    "face": "the hero, winded, chest heaving under thick mud, mouth gasping hard, eyes wide in shock",
+    "thing": "the collapsing heavy wet mud wall",
+    "sound": "a wet heavy suction and a loud heavy crush"
    },
    {
-    "text": "आपने भारी पत्थर उछाला, पर वो घूमकर सीधे आपके सिर पर आ गिरा।",
-    "gloss": "You pried a heavy boulder loose, but it rolled back and smashed your head.",
-    "picture": "A jagged heavy boulder slips off the shovel edge and tumbles directly down onto the hero's head",
-    "face": "the hero, stunned and dazed",
-    "thing": "the falling heavy boulder",
-    "sound": "heavy stone crash and head thud"
+    "text": "आपकी रस्सी बीच में टूटी, और लोहे का बकेट पैर पर आ गिरा।",
+    "gloss": "The frayed rope snaps hard under heavy tension — the solid iron bucket crashes down onto your foot, bones crunching loud, hot metal biting deep into your skin, your toes curling in sharp pain.",
+    "picture": "The frayed rope tears hard under tension, the heavy iron bucket slamming down onto the hero's foot, dust puffing out",
+    "face": "the hero, toes curling in sharp pain, a thick hot line of blood, jaw clenched tight",
+    "thing": "the crashing heavy solid iron bucket",
+    "sound": "a sharp loud rope snap and a wet heavy bone crunch"
    },
    {
-    "text": "आपका पैर चिकनी मिट्टी में फँसा, और आप मुँह के बल कीचड़ में जा गिरे।",
-    "gloss": "Your foot got trapped in sticky mud, throwing you face first into deep sludge.",
-    "picture": "The hero's boot gets sucked into deep clay, causing him to fall face forward into thick mud",
-    "face": "the hero, splattering mud everywhere",
-    "thing": "the deep sticky mud pit",
-    "sound": "wet mud suction and loud splash"
+    "text": "आपका लोहे का डंडा पत्थर पर मुड़ा, और सुरेश को हवा में उछाला।",
+    "gloss": "Your iron pole hits a buried heavy rock and bends like a spring — it whips hard back and hurls Suresh straight up into the air, a wet loud body splash into the filthy drain, his scream carrying far.",
+    "picture": "The iron pole strikes a buried heavy rock, bends hard like a slingshot, and launches Suresh straight up into the air and into a dirty drain",
+    "face": "Suresh, mid-air, mouth open in a loud scream, arms flailing, legs kicking",
+    "thing": "the bent sharp iron pole",
+    "sound": "a loud metal snap and a wet heavy body splash"
    },
    {
-    "text": "आपकी ढीली pulley पेड़ से टूटी, और भारी bucket आपके पैर पर गिरी।",
-    "gloss": "Your loose pulley snapped off the branch, dropping a heavy iron bucket onto your foot.",
-    "picture": "The tree pulley breaks free under weight and the heavy iron bucket crashes onto the hero's foot",
-    "face": "the hero, grimacing in pain",
-    "thing": "the crashing iron bucket",
-    "sound": "snap crack and heavy iron crunch"
+    "text": "आपकी steel बाँह पत्थर पर रुकी, और bucket दो टुकड़ों में टूटी।",
+    "gloss": "The steel arm grinds hard against a huge buried boulder and stalls dead — the solid iron bucket splits in half with a loud shriek, sharp edges flying hard, your fingers bleeding from the grip.",
+    "picture": "The three-jointed steel arm grinds hard against a huge buried rock, the iron bucket splitting with a loud shriek, sharp fragments flying",
+    "face": "the hero, arms straining, face red and tight, teeth bared, veins standing out",
+    "thing": "the splitting heavy solid iron bucket",
+    "sound": "a loud metal shriek and a heavy wet crack"
    },
    {
-    "text": "आपकी खिंची रस्सी बीच में टूटी, और लोहे का हुक सीधे चेहरे पर लगा।",
-    "gloss": "Your tensioned rope snapped, whipping the heavy iron hook straight into your face.",
-    "picture": "The frayed rope snaps under extreme tension, shooting the metal hook directly into the hero's cheek",
-    "face": "the hero, screaming in shock",
-    "thing": "the flying iron hook",
-    "sound": "loud rope snap and metallic strike"
+    "text": "Steam engine चालू हुई, और steel बाँह ने भारी पत्थर ज़मीन से खींच लिए।",
+    "gloss": "The steam engine roars loud and hard — the steel arm rips the massive solid boulder free from the ground, heavy dirt and rock flying in a thick cloud, the whole frame shaking with power.",
+    "picture": "Black smoke belches from the steam engine as the steel arm effortlessly tears a massive solid boulder from the ground, dirt and rock flying heavy",
+    "face": "the hero, grinning wide, eyes bright, watching the machine with pride",
+    "thing": "the roaring steam engine and the heavy steel arm",
+    "sound": "a loud steam hiss and grinding heavy rock"
    },
    {
-    "text": "आपकी ज़मीन अचानक धँसी, और पूरा गड्ढा आपको ज़िंदा निगल गया।",
-    "gloss": "Your trench wall collapsed without warning, burying you completely under wet mud.",
-    "picture": "The entire dirt trench caves inward instantly, swallowing the hero up to his neck in wet earth",
-    "face": "the hero, gasping for breath as mud surrounds him",
-    "thing": "the collapsing dirt wall",
-    "sound": "massive earth slide rumble"
+    "text": "आपका टूटा फावड़ा अब वो machine है जिसने 380 घन मीटर मिट्टी एक दिन में हटाई।",
+    "gloss": "Your broken shovel became the giant solid machine that rips 380 cubic meters of heavy earth from the ground in one hard day, the bucket slamming thick loads, the whole site shaking.",
+    "picture": "The small wooden shovel morphs into a giant solid yellow excavator, its bucket slamming a heavy mountain of earth, dust flying thick",
+    "face": "the hero, tiny next to the giant machine, jaw dropped wide, eyes huge",
+    "thing": "the giant solid yellow excavator",
+    "sound": "a loud engine roar and heavy earth shift"
    }
   ],
   "lines": [
    {
     "shot": "hook",
-    "text": "आपका फावड़ा पत्थर से टकराकर टूटा, और सीधे मुँह पर आ लगा।",
-    "see": "The wooden shovel handle snaps against a buried stone, whipping back and smashing straight into the hero's face."
+    "text": "आपका फावड़ा पत्थर पर टूटा, साँला सीधे आँख में धँस गया।",
+    "see": "The wooden shovel handle cracks hard against a buried stone, the sharp splinter whipping back and stabbing directly into the hero's eye, blood spraying thick."
    },
    {
     "shot": "water",
@@ -123,7 +123,7 @@
    {
     "shot": "dump",
     "text": "पर हवा में घूमकर bucket पलटी, और सारा कीचड़ रमेश पर गिरा।",
-    "see": "The swinging bucket spins loose in mid-air and dumps a load of wet mud straight onto Ramesh's head as he steps out."
+    "see": "The swinging bucket spins loose in mid-air and dumps a heavy load of wet mud straight onto Ramesh's head as he steps out."
    },
    {
     "shot": "rod",
@@ -133,22 +133,22 @@
    {
     "shot": "fling",
     "text": "पर डंडा मुड़कर झटका मार गया, और सुरेश को कीचड़ में फेंका।",
-    "see": "The pole hits a rock and bends. It snaps back like a slingshot, launching Suresh high into the air and into a dirty drain."
+    "see": "The pole hits a buried rock and bends hard. It snaps back like a slingshot, launching Suresh high into the air and into a dirty drain."
    },
    {
     "shot": "arm",
     "text": "तब आपने अपनी बाँह देखी, जहाँ shoulder, elbow और wrist साथ मुड़ते हैं।",
-    "see": "The hero scoops mud with his hand. Glowing X-ray lines highlight his shoulder, elbow, and wrist joints bending together."
+    "see": "The hero scoops mud with his hand. Glowing X-ray lines highlight his shoulder, elbow, and wrist joints bending together in one smooth arc."
    },
    {
     "shot": "steel",
     "text": "आपने तीन steel joints वाली बाँह बनाई, और chains से मिट्टी खींची।",
-    "see": "The hero builds a three-jointed steel arm, pulls its chains, and scoops a clean load of wet dirt out of the ditch."
+    "see": "The hero builds a three-jointed steel arm, pulls its heavy chains, and scoops a clean load of wet dirt out of the ditch."
    },
    {
     "shot": "stall",
     "text": "पर बड़ी चट्टान आने पर आप और सुरेश दोनों की ताक़त रुक गई।",
-    "see": "The steel bucket hits a massive buried boulder; the hero and Suresh pull the chains together, but the arm stalls dead."
+    "see": "The steel bucket hits a massive buried boulder; the hero and Suresh pull the heavy chains together, but the arm stalls dead still."
    },
    {
     "shot": "steam",
@@ -158,11 +158,11 @@
    {
     "shot": "name",
     "text": "आज इसी machine को excavator कहते हैं, जिसे भारत में JCB पुकारते हैं।",
-    "see": "The old machine morphs into a giant modern yellow excavator (JCB) at a construction site."
+    "see": "The old machine morphs into a giant modern yellow excavator (JCB) at a busy construction site, its arm swinging heavy."
    },
    {
     "shot": "end",
-    "text": "William Otis ने 1835 मेंपहली steam excavator बनाई थी, पर आप वापस कीचड़ में दब गए।",
+    "text": "William Otis ने 1835 में पहली steam excavator बनाई थी, पर आप वापस कीचड़ में दब गए।",
     "see": "The hero is back in the small pit. The mud walls explode inward, burying him up to his neck as the loop restarts."
    }
   ],
@@ -214,5 +214,6 @@
   }
  },
  "lane": "a",
- "updated": "2026-12-31T02:25:31Z"
+ "updated": "2026-12-31T05:46:35Z",
+ "note": "script under the bar: hook 26 (needs 50); opening 83 (needs 85); overall 77 (needs 80)"
 }
