@@ -165,7 +165,7 @@
   },
   "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2026-12-31T12:13:02Z",
+ "updated": "2026-12-31T18:47:05Z",
  "scores": {
   "hi": {
    "overall": 85,
@@ -303,6 +303,10 @@
  },
  "build": {
   "rounds": 0,
-  "faults": []
+  "faults": [
+   "The engine's checks fail:\ngates hi: (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_logic.ts:27:21)\n    at Array.forEach (<anonymous>)\n    at logic (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_logic.ts:24:5)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts:25:17)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts:60:32)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n\nNode.js v22.24.0\n\ncheck_cuts hi: CUTS: FAIL  1148 frames, mismatched 4"
+  ],
+  "fix_first": false,
+  "fixes": 5
  }
 }
