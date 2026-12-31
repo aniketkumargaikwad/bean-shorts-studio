@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; HOME, STORIES, FILM, CODE = ROOT / "wb3d", ROOT / "wb3d/stories", ROOT / "film", ROOT / "film/code"
 sys.path[:0] = [str(HOME), str(ROOT / "tools"), str(ROOT / "tools/voices")]
-import kaggle_gpu   # first: it takes the Kaggle key out of the environment
+import brain   # first: it takes the Kaggle key out of the environment
 import importlib.util
 def _load(name, path):   # ToonMan's producer and gate: same names as ours, so loaded under their own
     sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sys.modules[name] = m; sp.loader.exec_module(m); return m
@@ -391,18 +391,13 @@ THE SCENE FILE {n}.py:
 THE TOOLKIT IT USES (do not change it):
 {kit}"""
 
-    # our own model on Kaggle answers all scenes of this round in one go (owner, 31 Dec 2026); Gemini and OpenRouter are the backup
-    log(f"now: preview Asking the Kaggle model about {len(G)} scene(s)")
-    first = dict(zip(G, kaggle_gpu.batch([ask_for(n) for n in G], LANE, min(150, left() / 60 - 75))))
     todo, off = dict(G), None
     for k, n in enumerate(G):
+        if off: break
         p = path(n); old = p.read_text(encoding="utf-8"); log(f"now: preview Repairing scene {n.rsplit('_', 1)[-1]} ({k + 1} of {len(G)})"); err = ""
         for turn in range(2):
-            text = first.get(n) if not turn else None
-            if not text:
-                if off: break
-                try: text = llm.ask(ask_for(n, err), "code")
-                except llm.Unavailable as e: off = e; break   # Kaggle's answers for the other scenes are still used
+            try: text = llm.ask(ask_for(n, err), "code")
+            except llm.Unavailable as e: off = e; break
             new, ok, no = edit(p.read_text(encoding="utf-8"), text); log(f"{n}: {ok} edits fit, {no} did not | {(re.findall(r'SUMMARY:(.+)', text) or [''])[-1].strip()[:200]}")
             if not ok: err = "YOUR LAST EDITS DID NOT FIT: the FIND text must be copied exactly and occur once."; continue
             p.write_text(new, encoding="utf-8", newline="\n"); q = sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", p, "--", "build", check=False, timeout=900)

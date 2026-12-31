@@ -34,7 +34,7 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - name: Check and queue
-        env: {V: "${{ matrix.v }}", WAIT_MIN: "300"}
+        env: {V: "${{ matrix.v }}", WAIT_MIN: "300", KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
         run: |
           I=${V%.*}; L=${V#*.}; mkdir -p out
           rclone copyto "gdrive:YoutubeAutomation/StudioShorts/_gate/$V.mp4" video.mp4 --retries 5

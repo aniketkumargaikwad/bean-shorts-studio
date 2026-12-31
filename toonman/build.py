@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TM, STORIES, CODE = ROOT / "toonman", ROOT / "toonman" / "stories", ROOT / "code"
 sys.path[:0] = [str(TM), str(ROOT / "tools"), str(ROOT / "tools" / "voices")]
+import brain   # first: it takes the Kaggle key out of the environment
 from score import langs  # noqa: E402
 DRIVE = "gdrive:YoutubeAutomation/StudioShorts"
 SLUG = {"en": "toonman-explains", "hi": "toonman-explains-hindi"}
@@ -364,7 +365,9 @@ def build(s):
 
 # ---------------------------------------------------------------- what to do next
 def stock():
-    return {l: sum(n.endswith(".mp4") for n in rclone("lsf", f"{DRIVE}/{v}/queue", check=False).split()) for l, v in SLUG.items()}
+    """Finished videos the owner has not approved yet (31 Dec 2026: at 5 per channel nothing new is made)."""
+    ok = set(os.environ.get("APPROVED", "").split(","))
+    return {l: sum(n.endswith(".mp4") and n[:-4] not in ok for n in rclone("lsf", f"{DRIVE}/{v}/queue", check=False).splitlines()) for l, v in SLUG.items()}
 
 
 def new_story():

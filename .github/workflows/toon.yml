@@ -23,7 +23,20 @@ env:
   LLM_VISION: ${{ vars.LLM_VISION }}
   LLM_RESERVE: "20"
 jobs:
+  stock:   # only the ids of videos the owner has approved and that are not posted yet; a job of its own, so that no scene code runs beside the private repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {approved: "${{ steps.a.outputs.approved }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: aniketkumargaikwad/YTAutomation, ref: main, ssh-key: "${{ secrets.YTA_DEPLOY_KEY }}", persist-credentials: false, sparse-checkout: state}
+      - id: a
+        env: {L: "${{ inputs.lang }}"}
+        run: |
+          python3 -I -c "import json,os;c={'en':'toonmanexplains','hi':'toonmanexplainshindi'}[os.environ['L']];q=json.load(open('state/queue.json'));print('approved='+','.join(x.get('episode') or '' for x in q if x.get('channel')==c and x.get('review')=='approved'))" >> "$GITHUB_OUTPUT"
   make:
+    needs: stock
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}", langs: "${{ steps.b.outputs.langs }}"}
@@ -35,7 +48,7 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - id: b
-        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", STOCK: "4", CHUNKS: "9", BUDGET_MIN: "330"}
+        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", APPROVED: "${{ needs.stock.outputs.approved }}", STOCK: "5", CHUNKS: "9", BUDGET_MIN: "330"}
         run: python toonman/build.py run
       - name: Save the story, its scores and its state
         if: always()
@@ -92,6 +105,8 @@ jobs:
           CHUNKS: "9"
           WAIT_MIN: "300"
           LLM_RESERVE: "8"   # the gate: one free request per review
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p code out && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code
           rclone copy "$DRIVE/_work/$ID/parts/$L" parts --retries 5

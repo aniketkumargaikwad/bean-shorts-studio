@@ -17,6 +17,9 @@ is the backup; the producers of all channels pass it (owner, 31 Dec 2026). Stdli
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brain   # our own model on Kaggle, asked first (owner, 31 Dec 2026); Gemini and OpenRouter are the backup
+
 API = "https://openrouter.ai/api/v1"
 # Free models, best first. Checked live on 28 Dec 2026; the free list changes, so every role ends with OpenRouter's own
 # free router, which picks any free model that can do the job. Three are tried per request.
@@ -178,7 +181,7 @@ def _gemini(prompt, images, mt, system, role):
 
 def ready():
     """Raises Unavailable when no free model can be asked now (checked before long work that needs an answer)."""
-    if not gemini_models():
+    if not brain.available() and not gemini_models():
         _guard()
 
 
@@ -196,6 +199,9 @@ def _image(p):
 def ask(prompt, role="write", images=(), max_tokens=None, system=None):
     """One request (3 models tried inside it); if every model of every group is busy, waits and goes round again.
     Requests that fail are not counted by OpenRouter, so going round costs nothing."""
+    text = brain.ask(prompt, images, max_tokens or MAX_TOKENS[role], system)
+    if text:
+        return text
     if gemini_models():
         text = _gemini(prompt, images, min(max_tokens or MAX_TOKENS[role] * (1 if role == "code" else 2), 64000), system, role)
         if text:
@@ -345,7 +351,7 @@ def _resolve(word, cwd):
 
 def gather(task, cwd, also=(), cap=None):
     """The project files the task names (in `backticks` or as paths), whole folders included, within a size budget."""
-    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "550000"))
+    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "250000" if brain.available() else "550000"))   # our model holds 131K tokens
     words = []
     for tok in re.findall(r"`([^`\n]{1,300})`", task) + re.findall(r"(?<![\w/])(?:\.\./|code/)?[\w.-]+(?:/[\w.-]+)+/?", task):
         words += tok.split()

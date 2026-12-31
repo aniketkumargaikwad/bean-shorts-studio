@@ -45,7 +45,6 @@ jobs:
       - uses: ./.github/actions/wb3d-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "true"}
       - run: python wb3d/engine/setup.py
-      - run: pip install -q kaggle || true   # without it the repairs go to the backup models
       - id: b
         env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", APPROVED: "${{ needs.stock.outputs.approved }}", BUDGET_MIN: "338"}
         run: |
@@ -92,7 +91,7 @@ jobs:
       - uses: ./.github/actions/wb3d-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", story: "${{ needs.make.outputs.id }}", blender: "false", node: "true", whisper: "true"}
       - name: Subtitles, sound, film, quality gate, queue
-        env: {WAIT_MIN: "300", LLM_RESERVE: "8"}
+        env: {WAIT_MIN: "300", LLM_RESERVE: "8", KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
         run: |
           python wb3d/engine/setup.py; mkdir -p frames parts && rclone copy "$D/_work3d/$ID/frames" parts --retries 5 && for t in parts/*.tar; do tar xf "$t" -C frames; done; rm -rf parts
           set -o pipefail; python wb3d/make.py finish "$ID" frames 2>&1 | tee /tmp/run.log
@@ -125,7 +124,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "log-*", path: /tmp/logs, merge-multiple: true}
       - id: fix
-        env: {LLM_RESERVE: "10"}
+        env: {LLM_RESERVE: "10", KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
         run: |
           [ "$(git log --since='24 hours ago' --grep='^wb3d repair' --oneline | wc -l)" -lt 4 ] || { echo "4 repairs in 24 hours: stop, a person has to look"; exit 0; }
           tail -c 9000 /tmp/logs/run.log > log.txt; pip install -q numpy scipy pillow
