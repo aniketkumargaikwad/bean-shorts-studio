@@ -148,13 +148,16 @@
   "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
  },
  "listened": "2026-12-31T01:31:16Z",
- "updated": "2026-12-31T05:29:41Z",
+ "updated": "2026-12-31T10:51:52Z",
  "voice_characters": {
   "en": 641
  },
  "build": {
   "rounds": 0,
-  "faults": []
+  "faults": [
+   "The engine's checks fail:\ngates en: x/dist/register-DMa41sX9.cjs:22:2934\n    at resolveTsPaths (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)\n    at /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287\n    at L._resolveFilename (file:///home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at defaultResolve (node:internal/modules/cjs/loader:1075:31)\n    at nextStep (node:internal/modules/customization_hooks:189:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts'\n  ]\n}\n\nNode.js v22.24.0\n\ncheck_cuts en: t/register-DMa41sX9.cjs:22:2934\n    at resolveTsPaths (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)\n    at /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287\n    at L._resolveFilename (file:///home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at defaultResolve (node:internal/modules/cjs/loader:1075:31)\n    at nextStep (node:internal/modules/customization_hooks:189:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts'\n  ]\n}\n\nNode.js v22.24.0\n"
+  ],
+  "fix_first": true
  },
  "scores": {
   "en": {
