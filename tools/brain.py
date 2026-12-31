@@ -81,7 +81,7 @@ class _S:
     got = threading.Condition()
     url, httpd, tunnel = None, None, None
     pushed = polled = used = 0.0
-    busy, stop, dead, fails = False, False, "", 0
+    busy, stop, dead, fails, full = False, False, "", 0, False
 
 
 class _H(BaseHTTPRequestHandler):
@@ -145,8 +145,9 @@ def _kaggle(*a):
     return subprocess.run(["kaggle", "kernels", *a], capture_output=True, text=True, env=env, timeout=600)
 
 
-def _start(until):
-    """Starts the notebook. A full Kaggle (all GPU sessions busy) is waited for; a used-up week is not."""
+def _start():
+    """Starts the notebook. A full Kaggle (2 GPU sessions at once, other films hold them) is waited for up to 2.5 hours; a used-up week is not."""
+    until = time.time() + 150 * 60; _S.full = False
     if not shutil.which("kaggle"):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kaggle"], check=True)
     u = KEY["KAGGLE_USERNAME"]
@@ -163,6 +164,7 @@ def _start(until):
             log("Kaggle did not take the notebook: " + said.strip()[-300:])
             if re.search(r"session count|concurrent|too many|429", said, re.I) and time.time() + 240 < until:
                 time.sleep(180); continue
+            _S.full = bool(re.search(r"session count|concurrent", said, re.I))
             if re.search(r"quota", said, re.I):
                 _S.dead = "this week's Kaggle GPU hours are used up"
             return False
@@ -196,9 +198,9 @@ def ask(prompt, images=(), max_tokens=16000, system=None, minutes=75):
             now = time.time()
             # not started yet, or gone: started a quarter of an hour ago and never (or not for 4 minutes) heard from
             if not _S.pushed or (now - (_S.polled or _S.pushed) > (240 if _S.polled else 900)):
-                if starts >= 2 or not _start(until):
+                if starts >= 2 or not _start():
                     a = None; break
-                starts += 1; _S.busy = False
+                starts += 1; _S.busy = False; until = time.time() + minutes * 60   # waiting for a free session is not answering time
                 if not any(j["id"] == job["id"] for j in list(_S.jobs.queue)):
                     _S.jobs.put(job)   # the lost notebook had taken it
         else:
@@ -207,7 +209,7 @@ def ask(prompt, images=(), max_tokens=16000, system=None, minutes=75):
             _S.jobs.queue.clear()
         _S.busy, _S.used = False, time.time()
         if not a or a.get("error") or not a.get("text"):
-            log("no answer" + (f": {a.get('error')}" if a and a.get("error") else "")); _S.fails += 1
+            log("no answer" + (f": {a.get('error')}" if a and a.get("error") else "")); _S.fails += not _S.full   # a full Kaggle is not the model's failure
             if _S.fails >= 3:
                 _S.dead = "three questions in a row got no answer"
             return None
