@@ -1,0 +1,205 @@
+{
+ "id": "towercrane",
+ "order": 13,
+ "status": "scripted",
+ "shape": "small_to_giant",
+ "topic": "Trying to haul a heavy water tank onto the roof yanks you into Ramesh's tea instead, and bamboo poles, tipping iron posts and spinning bases fail one by one until a balanced rotating arm climbs floor by floor",
+ "why": "Highest-scoring unused idea in wb3d/ideas.json (score 89) whose shape (small_to_giant) differs from the previous film (elevator, fail_ladder). Small-to-giant construction stories perform strongly in Hindi (Engineer Explain in hindi's Rope over a Branch -> Tower Crane hit 2.5 M views). The opening gag—being yanked off your feet by a heavy water tank and crashing into Ramesh's tea—is understood without sound in one second, and every mechanical upgrade (bamboo -> iron pole -> counterweight -> rotating collar -> climbing mast) solves the exact failure before it",
+ "evidence": "From wb3d/LEARNINGS.md (read on YouTube 27 Dec 2026): Engineer Explain in hindi (512 K subscribers), Rope over a Branch -> Tower Crane 2.5 M views. Top eligible idea in wb3d/ideas.json (score 89, shape small_to_giant vs elevator fail_ladder)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Crane_(machine)",
+  "https://en.wikipedia.org/wiki/Hans_Liebherr"
+ ],
+ "facts": [
+  "Pulley cranes for lifting heavy building loads date back more than two thousand years to ancient Greece and Rome",
+  "Modern slewing tower cranes balance the front jib load with rear counterweights and turn on a rotating joint above a mast that climbs alongside rising floors",
+  "German engineer Hans Liebherr patented a mobile, folding tower crane in 1949, helping drive modern high-rise construction",
+  "Our story, not history: the rooftop water tank, Ramesh's tea stall, the bamboo pole, Suresh falling into wet sand, the stone weights and Suresh falling onto bricks are our comic staging"
+ ],
+ "hi": {
+  "title": "आपने भारी tank खींचा, और हवा में उड़ गए 🏗️",
+  "title_gloss": "You Pulled a Heavy Tank and Flew Into the Air",
+  "pick": 0,
+  "reveal": "tower crane",
+  "sounds": {
+   "tank": "टैंक",
+   "Tank": "टैंक",
+   "pulley": "पुली",
+   "motor": "मोटर",
+   "balance": "बैलेंस",
+   "tower": "टावर",
+   "crane": "क्रेन",
+   "hydraulic": "हाइड्रोलिक",
+   "jack": "जैक",
+   "section": "सेक्शन",
+   "machine": "मशीन"
+  },
+  "hooks": [
+   {
+    "text": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
+    "gloss": "You pulled a heavy tank, but you flew straight into Ramesh's tea.",
+    "picture": "The heavy black tank drops past the high roof edge, yanking the rope so hard that the hero shoots past the lens and crashes head-first into Ramesh's boiling tea stall, steel cups flying everywhere",
+    "face": "the hero, terror; Ramesh, open-mouthed shock",
+    "thing": "the heavy water tank dropping and the taut rope yanking the hero",
+    "sound": "a sharp rope whip, a yelp, and a loud tea-cup crash"
+   },
+   {
+    "text": "आपका भारी tank रस्सी तोड़कर सीधा रमेश की दुकान पर आ गिरा।",
+    "gloss": "Your heavy tank snapped the rope and smashed Ramesh's shop.",
+    "picture": "The frayed rope snaps with fibers flying, and the huge black tank slams straight through the tin roof of Ramesh's tea stall right at the lens",
+    "face": "Ramesh, panic diving sideways; the hero, wide-eyed horror",
+    "thing": "the falling water tank crashing through the shop roof",
+    "sound": "loud rope snap and tin roof smash"
+   },
+   {
+    "text": "आपने छत से tank खींचा, पर pulley टूटकर आपके मुँह पर आ लगी।",
+    "gloss": "You pulled the tank from the roof, but the pulley smashed your face.",
+    "picture": "The iron pulley tears loose from the roof beam and shoots straight into the hero's face at the lens, knocking his glasses crooked",
+    "face": "the hero, wincing in pain",
+    "thing": "the snapped iron pulley and the heavy tank",
+    "sound": "metal crack and hard thud"
+   },
+   {
+    "text": "आपका भारी tank हवा में लटका, और सुरेश को छत से घसीट ले गया।",
+    "gloss": "Your heavy tank swung in mid-air and dragged Suresh off the roof.",
+    "picture": "The swinging black tank catches Suresh by his shirt and yanks him off the brick roof edge toward the lens, legs kicking",
+    "face": "Suresh, open-mouthed fear; the hero, shock",
+    "thing": "the swinging water tank and Suresh hanging beside it",
+    "sound": "rope screech and Suresh yelling"
+   },
+   {
+    "text": "आपने tank उठाने को बाँस लगाया, और वो टूटकर सिर पर आ गिरा।",
+    "gloss": "You used a bamboo pole to lift the tank, and it cracked onto your head.",
+    "picture": "The tall bamboo pole bends double and snaps with splinters flying, dropping the beam right onto the hero's head at the lens",
+    "face": "the hero, dazed pain, eyes crossed",
+    "thing": "the snapped bamboo pole and the water tank",
+    "sound": "loud wood crack and bonk"
+   },
+   {
+    "text": "आपका खंभा आगे झुका, और पूरा tank सुरेश की गोद में जा गिरा।",
+    "gloss": "Your pole tipped forward, and the whole tank landed in Suresh's lap.",
+    "picture": "The iron pole tilts forward at the lens, sliding the giant tank off the edge right onto Suresh sitting on a stool below",
+    "face": "Suresh, squashed shock; the hero, panic",
+    "thing": "the tipping iron pole and the giant tank",
+    "sound": "metal groan and heavy thud"
+   },
+   {
+    "text": "आपने छत पर tank चढ़ाया, पर वो लुढ़ककर सीढ़ियों से नीचे आ गया।",
+    "gloss": "You got the tank onto the roof, but it rolled straight down the stairs.",
+    "picture": "The round tank bounces down the narrow stairs straight at the hero at the lens, chasing him backward",
+    "face": "the hero, wide-eyed panic",
+    "thing": "the bouncing water tank rolling down the stairs",
+    "sound": "heavy boom, boom, boom down the steps"
+   },
+   {
+    "text": "आपकी रस्सी हाथ से फिसली, और tank ने पूरी दीवार तोड़ डाली।",
+    "gloss": "The rope slipped from your hands, and the tank smashed the whole wall.",
+    "picture": "The rope burns out of the hero's palms and the heavy tank swings sideways like a weapon through the fresh brick wall",
+    "face": "the hero, blowing on burnt palms in horror",
+    "thing": "the swinging tank smashing through the brick wall",
+    "sound": "rope burn hiss and bricks crashing"
+   },
+   {
+    "text": "आपने भारी tank खींचा, पर पूरा खंभा ही ज़मीन से उखड़ गया।",
+    "gloss": "You pulled a heavy tank, but the whole pole ripped out of the ground.",
+    "picture": "The iron pole rips out of the dirt with chunks of earth flying at the lens, falling sideways as the hero dives away",
+    "face": "the hero, mid-dive terror",
+    "thing": "the uprooted iron pole and the heavy tank",
+    "sound": "earth tearing and metal crash"
+   },
+   {
+    "text": "आपने tank घुमाया, पर वो रमेश के सारे बर्तन उड़ा ले गया।",
+    "gloss": "You swung the tank around, and it swept away all of Ramesh's pots.",
+    "picture": "The swinging water tank smashes across Ramesh's tea counter right at the lens, sending steel cups and pots spinning into the air",
+    "face": "Ramesh, furious disbelief",
+    "thing": "the swinging water tank and flying tea pots",
+    "sound": "loud metallic clatter of steel pots"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
+    "see": "Street beside a tall multi-storey building site and Ramesh's roadside tea stall. Frame 0: a heavy black water tank drops past the high roof pulley, yanking the rope up so fast that the hero shoots off the ground toward the lens and splashes into Ramesh's tea counter, steel cups flying everywhere; Ramesh freezes in shock"
+   },
+   {
+    "shot": "bamboo",
+    "text": "ऊँची इमारत पर tank चढ़ाना था, तो आपने छत पर लंबा बाँस और motor लगा दी।",
+    "see": "The hero, wiping tea from his face, anchors a tall green bamboo pole on the roof frame, fixes an electric motor with a pulley wheel, and hooks the heavy tank; he switches it on and the tank starts rising smoothly"
+   },
+   {
+    "shot": "snap",
+    "text": "Tank आधा ऊपर उठा, पर वज़न से बाँस बीच में से ही तड़ककर टूट गया।",
+    "see": "The heavy black tank reaches halfway up the high brick wall. Suddenly the long bamboo pole bends under the heavy load, snaps with splinters flying, and drops the tank onto a stack of cement bags with a huge dust cloud; Ramesh watches wide-eyed from his safe stall"
+   },
+   {
+    "shot": "iron",
+    "text": "तो आपने और सुरेश ने लोहे का मोटा खंभा गाड़कर ऊपर लंबी बाँह लगा दी।",
+    "see": "The hero and his friend Suresh plant a heavy iron mast in the ground and extend a long horizontal iron arm over the upper floor; Suresh holds the guiding line on the top scaffold as the motor lifts the tank"
+   },
+   {
+    "shot": "tip",
+    "text": "पर आगे भारी tank लटकते ही पूरा खंभा झुका, और सुरेश समेत नीचे गिर पड़ा।",
+    "see": "As the tank reaches top height, the heavy front load tilts the unbalanced iron mast forward like a falling tree; the pole tips over, dragging Suresh off the scaffold frame into a soft pile of wet sand below"
+   },
+   {
+    "shot": "balance",
+    "text": "तब आपने पीछे भारी पत्थर टाँग दिए, ताकि दोनों तरफ़ का balance बराबर रहे।",
+    "see": "The hero rights the iron mast and hangs heavy concrete blocks on a short rear arm behind the mast. When the tank is lifted again, a balance diagram shows both sides level, and the mast stands perfectly upright"
+   },
+   {
+    "shot": "spin",
+    "text": "खंभा सीधा तो रहा, पर tank को मोड़ते ही पूरा ढाँचा ज़मीन पर चकरी की तरह घूम गया।",
+    "see": "The hero tries to swing the horizontal arm to place the tank on the far roof edge; the entire mast twists out of its dirt base and spins out of control in a wide circle, sweeping Suresh off his feet onto a pile of bricks"
+   },
+   {
+    "shot": "collar",
+    "text": "तो आपने नीचे का खंभा मज़बूत गाड़ा, और ऊपर घूमने वाला जोड़ लगा दिया।",
+    "see": "The hero bolts the lower mast into a heavy concrete foundation and installs a smooth rotating collar joint near the top. Close-up: the lower mast stays fixed solid while only the upper horizontal arm spins 360 degrees smoothly"
+   },
+   {
+    "shot": "climb",
+    "text": "जैसे-जैसे इमारत ऊँची हुई, एक hydraulic jack ने ऊपर का ढाँचा उठाकर नीचे नए section जोड़ दिए।",
+    "see": "As new concrete floors rise on the skyscraper, a heavy hydraulic climbing frame surrounding the mast lifts the top arm upward, creating a gap where workers slide and bolt a new iron lattice section underneath"
+   },
+   {
+    "shot": "name",
+    "text": "पीछे के वज़न ने आगे का भार संभाला, और चढ़ते ढाँचे वाली यही चीज़ tower crane बन गई।",
+    "see": "The camera pulls back to reveal the giant yellow tower crane anchored to the tall skyscraper, its counterweighted rear balancing the heavy front arm as it swings high above the city skyline"
+   },
+   {
+    "shot": "end",
+    "text": "आज यही machine सौ मंज़िल के आसमान छूते tower बनाती है। पर रमेश आज भी ऊपर tank देखते ही अपनी चाय ढक लेता है।",
+    "see": "From the top of a hundred-storey glass skyscraper, the camera tilts down past the yellow tower crane to Ramesh's small roadside tea stall far below; Ramesh sees the shadow of a swinging tank, instantly covers his tea cup with a tin plate, and smiles"
+   }
+  ],
+  "description": "ऊँची इमारत पर भारी water tank चढ़ाने चले, तो रस्सी ने आपको ही उड़ाकर रमेश की चाय में पटक दिया। फिर बाँस, लोहे के खंभे और climbing frame से बनी वो विशाल machine, जो आज सौ मंज़िल की इमारतें बनाती है।\nअसल में: tower crane दो हज़ार साल पुरानी pulley से शुरू हुई, और 1949 में Germany के Hans Liebherr ने मुड़ने वाली tower crane का patent कराया। Tank, रमेश और सुरेश हमारी कहानी के हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#towercrane",
+   "#engineering"
+  ],
+  "tags": [
+   "tower crane kaise bani",
+   "tower crane ki kahani",
+   "crane kaise banti hai",
+   "crane history hindi",
+   "hans liebherr",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "kaise bana",
+   "tower crane",
+   "क्रेन की कहानी",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश की चाय बची या सुरेश का रेत में गिरना, किस पर ज़्यादा हँसी आई? 😂 रोज़ ऐसी एक मज़ेदार 3D कहानी देखने के लिए Whats Beyond 3D को subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3
+  }
+ },
+ "updated": "2026-12-31T21:51:41Z"
+}
