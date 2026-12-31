@@ -861,7 +861,7 @@
       "id": "whatifgravitydouble",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 24,
       "hook": "What if gravity doubled for five seconds?",
       "angle": "What-if, part 2 of the gravity pair: everything weighs twice as much, so shelves, cables and floors take double load. Most structures survive thanks to safety factors of about two or more, but people stumble and falling things hit harder. End on why gravity is fixed by Earth's mass.",
       "sources": [
@@ -870,13 +870,14 @@
       ],
       "series": "what-if",
       "source": "growth-brain",
-      "added": "2026-12-18T07:16:51Z"
+      "added": "2026-12-18T07:16:51Z",
+      "started": "2026-12-31T03:12:31"
     },
     {
       "id": "lhbcoach",
       "format": "story-2d",
       "status": "new",
-      "score": 22,
+      "score": 23,
       "hook": "Why do new Indian train coaches stay upright in a crash?",
       "angle": "Hidden danger: LHB coaches use centre buffer couplers and anti-climbing design so coaches stay in line instead of riding over each other; older ICF coaches telescoped more. Indian Railways has been replacing ICF with LHB. Keep factual, no accident gore.",
       "sources": [
