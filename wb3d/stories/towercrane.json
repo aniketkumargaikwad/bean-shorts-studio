@@ -1,7 +1,7 @@
 {
  "id": "towercrane",
  "order": 13,
- "status": "scripted",
+ "status": "building",
  "shape": "small_to_giant",
  "topic": "Trying to haul a heavy water tank onto the roof yanks you into Ramesh's tea instead, and bamboo poles, tipping iron posts and spinning bases fail one by one until a balanced rotating arm climbs floor by floor",
  "why": "Highest-scoring unused idea in wb3d/ideas.json (score 89) whose shape (small_to_giant) differs from the previous film (elevator, fail_ladder). Small-to-giant construction stories perform strongly in Hindi (Engineer Explain in hindi's Rope over a Branch -> Tower Crane hit 2.5 M views). The opening gag—being yanked off your feet by a heavy water tank and crashing into Ramesh's tea—is understood without sound in one second, and every mechanical upgrade (bamboo -> iron pole -> counterweight -> rotating collar -> climbing mast) solves the exact failure before it",
@@ -31,6 +31,7 @@
    "crane": "क्रेन",
    "hydraulic": "हाइड्रोलिक",
    "jack": "जैक",
+   "frame": "फ्रेम",
    "section": "सेक्शन",
    "machine": "मशीन"
   },
@@ -120,57 +121,62 @@
    {
     "shot": "hook",
     "text": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
-    "see": "Street beside a tall multi-storey building site and Ramesh's roadside tea stall. Frame 0: a heavy black water tank drops past the high roof pulley, yanking the rope up so fast that the hero shoots off the ground toward the lens and splashes into Ramesh's tea counter, steel cups flying everywhere; Ramesh freezes in shock"
+    "see": "Street beside a tall multi-storey building site and Ramesh's roadside tea stall. Frame 0: a heavy black water tank drops past the high roof edge, yanking the rope up so fast that the hero shoots off the ground toward the lens and splashes into Ramesh's tea counter, steel cups flying everywhere; Ramesh freezes in shock"
    },
    {
     "shot": "bamboo",
-    "text": "ऊँची इमारत पर tank चढ़ाना था, तो आपने छत पर लंबा बाँस और motor लगा दी।",
-    "see": "The hero, wiping tea from his face, anchors a tall green bamboo pole on the roof frame, fixes an electric motor with a pulley wheel, and hooks the heavy tank; he switches it on and the tank starts rising smoothly"
+    "text": "चाय से निकलकर आपने छत पर बाँस बाँधा, और सुरेश के साथ रस्सी खींचते ही tank ऊपर उठा।",
+    "see": "Dripping with tea, the hero climbs up to the rooftop slab where Suresh has anchored a thick bamboo pole jutting over the brick parapet; they tie the rope to the heavy water tank below and haul together, the tank lifting smoothly off the ground"
    },
    {
     "shot": "snap",
-    "text": "Tank आधा ऊपर उठा, पर वज़न से बाँस बीच में से ही तड़ककर टूट गया।",
-    "see": "The heavy black tank reaches halfway up the high brick wall. Suddenly the long bamboo pole bends under the heavy load, snaps with splinters flying, and drops the tank onto a stack of cement bags with a huge dust cloud; Ramesh watches wide-eyed from his safe stall"
+    "text": "पर आधे रास्ते में ही भारी वज़न से बाँस तड़ककर टूटा, और tank धड़ाम से नीचे आ गिरा।",
+    "see": "Halfway up the brick wall, the heavy tank strains the green bamboo pole; the pole bends double with loud splinters and snaps in half, sending the black tank crashing into a cement pile below, throwing a massive dust cloud over Suresh and the hero"
    },
    {
     "shot": "iron",
-    "text": "तो आपने और सुरेश ने लोहे का मोटा खंभा गाड़कर ऊपर लंबी बाँह लगा दी।",
-    "see": "The hero and his friend Suresh plant a heavy iron mast in the ground and extend a long horizontal iron arm over the upper floor; Suresh holds the guiding line on the top scaffold as the motor lifts the tank"
+    "text": "तो आपने और सुरेश ने ज़मीन में लोहे का खंभा गाड़कर ऊपर लंबी बाँह लगा दी।",
+    "see": "Determined, the hero and Suresh sink a thick vertical iron mast into the ground and assemble a long horizontal iron lattice arm extending over the roof edge; a steel cable runs through a pulley to lift the tank"
    },
    {
     "shot": "tip",
-    "text": "पर आगे भारी tank लटकते ही पूरा खंभा झुका, और सुरेश समेत नीचे गिर पड़ा।",
-    "see": "As the tank reaches top height, the heavy front load tilts the unbalanced iron mast forward like a falling tree; the pole tips over, dragging Suresh off the scaffold frame into a soft pile of wet sand below"
+    "text": "पर आगे भारी tank लटकते ही पूरा खंभा झुका, और सुरेश समेत रेत में जा गिरा।",
+    "see": "As the heavy tank lifts high in front of the arm, the unbalanced iron mast tilts forward like a falling tree; the entire pole pitches over, yanking Suresh off the scaffolding into a soft mound of wet construction sand below"
    },
    {
     "shot": "balance",
-    "text": "तब आपने पीछे भारी पत्थर टाँग दिए, ताकि दोनों तरफ़ का balance बराबर रहे।",
-    "see": "The hero rights the iron mast and hangs heavy concrete blocks on a short rear arm behind the mast. When the tank is lifted again, a balance diagram shows both sides level, and the mast stands perfectly upright"
+    "text": "तब आपने पीछे भारी पत्थर बाँधे, ताकि दोनों तरफ़ का balance बराबर रहे।",
+    "see": "The hero levers the iron mast upright and hangs heavy concrete counterweight blocks on a short rear arm behind the mast; a balance scale graphic appears showing both sides level, and the mast stands rock solid"
    },
    {
-    "shot": "spin",
-    "text": "खंभा सीधा तो रहा, पर tank को मोड़ते ही पूरा ढाँचा ज़मीन पर चकरी की तरह घूम गया।",
-    "see": "The hero tries to swing the horizontal arm to place the tank on the far roof edge; the entire mast twists out of its dirt base and spins out of control in a wide circle, sweeping Suresh off his feet onto a pile of bricks"
+    "shot": "turn",
+    "text": "खंभा सीधा तो रहा, पर tank को घुमाने का कोई जोड़ नहीं था, और सुरेश ज़ोर लगाते ही ईंटों पर जा गिरा।",
+    "see": "The mast stands firm, but when Suresh tries to push the long arm sideways to swing the tank onto the roof, the mast is rigid in the dirt with no pivot; Suresh heaves with all his weight, loses his footing on the brick edge, and crashes onto a pile of bricks"
    },
    {
     "shot": "collar",
-    "text": "तो आपने नीचे का खंभा मज़बूत गाड़ा, और ऊपर घूमने वाला जोड़ लगा दिया।",
-    "see": "The hero bolts the lower mast into a heavy concrete foundation and installs a smooth rotating collar joint near the top. Close-up: the lower mast stays fixed solid while only the upper horizontal arm spins 360 degrees smoothly"
+    "text": "तो आपने नीचे का खंभा पक्का जमाया, और ऊपर गोल घूमने वाला जोड़ लगा दिया।",
+    "see": "Close-up: the hero encases the lower mast base in a heavy concrete foundation block, and installs a large circular rotating slewing collar near the top; the mast stays locked solid while the upper arm smoothly swivels 360 degrees"
+   },
+   {
+    "shot": "height",
+    "text": "इमारत चार मंज़िल और ऊँची हुई, तो सुरेश सीढ़ी पर चढ़कर भी tank तक नहीं पहुँच पाया।",
+    "see": "Time lapse of four new concrete storeys rising on the building. High on the new upper floor slab, Suresh perches precariously on a tall wooden ladder, stretching desperately with a bamboo stick to reach the tank hook, but the crane arm is stranded way down below"
    },
    {
     "shot": "climb",
-    "text": "जैसे-जैसे इमारत ऊँची हुई, एक hydraulic jack ने ऊपर का ढाँचा उठाकर नीचे नए section जोड़ दिए।",
-    "see": "As new concrete floors rise on the skyscraper, a heavy hydraulic climbing frame surrounding the mast lifts the top arm upward, creating a gap where workers slide and bolt a new iron lattice section underneath"
+    "text": "तब एक hydraulic jack वाले frame ने ऊपर का ढाँचा उठाया, और सुरेश ने नीचे नया section जोड़ दिया।",
+    "see": "A heavy steel climbing frame surrounding the mast activates its hydraulic jack, pushing the upper slewing cabin and arm upward; Suresh eagerly slides a new prefabricated iron lattice section on rollers into the gap and bolts it tight"
    },
    {
     "shot": "name",
-    "text": "पीछे के वज़न ने आगे का भार संभाला, और चढ़ते ढाँचे वाली यही चीज़ tower crane बन गई।",
-    "see": "The camera pulls back to reveal the giant yellow tower crane anchored to the tall skyscraper, its counterweighted rear balancing the heavy front arm as it swings high above the city skyline"
+    "text": "पीछे लटके पत्थर, ऊपर घूमती बाँह और खुद ऊपर चढ़ने वाला यही अनोखा जुगाड़, tower crane बन गया।",
+    "see": "The camera pulls back into an expansive high-altitude drone shot, revealing the bright yellow tower crane standing tall against the horizon, its balanced counterweights and rotating jib hovering majestically over the growing skyscraper"
    },
    {
     "shot": "end",
     "text": "आज यही machine सौ मंज़िल के आसमान छूते tower बनाती है। पर रमेश आज भी ऊपर tank देखते ही अपनी चाय ढक लेता है।",
-    "see": "From the top of a hundred-storey glass skyscraper, the camera tilts down past the yellow tower crane to Ramesh's small roadside tea stall far below; Ramesh sees the shadow of a swinging tank, instantly covers his tea cup with a tin plate, and smiles"
+    "see": "From the top of a hundred-storey glass skyscraper, the camera dives vertically down past the yellow crane to Ramesh's street-level tea stall; Ramesh spots the shadow of a swinging tank, instantly claps a steel saucer over his tea cup, and grins"
    }
   ],
   "description": "ऊँची इमारत पर भारी water tank चढ़ाने चले, तो रस्सी ने आपको ही उड़ाकर रमेश की चाय में पटक दिया। फिर बाँस, लोहे के खंभे और climbing frame से बनी वो विशाल machine, जो आज सौ मंज़िल की इमारतें बनाती है।\nअसल में: tower crane दो हज़ार साल पुरानी pulley से शुरू हुई, और 1949 में Germany के Hans Liebherr ने मुड़ने वाली tower crane का patent कराया। Tank, रमेश और सुरेश हमारी कहानी के हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
@@ -201,5 +207,55 @@
    "offset": 0.3
   }
  },
- "updated": "2026-12-31T21:51:41Z"
+ "updated": "2026-12-31T23:04:29Z",
+ "judge": {
+  "hook": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
+  "score": 92,
+  "scores": [
+   92,
+   78,
+   70,
+   85,
+   65,
+   68,
+   62,
+   74,
+   80,
+   88
+  ],
+  "best": 0,
+  "story": 88,
+  "retention": 84,
+  "comments": 85,
+  "drop": {
+   "shot": "climb",
+   "why": "The mention of 'hydraulic jack' shifts the tone from a funny story to an engineering lesson, losing the casual viewer."
+  },
+  "would_comment": [
+   "Ramesh bhai ki chai ka nuksan kaun bharega? 😂",
+   "Tower crane ka logic itni asani se samajh aa gaya, sahi hai!",
+   "Suresh ko hamesha kyun girate ho bhai? Bechara har video mein pit-ta hai."
+  ],
+  "why": "It starts with peak relatable chaos (Ramesh's tea) and a high-velocity visual that demands an explanation.",
+  "change": "Replace 'hydraulic jack' with 'frame jo khud ko upar dhakelta hai' to keep the language consistent with a friend telling a story.",
+  "problems": [
+   {
+    "shot": "climb",
+    "what": "The term 'hydraulic jack' is a bit stiff for this casual Patna/Ludhiana vibe."
+   }
+  ]
+ },
+ "facts_checked": {
+  "at": "2026-12-31T22:53:02Z",
+  "wrong": []
+ },
+ "script_ok": "2026-12-31T22:53:02Z",
+ "voice_characters": 980,
+ "seconds": 64.27,
+ "build": {
+  "rounds": 0,
+  "fixes": 0,
+  "faults": [],
+  "open": true
+ }
 }
