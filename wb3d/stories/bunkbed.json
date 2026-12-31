@@ -1,0 +1,202 @@
+{
+ "id": "bunkbed",
+ "order": 11,
+ "status": "scripted",
+ "shape": "rivals",
+ "topic": "Your friend Ramesh kicks you off the narrow shared bed in the dark, and a swinging hammock, a cots-on-cots stack and a bolted rod all fail worse each time, until a solid iron frame lifts one bed above the other and both finally sleep",
+ "why": "OverDone 3D's Bunk Bed hit 1.8 M views (600x subscriber count) in the exact 3D 'How You Invented' format (LEARNINGS.md, 27 Dec 2026). The trouble is understood without sound in one second: a friend kicking you off the bed in the dark is the single most universal shared-room pain. Every Indian who has shared a hostel, a train berth or a bedroom will tag their friend at the middle hook (Ramesh face-first in samosas). The rivals shape keeps two characters in constant physical conflict, which is different from the small_to_giant template of the last three films. Three failures escalate in absurdity (hammock crash into wall, cot collapsing on your head, rod snapping into a samosa tray), and the last picture (ship cabin with the same two levels) loops back into the first dark room",
+ "evidence": "From wb3d/LEARNINGS.md (read on YouTube 27 Dec 2026): OverDone 3D, 2,930 subscribers, Bunk Bed 1.8 M views (600x+ subscriber count). No Hindi short on the bunk bed story was seen in the same search. The place is open in Hindi.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bunk_bed",
+  "https://en.wikipedia.org/wiki/Berth"
+ ],
+ "facts": [
+  "No single inventor; stacked sleeping berths existed on ships and in barracks for centuries before becoming common in homes, hostels and trains (Wikipedia: Bunk bed, Berth)",
+  "The term 'bunk' for a stacked berth is attested in nautical usage in the 18th century and spread to rail and hostel use in the 19th (Wikipedia: Bunk bed)",
+  "Our story, not history: the tiny room, Ramesh's kick, the hammock, the stacked cots, the iron rod, Suresh's samosas, and the iron frame are all our picture"
+ ],
+ "hi": {
+  "title": "एक पलंग, दो लोग, और रमेश की लात 💥",
+  "title_gloss": "One Bed, Two People, and Ramesh's Kick",
+  "pick": 0,
+  "reveal": "bunk bed",
+  "sounds": {
+   "rod": "रॉड",
+   "frame": "फ्रेम",
+   "bunk": "बंक",
+   "bed": "बेड",
+   "bunk bed": "बंक बेड",
+   "hostel": "हॉस्टल",
+   "train": "ट्रेन",
+   "factory": "फैक्ट्री",
+   "samosa": "समोसा"
+  },
+  "hooks": [
+   {
+    "text": "आप पलंग पर थे, रमेश ने लात मारी, आप गिरे, और वो सोता रहा।",
+    "gloss": "Ramesh kicks you off the bed. You slam into the floor. He snores.",
+    "picture": "The hero is already airborne, tumbling head-first toward the lens with his sheet flying off, eyes wide; behind him Ramesh on the narrow wooden bed rolls over, back turned, already snoring",
+    "face": "the hero, shock, mid-air; Ramesh, blank sleep",
+    "thing": "the hero large in frame, the narrow bed and Ramesh's back behind",
+    "sound": "a wet thud of a steel pot hitting the floor"
+   },
+   {
+    "text": "आप रमेश के नीचे दबे थे, और वो आपसे ऊपर चाय पी रहा था।",
+    "gloss": "You were crushed under Ramesh, and he was sipping tea on top of you.",
+    "picture": "The hero's face squashed under Ramesh's hip, one eye squeezed open; above, Ramesh tilts a steel cup and sips, completely relaxed",
+    "face": "the hero, muffled rage; Ramesh, content",
+    "thing": "Ramesh's body pressing down, the steel cup",
+    "sound": "a slow sip and a bone creak"
+   },
+   {
+    "text": "आपने रमेश को पलंग से धक्का दिया, और दोनों दीवार में जा घुसे।",
+    "gloss": "You shoved Ramesh off the bed, and both of you slammed into the wall.",
+    "picture": "The hero shoves Ramesh hard, both bodies hit the bare brick wall together and slide down, a hanging bulb swings wildly",
+    "face": "both, dazed, eyes crossed",
+    "thing": "the two bodies pressed into the wall",
+    "sound": "a hard double thud"
+   },
+   {
+    "text": "आपकी चादर रमेश ने नींद में खींची, और आप बर्तनों पर गिर गए।",
+    "gloss": "Ramesh yanked your sheet in his sleep, and you crashed onto the dishes.",
+    "picture": "Ramesh's arm yanks the sheet, the hero slides off the bed, lands squarely on a rack of plates that shatter outward",
+    "face": "the hero, a plate stuck on his nose",
+    "thing": "the flying ceramic plates",
+    "sound": "ceramic crash"
+   },
+   {
+    "text": "आप सो रहे थे, और रमेश आपके सिर पर बैठकर नीचे उतरा।",
+    "gloss": "You were sleeping, and Ramesh stepped off using your head as a stool.",
+    "picture": "Ramesh's boot is on the hero's open mouth, stepping off; the hero's glasses are under Ramesh's other boot, legs swinging",
+    "face": "the hero, mouth pinched shut, eyes wide",
+    "thing": "Ramesh's heavy boot on the hero's head",
+    "sound": "a slow crunch"
+   },
+   {
+    "text": "आप और रमेश पलंग पर लड़े, और पलंग दोनों को लेकर टूट गया।",
+    "gloss": "You and Ramesh fought on the bed, and it split in half with both of you on it.",
+    "picture": "Two hands grabbing each other on the bed, the slats snap, both fall through the gap, splinters flying",
+    "face": "both, mid-argument, eyes wide",
+    "thing": "the splitting bed, both bodies falling through",
+    "sound": "wood crack and a double thud"
+   },
+   {
+    "text": "आपकी आधी रात रमेश ने पलंग उलट दी, और आप दीवार पर चिपके।",
+    "gloss": "At midnight Ramesh flipped the bed, and you got pinned flat against the wall.",
+    "picture": "The bed flips over in one motion, the hero is pressed flat against the brick wall by it, only his glasses poking out",
+    "face": "the hero, squeezed, one eye visible",
+    "thing": "the flipped bed pinning the hero flat",
+    "sound": "a heavy wooden bang"
+   },
+   {
+    "text": "आप और रमेश पलंग पर थे, और दोनों एक साथ बर्तनों में गिर गए।",
+    "gloss": "You and Ramesh were on the bed, and both tumbled into the dishes together.",
+    "picture": "Both tumble off the bed into a stack of steel plates, a cloud of flour rises, both sit in the mess",
+    "face": "both, covered in flour, eyes blinking",
+    "thing": "the stack of plates, the flour cloud",
+    "sound": "a metallic crash and a flour puff"
+   },
+   {
+    "text": "आपने रमेश को पलंग दिया, और वो आपके तकिये पर बैठकर सो गया।",
+    "gloss": "You gave the bed to Ramesh, and he sat on your pillow to fall asleep.",
+    "picture": "Ramesh sits cross-legged on the hero's pillow and dozes, the hero on the cold floor hugging his knees, glaring up",
+    "face": "Ramesh, snoring; the hero, flat on the floor, glaring",
+    "thing": "the squashed pillow under Ramesh",
+    "sound": "a loud snore"
+   },
+   {
+    "text": "आपकी नींद खुली, और रमेश आपकी जगह ले चुका था, आप ज़मीन पर थे।",
+    "gloss": "You woke up cold on the floor, and Ramesh had already claimed the warm bed.",
+    "picture": "The hero's bare hand touches the cold floor, looks up: Ramesh is in the bed, warm, smiling, the sheet tucked around him",
+    "face": "the hero, cold and angry; Ramesh, cozy, half-smiling",
+    "thing": "the warm bed with Ramesh, the cold bare floor under the hero",
+    "sound": "a single slow snore"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आप पलंग पर थे, रमेश ने लात मारी, आप गिरे, और वो सोता रहा।",
+    "see": "Dark tiny room, one lamp off. Frame 1: the hero is already airborne, tumbling head-first toward the lens, eyes wide, his sheet flying off. Behind, Ramesh on the narrow wooden bed rolls over and closes his eyes, back turned, already snoring. A steel pot crashes on the floor where the hero lands"
+   },
+   {
+    "shot": "raise",
+    "text": "वो कमरा एक पलंग भर का था, और दोनों को हर रात एक ही जगह सोनी थी।",
+    "see": "Same room from above: one narrow wooden bed fills the whole floor, the hero and Ramesh squeezed side by side with knees touching, the bare brick wall inches from both their faces, a single oil lamp on the floor casting two long shadows"
+   },
+   {
+    "shot": "hammock",
+    "text": "आपने छत पर एक झोला बाँधा, और दोनों लटके सो गए।",
+    "see": "The hero ties a thick striped cloth between two iron hooks on the ceiling, making a hammock; both lie in it, the hero's glasses on the cloth beside his face, Ramesh already dozing, the hammock swaying gently"
+   },
+   {
+    "shot": "crash",
+    "text": "पर रमेश ने नींद में हाथ घुमाया, झोला झूलकर दीवार से टकराया, और आप दोनों ज़मीन पर गिरे।",
+    "see": "Ramesh flings his arm in sleep, the hammock swings wide and fast, both are thrown toward the bare wall, they hit and slide down together in a tangled heap, the cloth still swaying above, the hero's glasses on the floor"
+   },
+   {
+    "shot": "stack",
+    "text": "फिर आपने दो पलंग एक के ऊपर रखे, और ऊपर वाला रमेश को दिया।",
+    "see": "The hero lifts a thin wooden cot and places it on top of another, Ramesh climbs up and lies down on the top one, the hero below presses a thin pillow under his head, both look up at the low ceiling, the top cot creaking"
+   },
+   {
+    "shot": "collapse",
+    "text": "पर ऊपर वाला रमेश के वज़न से टूटकर आपके सिर पर आ गिरा।",
+    "see": "The top cot cracks under Ramesh, splinters fly, the whole thing tips forward and crashes down onto the hero's head, the hero's glasses fly off, Ramesh lands on the bottom cot, both stare at the broken slats"
+   },
+   {
+    "shot": "rod",
+    "text": "आपने दोनों के बीच लोहे की rod लगाई, और यह बार पक्का लगा।",
+    "see": "The hero bolts a thick iron rod between the two cots at the head, tightens the nuts, taps it with his fist and it rings solid, he nods; Ramesh above is already snoring, one leg dangling over the edge"
+   },
+   {
+    "shot": "middle",
+    "text": "पर रमेश ने नींद में हाथ पटककर rod तोड़ दी, और गिरते-गिरते सीधे सुरेश के samosa की थाली में जा बैठा।",
+    "see": "Ramesh flings his arm hard in sleep, the iron rod snaps with a loud ring, both cots topple sideways, Ramesh tumbles off and lands face-first in a steel tray of samosas on the floor, one samosa stuck on his nose; below, Suresh at his small stall looks up, his other samosas sliding off the tray"
+   },
+   {
+    "shot": "frame",
+    "text": "तब आपने लोहे की frame से एक पलंग ऊपर उठाया, दूसरा नीचे रखा, और लोहा दोनों को पक्का पकड़ा।",
+    "see": "The hero assembles a solid iron frame on the floor: cross-braces bolted, one cot locked rigid at the top, one on the ground, he pushes the top one hard and it does not move, he pats it and nods; Ramesh, samosa still on his nose, watches from the floor"
+   },
+   {
+    "shot": "sleep",
+    "text": "अब आप नीचे सोए, रमेश ऊपर, और दोनों की नींद पूरी हुई।",
+    "see": "Night: the hero sleeps flat on his back below, arms open, Ramesh on his back above, both still, the oil lamp off, only the faint rise and fall of their breathing, the iron frame silent"
+   },
+   {
+    "shot": "end",
+    "text": "वो चीज़ hostel, train और factory में आज भी बनती है, उसका नाम bunk bed है, और कहते हैं जहाजों पर ऐसे पलंग सौ दो सौ साल पहले से थे।",
+    "see": "The iron frame and two cots turn slowly in soft golden light, becoming a clean modern bunk bed seen whole for the first time; behind it a dim ship's cabin from long ago with the same two stacked levels, two sailors sleeping one above the other; the hero and Ramesh, small in the foreground, nod to each other"
+   }
+  ],
+  "description": "दो लोग, एक पलंग, और रमेश की हर रात की लात। फिर झोला, टूटा पलंग और एक rod, सब fail, तब लोहे की frame से पलंग ऊपर उठा।\nअसल में: कोई एक inventor नहीं; जहाजों और barracks पर stacked berths सदियों से थे, और 1800 के बाद hostel, train और घरों में आ गए। रमेश और सुरेश कहानी के लिए हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#bunkbed"
+  ],
+  "tags": [
+   "bunk bed ki kahani",
+   "bunk bed kaise bana",
+   "bunk bed hindi",
+   "two bed one room",
+   "hostel bed story",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "kaise bana",
+   "funny 3d kahani",
+   "बंक बेड की खोज",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश की लात या samosa की थाली, आपको कौन सी रात ज़्यादा याद है? रोज़ दोपहर 2 बजे एक नई 3D कहानी, subscribe कीजिए Whats Beyond 3D।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3,
+   "why": "The hero mid-air with his sheet flying, and Ramesh's back already turned in the bed, tell the whole trouble in one picture without words"
+  }
+ },
+ "updated": "2026-12-31T14:12:35Z"
+}
