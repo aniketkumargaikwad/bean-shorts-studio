@@ -1,0 +1,215 @@
+{
+ "id": "elevator",
+ "order": 12,
+ "status": "failed",
+ "shape": "fail_ladder",
+ "topic": "A hoist rope snaps and drops you down the stairwell, and double ropes and thick iron cables fail too until a spring-loaded brake catches the rails",
+ "why": "Elevator has 4M views on Engineer Explain in hindi (wb3d/LEARNINGS.md). A hoist rope snapping on the 4th floor is understood without sound in one second. The fail ladder shows three escalating failures (tilt dumping Ramesh into flour, heavy cable ripping the ceiling beam, then the dramatic axe test), explaining the leaf spring mechanism with crystal clarity while keeping high tension throughout.",
+ "evidence": "From wb3d/LEARNINGS.md (read on YouTube 27 Dec 2026): Engineer Explain in hindi (512 K subscribers), Elevator 4 M views. Top scoring idea in wb3d/ideas.json (score 92). Shape fail_ladder differs from the last film (bunkbed, rivals).",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Elisha_Otis",
+  "https://en.wikipedia.org/wiki/Elevator",
+  "https://www.asme.org/about-asme/engineering-history/landmarks/45-otis-patent-drawing",
+  "https://www.invent.org/inductees/elisha-graves-otis"
+ ],
+ "facts": [
+  "Hoists and pulleys existed since antiquity, but if the hoisting rope broke, the platform plummeted to the bottom with catastrophic results",
+  "In 1852, while working at a bedstead factory in Yonkers, New York, Elisha Graves Otis invented a safety brake: a wagon spring that remains flexed under cable tension but snaps flat when tension is lost, forcing pawls into toothed guide rails",
+  "At the New York Crystal Palace exhibition in May 1854, Otis dramatically demonstrated the brake by standing on an open platform hoisted high and ordering the rope cut with an axe; the platform dropped only a few inches before locking safely in place",
+  "The first passenger elevator was installed in the E.V. Haughwout Building in New York City in 1857",
+  "Our story, not history: the four-storey warehouse, Ramesh falling in the flour sack, the snapped ceiling beam, and Suresh swinging the axe are our staging to explain the mechanics"
+ ],
+ "hi": {
+  "title": "चौथी floor पर रस्सी टूटी, और आप सीधा नीचे गिरे 😱",
+  "title_gloss": "The Rope Snapped on the 4th Floor and You Fell Down",
+  "pick": 0,
+  "reveal": "elevator",
+  "sounds": {
+   "floor": "फ़्लोर",
+   "pulley": "पुली",
+   "cable": "केबल",
+   "Cable": "केबल",
+   "spring": "स्प्रिंग",
+   "elevator": "एलिवेटर",
+   "Elisha": "एलीशा",
+   "Otis": "ओटिस",
+   "trolley": "ट्रॉली",
+   "chain": "चेन"
+  },
+  "hooks": [
+   {
+    "text": "आपकी रस्सी टूटी, और आप चौथी floor से सीधा नीचे गिरे।",
+    "gloss": "Your rope SNAPS in two, you DROP four floors in one second, knees CRACK on concrete, dust CHOKES your open mouth, glasses SHATTER on the stone",
+    "picture": "A frayed hemp rope SNAPS in two right at the lens, the wooden platform CRASHES down the shaft with the hero tumbling head-first after it, a wall of dust and splinters EXPLODING up behind him, his glasses FLYING off his face",
+    "face": "the hero, eyes WIDE with pure terror, mouth open in a silent SCREAM, blood just starting to seep from a split lip",
+    "thing": "the snapping frayed rope and the crashing wooden platform, both huge in frame one",
+    "sound": "a violent rope SNAP, a rushing WHOOSH of falling air, then a heavy CRASH that shakes the ground and a long deep RUMBLE"
+   },
+   {
+    "text": "आप चौथी floor पर लटके थे, और रस्सी हाथ से छूट गई।",
+    "gloss": "Your fingers SLIP the rough rope, you TUMBLE backward into the dark shaft, the ground RUSHES up, your chin HITS the stone first",
+    "picture": "The hero dangles outside the brick window, his fingers SLIP and release the hemp rope, and he falls BACKWARD toward the lens, hair flying, eyes wide in horror",
+    "face": "the hero, frantic panic, mouth open in a silent scream",
+    "thing": "the slipping rough hemp rope and his open flailing hands",
+    "sound": "a rope friction SCREECH and a sudden gasp of air"
+   },
+   {
+    "text": "आपकी भारी trolley की रस्सी टूटी, और आप नीचे जा गिरे।",
+    "gloss": "The trolley rope BURSTS, loaded wood SLAMS the ground, boards SHRED apart, a wall of dust BURY you to the neck",
+    "picture": "The loaded wooden trolley PLUNGES down the shaft right at the lens, boards SPLITTING apart, a cloud of dust and splinters EXPLODING outward",
+    "face": "the hero, wide-eyed shock, hands outstretched",
+    "thing": "the plunging trolley and flying wooden splinters",
+    "sound": "a loud timber CRACK and a heavy THUD that shakes the ground"
+   },
+   {
+    "text": "आपने ऊपर जाने को रस्सी खींची, वो टूटी, और आप नीचे गिरे।",
+    "gloss": "You PULL the rope, it POPS above your head, you PITCH through the trapdoor, your spine CRACKS on the stone floor",
+    "picture": "The hero PULLS hard on an overhead pulley line, the rope SNAPS and tumbles down over his chest, and he PITCHES backward through the trapdoor into the dark shaft below",
+    "face": "the hero, sudden dread, arms flailing upward",
+    "thing": "the burst rope falling on his chest and his open arms",
+    "sound": "a sharp rope POP and a hollow THUD of his body hitting the floor below"
+   },
+   {
+    "text": "आपकी लोहे की chain टूटी, और भारी पिंजरा नीचे जा गिरा।",
+    "gloss": "The iron chain CRACKS with sparks, the heavy cage PLUNGES, bars BEND your wrists, knuckles GO WHITE as you CLING to the falling metal",
+    "picture": "An iron chain link CRACKS with bright sparks right at the lens, sending the heavy metal cage HURTLE straight down into darkness, the hero clinging to the bars in terror",
+    "face": "the hero, clutching the bars, knuckles white, terror in his eyes",
+    "thing": "the cracking iron chain link and the falling metal cage",
+    "sound": "a metallic CRACK and a grinding chain RATTLE that echoes down the shaft"
+   },
+   {
+    "text": "आप चौथी floor से गिरे, और सीधा रमेश की चाय पर जा पड़े।",
+    "gloss": "You CRASH through the canvas roof, a boiling kettle SMASHES your face, scalding water BURNS your eyes, cups EXPLODE under your flailing feet",
+    "picture": "The hero drops from above directly through the canvas roof of Ramesh's tea stall at the lens, cups SHATTERING and the boiling kettle FLYING through the air",
+    "face": "the hero, dazed shock, and Ramesh in horror, both frozen",
+    "thing": "the collapsing stall roof and the flying boiling kettle",
+    "sound": "canvas RIPPING and a loud kettle CLANG followed by a splash"
+   },
+   {
+    "text": "आपकी रस्सी टूटी, और भारी बक्सा आपके सिर पर आ गिरा।",
+    "gloss": "The rope CUTS, a heavy crate DROPS on your skull, your helmet SPLITS in two, blood SOAKS your collar, your ears RING in the silence",
+    "picture": "A heavy wooden cargo crate drops down the stairwell, SPLITTING against the railing right at the lens, wood chips FLYING as the hero dives away",
+    "face": "the hero, wincing in agony, one hand on his helmet",
+    "thing": "the falling splintered wooden crate and the broken helmet",
+    "sound": "heavy wood SPLITTING and a dull THUD that echoes"
+   },
+   {
+    "text": "आप तख्ते पर चढ़े, रस्सी कटी, और आप नीचे पाताल में गिरे।",
+    "gloss": "You STEP on the board, the rope SHEARS off the sharp pulley, the platform DROPS like a stone, four floors of air WHIP past your screaming face",
+    "picture": "The hero steps onto the wooden hoist board, the support rope SHEARS against a sharp pulley edge, and the platform DROPS like a stone with him still standing on it",
+    "face": "the hero, mouth open in a full scream, arms out",
+    "thing": "the shearing rope on the pulley and the dropping platform",
+    "sound": "a harsh friction SCREECH and a sudden WHOOSH of falling air"
+   },
+   {
+    "text": "आप ऊपर पहुँच ही रहे थे कि रस्सी टूटी, और आप नीचे गिरे।",
+    "gloss": "Your hand GRABS the top sill, the rope POPS, you FALL four floors in the dark, brick dust CLOUTS your mouth, glasses EXPLODE on the stone below",
+    "picture": "The hero's hand reaches for the fourth-floor sill, the hoist line SNAPS right at his wrist, and he PLUNGES down the shaft, arms flailing, glasses FLYING off",
+    "face": "the hero, desperation turning to horror, eyes locked on the floor rushing up",
+    "thing": "the snapping hoist line at the sill and his outstretched hand",
+    "sound": "a rope POP and a rushing WHOOSH of wind"
+   },
+   {
+    "text": "आपकी भारी pulley छत से उखड़ी, और सीधे आपके मुँह पर गिरी।",
+    "gloss": "The iron pulley RIPS from the ceiling, mortar CHUNKS your face, the steel wheel SMASHES your jaw, teeth FLY into the dark",
+    "picture": "The iron pulley wheel TORN out of the brick ceiling with mortar chunks, HURTLE directly toward the lens, the hero shielding his face in terror",
+    "face": "the hero, shielding his head, eyes squeezed shut in fear",
+    "thing": "the falling iron pulley wheel with mortar chunks",
+    "sound": "mortar CRACKING and a heavy iron THUD that shakes the frame"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "आपकी रस्सी टूटी, और आप चौथी floor से सीधा नीचे गिरे।",
+    "see": "Inside a tall brick warehouse shaft. Frame 1: a frayed hemp rope SNAPS with fibers bursting right at the lens; the open wooden platform CRASHES down like a stone, the hero tumbling head-first down the shaft, his glasses FLYING off. He lands on a soft mound of sawdust at the ground floor with a giant cloud of dust EXPLODING around him"
+   },
+   {
+    "shot": "stair",
+    "text": "सीढ़ियों से भारी बक्से ऊपर ले जाना मुश्किल था, इसलिए आपने दो मोटी रस्सियाँ लगाईं।",
+    "see": "The hero rubs his bruised hip at the bottom of a four-storey spiral staircase, looking up at dozens of heavy wooden boxes. He shakes his head, sets up a wider wooden platform with two thick hemp ropes running through double pulleys"
+   },
+   {
+    "shot": "tilt",
+    "text": "लकड़ी का तख्ता तीसरी floor तक पहुँचा, पर एक रस्सी pulley से उतर गई।",
+    "see": "The hero and his friend Ramesh stand proudly on the platform as it glides up toward the third floor. At the top pulley, the left rope SLIPS off the groove and jams; the platform TILTS violently forty-five degrees, crates sliding toward the edge"
+   },
+   {
+    "shot": "dump",
+    "text": "तख्ता तिरछा हुआ, और रमेश सारे बक्सों समेत नीचे आटे के ढेर में जा घुसा।",
+    "see": "Ramesh loses his footing and SLIDES off the tilted wooden deck, four wooden crates following him down; he lands face-first into an open burlap flour sack, a huge white flour cloud EXPLODING over the ground floor, leaving him looking like a white ghost"
+   },
+   {
+    "shot": "cable",
+    "text": "रस्सी का चक्कर छोड़कर आपने लोहे की cable लगाई, जो कभी नहीं टूट सकती थी।",
+    "see": "Back on the ground floor, the hero brushes flour off Ramesh's shoulder. The hero installs a thick steel wire cable with a heavy iron winch drum, TAPPING the steel with an iron wrench with a solid ringing sound"
+   },
+   {
+    "shot": "crush",
+    "text": "Cable तो नहीं टूटी, पर उसके भारी वज़न से छत का शहतीर ही उखड़ गया।",
+    "see": "The hero rides the heavy iron-framed platform up past the third floor. The thick steel cable holds firm, but the old wooden ceiling beam above BENDS, SPLITTERS, and TORN out of the brick wall with a deafening CRACK; the whole winch and beam CRASH down into the yard"
+   },
+   {
+    "shot": "think",
+    "text": "अब बात साफ़ थी। ऊपर की रस्सी कभी भी टूटे, डिब्बे को बीच में ही रुकना था।",
+    "see": "The hero sits on an overturned crate, hands on his head, staring at the empty vertical brick shaft with two vertical wooden guide posts running up the sides. A horse carriage rolls by outside the warehouse door"
+   },
+   {
+    "shot": "spring",
+    "text": "आपने गाड़ी की मुड़ी हुई spring ली, और उसके दोनों सिरों पर लोहे के दाँते लगा दिए।",
+    "see": "The hero unbolts a curved heavy steel leaf spring from a carriage axle. He mounts it horizontally across the roof of a new wooden platform, attaching sharp outward-facing iron teeth to both tips, facing the notched wooden guide rails"
+   },
+   {
+    "shot": "pull",
+    "text": "जब तक ऊपर का खिंचाव रहा, spring मुड़ी रही और दाँते पटरियों से दूर रहे।",
+    "see": "Close-up mechanical view: the hoist rope pulls up on a center shackle, bowing the leaf spring upward and drawing the side teeth inwards away from the notched guide rails, allowing the platform to slide smoothly upward without touching"
+   },
+   {
+    "shot": "test",
+    "text": "आप चौथी floor पर पहुँचे, और नीचे खड़ी भीड़ के सामने सुरेश ने रस्सी पर कुल्हाड़ी चला दी।",
+    "see": "Exhibition hall at the Crystal Palace: the open platform hangs high up near the glass roof with the hero standing tall. Below, a crowd of gentlemen in top hats and ladies look up in terror, Ramesh holding his eyes shut. Friend Suresh swings a heavy sharp axe directly into the tensioned hoist rope"
+   },
+   {
+    "shot": "name",
+    "text": "रस्सी कटते ही spring खुली, दाँते लकड़ी में धँस गए, और उसी सुरक्षित डिब्बे को elevator कहा गया।",
+    "see": "The severed rope SNAPS away. The platform drops two inches; the released leaf spring instantly SNAPS straight flat, driving the sharp steel teeth deep into the notched side guide posts with a loud mechanical CLUNK. The platform freezes dead in mid-air. The camera frames the shining modern glass and steel elevator of a skyscraper"
+   },
+   {
+    "shot": "end",
+    "text": "1854 में Elisha Otis ने सच में यही किया था, और उसके बाद दुनिया की सबसे ऊँची इमारतें खड़ी हो पाईं।",
+    "see": "The hero on the historic platform high in the air tips his black top hat to the cheering crowd below; match cut to modern times: the hero steps out of a glass elevator on the hundredth floor overlooking a glittering skyline, smiles, presses the button, and the doors glide shut"
+   }
+  ],
+  "description": "चौथी floor से रस्सी टूटी और आप नीचे आ गिरे, फिर आटे में गिरे रमेश और एक spring ने दुनिया की पहली सुरक्षित lift बनाई।\nअसल में: Elisha Graves Otis ने 1852 में safety brake बनाया और 1854 में New York के Crystal Palace में खुद रस्सी कटवाकर इसका प्रदर्शन किया।\nरोज़ दोपहर दो बजे एक नई 3D कहानी देखने के लिए Whats Beyond 3D को subscribe कीजिए।",
+  "hashtags": [
+   "#shorts",
+   "#3danimation",
+   "#hindifacts",
+   "#elevator",
+   "#engineering"
+  ],
+  "tags": [
+   "elevator ki khoj",
+   "lift kaise bani",
+   "elevator history hindi",
+   "elisha otis elevator",
+   "lift ki kahani",
+   "invention story hindi",
+   "3d animation hindi",
+   "hindi facts",
+   "kaise bana",
+   "funny 3d kahani",
+   "लिफ़्ट की खोज",
+   "एलिवेटर की कहानी",
+   "whats beyond 3d"
+  ],
+  "comment": "रमेश आटे में गिरा या आपकी रस्सी कटी, आपको कौन सा झटका ज़्यादा लगा? 😅 रोज़ ऐसी एक सच्ची 3D कहानी देखने के लिए Whats Beyond 3D को subscribe कर लीजिए।",
+  "thumb": {
+   "shot": "hook",
+   "offset": 0.3,
+   "why": "The snapping frayed rope right at the lens and the hero plunging head-first down the brick shaft show the trouble and high stakes in one frame without words"
+  }
+ },
+ "updated": "2026-12-31T21:14:06Z",
+ "note": "script under the bar: hook 37 (needs 50)"
+}
