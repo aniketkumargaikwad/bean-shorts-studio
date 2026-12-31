@@ -351,7 +351,7 @@ def _resolve(word, cwd):
 
 def gather(task, cwd, also=(), cap=None):
     """The project files the task names (in `backticks` or as paths), whole folders included, within a size budget."""
-    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "250000" if brain.available() else "550000"))   # our model holds 131K tokens
+    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "300000" if brain.available() else "550000"))   # our model holds 196K tokens, the answer included
     words = []
     for tok in re.findall(r"`([^`\n]{1,300})`", task) + re.findall(r"(?<![\w/])(?:\.\./|code/)?[\w.-]+(?:/[\w.-]+)+/?", task):
         words += tok.split()

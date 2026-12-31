@@ -14,7 +14,7 @@ from pathlib import Path
 KEY = {k: os.environ.pop(k, "").strip() for k in ("KAGGLE_USERNAME", "KAGGLE_API_TOKEN", "KAGGLE_KEY")}
 MODEL = os.environ.get("KAGGLE_MODEL", "").strip() or "qwen3.8:27b"   # the strongest that fits two T4; reads pictures too
 IDLE = int(os.environ.get("KAGGLE_IDLE_MIN", "6")) * 60
-CTX = 131072
+CTX = 196608   # ToonMan's scene builds send about 150K tokens (31 Dec 2026: at 131K they came back empty)
 
 KERNEL = '''import json, os, subprocess, threading, time, urllib.request
 URL, TOKEN, MODEL = "@@URL", "@@TOKEN", "@@MODEL"
@@ -176,7 +176,7 @@ def available():
     return bool(not _S.dead and KEY["KAGGLE_USERNAME"] and (KEY["KAGGLE_API_TOKEN"] or KEY["KAGGLE_KEY"]))
 
 
-def ask(prompt, images=(), max_tokens=16000, system=None, minutes=75):
+def ask(prompt, images=(), max_tokens=16000, system=None, minutes=120):
     """The model's answer, or None."""
     if not available():
         return None
@@ -209,7 +209,7 @@ def ask(prompt, images=(), max_tokens=16000, system=None, minutes=75):
             _S.jobs.queue.clear()
         _S.busy, _S.used = False, time.time()
         if not a or a.get("error") or not a.get("text"):
-            log("no answer" + (f": {a.get('error')}" if a and a.get("error") else "")); _S.fails += not _S.full   # a full Kaggle is not the model's failure
+            log("no answer" + (f": {a.get('error') or ''} ({a.get('seen')} in, {a.get('out')} out, {a.get('end')})" if a else " in time")); _S.fails += not _S.full   # a full Kaggle is not the model's failure
             if _S.fails >= 3:
                 _S.dead = "three questions in a row got no answer"
             return None
