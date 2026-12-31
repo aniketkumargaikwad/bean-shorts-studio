@@ -1,0 +1,22 @@
+# By hand: does our own model on Kaggle answer? One text question and one picture question. No film material.
+name: brain check
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", PYTHONUNBUFFERED: "1"}
+        run: |
+          pip install -q pillow
+          python - <<'P'
+          import sys, time; sys.path.insert(0, 'tools'); import brain
+          from PIL import Image, ImageDraw
+          im = Image.new('RGB', (400, 400), 'white'); ImageDraw.Draw(im).ellipse((80, 80, 320, 320), fill='red'); im.save('q.png')
+          ok = True
+          for q, img in (("Answer in one Hindi sentence: why is the sky blue?", []), ("What shape and colour is in this picture? Answer in a few words.", ['q.png'])):
+              t = time.time(); a = brain.ask(q, img, max_tokens=1500, minutes=35); print(f"ANSWER after {(time.time() - t) / 60:.1f} min: {a}", flush=True); ok &= bool(a)
+          sys.exit(0 if ok else 1)
+          P
