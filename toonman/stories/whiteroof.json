@@ -1,7 +1,7 @@
 {
  "id": "whiteroof",
  "order": 15,
- "status": "scripted",
+ "status": "building",
  "series": "india",
  "topic": "Why people paint their roof white before summer",
  "why": "Every Indian home has a terrace and every family feels the summer heat, so a white roof is a subject viewers own. The odd act (tipping white paint on the roof in the worst heat) looks like spoiling the roof, and the reason turns it around: the white surface sends sunlight back and keeps the room below cooler. Our floodedroof video is the best film on this channel so far, and this is another roof story with the same 'he is ruining it' shape.",
@@ -165,7 +165,7 @@
   },
   "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2026-12-29T12:00:00Z",
+ "updated": "2026-12-31T04:34:10Z",
  "scores": {
   "hi": {
    "overall": 85,
@@ -296,5 +296,13 @@
     }
    ]
   }
+ },
+ "listened": "2026-12-31T04:32:37Z",
+ "voice_characters": {
+  "hi": 643
+ },
+ "build": {
+  "rounds": 0,
+  "faults": []
  }
 }
