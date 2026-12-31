@@ -1,7 +1,7 @@
 {
  "id": "bunkbed",
  "order": 11,
- "status": "scripted",
+ "status": "failed",
  "shape": "rivals",
  "topic": "Your friend Ramesh kicks you off the narrow shared bed in the dark, and a swinging hammock, a cots-on-cots stack and a bolted rod all fail worse each time, until a solid iron frame lifts one bed above the other and both finally sleep",
  "why": "OverDone 3D's Bunk Bed hit 1.8 M views (600x subscriber count) in the exact 3D 'How You Invented' format (LEARNINGS.md, 27 Dec 2026). The trouble is understood without sound in one second: a friend kicking you off the bed in the dark is the single most universal shared-room pain. Every Indian who has shared a hostel, a train berth or a bedroom will tag their friend at the middle hook (Ramesh face-first in samosas). The rivals shape keeps two characters in constant physical conflict, which is different from the small_to_giant template of the last three films. Three failures escalate in absurdity (hammock crash into wall, cot collapsing on your head, rod snapping into a samosa tray), and the last picture (ship cabin with the same two levels) loops back into the first dark room",
@@ -33,8 +33,8 @@
   },
   "hooks": [
    {
-    "text": "आप पलंग पर थे, रमेश ने लात मारी, आप गिरे, और वो सोता रहा।",
-    "gloss": "Ramesh kicks you off the bed. You slam into the floor. He snores.",
+    "text": "आप गिरे, रमेश ने लात मारी, और वो सोता रहा।",
+    "gloss": "Ramesh kicks you off the bed in the dark. You slam face-first into the hard floor. Your glasses shatter. He snores.",
     "picture": "The hero is already airborne, tumbling head-first toward the lens with his sheet flying off, eyes wide; behind him Ramesh on the narrow wooden bed rolls over, back turned, already snoring",
     "face": "the hero, shock, mid-air; Ramesh, blank sleep",
     "thing": "the hero large in frame, the narrow bed and Ramesh's back behind",
@@ -42,7 +42,7 @@
    },
    {
     "text": "आप रमेश के नीचे दबे थे, और वो आपसे ऊपर चाय पी रहा था।",
-    "gloss": "You were crushed under Ramesh, and he was sipping tea on top of you.",
+    "gloss": "You are crushed flat under Ramesh, and he sips tea right on top of you.",
     "picture": "The hero's face squashed under Ramesh's hip, one eye squeezed open; above, Ramesh tilts a steel cup and sips, completely relaxed",
     "face": "the hero, muffled rage; Ramesh, content",
     "thing": "Ramesh's body pressing down, the steel cup",
@@ -50,7 +50,7 @@
    },
    {
     "text": "आपने रमेश को पलंग से धक्का दिया, और दोनों दीवार में जा घुसे।",
-    "gloss": "You shoved Ramesh off the bed, and both of you slammed into the wall.",
+    "gloss": "You shove Ramesh off the bed and both of you slam hard into the wall.",
     "picture": "The hero shoves Ramesh hard, both bodies hit the bare brick wall together and slide down, a hanging bulb swings wildly",
     "face": "both, dazed, eyes crossed",
     "thing": "the two bodies pressed into the wall",
@@ -58,7 +58,7 @@
    },
    {
     "text": "आपकी चादर रमेश ने नींद में खींची, और आप बर्तनों पर गिर गए।",
-    "gloss": "Ramesh yanked your sheet in his sleep, and you crashed onto the dishes.",
+    "gloss": "Ramesh yanks your sheet in his sleep and you crash down onto the dishes.",
     "picture": "Ramesh's arm yanks the sheet, the hero slides off the bed, lands squarely on a rack of plates that shatter outward",
     "face": "the hero, a plate stuck on his nose",
     "thing": "the flying ceramic plates",
@@ -66,7 +66,7 @@
    },
    {
     "text": "आप सो रहे थे, और रमेश आपके सिर पर बैठकर नीचे उतरा।",
-    "gloss": "You were sleeping, and Ramesh stepped off using your head as a stool.",
+    "gloss": "You are asleep and Ramesh steps down using your head as a hard stool.",
     "picture": "Ramesh's boot is on the hero's open mouth, stepping off; the hero's glasses are under Ramesh's other boot, legs swinging",
     "face": "the hero, mouth pinched shut, eyes wide",
     "thing": "Ramesh's heavy boot on the hero's head",
@@ -74,7 +74,7 @@
    },
    {
     "text": "आप और रमेश पलंग पर लड़े, और पलंग दोनों को लेकर टूट गया।",
-    "gloss": "You and Ramesh fought on the bed, and it split in half with both of you on it.",
+    "gloss": "You and Ramesh fight on the bed and it cracks in half with both of you on it.",
     "picture": "Two hands grabbing each other on the bed, the slats snap, both fall through the gap, splinters flying",
     "face": "both, mid-argument, eyes wide",
     "thing": "the splitting bed, both bodies falling through",
@@ -82,7 +82,7 @@
    },
    {
     "text": "आपकी आधी रात रमेश ने पलंग उलट दी, और आप दीवार पर चिपके।",
-    "gloss": "At midnight Ramesh flipped the bed, and you got pinned flat against the wall.",
+    "gloss": "At midnight Ramesh flips the bed over and pins you flat against the wall.",
     "picture": "The bed flips over in one motion, the hero is pressed flat against the brick wall by it, only his glasses poking out",
     "face": "the hero, squeezed, one eye visible",
     "thing": "the flipped bed pinning the hero flat",
@@ -90,7 +90,7 @@
    },
    {
     "text": "आप और रमेश पलंग पर थे, और दोनों एक साथ बर्तनों में गिर गए।",
-    "gloss": "You and Ramesh were on the bed, and both tumbled into the dishes together.",
+    "gloss": "You and Ramesh tumble off the bed and crash into the dishes together.",
     "picture": "Both tumble off the bed into a stack of steel plates, a cloud of flour rises, both sit in the mess",
     "face": "both, covered in flour, eyes blinking",
     "thing": "the stack of plates, the flour cloud",
@@ -98,7 +98,7 @@
    },
    {
     "text": "आपने रमेश को पलंग दिया, और वो आपके तकिये पर बैठकर सो गया।",
-    "gloss": "You gave the bed to Ramesh, and he sat on your pillow to fall asleep.",
+    "gloss": "You give the bed to Ramesh and he sits on your pillow to fall asleep.",
     "picture": "Ramesh sits cross-legged on the hero's pillow and dozes, the hero on the cold floor hugging his knees, glaring up",
     "face": "Ramesh, snoring; the hero, flat on the floor, glaring",
     "thing": "the squashed pillow under Ramesh",
@@ -106,7 +106,7 @@
    },
    {
     "text": "आपकी नींद खुली, और रमेश आपकी जगह ले चुका था, आप ज़मीन पर थे।",
-    "gloss": "You woke up cold on the floor, and Ramesh had already claimed the warm bed.",
+    "gloss": "You wake up cold on the hard floor and Ramesh has already claimed the warm bed.",
     "picture": "The hero's bare hand touches the cold floor, looks up: Ramesh is in the bed, warm, smiling, the sheet tucked around him",
     "face": "the hero, cold and angry; Ramesh, cozy, half-smiling",
     "thing": "the warm bed with Ramesh, the cold bare floor under the hero",
@@ -116,7 +116,7 @@
   "lines": [
    {
     "shot": "hook",
-    "text": "आप पलंग पर थे, रमेश ने लात मारी, आप गिरे, और वो सोता रहा।",
+    "text": "आप गिरे, रमेश ने लात मारी, और वो सोता रहा।",
     "see": "Dark tiny room, one lamp off. Frame 1: the hero is already airborne, tumbling head-first toward the lens, eyes wide, his sheet flying off. Behind, Ramesh on the narrow wooden bed rolls over and closes his eyes, back turned, already snoring. A steel pot crashes on the floor where the hero lands"
    },
    {
@@ -170,7 +170,7 @@
     "see": "The iron frame and two cots turn slowly in soft golden light, becoming a clean modern bunk bed seen whole for the first time; behind it a dim ship's cabin from long ago with the same two stacked levels, two sailors sleeping one above the other; the hero and Ramesh, small in the foreground, nod to each other"
    }
   ],
-  "description": "दो लोग, एक पलंग, और रमेश की हर रात की लात। फिर झोला, टूटा पलंग और एक rod, सब fail, तब लोहे की frame से पलंग ऊपर उठा।\nअसल में: कोई एक inventor नहीं; जहाजों और barracks पर stacked berths सदियों से थे, और 1800 के बाद hostel, train और घरों में आ गए। रमेश और सुरेश कहानी के लिए हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "description": "दो लोग, एक पलंग, और रमेश की हर रात की लात। फिर झोला, टूटा पलंग और एक rod, सब fail, तब लोहे की frame से पलंग ऊपर उठाया।\nअसल में: कोई एक inventor नहीं; जहाजों और barracks पर stacked berths सदियों से थे, और 1800 के बाद hostel, train और घरों में आ गए। रमेश और सुरेश कहानी के लिए हैं।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
   "hashtags": [
    "#shorts",
    "#3danimation",
@@ -198,5 +198,6 @@
    "why": "The hero mid-air with his sheet flying, and Ramesh's back already turned in the bed, tell the whole trouble in one picture without words"
   }
  },
- "updated": "2026-12-31T14:12:35Z"
+ "updated": "2026-12-31T17:16:25Z",
+ "note": "script under the bar: hook 38 (needs 50)"
 }
