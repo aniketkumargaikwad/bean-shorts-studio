@@ -24,91 +24,91 @@
   "pick": 0,
   "hooks": [
    {
-    "text": "आपने भारी फावड़ा चलाया, पर उसका लोहा आपकी आँख में धँस गया।",
-    "gloss": "You swung a heavy iron shovel but the sharp blade snapped and pierced your eyeball.",
-    "picture": "The iron blade flies off the handle mid-swing, zooming directly at the lens and piercing the hero's eye",
-    "face": "the hero, screaming agony",
-    "thing": "the flying iron blade",
-    "sound": "sharp metallic snap and wet thud"
+    "text": "आपका फावड़ा पत्थर से टकराया, हैंडल मुँह पर लगा।",
+    "gloss": "Your shovel hit a stone and the handle smashed your face.",
+    "picture": "The wooden handle snaps against a buried stone, the jagged end whipping back and smashing the hero's face",
+    "face": "the hero, stunned and bleeding",
+    "thing": "the splintered wooden handle",
+    "sound": "loud crack and wet thud"
    },
    {
-    "text": "आपने पत्थर हटाया, पर पूरी दीवार गिरकर आपकी छाती पर आ टिकी।",
-    "gloss": "You moved a stone but the entire wet wall collapsed and crushed your chest.",
-    "picture": "A massive grey stone wall buckles and falls toward the lens, pinning the hero's chest to the ground",
-    "face": "the hero, gasping for air",
-    "thing": "the collapsing stone wall",
-    "sound": "heavy rumble and stone crash"
-   },
-   {
-    "text": "आपने कीचड़ खोदा, पर ज़हरीली गैस ने तुरंत आपका दम घोंट दिया।",
-    "gloss": "You were digging mud but toxic gas leaked and choked you instantly.",
-    "picture": "Greenish gas bubbles up from thick mud, hitting the hero's face as he clutches his throat",
-    "face": "the hero, bulging eyes and gasping",
-    "thing": "the bubbling toxic gas",
-    "sound": "wet bubble pop and choking hiss"
-   },
-   {
-    "text": "आपने फावड़ा पटका, पर उसका पैना लोहा आपके पैर में धँस गया।",
-    "gloss": "You slammed your shovel but the sharp blade sliced deep into your foot.",
-    "picture": "A heavy iron shovel blade bites into the hero's muddy boot, blood spurting out against the wood handle",
-    "face": "the hero, wincing in shock",
-    "thing": "the sharp shovel blade",
-    "sound": "metallic thud and liquid squelch"
-   },
-   {
-    "text": "आपने पाइप खोदा, पर वो फट गया और आप कीचड़ में डूब गए।",
-    "gloss": "You dug into a pipe but it exploded and you drowned in thick sludge.",
-    "picture": "A high-pressure water pipe bursts, blasting a fountain of thick brown sludge over the hero's head",
+    "text": "आपने फावड़ा मारा, दबी पाइप फटी और पानी मुँह पर लगा।",
+    "gloss": "You struck a buried pipe and a water geyser blasted your face.",
+    "picture": "A high-pressure pipe explodes under the shovel blade, blasting a geyser of dirty water straight into the hero's open mouth",
     "face": "the hero, sputtering and drowning",
-    "thing": "the bursting water pipe",
-    "sound": "loud explosion and water roar"
+    "thing": "the bursting pipe",
+    "sound": "explosive blast and water roar"
    },
    {
-    "text": "आपने भारी पत्थर उठाया, पर उसने आपके हाथ की उँगलियाँ कुचल दीं।",
-    "gloss": "You lifted a heavy rock but it slipped and crushed your fingers completely.",
-    "picture": "A jagged rock slips from the hero's grip and crashes down onto his fingers against another stone",
-    "face": "the hero, screaming pain",
-    "thing": "the falling heavy rock",
-    "sound": "bone crunch and heavy thud"
+    "text": "आपकी फावड़े की चोट से कीचड़ की दीवार आप पर गिरी।",
+    "gloss": "Your shovel strike collapsed a mud wall onto your chest.",
+    "picture": "A soaked earth wall buckles from the shovel impact and crashes toward the lens, pinning the hero's chest to the ground",
+    "face": "the hero, gasping for air",
+    "thing": "the collapsing mud wall",
+    "sound": "heavy wet rumble and body impact"
    },
    {
-    "text": "आपने नाली साफ़ की, पर गंदा पानी आपके मुँह में भर गया।",
-    "gloss": "You cleaned a drain but filthy sewage water sprayed directly into your mouth.",
-    "picture": "A shovelful of black sewage water splashes back from a rock, hitting the hero's open mouth and glasses",
-    "face": "the hero, gagging in disgust",
-    "thing": "the black sewage water",
-    "sound": "wet splash and gagging sound"
+    "text": "आपका फावड़ा पत्थर से टकराया, झटका कंधे तक गया।",
+    "gloss": "Your shovel hit a boulder and the shock dislocated your shoulder.",
+    "picture": "The shovel blade hits a hidden boulder, the violent shock travels up the handle and dislocates the hero's shoulder",
+    "face": "the hero, face twisted in sudden agony",
+    "thing": "the shovel handle vibrating",
+    "sound": "dull thunk and joint pop"
    },
    {
-    "text": "आपने ज़ोर से फावड़ा मारा, पर उसका लकड़ी का हैंडल नाक पर लगा।",
-    "gloss": "You struck a rock with your shovel but the wooden handle snapped and smashed your nose.",
-    "picture": "The wooden handle snaps violently on a stone, the jagged end kicking up and smashing into the hero's nose",
-    "face": "the hero, bleeding and crying",
-    "thing": "the snapped wooden handle",
-    "sound": "loud wood crack and fleshy thud"
-   },
-   {
-    "text": "आपने मिट्टी फेंकी, पर तेज़ हवा ने मलबा आपकी आँखों में भर दिया।",
-    "gloss": "You threw dirt but a wind gust blinded you with heavy wet mud.",
-    "picture": "A shovelful of wet grey mud flies backward in a gust, splattering across the hero's eyes and glasses",
-    "face": "the hero, blinded and shivering",
-    "thing": "the flying wet mud",
-    "sound": "wind whoosh and wet splat"
-   },
-   {
-    "text": "आपने गड्ढा खोदा, पर ज़मीन धँसी और आप ज़िंदा दफ़न हो गए।",
-    "gloss": "You dug a trench but the ground collapsed and buried you alive.",
-    "picture": "The walls of a deep trench slide inward, burying the hero up to his chin in heavy wet earth",
+    "text": "आपका पैर धँसा, गड्ढे की दीवार ने टांग जकड़ ली।",
+    "gloss": "Your foot sank and the trench wall clamped your leg like a vice.",
+    "picture": "The hero's boot sinks into soft trench bottom, wet walls slide inward and clamp his leg like a vice",
     "face": "the hero, wide-eyed panic",
     "thing": "the collapsing earth walls",
     "sound": "heavy sliding earth and muffled scream"
+   },
+   {
+    "text": "आपके फावड़े से उछला पत्थर, सिर पर आ गिरा।",
+    "gloss": "A rock flew off your shovel and cracked your skull.",
+    "picture": "A sharp rock launches off the shovel blade, spins in the air, and crashes down on the hero's skull",
+    "face": "the hero, eyes wide in shock",
+    "thing": "the falling sharp rock",
+    "sound": "metallic ping and skull thud"
+   },
+   {
+    "text": "आपका बूट चिकनी मिट्टी में फँसा, आप मुँह के बल गिरे।",
+    "gloss": "Your boot stuck in clay and you face-planted into mud.",
+    "picture": "Thick grey clay grips the hero's boot like glue, he lunges forward and face-plants into the wet mud",
+    "face": "the hero, mud-covered and dazed",
+    "thing": "the stuck boot",
+    "sound": "wet suction pop and face slap"
+   },
+   {
+    "text": "आपका मुड़ा फावड़ा स्प्रिंग की तरह टांगों पर लौटा।",
+    "gloss": "Your bent shovel sprang back like a trap and sliced your shins.",
+    "picture": "The bent steel blade snaps straight like a released spring, the edge slicing across the hero's shins",
+    "face": "the hero, eyes wide in shock",
+    "thing": "the springing steel blade",
+    "sound": "metallic twang and flesh slice"
+   },
+   {
+    "text": "आपके फावड़े की चिंगारी से गैस भभकी, चेहरा झुलसा।",
+    "gloss": "Your shovel sparked, gas ignited and flame burned your face.",
+    "picture": "A spark flies from the shovel hitting rock, igniting a pocket of gas that flashes across the hero's face",
+    "face": "the hero, singed and stunned",
+    "thing": "the flash of flame",
+    "sound": "sharp spark and whoosh of flame"
+   },
+   {
+    "text": "आपकी ढीली बाल्टी झूली, भारी लोहा पैर पर गिरा।",
+    "gloss": "Your loose bucket swung loose and crushed your foot.",
+    "picture": "The bucket swings loose on its chain, the heavy iron rim crashing down on the hero's bare foot",
+    "face": "the hero, screaming pain",
+    "thing": "the falling iron bucket",
+    "sound": "chain rattle and bone crunch"
    }
   ],
   "lines": [
    {
     "shot": "hook",
-    "text": "आपने भारी फावड़ा चलाया, पर उसका लोहा आपकी आँख में धँस गया।",
-    "see": "The iron blade flies off the handle mid-swing, zooming directly at the lens and piercing the hero's eye."
+    "text": "आपका फावड़ा पत्थर से टकराया, हैंडल मुँह पर लगा।",
+    "see": "The wooden handle snaps against a buried stone, the jagged end whipping back and smashing the hero's face."
    },
    {
     "shot": "water",
@@ -137,7 +137,7 @@
    },
    {
     "shot": "arm",
-    "text": "तब आपने अपनी बाँह को ध्यान से देखा, जहाँ shoulder, elbow और wrist मिलकर काम करते हैं।",
+    "text": "तब आपने अपनी बाँह देखी, जहाँ shoulder, elbow और wrist साथ मिलकर काम करते हैं।",
     "see": "The hero scoops mud with his hand. X-ray lines show his shoulder, elbow, and wrist joints working together."
    },
    {
@@ -214,5 +214,5 @@
   }
  },
  "lane": "a",
- "updated": "2026-12-30T22:46:58Z"
+ "updated": "2026-12-31T00:51:48Z"
 }
