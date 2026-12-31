@@ -45,8 +45,9 @@ jobs:
       - uses: ./.github/actions/wb3d-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "true"}
       - run: python wb3d/engine/setup.py
+      - run: pip install -q kaggle || true   # without it the repairs go to the backup models
       - id: b
-        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", APPROVED: "${{ needs.stock.outputs.approved }}", BUDGET_MIN: "338"}
+        env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", LANE: "${{ inputs.lane }}", APPROVED: "${{ needs.stock.outputs.approved }}", BUDGET_MIN: "338"}
         run: |
           set -o pipefail; python wb3d/make.py run 2>&1 | tee /tmp/run.log
       - uses: actions/upload-artifact@v4

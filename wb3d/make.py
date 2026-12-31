@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; HOME, STORIES, FILM, CODE = ROOT / "wb3d", ROOT / "wb3d/stories", ROOT / "film", ROOT / "film/code"
 sys.path[:0] = [str(HOME), str(ROOT / "tools"), str(ROOT / "tools/voices")]
+import kaggle_gpu   # first: it takes the Kaggle key out of the environment
 import importlib.util
 def _load(name, path):   # ToonMan's producer and gate: same names as ours, so loaded under their own
     sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sys.modules[name] = m; sp.loader.exec_module(m); return m
@@ -364,11 +365,12 @@ def fix_scenes(s, faults, minor=()):
         if n in G: G[n].append("(smaller) " + f)
     if not G: G.update({x[0]: [] for x in S} if any("(owner)" in f for f in rest) else {S[0][0]: []})   # a wish of the owner without a time is for every scene
     kit = "\n\n".join(f"----- {n} -----\n" + (FILM / f"3D-leg/blender/{n}").read_text(encoding="utf-8") for n in ("kit.py", "person.py", *(["cricket.py"] if "cricket" in i else []), f"s_{i}_parts.py") if (FILM / f"3D-leg/blender/{n}").exists()); done = 0
-    todo = dict(G)
-    for n, L in G.items():
-        p = FILM / f"3D-leg/blender/{n}.py"; old = p.read_text(encoding="utf-8"); log(f"now: preview Repairing scene {n.rsplit('_', 1)[-1]} ({len(G) - len(todo) + 1} of {len(G)})"); a, z = next(((x[1], x[2]) for x in S if x[0] == n), (0, 0)); err = ""
-        for _ in range(2):
-            try: text = llm.ask(f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
+    path = lambda n: FILM / f"3D-leg/blender/{n}.py"
+    span = lambda n: next(((x[1], x[2]) for x in S if x[0] == n), (0, 0))
+
+    def ask_for(n, err=""):
+        (a, z), L = span(n), G[n]
+        return f"""You repair ONE Blender 5.3 Python scene of a 3D animated Short. The rest of the film is fine and must stay as it is.
 FAULTS A REVIEWER SAW (30 frames = 1 second; this scene is on at frames {a} to {z}):
 - """ + "\n- ".join(L + rest) + f"""
 {err}
@@ -384,17 +386,30 @@ Answer with small exact edits only, never the whole file. For each edit:
 Change only what the faults need: a pose, a time, a position, a size, a face. Keep names, indentation and all other lines. Times in kit functions are seconds (frame / 30). End with one line SUMMARY: what you changed.
 
 THE SCENE FILE {n}.py:
-{p.read_text(encoding='utf-8')}
+{path(n).read_text(encoding='utf-8')}
 
 THE TOOLKIT IT USES (do not change it):
-{kit}""", "code")
-            except llm.Unavailable:   # what is repaired is kept, the next run does the rest
-                b = s["build"]; b["faults"] = [f for L_ in todo.values() for f in L_ if not f.startswith("(smaller)")] + rest; pack(i); save(s); log(f"{done} of {len(G)} scenes repaired and kept"); raise
+{kit}"""
+
+    # our own model on Kaggle answers all scenes of this round in one go (owner, 31 Dec 2026); Gemini and OpenRouter are the backup
+    log(f"now: preview Asking the Kaggle model about {len(G)} scene(s)")
+    first = dict(zip(G, kaggle_gpu.batch([ask_for(n) for n in G], LANE, min(150, left() / 60 - 75))))
+    todo, off = dict(G), None
+    for k, n in enumerate(G):
+        p = path(n); old = p.read_text(encoding="utf-8"); log(f"now: preview Repairing scene {n.rsplit('_', 1)[-1]} ({k + 1} of {len(G)})"); err = ""
+        for turn in range(2):
+            text = first.get(n) if not turn else None
+            if not text:
+                if off: break
+                try: text = llm.ask(ask_for(n, err), "code")
+                except llm.Unavailable as e: off = e; break   # Kaggle's answers for the other scenes are still used
             new, ok, no = edit(p.read_text(encoding="utf-8"), text); log(f"{n}: {ok} edits fit, {no} did not | {(re.findall(r'SUMMARY:(.+)', text) or [''])[-1].strip()[:200]}")
             if not ok: err = "YOUR LAST EDITS DID NOT FIT: the FIND text must be copied exactly and occur once."; continue
             p.write_text(new, encoding="utf-8", newline="\n"); q = sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", p, "--", "build", check=False, timeout=900)
             if not q.returncode: done += 1; todo.pop(n); break
             err = "YOUR LAST EDITS BROKE THE SCENE AND WERE TAKEN BACK:\n" + "\n".join([l for l in (q.stdout + q.stderr).splitlines() if re.search(r"Error|line \d+|assert", l)][-6:]); p.write_text(old, encoding="utf-8", newline="\n"); log(f"{n}: does not build, taken back")
+    if off:   # what is repaired is kept, the next run does the rest
+        b = s["build"]; b["faults"] = [f for L_ in todo.values() for f in L_ if not f.startswith("(smaller)")] + rest; pack(i); save(s); log(f"{done} of {len(G)} scenes repaired and kept"); raise off
     log(f"{done} of {len(G)} scenes repaired"); return done
 
 
