@@ -165,5 +165,136 @@
   },
   "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2026-12-29T12:00:00Z"
+ "updated": "2026-12-29T12:00:00Z",
+ "scores": {
+  "hi": {
+   "overall": 85,
+   "pass": true,
+   "under": [],
+   "hook": "टिंकू ने धूप में छत पर सफ़ेद paint उलट दिया। पिंकू को लगा, टिंकू पागल है।",
+   "parts": {
+    "hook": {
+     "score": 36
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 42.7,
+     "issues": []
+    },
+    "title": {
+     "score": 76,
+     "issues": [
+      "mobile: a mobile feed shows about \"Why do they pour white paint on a new...\" - check the subject survives",
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "टिंकू ने अपनी छत पर सफ़ेद paint का पहाड़ बना दिया। पिंकू को लगा, पैसा बर्बाद।",
+     "gloss": "Tinku made a mountain of white paint on his roof. Pinku thought it was money wasted.",
+     "score": 40,
+     "yt": 34,
+     "ig": 46,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने धूप में छत पर सफ़ेद paint उलट दिया। पिंकू को लगा, टिंकू पागल है।",
+     "gloss": "Tinku tipped white paint on his roof in the sun. Pinku thought Tinku was mad.",
+     "score": 36,
+     "yt": 35,
+     "ig": 37,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "टिंकू ने नई छत पर सफ़ेद paint पोत दिया। पिंकू को लगा, छत बर्बाद हो गई।",
+     "gloss": "Tinku painted his new roof white. Pinku thought the roof was ruined.",
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने अपनी छत बर्फ़ जैसी सफ़ेद कर दी। पिंकू को लगा, गर्मी में बर्फ़?",
+     "gloss": "Tinku made his roof as white as snow. Pinku thought snow in this heat?",
+     "score": 36,
+     "yt": 36,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने गर्मी में छत पर सफ़ेद चूना उलट दिया। पिंकू ने उसे पागल समझा।",
+     "gloss": "Tinku poured white lime on his roof in the heat. Pinku thought he was mad.",
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने छत सफ़ेद करके धूप में बैठ गया। पिंकू को लगा, उसे लू लग जाएगी।",
+     "gloss": "Tinku painted his roof white and sat in the sun. Pinku was sure he would get heatstroke.",
+     "score": 33,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने सबसे गरम दोपहर में छत सफ़ेद कर दी। पिंकू को लगा, धूप सिर पर चढ़ गई।",
+     "gloss": "Tinku painted his roof white in the hottest afternoon. Pinku thought the sun had gone to his head.",
+     "score": 32,
+     "yt": 34,
+     "ig": 30,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "टिंकू ने धूप में छत पर सफ़ेद paint डाल दिया, और पड़ोसी हँसने लगा।",
+     "gloss": "Tinku poured white paint on his roof in the sun, and his neighbour laughed.",
+     "score": 30,
+     "yt": 34,
+     "ig": 26,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
 }
