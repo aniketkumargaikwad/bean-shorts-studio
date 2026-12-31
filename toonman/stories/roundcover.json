@@ -148,16 +148,17 @@
   "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
  },
  "listened": "2026-12-31T01:31:16Z",
- "updated": "2026-12-31T10:51:52Z",
+ "updated": "2026-12-31T16:01:13Z",
  "voice_characters": {
   "en": 641
  },
  "build": {
   "rounds": 0,
   "faults": [
-   "The engine's checks fail:\ngates en: x/dist/register-DMa41sX9.cjs:22:2934\n    at resolveTsPaths (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)\n    at /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287\n    at L._resolveFilename (file:///home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at defaultResolve (node:internal/modules/cjs/loader:1075:31)\n    at nextStep (node:internal/modules/customization_hooks:189:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts'\n  ]\n}\n\nNode.js v22.24.0\n\ncheck_cuts en: t/register-DMa41sX9.cjs:22:2934\n    at resolveTsPaths (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)\n    at /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287\n    at L._resolveFilename (file:///home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at defaultResolve (node:internal/modules/cjs/loader:1075:31)\n    at nextStep (node:internal/modules/customization_hooks:189:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts'\n  ]\n}\n\nNode.js v22.24.0\n"
+   "The engine's checks fail:\ngates en: t0Of (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:178:135)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:179:44)\n    at Array.map (<anonymous>)\n    at w (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:179:18)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:299:101)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n\nNode.js v22.24.0\n"
   ],
-  "fix_first": true
+  "fix_first": true,
+  "fixes": 1
  },
  "scores": {
   "en": {
