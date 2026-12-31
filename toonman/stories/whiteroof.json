@@ -1,0 +1,169 @@
+{
+ "id": "whiteroof",
+ "order": 15,
+ "status": "scripted",
+ "series": "india",
+ "topic": "Why people paint their roof white before summer",
+ "why": "Every Indian home has a terrace and every family feels the summer heat, so a white roof is a subject viewers own. The odd act (tipping white paint on the roof in the worst heat) looks like spoiling the roof, and the reason turns it around: the white surface sends sunlight back and keeps the room below cooler. Our floodedroof video is the best film on this channel so far, and this is another roof story with the same 'he is ruining it' shape.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Radiative_cooling",
+  "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling"
+ ],
+ "facts": [
+  "A cool roof is a roof with high solar reflectance and high infrared emittance, so it takes in less heat from the sun and sends heat out (Wikipedia, Radiative cooling)",
+  "White cool-roof paints can have solar reflectance up to 0.94, and experimental porous polymer coatings reached 0.96 to 0.99 (Wikipedia, Radiative cooling)",
+  "Ordinary brick and concrete also radiate heat at night, so a roof can stay warm after sunset; the joke of a hot roof at night is a cartoon exaggeration",
+  "The white paint in the story is a simplified stand-in for real cool-roof coatings and white roof paint; the film never claims that one coat lasts forever",
+  "Tinku and Pinku are invented, and the fried egg is a cartoon joke. The reflective white roof is real"
+ ],
+ "hi": {
+  "title": "नई छत पर सफ़ेद paint क्यों उलटते हैं? ☀️",
+  "title_gloss": "Why do they pour white paint on a new roof? ☀️",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "टिंकू ने धूप में छत पर सफ़ेद paint उलट दिया। पिंकू को लगा, टिंकू पागल है।",
+    "gloss": "Tinku tipped white paint on his roof in the sun. Pinku thought Tinku was mad.",
+    "screen": "छत सफ़ेद?",
+    "picture": "A drum of white paint tips over at the lens and splashes across a dark new roof; Tinku's calm face is right behind it, while Pinku drops his lemonade and grabs his head",
+    "sound": "paint splash"
+   },
+   {
+    "text": "टिंकू ने नई छत पर सफ़ेद paint पोत दिया। पिंकू को लगा, छत बर्बाद हो गई।",
+    "gloss": "Tinku painted his new roof white. Pinku thought the roof was ruined.",
+    "screen": "नई छत ख़राब?",
+    "picture": "A roller drags thick white paint across a brand-new grey roof at the lens; Tinku smiles, Pinku throws up his hands",
+    "sound": "roller squelch"
+   },
+   {
+    "text": "टिंकू ने अपनी छत बर्फ़ जैसी सफ़ेद कर दी। पिंकू को लगा, गर्मी में बर्फ़?",
+    "gloss": "Tinku made his roof as white as snow. Pinku thought snow in this heat?",
+    "screen": "ये बर्फ़ है?",
+    "picture": "White paint pours down the roof at the lens; Pinku wipes sweat and stares at the white surface",
+    "sound": "paint pour"
+   },
+   {
+    "text": "टिंकू ने छत सफ़ेद करके धूप में बैठ गया। पिंकू को लगा, उसे लू लग जाएगी।",
+    "gloss": "Tinku painted his roof white and sat in the sun. Pinku was sure he would get heatstroke.",
+    "screen": "धूप में बैठा?",
+    "picture": "Tinku sits cross-legged on a bright white roof, paint bucket beside him; Pinku runs at the lens waving a black umbrella",
+    "sound": "paint splash"
+   },
+   {
+    "text": "टिंकू ने गर्मी में छत पर सफ़ेद चूना उलट दिया। पिंकू ने उसे पागल समझा।",
+    "gloss": "Tinku poured white lime on his roof in the heat. Pinku thought he was mad.",
+    "screen": "चूना क्यों?",
+    "picture": "A bucket of white lime slops across the roof at the lens; Pinku points at him, mouth open",
+    "sound": "wet slop"
+   },
+   {
+    "text": "टिंकू ने अपनी छत पर सफ़ेद paint का पहाड़ बना दिया। पिंकू को लगा, पैसा बर्बाद।",
+    "gloss": "Tinku made a mountain of white paint on his roof. Pinku thought it was money wasted.",
+    "screen": "इतना paint?",
+    "picture": "A huge white paint heap slides across the roof toward the lens; Pinku clutches his wallet",
+    "sound": "paint glug"
+   },
+   {
+    "text": "टिंकू ने सबसे गरम दोपहर में छत सफ़ेद कर दी। पिंकू को लगा, धूप सिर पर चढ़ गई।",
+    "gloss": "Tinku painted his roof white in the hottest afternoon. Pinku thought the sun had gone to his head.",
+    "screen": "दिमाग़ गरम?",
+    "picture": "Tinku rolls white paint under a blazing sun, steam rising; Pinku holds a newspaper over his head and shakes his",
+    "sound": "roller roll"
+   },
+   {
+    "text": "टिंकू ने धूप में छत पर सफ़ेद paint डाल दिया, और पड़ोसी हँसने लगा।",
+    "gloss": "Tinku poured white paint on his roof in the sun, and his neighbour laughed.",
+    "screen": "हँसी किस पर?",
+    "picture": "White paint splashes at the lens; Pinku laughs and slaps his knee, Tinku calmly keeps pouring",
+    "sound": "paint splash"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "टिंकू ने धूप में छत पर सफ़ेद paint उलट दिया। पिंकू को लगा, टिंकू पागल है।",
+    "see": "Tinku's terrace in harsh afternoon sun: a dark new roof and low parapet; Tinku tips a paint drum at the lens and white paint splashes across the roof, his calm face right behind it. On the next roof Pinku drops his glass and grabs his head"
+   },
+   {
+    "shot": "rival",
+    "text": "पिंकू ने अपनी छत गहरी ही रखी, क्योंकि सफ़ेद छत गंदी दिखेगी।",
+    "see": "Pinku's neighbouring roof, same afternoon, dark grey and neat: he pats it proudly, sits on a plastic chair under an umbrella and sips a cold drink; Tinku's white roof shines behind the parapet"
+   },
+   {
+    "shot": "trouble",
+    "text": "फिर दोपहर में पिंकू की छत तवे जैसी तपने लगी, और पंखा गरम हवा फेंक रहा था।",
+    "see": "The sun beats down on Pinku's dark roof: he touches it, yelps and blows on his fingers; below in his room the ceiling glows warm and the fan blows orange hot-air lines over his sweating face"
+   },
+   {
+    "shot": "reason",
+    "text": "असल में सूरज की रोशनी छत पर पड़ती है, और गहरा रंग गर्मी सोख लेता है।",
+    "see": "Cutaway of the dark roof: orange sun arrows land and sink inside, the slab glows red; beside it the same arrows hit Tinku's white roof and bounce straight back up"
+   },
+   {
+    "shot": "compare",
+    "text": "धूप में काली shirt पहनी है? सफ़ेद shirt में फ़र्क़ लगता है, वही छत पर है।",
+    "see": "Pinku on his terrace peels off a black shirt, sweat marks on his back; he pulls on a white shirt and his face relaxes as a cool breeze hits him; he looks up at his roof"
+   },
+   {
+    "shot": "bounce",
+    "text": "इसलिए सफ़ेद छत धूप वापस आसमान में लौटा देती है, और नीचे का कमरा ठंडा रहता है।",
+    "see": "Cutaway of both roofs side by side: on Tinku's white roof most sun arrows bounce back into the sky and the room below stays cool blue with a sleeping cat; on Pinku's dark roof the arrows sink in and his room glows red while the fan struggles"
+   },
+   {
+    "shot": "proof",
+    "text": "कुछ सफ़ेद छतों का paint नब्बे फ़ीसदी से ज़्यादा धूप लौटा देता है।",
+    "see": "Close on a white roof test panel: ten sun arrows arrive and nine bounce back high; a hand ticks a big green mark beside the panel and a thermometer below stays low"
+   },
+   {
+    "shot": "evening",
+    "text": "उसी शाम पिंकू का पंखा गरम हवा फेंक रहा था, और टिंकू की छत ठंडी थी।",
+    "see": "Evening, purple sky: Pinku sits under his fan with his tongue out, hot-air lines blowing across the room; in Tinku's room below the white roof, Tinku sips tea under a light blanket"
+   },
+   {
+    "shot": "joke",
+    "text": "उस रात पिंकू ने अपनी छत पर अंडे तल लिए।",
+    "see": "Night on Pinku's hot dark roof: he cracks an egg on the concrete, it sizzles into a fried egg; he lifts it on a plate and shrugs at the camera"
+   },
+   {
+    "shot": "loop",
+    "text": "अगली दोपहर जब टिंकू फिर paint उलटता है...",
+    "see": "Next afternoon, blazing sun: Tinku lifts the white paint drum again at the lens; Pinku stands behind him holding his own drum and looking at his roof, exactly into the first picture"
+   }
+  ],
+  "description": "नई छत पर धूप में सफ़ेद paint उलटना लगता है कि छत ख़राब हो गई। पर सफ़ेद छत धूप को वापस लौटा देती है, इसलिए अंदर का कमरा कम गरम होता है।\n\nकुछ सफ़ेद छत वाले paints नब्बे फ़ीसदी से ज़्यादा धूप लौटा देते हैं। इसीलिए गर्म इलाक़ों में cool roof वाली सफ़ेद छतें काम आती हैं।\n\nटिंकू, पिंकू और अंडे तलने वाला मज़ाक हमारी कहानी है। सफ़ेद छत का तरीका असली है।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#garmi"
+  ],
+  "tags": [
+   "chhat par safed paint kyu",
+   "white roof in summer hindi",
+   "cool roof hindi",
+   "garmi me chhat thanda kaise",
+   "छत सफेद क्यों",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "sounds": {
+   "paint": "पेंट",
+   "shirt": "शर्ट"
+  },
+  "cast": [
+   "टिंकू",
+   "पिंकू"
+  ],
+  "roles": {
+   "टिंकू": "the calm neighbour who paints his roof white in the heat",
+   "पिंकू": "the neighbour who keeps his roof dark and neat"
+  },
+  "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
+ },
+ "updated": "2026-12-29T12:00:00Z"
+}
