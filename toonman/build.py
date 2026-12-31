@@ -84,7 +84,8 @@ def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
     The name stays `claude` because wb3d/make.py calls it; `minutes` is kept for those calls and no longer used."""
     import llm
     try:
-        return llm.work(prompt, cwd, role="code" if Path(cwd) != ROOT else "write", research_first="WebSearch" in tools,
+        return llm.work(prompt, cwd, role="code" if Path(cwd) != ROOT else "write", gemini_first=Path(cwd) == CODE,   # scene building
+                         research_first="WebSearch" in tools,
                         check=check, rounds=rounds)
     except llm.Unavailable as e:
         raise Limit(str(e)) from e

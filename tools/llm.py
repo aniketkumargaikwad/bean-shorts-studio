@@ -196,17 +196,23 @@ def _image(p):
     return {"type": "image_url", "image_url": {"url": f"data:image/{kind};base64," + base64.b64encode(p.read_bytes()).decode()}}
 
 
-def ask(prompt, role="write", images=(), max_tokens=None, system=None):
+def ask(prompt, role="write", images=(), max_tokens=None, system=None, gemini_first=False):
     """One request (3 models tried inside it); if every model of every group is busy, waits and goes round again.
-    Requests that fail are not counted by OpenRouter, so going round costs nothing."""
-    text = brain.ask(prompt, images, max_tokens or MAX_TOKENS[role], system)
-    if text:
-        return text
-    if gemini_models():
-        text = _gemini(prompt, images, min(max_tokens or MAX_TOKENS[role] * (1 if role == "code" else 2), 64000), system, role)
+    Requests that fail are not counted by OpenRouter, so going round costs nothing.
+    Order: our model on Kaggle, Gemini, OpenRouter. gemini_first swaps the first two, for requests too large for Kaggle
+    (ToonMan's scene building; owner, 31 Dec 2026)."""
+    def own():
+        return brain.ask(prompt, images, max_tokens or MAX_TOKENS[role], system)
+
+    def google():
+        return gemini_models() and _gemini(prompt, images, min(max_tokens or MAX_TOKENS[role] * (1 if role == "code" else 2), 64000), system, role)
+
+    for who in (google, own) if gemini_first else (own, google):
+        text = who()
         if text:
             return text
-        log(f"{role}: no free Gemini model answered, asking OpenRouter")
+    if gemini_models():
+        log(f"{role}: neither Kaggle nor a free Gemini model answered, asking OpenRouter")
     _guard()
     content = [{"type": "text", "text": prompt}, *map(_image, images)] if images else prompt
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
@@ -430,7 +436,7 @@ def _check(check, cwd):
     return p.returncode == 0, (p.stdout + p.stderr)[-8000:]
 
 
-def work(task, cwd, role="code", research_first=False, check=None, rounds=1, also=()):
+def work(task, cwd, role="code", research_first=False, check=None, rounds=1, also=(), gemini_first=False):
     """The whole job in as few requests as possible: 1 (+1 for research) (+1 per failed check, at most `rounds`)."""
     cwd = Path(cwd).resolve()
     notes = research(task) if research_first else ""
@@ -439,11 +445,11 @@ def work(task, cwd, role="code", research_first=False, check=None, rounds=1, als
         ctx = gather(task, cwd, also=[*also, *(cwd / w for w in written)])
         prompt = (f"{PREFACE}\nWORKING FOLDER: {cwd.name}\nFOLDER MAP:\n{tree(cwd)}\n\nTHE TASK:\n{task}\n\n{feedback}"
                   f"{notes}\n\nFILES FROM THE PROJECT:\n{ctx}")
-        text = ask(prompt, role)
+        text = ask(prompt, role, gemini_first=gemini_first)
         if text.endswith("<<<CUT>>>"):   # the answer ran out of room: one more request for the files that are missing
             got = apply(text, cwd); written += got
             more = ask(prompt + f"\n\nYOUR ANSWER WAS CUT OFF. You already wrote, and they are saved: {', '.join(got) or 'nothing'}. "
-                       "Now write only the files you had not finished or not started, in full, in the same format.", role)
+                       "Now write only the files you had not finished or not started, in full, in the same format.", role, gemini_first=gemini_first)
             text += "\n" + more
         got = apply(text, cwd); written += [g for g in got if g not in written]
         m = re.findall(r"SUMMARY:\s*(.+)", text); summary = (m[-1] if m else text[-300:]).strip()
