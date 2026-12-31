@@ -12,7 +12,7 @@ that takes hundreds of small turns, each job makes a few BIG requests:
 Environment: OPENROUTER_API_KEY (the GitHub secret). Optional: LLM_RESERVE = free requests this job must leave for the
 others (it stops when fewer remain); LLM_EYES=1 = an answer about pictures counts only when the model really read them; LLM_CODE / LLM_WRITE / LLM_VISION / LLM_REASON = comma-separated model ids that
 replace a role's list (set them as repo Variables). GEMINI_API_KEY = Google's free Gemini API is asked first and OpenRouter
-is the backup; only the workflows of Whats Beyond 3D pass it (owner, 29 Dec 2026). Stdlib only, so every venv can import it. Never prints the key.
+is the backup; the producers of all channels pass it (owner, 31 Dec 2026). Stdlib only, so every venv can import it. Never prints the key.
 """
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path

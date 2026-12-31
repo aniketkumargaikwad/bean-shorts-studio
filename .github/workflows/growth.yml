@@ -20,6 +20,7 @@ env:
   # AI: free OpenRouter models only (tools/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
   # LLM_RESERVE = free requests this workflow leaves for the other jobs (50 a day for the whole account).
   # To change a role's models, set the repo Variable LLM_CODE / LLM_WRITE / LLM_VISION (comma-separated model ids).
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # asked first; OpenRouter is the backup (owner, 31 Dec 2026)
   OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
   LLM_CODE: ${{ vars.LLM_CODE }}
   LLM_WRITE: ${{ vars.LLM_WRITE }}
