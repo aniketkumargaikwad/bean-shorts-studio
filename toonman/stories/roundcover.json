@@ -148,7 +148,7 @@
   "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
  },
  "listened": "2026-12-31T01:31:16Z",
- "updated": "2026-12-31T16:03:47Z",
+ "updated": "2026-12-31T20:22:26Z",
  "voice_characters": {
   "en": 641
  },
@@ -158,7 +158,7 @@
    "The engine's checks fail:\ngates en: t0Of (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:178:135)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:179:44)\n    at Array.map (<anonymous>)\n    at w (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:179:18)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:299:101)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n\nNode.js v22.24.0\n"
   ],
   "fix_first": true,
-  "fixes": 1
+  "fixes": 10
  },
  "scores": {
   "en": {
