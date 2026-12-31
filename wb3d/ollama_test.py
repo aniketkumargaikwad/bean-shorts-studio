@@ -67,13 +67,19 @@ def stills(tag, F):
     subprocess.run(["blender", "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(m.FILM / "3D-leg/blender/film_any.py"), "--", "render", ",".join(map(str, F)), "50", "10", str(o)], env={**os.environ, "FILM": I}, check=True, capture_output=True); return [o / f"{f:05d}.jpg" for f in F]
 
 
-llm.ask = ask; s = m.load(I); a, z = 0, json.loads((m.FILM / f"3D-leg/films/{I}.json").read_text(encoding="utf-8"))["scenes"][0][2]
-faults = [f for f in s["build"]["faults"] if (x := re.match(r"frame (\d+)", f)) and int(x[1]) <= z and "(P2)" in f]; F = [int(re.match(r"frame (\d+)", f)[1]) for f in faults]; print(f"{len(faults)} faults in scene 1 at {F}", flush=True)
+llm.ask = ask; s = m.load(I); S = json.loads((m.FILM / f"3D-leg/films/{I}.json").read_text(encoding="utf-8"))["scenes"]
+# the scene with the most open picture faults (31 Dec 2026: with only scene 1 the test had nothing to repair once that scene was clean)
+G = {}
+for f in s["build"].get("faults") or []:
+    if x := re.match(r"frame (\d+)", f):
+        if n := next((c[0] for c in S if c[1] <= int(x[1]) <= c[2]), None): G.setdefault(n, []).append(f)
+if not G: sys.exit(f"{I} has no open fault with a frame number: run the test on another story")
+scene = max(G, key=lambda n: len(G[n])); faults = G[scene]; F = [int(re.match(r"frame (\d+)", f)[1]) for f in faults]; res["scene"], res["faults"] = scene, faults; print(f"{len(faults)} faults in {scene} at {F}", flush=True)
 before = stills("before", F); t = time.time()
 try: res["scenes_repaired"] = m.fix_scenes(s, faults)
 except Exception as e: res["error"] = str(e)[:300]   # noqa: BLE001
 res["minutes"] = round((time.time() - t) / 60, 1)
 if res.get("scenes_repaired"):
     after = stills("after", F); subprocess.run(["montage", *sum((["-label", str(f), str(p)] for f, p in zip(F, before)), []), *sum((["-label", f"{f} repaired", str(p)] for f, p in zip(F, after)), []), "-geometry", "360x640+4+4", "-tile", f"{len(F)}x", "-quality", "90", str(OUT / "compare.jpg")], check=True)
-    shutil.copy(m.FILM / f"3D-leg/blender/s_{I}_1.py", OUT / "scene.py")
+    shutil.copy(m.FILM / f"3D-leg/blender/{scene}.py", OUT / "scene.py")
 (OUT / "result.json").write_text(json.dumps(res, indent=1), encoding="utf-8"); print("RESULT", json.dumps(res), flush=True)
