@@ -36,6 +36,6 @@ runs:
           echo "$SHA  $HOME/blender.tar.xz" | sha256sum -c - >/dev/null
           mkdir -p ~/b && tar -xf ~/blender.tar.xz -C ~/b --strip-components=1; echo "$HOME/b" >> "$GITHUB_PATH"
         fi
-        pip install -q numpy scipy pillow $([ "$W" = true ] && echo faster-whisper)
+        pip install -q numpy scipy pillow $([ "$W" = true ] && echo 'faster-whisper av<18')
         if [ "$N" = true ]; then (cd film/code && npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure >/dev/null); fi
         wait || { tail -5 /tmp/apt.log; exit 1; }

@@ -200,6 +200,17 @@ def pack(i):
     sh("tar", "czf", ROOT / "story.tgz", *mine(i), cwd=FILM); rclone("copyto", ROOT / "story.tgz", f"{WORK}/{i}/story.tgz")
 
 
+def broken(i):
+    """Deletes the scene list and sound files that are not JSON, so that the build writes them again (1 Jan 2027: one such file
+    crashed every run of its film). Returns their names."""
+    out = []
+    for p in [FILM / f"3D-leg/films/{i}.json", *(FILM / "3D-leg/sound").glob(f"{i}*.json")]:
+        if p.exists():
+            try: json.loads(p.read_text(encoding="utf-8"))
+            except ValueError as e: log(f"{p.name} is broken ({e}): it will be written again"); p.unlink(); out.append(p.name)
+    return out
+
+
 def checks(i, build=True):
     f = FILM / f"3D-leg/films/{i}.json"
     if not f.exists(): return [f"3D-leg/films/{i}.json is missing"]
@@ -410,12 +421,15 @@ THE TOOLKIT IT USES (do not change it):
 
 def build(s):
     i, b = s["id"], s.setdefault("build", {"rounds": 0, "fixes": 0, "faults": []}); total = desk(s); note = "\n\nThe text calls it the working folder: it is the folder you are in."
+    if broken(i): b["open"] = True
     if not (FILM / f"3D-leg/films/{i}.json").exists() or b.get("open"):
         s["status"], b["open"] = "building", True; save(s); more = " Part of the work is there already from an earlier session: look at the files s_" + i + "_*.py and carry on." if mine(i) and list((FILM / "3D-leg/blender").glob(f"s_{i}_*.py")) else ""
         tb.claude(prompt("build", id=i, total=total) + note + more, min(170, left() / 60 - 40), tools=BUILD_TOOLS, cwd=FILM); pack(i)
         if not (FILM / f"3D-leg/films/{i}.json").exists(): raise Limit("the scenes are not finished yet, the next run carries on")
+        if broken(i): b["open"] = True; save(s); pack(i); raise Limit("a scene list or sound file came out broken, the next run writes it again")
         b["open"] = False; save(s)
     while True:
+        if broken(i): b["open"] = True; save(s); pack(i); raise Limit("a scene list or sound file is broken, the next run writes it again")
         log("now: scenes Checking that every scene builds"); bad = checks(i)
         if bad: faults = ["The checks fail:\n" + "\n".join(bad)]
         elif b.get("fix_first") and b["faults"]: faults = b["faults"]

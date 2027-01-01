@@ -83,12 +83,16 @@ def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
     it and only a failure costs another request. A task that searches the web gets Wikipedia notes first (one request).
     The name stays `claude` because wb3d/make.py calls it; `minutes` is kept for those calls and no longer used."""
     import llm
+    made = {f: f.read_bytes() for n in ("timeline.ts", "captions.ts", "voice.key") for f in CODE.glob(f"src/videos/*/{n}")} if Path(cwd) == CODE else {}
     try:
         return llm.work(prompt, cwd, role="code" if Path(cwd) != ROOT else "write", gemini_first=Path(cwd) == CODE,   # scene building
                          research_first="WebSearch" in tools,
                         check=check, rounds=rounds)
     except llm.Unavailable as e:
         raise Limit(str(e)) from e
+    finally:
+        for f, b in made.items():   # generated from the voice: an answer that rewrote one broke every later run (1 Jan 2027)
+            f.write_bytes(b)
 
 
 # ---------------------------------------------------------------- cues: one scene source for two voices
@@ -164,7 +168,10 @@ def voice(s, lang):
     vid, code = VOICE[lang]; key = hashlib.sha1((vid + spoken).encode()).hexdigest()[:10]
     mp3, far = pub / "voice.mp3", f"{DRIVE}/_work/{i}/voice.{lang}.{key}.mp3"
     if (st / "timeline.ts").exists() and (st / "voice.key").exists() and (st / "voice.key").read_text() == key:
-        return
+        try:
+            tl(st); return
+        except (ValueError, AttributeError) as e:   # a broken timeline is made again from the kept voice
+            log(f"voice {lang}: timeline.ts is broken ({e}), making it again")
     mp3.unlink(missing_ok=True); rclone("copyto", far, mp3, check=False)
     if not mp3.exists():
         from aiawaaz_tts import synth_mcp
@@ -339,8 +346,8 @@ def build(s):
     while True:
         try:
             cues(i); bad = checks(i)
-        except SystemExit as e:
-            bad = [str(e)]
+        except (SystemExit, ValueError, KeyError, OSError) as e:   # a file the model wrote can be broken: that is a fault to repair
+            bad = [str(e) or type(e).__name__]
         if bad:
             faults = ["The engine's checks fail:\n" + "\n".join(bad)] + (b["faults"] if b.get("fix_first") and not str(b["faults"][:1]).startswith("[\"The engine's") else [])
         elif b["faults"] and b.get("fix_first"):
