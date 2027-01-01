@@ -207,7 +207,7 @@
    "offset": 0.3
   }
  },
- "updated": "2027-01-01T04:16:30Z",
+ "updated": "2027-01-01T06:08:05Z",
  "judge": {
   "hook": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
   "score": 92,
@@ -254,8 +254,11 @@
  "seconds": 64.27,
  "build": {
   "rounds": 0,
-  "fixes": 0,
-  "faults": [],
-  "open": false
+  "fixes": 6,
+  "faults": [
+   "The checks fail:\ntowercrane.json: no sound 'clatter'\ntowercrane.json: no sound 'clatter'\ntowercrane.json: no sound 'creak'\ntowercrane.json: no sound 'creak'\ntowercrane.json: no sound 'creak'"
+  ],
+  "open": false,
+  "fix_first": true
  }
 }
