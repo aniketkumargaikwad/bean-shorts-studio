@@ -1,7 +1,7 @@
 {
  "id": "cutrope",
  "order": 16,
- "status": "building",
+ "status": "voiced",
  "series": "world",
  "topic": "He orders them to cut the rope of his own lift",
  "why": "Everyone uses lifts. Ordering the rope cut looks suicidal in the first second, and the safety brake that catches the car is a single mechanism anybody can see. The 1854 demonstration is a famous, verifiable event.",
@@ -148,7 +148,7 @@
   "comment": "Jim climbed 20 flights while Tim rode the brake 😅 Would you have stayed on the platform or taken the stairs? Subscribe for more mad ideas that turned out to be brilliant 🛗"
  },
  "listened": "2027-01-01T02:07:01Z",
- "updated": "2027-01-01T05:52:51Z",
+ "updated": "2027-01-01T06:14:49Z",
  "scores": {
   "en": {
    "overall": 84,
@@ -282,9 +282,8 @@
  "build": {
   "rounds": 0,
   "faults": [
-   "The engine's checks fail:\ngates en: k')\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/videos/cutrope_en/takes.ts:26:10)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/videos/cutrope_en/takes.ts:133:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:17:51)\n\nNode.js v22.24.0\n\ncheck_cuts en: (node:6909) [THREE_CJS_DEPRECATED] DeprecationWarning: `require(\"three\")` is deprecated and will be removed.\nReplace `const THREE = require(\"three\")` with `import * as THREE from \"three\"`.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts:5\n  for (let f = 0; f < TOTAL; f++) { const a = shotAt(f).name, b = w.shotOf(f / 30); if (a !== b) bad.push(`${f}: stage ${a}, set ${b}`); }\n                                                                    ^\n\nTypeError: w.shotOf is not a function\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts:5:69)\n\nNode.js v22.24.0\n"
+   "The engine's checks fail:\ngates en: k')\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/videos/cutrope_en/takes.ts:26:10)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/videos/cutrope_en/takes.ts:133:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/camera/camera.ts:17:51)\n\nNode.js v22.24.0\n\ncheck_cuts en: (node:4631) [THREE_CJS_DEPRECATED] DeprecationWarning: `require(\"three\")` is deprecated and will be removed.\nReplace `const THREE = require(\"three\")` with `import * as THREE from \"three\"`.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts:5\n  for (let f = 0; f < TOTAL; f++) { const a = shotAt(f).name, b = w.shotOf(f / 30); if (a !== b) bad.push(`${f}: stage ${a}, set ${b}`); }\n                                                                    ^\n\nTypeError: w.shotOf is not a function\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts:5:69)\n\nNode.js v22.24.0\n"
   ],
-  "fix_first": true,
-  "fixes": 1
+  "fix_first": true
  }
 }
