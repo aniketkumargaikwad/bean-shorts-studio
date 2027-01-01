@@ -19,7 +19,7 @@
  ],
  "hi": {
   "title": "बरफ़ निकालने के लिए हथौड़ा मारा, और दाँत ही टूट गए 🧊",
-  "title_gloss": "You smashed a hammer for ice and teeth broke.",
+  "title_gloss": "You swung a hammer to get ice, and your teeth shattered.",
   "pick": 0,
   "reveal": "flexible Ice Cube Tray",
   "sounds": {
@@ -43,90 +43,90 @@
   },
   "hooks": [
    {
-    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
-    "gloss": "You swung a heavy hammer to break ice, and it shattered Ramesh's teeth.",
+    "text": "आपने बरफ़ निकालने के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
+    "gloss": "You swung a heavy hammer to crush frozen ice, accidentally shattering Ramesh's front teeth into bloody pieces!",
     "picture": "Hero swings a steel hammer at a bowl of ice; it slips and hits Ramesh in the mouth.",
     "face": "Ramesh screaming with blood and broken teeth flying; Hero looking terrified",
     "thing": "steel hammer and shattered teeth",
     "sound": "loud bone crunch"
    },
    {
-    "text": "आपने बरफ़ के लिए ज़ोर से मुक्का मारा, और आपकी कलाई की हड्डी ही टूट गई।",
-    "gloss": "You punched the frozen ice with full force, shattering your wrist bone instantly.",
-    "picture": "Hero punches a solid block of ice inside a bowl; his wrist snaps visibly.",
-    "face": "Hero screaming in silent agony with a swollen wrist",
-    "thing": "shattered wrist and frozen bowl",
-    "sound": "loud bone snap"
+    "text": "आपने बरफ़ निकालने के लिए कटोरा पटका, और किचन की टाइल टूट गई।",
+    "gloss": "You slammed a frozen metal bowl to release ice, instantly shattering the expensive marble kitchen floor!",
+    "picture": "Hero slams a heavy bowl on the floor; the marble tile cracks into many pieces.",
+    "face": "Hero looking at the ruined floor in horror",
+    "thing": "shattered marble tile",
+    "sound": "loud stone crack"
    },
    {
-    "text": "आपने बरफ़ के लिए चाकू चलाया, और वो आपके हाथ के पार हो गया।",
-    "gloss": "You used a sharp knife to chip ice, and it pierced through your hand.",
-    "picture": "Hero stabs a knife into a bowl of ice; the blade slips and goes through his palm.",
-    "face": "Hero staring at the knife through his hand in shock",
-    "thing": "knife piercing through palm",
-    "sound": "fleshy slice"
-   },
-   {
-    "text": "आपने बरफ़ के लिए कटोरा पटका, और आपके पैर का अँगूठा कुचल गया।",
-    "gloss": "You slammed a heavy bowl to break ice, crushing your big toe into a pulp.",
-    "picture": "Hero drops a frozen metal bowl from high up; it lands directly on his bare big toe.",
-    "face": "Hero face turning blue with extreme pain",
-    "thing": "heavy metal bowl and crushed toe",
-    "sound": "heavy thud"
-   },
-   {
-    "text": "आपने बरफ़ पर गरम पानी डाला, और उबलती भाप से आपका चेहरा जल गया।",
-    "gloss": "You poured boiling water on ice, and the scalding steam burnt your face.",
+    "text": "आपने बरफ़ पर उबलता पानी डाला, और भाप से आपका चेहरा जल गया।",
+    "gloss": "You poured boiling water on frozen ice, causing a violent steam explosion that severely burnt your face!",
     "picture": "Hero pours steaming water from a kettle; a huge cloud of hot steam hits his face.",
     "face": "Hero with a red blistered face gasping",
     "thing": "scalding kettle and hot steam",
     "sound": "violent steam hiss"
    },
    {
-    "text": "आपने बरफ़ निकालने को ज़ोर लगाया, और फ़्रीज़र का दरवाज़ा ही उखड़ गया।",
-    "gloss": "You pulled the stuck ice with force, and the freezer door ripped off.",
-    "picture": "Hero pulls a stuck bowl with both feet against the fridge; the door snaps off.",
-    "face": "Hero falling backward holding the detached freezer door",
-    "thing": "ripped freezer door",
-    "sound": "metal snapping"
+    "text": "आपने बरफ़ के लिए चाकू चलाया, और वो आपकी हथेली में आर-पार हो गया।",
+    "gloss": "You stabbed a sharp knife to chip ice, piercing straight through your open palm!",
+    "picture": "Hero stabs a knife into a bowl of ice; the blade slips and goes through his palm.",
+    "face": "Hero staring at the knife through his hand in shock",
+    "thing": "knife piercing through palm",
+    "sound": "fleshy slice"
+   },
+   {
+    "text": "आपने जमी हुई बरफ़ को ज़ोर से खींचा, और आपकी कलाई टूट गई।",
+    "gloss": "You yanked a stuck ice tray with full force, snapping your wrist bone instantly!",
+    "picture": "Hero pulls a stuck bowl; his wrist snaps visibly.",
+    "face": "Hero screaming in silent agony with a swollen wrist",
+    "thing": "shattered wrist and frozen bowl",
+    "sound": "loud bone snap"
    },
    {
     "text": "आपने बरफ़ के लिए पेचकस मारा, और वो रमेश की हथेली में घुस गया।",
-    "gloss": "You hit a screwdriver for ice, and it stabbed straight into Ramesh's palm.",
+    "gloss": "You struck a sharp screwdriver to pry ice, stabbing straight into Ramesh's open palm!",
     "picture": "Hero strikes a screwdriver with a mallet; it slips and stabs Ramesh's open hand.",
     "face": "Ramesh looking at the screwdriver in his palm with terror",
     "thing": "screwdriver stabbing hand",
     "sound": "sharp puncture"
    },
    {
-    "text": "आपने बरफ़ के लिए कटोरा पटका, और किचन की कीमती टाइल टूट गई।",
-    "gloss": "You slammed the heavy bowl for ice, and the expensive kitchen tile shattered.",
-    "picture": "Hero slams a frozen steel bowl on the floor; the marble tile cracks into many pieces.",
-    "face": "Hero looking at the ruined floor in horror",
-    "thing": "shattered marble tile",
-    "sound": "loud stone crack"
+    "text": "आपने बरफ़ के लिए कटोरा पटका, और आपके पैर का अँगूठा कुचल गया।",
+    "gloss": "You dropped a heavy frozen bowl to break ice, crushing your big toe into a pulp!",
+    "picture": "Hero drops a frozen metal bowl from high up; it lands directly on his bare big toe.",
+    "face": "Hero face turning blue with extreme pain",
+    "thing": "heavy metal bowl and crushed toe",
+    "sound": "heavy thud"
    },
    {
-    "text": "आपने जमी हुई बरफ़ को खींचा, और आपके कंधे की हड्डी खिसक गई।",
-    "gloss": "You pulled the frozen ice with force, and your shoulder joint dislocated painfully.",
-    "picture": "Hero pulls a stuck bowl; his shoulder joint pops out with a visible bulge.",
-    "face": "Hero collapsing to the floor in extreme pain",
-    "thing": "dislocated shoulder joint",
-    "sound": "loud joint pop"
+    "text": "आपने बरफ़ के लिए ज़ोर लगाया, और फ़्रीज़र का दरवाज़ा उखड़ गया।",
+    "gloss": "You pulled a frozen ice bowl violently, ripping the entire freezer door off its hinges!",
+    "picture": "Hero pulls a stuck bowl with both feet against the fridge; the door snaps off.",
+    "face": "Hero falling backward holding the detached freezer door",
+    "thing": "ripped freezer door",
+    "sound": "metal snapping"
    },
    {
-    "text": "आपने बरफ़ के लिए कुल्हाड़ी मारी, और किचन का भारी पत्थर ही टूट गया।",
-    "gloss": "You swung a sharp axe for ice, and the heavy kitchen marble stone split.",
+    "text": "आपने बरफ़ के लिए कुल्हाड़ी मारी, और किचन का पत्थर टूट गया।",
+    "gloss": "You swung a sharp axe to chop ice, splitting the granite kitchen counter completely in half!",
     "picture": "Hero swings an axe at ice on the counter; the blade splits the granite slab in half.",
     "face": "Hero staring at the split kitchen counter",
     "thing": "split granite counter",
     "sound": "loud stone split"
+   },
+   {
+    "text": "आपने बरफ़ का कटोरा पटका, और रमेश की आँख में काँच घुस गया।",
+    "gloss": "You smashed a frozen glass bowl to free ice, sending sharp glass shards into Ramesh's eye!",
+    "picture": "Hero slams a frozen glass bowl; it explodes into flying shards hitting Ramesh near the eye.",
+    "face": "Ramesh clutching his eye in horror; Hero terrified",
+    "thing": "exploding glass shards and injured eye",
+    "sound": "shattering glass explosion"
    }
   ],
   "lines": [
    {
     "shot": "hook",
-    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
+    "text": "आपने बरफ़ निकालने के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
     "see": "Hero swings a heavy steel hammer at a bowl of ice; it slips and hits Ramesh in the mouth."
    },
    {
@@ -204,12 +204,12 @@
    "hindi facts",
    "whats beyond 3d"
   ],
-  "comment": "आपके घर में बरफ़ वाली ट्रे किस चीज़ की है? rubber की या plastic की? रोज़ ऐसी एक मज़ेदार 3D कहानी के लिए subscribe कर लीजिए।",
+  "comment": "आपके घर में बरफ़ वाली ट्रे किस चीज़ की है, rubber की या plastic की? रोज़ ऐसी एक मज़ेदार 3D कहानी के लिए subscribe कर लीजिए।",
   "thumb": {
    "shot": "hook",
    "offset": 0.4
   }
  },
  "lane": "a",
- "updated": "2027-01-01T14:43:21Z"
+ "updated": "2027-01-01T16:25:21Z"
 }
