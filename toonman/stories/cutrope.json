@@ -1,0 +1,282 @@
+{
+ "id": "cutrope",
+ "order": 16,
+ "status": "scripted",
+ "series": "world",
+ "topic": "He orders them to cut the rope of his own lift",
+ "why": "Everyone uses lifts. Ordering the rope cut looks suicidal in the first second, and the safety brake that catches the car is a single mechanism anybody can see. The 1854 demonstration is a famous, verifiable event.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Elisha_Otis",
+  "https://en.wikipedia.org/wiki/Elevator#Safety_brake",
+  "https://www.otis.com/en-us/about-us/history"
+ ],
+ "facts": [
+  "Elisha Otis invented the safety brake in 1852 and demonstrated it at the 1854 New York World's Fair by standing on a platform and ordering the hoisting rope cut (Wikipedia, Otis history).",
+  "The brake uses a spring-loaded pawl that engages with teeth on the guide rails the instant the rope goes slack, locking the car in place (Wikipedia, Elevator safety brake).",
+  "Before this, rope failures caused fatal falls; the brake made passenger lifts practical and enabled tall buildings (Wikipedia).",
+  "The demonstration was repeated every hour during the fair; crowds saw the platform drop a few centimetres then stop (Otis history).",
+  "Tim and Jim are invented for this story. The 1854 demonstration and the brake mechanism are real."
+ ],
+ "en": {
+  "title": "Why He Cut the Rope of His Own Lift 🛗",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Tim ordered his own lift rope cut. Jim thought him mad.",
+    "screen": "CUT THE ROPE",
+    "picture": "Tim stands calm on a wooden platform high in an iron shaft and nods; an assistant swings an axe at the thick hemp rope right at the lens; Jim, in a bowler hat, flinches below with his hands over his eyes.",
+    "sound": "axe swing and rope snap"
+   },
+   {
+    "text": "Tim told his assistant to chop the lift rope. Jim said no.",
+    "screen": "STOP HIM",
+    "picture": "The assistant swings the axe at the thick rope right at the lens; Jim's hand clamps the assistant's wrist while Tim stands still on the platform.",
+    "sound": "axe whoosh and clamp"
+   },
+   {
+    "text": "Tim stood on his lift and nodded at the axe. Jim covered his eyes.",
+    "screen": "HE DID IT",
+    "picture": "Tim brings the axe down on the rope at the lens; the rope parts with a crack and the platform drops a hand's breadth; Jim's mouth hangs open.",
+    "sound": "axe crack and metal clang"
+   },
+   {
+    "text": "Tim bet his life on a spring. Jim bet on the stairs.",
+    "screen": "A SPRING?",
+    "picture": "Tim taps a curved steel spring on the platform frame at the lens; Jim points at a stone staircase winding up the shaft.",
+    "sound": "spring twang"
+   },
+   {
+    "text": "Tim cut the rope holding up his own lift. Jim counted the floors.",
+    "screen": "20 FLOORS",
+    "picture": "The rope snaps at the lens, the platform falls, numbered floor markers blur past; Jim's eyes track each number.",
+    "sound": "rope snap and rush"
+   },
+   {
+    "text": "Tim stepped onto his lift and ordered the rope cut. Jim begged him to stop.",
+    "screen": "STOP HIM",
+    "picture": "Tim stands calm as the assistant raises the axe at the thick rope right at the lens; Jim below grabs the assistant's arm.",
+    "sound": "axe lift and gasp"
+   },
+   {
+    "text": "Tim trusted a spring. Jim trusted stone steps.",
+    "screen": "SPRING OR STAIRS",
+    "picture": "Tim pats the steel spring beside the platform at the lens; Jim puts a foot on a stone stair.",
+    "sound": "footstep and twang"
+   },
+   {
+    "text": "Tim's lift rose twenty floors on one rope. Tim ordered it cut.",
+    "screen": "ONE ROPE",
+    "picture": "Tim stands on the platform high in the glass shaft, the single rope beside him at the lens, and nods to the assistant with the axe.",
+    "sound": "rope creak and axe swing"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Tim ordered his own lift rope cut. Jim thought him mad.",
+    "see": "1854 exhibition hall. A wooden platform rises in an open iron shaft. Tim, in a frock coat, stands on the platform and nods to an assistant with an axe. The axe swings at the thick hemp rope right at the lens. Jim, in a bowler hat, flinches below, hands over his eyes."
+   },
+   {
+    "shot": "rival",
+    "text": "Jim marched up the stone stairs instead.",
+    "see": "Jim marches up a stone spiral staircase beside the shaft, counting steps. Tim's platform is already level with the second floor."
+   },
+   {
+    "shot": "snap",
+    "text": "The axe chopped the rope, and Tim's platform dropped.",
+    "see": "The axe severs the rope at the lens. The platform falls a hand's breadth, then stops with a sharp metal clang. Tim does not bend his knees."
+   },
+   {
+    "shot": "reason",
+    "text": "The rope went slack, and steel teeth bit the guide rails — the brake Otis invented.",
+    "see": "Inside the shaft, a spring-loaded pawl on the platform snaps into the toothed guide rail. The teeth mesh and the platform hangs fast."
+   },
+   {
+    "shot": "compare",
+    "text": "Ever yanked a bike handbrake? The pads grab the rim and stop the wheel.",
+    "see": "Jim, at the top of the stairs, mimes squeezing a bicycle handbrake. A ghost bike wheel spins, the pads clamp, the wheel halts."
+   },
+   {
+    "shot": "proof",
+    "text": "Otis showed this brake every hour at the 1854 World's Fair.",
+    "see": "A crowd watches in the exhibition hall. The platform drops, locks, and the crowd murmurs. A banner reads OTIS SAFETY BRAKE."
+   },
+   {
+    "shot": "safe",
+    "text": "Tim stepped off calm. Jim's legs shook from twenty flights.",
+    "see": "Tim steps onto the second-floor landing and straightens his coat. Jim arrives moments later, leaning on the banister, knees wobbling."
+   },
+   {
+    "shot": "joke",
+    "text": "Jim took the first stair, just in case.",
+    "see": "Jim approaches one step up to a doorway, pauses, grabs the handrail and hauls himself up with a grunt."
+   },
+   {
+    "shot": "loop",
+    "text": "When the next rope frayed, Tim reached for the axe...",
+    "see": "Tim examines a frayed rope on a new platform, nods to the assistant, who raises the axe exactly as in the first picture."
+   }
+  ],
+  "description": "Ordering the rope of your own lift cut looks like suicide. In 1854 Elisha Otis did exactly that to prove his safety brake.\n\nThe brake is a spring-loaded pawl that snaps into the guide rails the moment the rope goes slack. It made passenger lifts safe and skyscrapers possible.\n\nTim and Jim are invented. The 1854 demonstration and the brake mechanism are real.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#engineering",
+   "#history"
+  ],
+  "tags": [
+   "why did elisha otis cut the rope",
+   "otis safety brake",
+   "how elevator brakes work",
+   "elevator history",
+   "world's fair 1854",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "joke"
+  },
+  "cast": [
+   "Tim",
+   "Jim"
+  ],
+  "roles": {
+   "Tim": "the calm inventor on the platform, demonstrating his brake",
+   "Jim": "the sceptical colleague who chooses the stairs"
+  },
+  "comment": "Jim climbed 20 flights while Tim rode the brake 😅 Would you have stayed on the platform or taken the stairs? Subscribe for more mad ideas that turned out to be brilliant 🛗"
+ },
+ "listened": "2027-01-01T02:07:01Z",
+ "updated": "2027-01-01T02:07:01Z",
+ "scores": {
+  "en": {
+   "overall": 84,
+   "pass": true,
+   "under": [],
+   "hook": "Tim ordered his own lift rope cut. Jim thought him mad.",
+   "parts": {
+    "hook": {
+     "score": 45
+    },
+    "opening": {
+     "score": 100,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": true,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 100,
+     "seconds": 32.2,
+     "issues": []
+    },
+    "title": {
+     "score": 90,
+     "issues": [
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 58,
+     "note": "REVIEW"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "Tim's lift rose twenty floors on one rope. Tim ordered it cut.",
+     "gloss": null,
+     "score": 48,
+     "yt": 34,
+     "ig": 61,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim ordered his own lift rope cut. Jim thought him mad.",
+     "gloss": null,
+     "score": 45,
+     "yt": 34,
+     "ig": 56,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "Tim cut the rope holding up his own lift. Jim counted the floors.",
+     "gloss": null,
+     "score": 45,
+     "yt": 34,
+     "ig": 57,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim stepped onto his lift and ordered the rope cut. Jim begged him to stop.",
+     "gloss": null,
+     "score": 44,
+     "yt": 38,
+     "ig": 51,
+     "weakest": "curiosity",
+     "picked": false
+    },
+    {
+     "text": "Tim told his assistant to chop the lift rope. Jim said no.",
+     "gloss": null,
+     "score": 43,
+     "yt": 34,
+     "ig": 52,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim bet his life on a spring. Jim bet on the stairs.",
+     "gloss": null,
+     "score": 37,
+     "yt": 34,
+     "ig": 39,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim trusted a spring. Jim trusted stone steps.",
+     "gloss": null,
+     "score": 36,
+     "yt": 33,
+     "ig": 39,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "Tim stood on his lift and nodded at the axe. Jim covered his eyes.",
+     "gloss": null,
+     "score": 35,
+     "yt": 34,
+     "ig": 35,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
