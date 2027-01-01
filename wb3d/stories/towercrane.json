@@ -207,7 +207,7 @@
    "offset": 0.3
   }
  },
- "updated": "2026-12-31T23:04:29Z",
+ "updated": "2027-01-01T00:29:47Z",
  "judge": {
   "hook": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
   "score": 92,
@@ -256,6 +256,6 @@
   "rounds": 0,
   "fixes": 0,
   "faults": [],
-  "open": true
+  "open": false
  }
 }
