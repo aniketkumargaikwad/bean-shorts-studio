@@ -4,188 +4,188 @@
  "status": "scripted",
  "shape": "wrong_use",
  "topic": "You smash a frozen steel bowl of ice in summer heat and ice hits Ramesh's mouth, floor tiles crack and hot water burns you, until a flexible tray twists cubes out",
- "why": "The trouble is seen without sound in one second: a hammer smashing ice and hitting a friend's face. Every Indian home uses this tray, and the story of ice flaking off rubber boots is the kind of 'did you know' fact that earns shares. The 'wrong use' of a hammer on a kitchen bowl and the floor tile fail keep the visual action high.",
- "evidence": "From wb3d/LEARNINGS.md (read on YouTube 27 Dec 2026): Ice Cube Tray 1.3 M views. No Hindi Short on the Copeman story was seen. The place is open.",
+ "why": "Relatable kitchen disaster followed by a surprising 'did you know' fact about rubber boots. High visual action with the floor tile and hot water fail.",
+ "evidence": "From wb3d/LEARNINGS.md (read on YouTube 27 Dec 2026): Ice Cube Tray 1.3 M views. No Hindi Short on the Copeman story was seen.",
  "sources": [
   "https://en.wikipedia.org/wiki/Lloyd_Groff_Copeman",
-  "https://www.nytimes.com/1993/03/30/science/who-made-that-ice-cube-tray.html",
-  "https://patentimages.storage.googleapis.com/0f/c6/35/975d0f622955f2/US1871957.pdf"
+  "https://www.nytimes.com/1993/03/30/science/who-made-that-ice-cube-tray.html"
  ],
  "facts": [
   "Lloyd Groff Copeman developed the flexible rubber ice tray in 1928 (patent granted 1932)",
-  "He got the idea while collecting maple sap in the woods, noticing how ice and slush flaked off his flexible rubber boots when he kicked them",
+  "He got the idea while collecting maple sap in the woods, noticing how ice flaked off his flexible rubber boots",
   "Early metal trays froze the ice so tightly that users had to run hot water over them, often melting the ice itself",
   "Copeman earned millions in royalties from this invention during the mid-20th century",
   "Our story: summer heat, Ramesh's mouth, hammer, steel bowl, floor tiles, and hot water"
  ],
  "hi": {
-  "title": "बरफ़ के लिए हथौड़ा चलाया, और रमेश का मुँह फूट गया 🧊",
-  "title_gloss": "You used a hammer for ice, and Ramesh's mouth got smashed",
+  "title": "बरफ़ निकालने के लिए हथौड़ा मारा, और दाँत ही टूट गए 🧊",
+  "title_gloss": "You smashed a hammer for ice and teeth broke.",
   "pick": 0,
   "reveal": "flexible Ice Cube Tray",
   "sounds": {
+   "summer": "समर",
+   "steel": "स्टील",
+   "marble": "मार्बल",
+   "kettle": "केटल",
+   "forest": "फ़ॉरेस्ट",
+   "rubber": "रबड़",
+   "boots": "बूट्स",
+   "logic": "लॉजिक",
    "flexible": "फ्लेक्सिबल",
    "Ice": "आइस",
    "Cube": "क्यूब",
    "Tray": "ट्रे",
-   "kettle": "केटल",
-   "rubber": "रबड़",
-   "boots": "बूट्स",
-   "logic": "लॉजिक",
-   "factory": "फैक्ट्री",
    "idea": "आईडिया",
-   "steel": "स्टील"
+   "royalty": "रॉयल्टी",
+   "Lloyd": "लॉयड",
+   "Groff": "ग्रॉफ",
+   "Copeman": "कोपमैन"
   },
   "hooks": [
    {
-    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और सीधे रमेश का मुँह फूट गया।",
-    "gloss": "You hit with a hammer for ice, and Ramesh's mouth got smashed directly.",
-    "picture": "Hero swings a heavy hammer; it misses the bowl and smashes into Ramesh's mouth; teeth fly.",
-    "face": "Ramesh, screaming in agony; hero, terrified",
-    "thing": "hammer and bloody mouth",
-    "sound": "crunching bone"
+    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
+    "gloss": "You swung a heavy hammer to break ice, and it shattered Ramesh's teeth.",
+    "picture": "Hero swings a steel hammer at a bowl of ice; it slips and hits Ramesh in the mouth.",
+    "face": "Ramesh screaming with blood and broken teeth flying; Hero looking terrified",
+    "thing": "steel hammer and shattered teeth",
+    "sound": "loud bone crunch"
    },
    {
-    "text": "आपने बरफ़ के लिए ज़ोर से मुक्का मारा, और आपके हाथ की हड्डी ही चटक गई।",
-    "gloss": "You punched hard for ice, and your hand bone itself cracked.",
-    "picture": "Hero punches a frozen bowl with his fist; we hear a snap and his knuckles turn purple.",
-    "face": "the hero, silent scream of pain",
-    "thing": "swollen fist and frozen bowl",
-    "sound": "bone snap"
+    "text": "आपने बरफ़ के लिए ज़ोर से मुक्का मारा, और आपकी कलाई की हड्डी ही टूट गई।",
+    "gloss": "You punched the frozen ice with full force, shattering your wrist bone instantly.",
+    "picture": "Hero punches a solid block of ice inside a bowl; his wrist snaps visibly.",
+    "face": "Hero screaming in silent agony with a swollen wrist",
+    "thing": "shattered wrist and frozen bowl",
+    "sound": "loud bone snap"
    },
    {
-    "text": "आपने बरफ़ के लिए चाकू चलाया, और वो सीधे रमेश की हथेली के पार हो गया।",
-    "gloss": "You used a knife for ice, and it went straight through Ramesh's palm.",
-    "picture": "Hero stabs a knife into a bowl of ice; the blade slips and pierces Ramesh's hand on the table.",
-    "face": "Ramesh, looking at the knife in shock; hero, frozen",
-    "thing": "knife through the hand",
+    "text": "आपने बरफ़ के लिए चाकू चलाया, और वो आपके हाथ के पार हो गया।",
+    "gloss": "You used a sharp knife to chip ice, and it pierced through your hand.",
+    "picture": "Hero stabs a knife into a bowl of ice; the blade slips and goes through his palm.",
+    "face": "Hero staring at the knife through his hand in shock",
+    "thing": "knife piercing through palm",
     "sound": "fleshy slice"
    },
    {
-    "text": "आपने बरफ़ के लिए कटोरा पटका, और आपके पैर का अँगूठा ही कुचल गया।",
-    "gloss": "You slammed the bowl for ice, and your toe itself got crushed.",
-    "picture": "Hero drops a heavy frozen bowl to break the ice; it lands directly on his bare big toe.",
-    "face": "the hero, face turning blue",
-    "thing": "bowl on the smashed toe",
+    "text": "आपने बरफ़ के लिए कटोरा पटका, और आपके पैर का अँगूठा कुचल गया।",
+    "gloss": "You slammed a heavy bowl to break ice, crushing your big toe into a pulp.",
+    "picture": "Hero drops a frozen metal bowl from high up; it lands directly on his bare big toe.",
+    "face": "Hero face turning blue with extreme pain",
+    "thing": "heavy metal bowl and crushed toe",
     "sound": "heavy thud"
    },
    {
-    "text": "आपने जमी हुई बरफ़ को ज़ोर से खींचा, और फ्रिज का हैंडल ही हाथ में आ गया।",
-    "gloss": "You pulled the frozen ice hard, and the fridge handle itself came off in your hand.",
-    "picture": "Hero pulls a stuck tray inside the freezer with both feet on the door; the handle snaps off.",
-    "face": "the hero, falling backwards with the handle",
-    "thing": "broken fridge handle",
+    "text": "आपने बरफ़ पर गरम पानी डाला, और उबलती भाप से आपका चेहरा जल गया।",
+    "gloss": "You poured boiling water on ice, and the scalding steam burnt your face.",
+    "picture": "Hero pours steaming water from a kettle; a huge cloud of hot steam hits his face.",
+    "face": "Hero with a red blistered face gasping",
+    "thing": "scalding kettle and hot steam",
+    "sound": "violent steam hiss"
+   },
+   {
+    "text": "आपने बरफ़ निकालने को ज़ोर लगाया, और फ़्रीज़र का दरवाज़ा ही उखड़ गया।",
+    "gloss": "You pulled the stuck ice with force, and the freezer door ripped off.",
+    "picture": "Hero pulls a stuck bowl with both feet against the fridge; the door snaps off.",
+    "face": "Hero falling backward holding the detached freezer door",
+    "thing": "ripped freezer door",
     "sound": "metal snapping"
    },
    {
-    "text": "आपने बरफ़ पर गरम पानी डाला, और भाप से आपका पूरा चेहरा ही जल गया।",
-    "gloss": "You poured hot water on ice, and your whole face got burned from the steam.",
-    "picture": "Hero pours boiling water into a frozen tray; a massive cloud of steam hits his face instantly.",
-    "face": "the hero, red face in pain",
-    "thing": "steaming kettle and face",
-    "sound": "loud hiss"
+    "text": "आपने बरफ़ के लिए पेचकस मारा, और वो रमेश की हथेली में घुस गया।",
+    "gloss": "You hit a screwdriver for ice, and it stabbed straight into Ramesh's palm.",
+    "picture": "Hero strikes a screwdriver with a mallet; it slips and stabs Ramesh's open hand.",
+    "face": "Ramesh looking at the screwdriver in his palm with terror",
+    "thing": "screwdriver stabbing hand",
+    "sound": "sharp puncture"
    },
    {
-    "text": "आपने बरफ़ के लिए पेचकस चलाया, और वो सीधे रमेश के कान के पास से निकला।",
-    "gloss": "You used a screwdriver for ice, and it went straight past Ramesh's ear.",
-    "picture": "Hero hits a screwdriver with a mallet; it slips and flies like a bullet past Ramesh's head.",
-    "face": "Ramesh, feeling the wind; hero, eyes wide",
-    "thing": "flying screwdriver",
-    "sound": "whistle"
+    "text": "आपने बरफ़ के लिए कटोरा पटका, और किचन की कीमती टाइल टूट गई।",
+    "gloss": "You slammed the heavy bowl for ice, and the expensive kitchen tile shattered.",
+    "picture": "Hero slams a frozen steel bowl on the floor; the marble tile cracks into many pieces.",
+    "face": "Hero looking at the ruined floor in horror",
+    "thing": "shattered marble tile",
+    "sound": "loud stone crack"
    },
    {
-    "text": "आपने बरफ़ को ज़ोर से झटका दिया, और आपके कंधे की हड्डी उतर गई।",
-    "gloss": "You jerked the ice hard, and your shoulder bone got dislocated.",
-    "picture": "Hero twists a giant frozen block; his shoulder pops out of place with a visible bulge.",
-    "face": "the hero, gasping for air",
-    "thing": "dislocated shoulder",
-    "sound": "joint pop"
+    "text": "आपने जमी हुई बरफ़ को खींचा, और आपके कंधे की हड्डी खिसक गई।",
+    "gloss": "You pulled the frozen ice with force, and your shoulder joint dislocated painfully.",
+    "picture": "Hero pulls a stuck bowl; his shoulder joint pops out with a visible bulge.",
+    "face": "Hero collapsing to the floor in extreme pain",
+    "thing": "dislocated shoulder joint",
+    "sound": "loud joint pop"
    },
    {
-    "text": "आपने जमी हुई बरफ़ पर कुल्हाड़ी चलाई, और किचन का कीमती ग्रेनाइट ही टूट गया।",
-    "gloss": "You used an axe on frozen ice, and the kitchen's expensive granite itself broke.",
-    "picture": "Hero swings an axe at a bowl on the counter; the axe cuts through and splits the stone counter.",
-    "face": "the hero, looking at the crack in horror",
+    "text": "आपने बरफ़ के लिए कुल्हाड़ी मारी, और किचन का भारी पत्थर ही टूट गया।",
+    "gloss": "You swung a sharp axe for ice, and the heavy kitchen marble stone split.",
+    "picture": "Hero swings an axe at ice on the counter; the blade splits the granite slab in half.",
+    "face": "Hero staring at the split kitchen counter",
     "thing": "split granite counter",
-    "sound": "stone cracking"
-   },
-   {
-    "text": "आपने बरफ़ निकालने को उसे दीवार पर मारा, और दीवार में बड़ा सा छेद हो गया।",
-    "gloss": "You hit it on the wall to get ice out, and a big hole appeared in the wall.",
-    "picture": "Hero slams a frozen tray against the kitchen wall; the tray stays whole but the wall collapses.",
-    "face": "the hero, staring at the hole into the next room",
-    "thing": "hole in the wall",
-    "sound": "wall crumbling"
+    "sound": "loud stone split"
    }
   ],
   "lines": [
    {
     "shot": "hook",
-    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और सीधे रमेश का मुँह फूट गया।",
-    "see": "Hero swings a heavy hammer; it misses the bowl and smashes into Ramesh's mouth; teeth fly."
+    "text": "आपने बरफ़ के लिए हथौड़ा मारा, और रमेश के दाँत टूट गए।",
+    "see": "Hero swings a heavy steel hammer at a bowl of ice; it slips and hits Ramesh in the mouth."
    },
    {
     "shot": "summer",
-    "text": "जून की गर्मी में रमेश को ठंडा पानी चाहिए था, पर बरफ़ steel के कटोरे से बाहर नहीं निकली।",
-    "see": "Hero wipes sweat, pulls a steel bowl from a freezer; ice is frozen solid inside."
+    "text": "भारी summer में रमेश को ठंडा पानी चाहिए था, पर बरफ़ steel के कटोरे में जम गई थी।",
+    "see": "Hero wipes sweat and pulls a frozen steel bowl from the freezer."
    },
    {
     "shot": "slam",
-    "text": "आपने उसे निकालने को ज़ोर से ज़मीन पर पटका।",
-    "see": "Hero lifts the bowl high above his head and slams it onto the kitchen floor."
+    "text": "आपने बरफ़ निकालने के लिए कटोरा ज़ोर से ज़मीन पर पटका।",
+    "see": "Hero lifts the heavy bowl high and slams it onto the kitchen floor."
    },
    {
     "shot": "crack",
-    "text": "बरफ़ तो नहीं निकली, पर आपके फ़र्श की कीमती टाइल ज़रूर चटक गई।",
-    "see": "Close up of a white marble tile shattering into pieces under the heavy steel bowl."
+    "text": "पर बरफ़ बाहर नहीं निकली, और किचन का महँगा marble टूट गया।",
+    "see": "Close up of the marble floor tile cracking into pieces under the bowl."
    },
    {
     "shot": "kettle",
-    "text": "आपने कटोरा ढीला करने को kettle से उबलता हुआ पानी डाला।",
-    "see": "Hero pours steaming water from a metal kettle over the bowl."
+    "text": "फिर आपने जमी हुई बरफ़ पर kettle से उबलता हुआ पानी डाल दिया।",
+    "see": "Hero pours steaming water from a metal kettle over the inverted bowl."
    },
    {
     "shot": "burn",
-    "text": "पर कटोरा इतना गरम हो गया कि आपके हाथ की खाल ही जल गई।",
-    "see": "Hero winces and drops the kettle; close up of a red burn on his palm."
+    "text": "गर्म steel से आपकी हथेली जल गई, और कटोरा आपके हाथ से छूट गया।",
+    "see": "Hero winces and drops the bowl; his palm shows a bright red burn mark."
    },
    {
     "shot": "melt",
-    "text": "और कटोरे के अंदर की सारी बरफ़ भी तुरंत पिघलकर पानी बन गई।",
-    "see": "Inside the bowl, the ice cubes shrink and turn into a puddle of warm water."
+    "text": "कटोरे की सारी बरफ़ पिघल गई, और रमेश को सिर्फ गर्म पानी मिला।",
+    "see": "Inside the bowl, ice cubes have melted into a puddle of warm water."
    },
    {
-    "shot": "woods",
-    "text": "फिर एक दिन आप बर्फ़ीले जंगल में चल रहे थे, और आपके rubber boots पर कीचड़ जम गया।",
-    "see": "Hero walks through deep snow in a forest, his thick yellow rubber boots covered in frozen mud."
+    "shot": "forest",
+    "text": "फिर 1928 में आप एक बर्फीले forest में चल रहे थे, और आपके rubber boots पर कीचड़ जम गया।",
+    "see": "Hero walks through deep snow in a forest; his yellow rubber boots are covered in frozen mud."
    },
    {
-    "shot": "boots_kick",
-    "text": "आपने अपने boots ज़ोर से पेड़ पर पटके, और जमी हुई बरफ़ तुरंत साफ़ होकर गिर गई।",
-    "see": "Hero kicks his heel against a thick tree trunk; a solid shell of ice flakes off the rubber instantly."
+    "shot": "boots",
+    "text": "आपने boots को एक पेड़ पर मारा, और जमी हुई बरफ़ तुरंत नीचे गिर गई।",
+    "see": "Hero kicks his heel against a tree; the frozen slush flakes off the rubber surface instantly."
    },
    {
-    "shot": "idea_insight",
-    "text": "आपने देखा कि rubber मुड़ता है, इसलिए बरफ़ उस पर अपनी पकड़ नहीं बना पाती।",
-    "see": "Hero bends a piece of rubber in his hands, watching how the surface stretches and rejects the ice."
-   },
-   {
-    "shot": "mold",
-    "text": "इसी logic से आपने factory में बरफ़ जमाने के लिए rubber का एक साँचा बनाया।",
-    "see": "In a 1920s factory, hero pours liquid rubber into a grid-shaped mold."
+    "shot": "idea",
+    "text": "आपने समझा कि rubber मुड़ता है, इसलिए बरफ़ उस पर चिपक नहीं पाती।",
+    "see": "Hero bends a piece of rubber, watching how ice cracks and falls off."
    },
    {
     "shot": "reveal",
-    "text": "यही आज की flexible Ice Cube Tray है, जिसे Lloyd Groff Copeman ने बनाया था।",
-    "see": "A vintage flexible rubber tray is twisted by hands, and perfect ice cubes fall out into a glass."
+    "text": "इसी logic से आपने पहली flexible Ice Cube Tray बनाई।",
+    "see": "Hands twist a flexible tray, dropping perfect ice cubes into a glass."
    },
    {
     "shot": "fact",
-    "text": "उनके इस मामूली idea ने उन्हें उस ज़माने में करोड़ों का मालिक बना दिया।",
-    "see": "A portrait of Lloyd Groff Copeman dissolves into a pile of gold coins and modern refrigerators."
+    "text": "Lloyd Groff Copeman के इस कमाल के idea ने उन्हें करोड़ों की royalty दिलाई।",
+    "see": "Portrait of Copeman with his patent drawings and stacks of royalty checks."
    }
   ],
-  "description": "भरी गर्मी में आपने बरफ़ निकालने को हथौड़ा चलाया, और रमेश का मुँह फूट गया। फिर rubber boots से वो आईडिया आया, जिसने आपकी fridge की ट्रे बदल दी।\nअसल में: Lloyd Groff Copeman ने 1928 में flexible ice tray बनाई।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
+  "description": "भारी summer में आपने बरफ़ के लिए हथौड़ा मारा, और रमेश के दाँत ही टूट गए। फिर rubber boots से वो आईडिया आया जिसने फ्रिज की ट्रे बदल दी।\nLloyd Groff Copeman ने 1928 में flexible ice tray बनाई।\nरोज़ दोपहर 2 बजे एक नई 3D कहानी। Subscribe कीजिए Whats Beyond 3D।",
   "hashtags": [
    "#shorts",
    "#3danimation",
@@ -202,15 +202,14 @@
    "kaise bana",
    "funny 3d story",
    "hindi facts",
-   "बरफ़ वाली ट्रे",
    "whats beyond 3d"
   ],
-  "comment": "हथौड़ा तो बच गया, पर रमेश अब भी डरता है 😂 आपके घर में बरफ़ वाली ट्रे किस चीज़ की है? रोज़ ऐसी एक मज़ेदार 3D कहानी के लिए subscribe कर लीजिए।",
+  "comment": "आपके घर में बरफ़ वाली ट्रे किस चीज़ की है? rubber की या plastic की? रोज़ ऐसी एक मज़ेदार 3D कहानी के लिए subscribe कर लीजिए।",
   "thumb": {
    "shot": "hook",
    "offset": 0.4
   }
  },
  "lane": "a",
- "updated": "2027-01-01T11:12:30Z"
+ "updated": "2027-01-01T14:43:21Z"
 }
