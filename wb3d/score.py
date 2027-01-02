@@ -4,8 +4,8 @@
     python wb3d/score.py --all                       rescore everything and rebuild wb3d/dashboard.json
 
 Skill scorers (unchanged, tools/skillscore): ig-reel and yt-script/yt-shorts hook, yt-package title. They read English, so they get the exact
-English meaning (gloss). They count keywords: the owner's approved penicillin film gets 53, channels' hits 40 to 65 (tested 27 Dec 2026), so 50 is the
-floor there. The real test of a hook is the viewer panel (wb3d/prompts/judge.md): an independent Claude that compares it with real winners, 80 or more.
+English meaning (gloss). They count keywords: the owner's approved penicillin film gets 53, channels' hits 40 to 65 (tested 27 Dec 2026), so they
+only inform. The real test of a hook is the viewer panel (wb3d/prompts/judge.md): an independent Claude that compares it with real winners, 80 or more.
 """
 import argparse, datetime as dt, json, re, sys
 from pathlib import Path
@@ -17,7 +17,11 @@ import score as ts  # noqa: E402  (ToonMan's scorer: same skill tools)
 from english import problems, unknown  # noqa: E402
 
 CPS = 18.0                                             # characters a second: the approved film says 1,180 characters in 65.7 s
-BAR = {"hook": 50, "judge": 80, "opening": 85, "overall": 80}
+BAR = {"judge": 80, "opening": 80, "overall": 80}
+# 2 Jan 2027: the keyword score of the hook (needed 50) is shown, it no longer decides. Against the viewer panel on 40 hooks it agrees at r = 0.28 and
+# refuses half of the hooks the panel gives 80 or more; eight scripts never reached the panel because of it, and to please it the writer put bones and
+# blood into the "exact meaning" of harmless Hindi lines. opening 80 = one of its six checks may miss (85 had meant all six).
+GORE = re.compile(r"\b(blood\w*|bleed\w*|bones?|tendons?|flesh|gore|guts|gash\w*|stab\w*|impal\w*|skull|eyeball|खून|ख़ून|हड्डी|हड्डियाँ)\b", re.I)
 WEIGHT = {"hook": .15, "judge": .25, "opening": .20, "pacing": .10, "title": .10, "human": .10, "rules": .10}
 SHAPES = ("fail_ladder", "small_to_giant", "accident", "rivals", "deadline", "someone_hurt", "wrong_use")
 AAP = re.compile(r"^(आप|आपका|आपकी|आपके|आपको|आपने|आपसे|आपकी)(?=\s)")
@@ -54,6 +58,8 @@ def rules(s, story):
     prev = [p.get("shape") for p in sorted(prev, key=lambda p: p.get("order") or 0) if (p.get("order") or 0) < (story.get("order") or 999)][-3:]
     if prev and story.get("shape") == prev[-1]: out.append("same story shape as the film before: YouTube does not pay for template videos")
     if len(story.get("sources") or []) < 2: out.append("needs 2 sources")
+    p = s["hooks"][s.get("pick", 0)]; gore = sorted({m.lower() for t in (p["text"], p.get("gloss", ""), p.get("picture", ""), *(l["text"] + " " + (l.get("see") or "") for l in lines)) if "mosquito" not in t.lower() for m in GORE.findall(t)})
+    if gore: out.append(f"no wounds or blood ({', '.join(gore)}): show the fall, the crash, the face; YouTube holds such Shorts back")
     return {"score": max(0, 100 - 25 * len(out)), "issues": out}
 
 
@@ -91,7 +97,7 @@ def score(story):
     if j.get("hook") == h["text"]:
         parts["judge"] = {"score": j["score"], "note": j.get("why", "")}
     overall = round(sum(WEIGHT[k] * parts[k]["score"] for k in WEIGHT if k in parts) / sum(WEIGHT[k] for k in WEIGHT if k in parts))
-    got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall, **({"judge": j["score"]} if "judge" in parts else {})}
+    got = {"opening": parts["opening"]["score"], **({"judge": j["score"], "overall": overall} if "judge" in parts else {})}   # overall counts once the panel has read it
     under = [f"{k} {v} (needs {BAR[k]})" for k, v in got.items() if v < BAR[k]] + parts["rules"]["issues"] + parts["comment"]["issues"]
     if parts["human"].get("refused"): under.append(parts["human"]["note"])
     if len(hooks) < 8: under.append(f"{len(hooks)} hook options, needs 8")

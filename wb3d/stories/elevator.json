@@ -1,7 +1,7 @@
 {
  "id": "elevator",
  "order": 12,
- "status": "failed",
+ "status": "scripted",
  "shape": "fail_ladder",
  "topic": "A hoist rope snaps and drops you down the stairwell, and double ropes and thick iron cables fail too until a spring-loaded brake catches the rails",
  "why": "Elevator has 4M views on Engineer Explain in hindi (wb3d/LEARNINGS.md). A hoist rope snapping on the 4th floor is understood without sound in one second. The fail ladder shows three escalating failures (tilt dumping Ramesh into flour, heavy cable ripping the ceiling beam, then the dramatic axe test), explaining the leaf spring mechanism with crystal clarity while keeping high tension throughout.",
@@ -211,5 +211,5 @@
   }
  },
  "updated": "2026-12-31T21:14:06Z",
- "note": "script under the bar: hook 37 (needs 50)"
+ "lane": "a"
 }

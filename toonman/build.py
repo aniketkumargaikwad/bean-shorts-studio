@@ -77,6 +77,9 @@ class Limit(RuntimeError):
     """No free AI right now (today's free requests used up or kept for other jobs): not the story's fault, the next run carries on."""
 
 
+FROM_VOICE = ("timeline.ts", "captions.ts", "cues.ts", "voice.key", "words.json", "script.txt")   # made by this file; an answer never replaces them
+
+
 def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
     """The writer/builder: a free OpenRouter model (tools/llm.py), owner's rule of 28 Dec 2026: nothing on the Claude plan.
     The whole job goes in ONE request (every file it needs in, every file it writes back in full); `check` runs free after
@@ -87,7 +90,7 @@ def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
     try:
         return llm.work(prompt, cwd, role="code" if Path(cwd) != ROOT else "write", gemini_first=Path(cwd) == CODE,   # scene building
                          research_first="WebSearch" in tools,
-                        check=check, rounds=rounds)
+                        check=check, rounds=rounds, keep=FROM_VOICE if Path(cwd) == CODE else ())
     except llm.Unavailable as e:
         raise Limit(str(e)) from e
     finally:
@@ -169,7 +172,9 @@ def voice(s, lang):
     mp3, far = pub / "voice.mp3", f"{DRIVE}/_work/{i}/voice.{lang}.{key}.mp3"
     if (st / "timeline.ts").exists() and (st / "voice.key").exists() and (st / "voice.key").read_text() == key:
         try:
-            tl(st); return
+            tl(st)
+            if why := untimed(st): raise ValueError(why)
+            (st / "captions.ts").write_text(captions([w for w in " ".join(l["text"] for l in lines).split() if w.strip(__import__("aiawaaz_tts").PUNCT)], lang), encoding="utf-8"); return
         except (ValueError, AttributeError) as e:   # a broken timeline is made again from the kept voice
             log(f"voice {lang}: timeline.ts is broken ({e}), making it again")
     mp3.unlink(missing_ok=True); rclone("copyto", far, mp3, check=False)
@@ -204,6 +209,13 @@ def voice(s, lang):
     (st / "captions.ts").write_text(captions(toks, lang), encoding="utf-8")
     (st / "voice.key").write_text(key)
     log(f"voice {lang}: {tl(st)[2] / 30:.1f} s, {len(toks)} words")
+
+
+def untimed(st):
+    """Why the word times cannot be right: in 'cutrope' 69 of 95 words started at the same moment (an answer had rewritten them)."""
+    W, total = tl(st)[1:]; s = [w[1] for w in W]; same = sum(b <= a for a, b in zip(s, s[1:]))
+    if same > max(2, len(W) // 20): return f"{same} of {len(W)} words start together"
+    if abs(W[-1][2] - total / 30) > 2.5: return f"the last word ends at {W[-1][2]} s, the film at {total / 30:.1f} s"
 
 
 SMALL = set("the a an of to in on at and or but is are was it its it's that this so then with for from who you your he she they we i just very no not "
@@ -277,6 +289,35 @@ def unpack(i):
         rclone("copyto", f"{DRIVE}/_work/{i}/story.tgz", ROOT / "story.tgz"); sh("tar", "xzf", ROOT / "story.tgz", "-C", CODE); return True
 
 
+def reason(out):
+    """What went wrong, without the stack: until 2 Jan 2027 only the last 900 letters went back, which are never the message,
+    so the models repaired three films blind (10, 12 and 3 times)."""
+    L = [l for l in out.splitlines() if l.strip()]
+    say = [l[:400] for l in L if not re.match(r"\s*(at |node:|Node\.js|\^|\}|triggerUncaught|throw )", l) and "node_modules" not in l]
+    return "\n".join([*say[:14], *[l.strip()[:200] for l in L if re.match(r"\s*at .*/src/", l)][:3]])
+
+
+def contract(v):
+    """Everything in the story's files that does not fit the engine, at once: exports it reads and does not find, then the type errors."""
+    st, std, out, need = CODE / f"src/videos/{v}", CODE / "src/videos/07_leaking_pot", [], {}
+    for f in [*(CODE / "src/engine").rglob("*.ts*"), *(CODE / "src").glob("*.ts*")]:
+        for names, mod in re.findall(r"import \{([^}]*)\} from '@story/(\w+)'", f.read_text(encoding="utf-8", errors="replace")):
+            need.setdefault(mod, set()).update(n.split(" as ")[0].strip() for n in names.split(",") if n.strip() and not n.strip().startswith("type "))
+    src = lambda d, m: next(((d / f"{m}{x}").read_text(encoding="utf-8", errors="replace") for x in (".ts", ".tsx") if (d / f"{m}{x}").exists()), None)
+    has = lambda t, n: bool(re.search(rf"export (?:const|let|function|class|type) [^\n]*?\b{n}\b|export \{{[^}}]*\b{n}\b|export \* from", t))
+    for mod, names in sorted(need.items()):
+        good, mine = src(std, mod), src(st, mod)
+        if good is None or mod == "timeline": continue
+        if mine is None: out.append(f"{mod}.ts is missing; the engine reads from it: {', '.join(sorted(names))}"); continue
+        for n in sorted(names):
+            if has(good, n) and not has(mine, n):
+                line = next((l for l in good.splitlines() if re.search(rf"export .*\b{n}\b", l)), "")
+                out.append(f"{mod}.ts must export `{n}`, it does not. In the approved film 07_leaking_pot: {line[:260]}")
+    p = sh("npx", "tsc", "--noEmit", "-p", f"src/videos/{v}/tsconfig.json", cwd=CODE, check=False, timeout=600)
+    out += [l[:300] for l in p.stdout.splitlines() if l.startswith(f"src/videos/{v}/")][:25]
+    return out
+
+
 def checks(i):
     """The engine's own gates: feet on the floor, faces in frame, cuts on whole frames."""
     bad = []
@@ -284,7 +325,9 @@ def checks(i):
         for c in ("gates", "check_cuts"):
             p = sh("npx", "tsx", "--tsconfig", f"src/videos/{i}_{lang}/tsconfig.json", f"src/engine/check/{c}.ts", cwd=CODE, check=False, env={"VIDEO": f"{i}_{lang}"})
             if p.returncode:
-                bad.append(f"{c} {lang}: " + "\n".join([l for l in p.stdout.splitlines() if "FAIL" in l][:12] or [(p.stdout + p.stderr)[-900:]]))
+                bad.append(f"{c} {lang}: " + "\n".join([l for l in p.stdout.splitlines() if "FAIL" in l][:12] or [reason(p.stdout + p.stderr)]))
+                if c == "gates" and "FAIL" not in p.stdout:   # the film does not even start: name everything that does not fit
+                    bad += contract(f"{i}_{lang}")
     return bad
 
 
@@ -366,6 +409,13 @@ def build(s):
         if left() < 70 * 60:
             raise Limit("no time left for another repair, the next run carries on")
         extra = b.get("last", {})
+        if bad:   # code that does not run: a small request with the working example beside it, not the whole direction again
+            v, w = f"src/videos/{i}_{L}", "src/videos/07_leaking_pot"
+            claude(f"The film in `{v}/` does not run in the engine yet. Repair the code of its files; keep the story, the places and the actions as they are. Compare every file with the same file of the approved film and use exactly its "
+                   f"export names, types and data shapes: `{w}/solids.ts` `{w}/takes.ts` `{w}/stage.ts` `{w}/world.ts` `{w}/look.ts` `{w}/set.tsx` `src/engine/camera/takes_api.ts` `src/engine/check/gates.ts`. "
+                   "timeline.ts, captions.ts and cues.ts are generated and right: never write them. Change only files of this film.\nTHE FAULTS, all of them have to go:\n- " + "\n- ".join(map(str, bad)),
+                   cwd=CODE, check=[sys.executable, TM / "build.py", "check", i], rounds=2)
+            b["fix_first"] = False; b["fixes"] = b.get("fixes", 0) + 1; save(s); pack(i); continue
         claude(prompt("fix", s, faults="FAULTS TO FIX:\n- " + "\n- ".join(faults) + ("\nSMALLER REMARKS:\n- " + "\n- ".join(extra.get("minor", []) + extra.get("improve", [])) if extra else "")) + HERE,
                cwd=CODE, check=[sys.executable, TM / "build.py", "check", i])
         b["fix_first"] = False; b["fixes"] = b.get("fixes", 0) + 1; save(s); pack(i)

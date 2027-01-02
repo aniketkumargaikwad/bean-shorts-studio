@@ -1,4 +1,8 @@
-"""The only AI these jobs use: free models on OpenRouter (owner, 28 Dec 2026: nothing on the Claude plan).
+"""The only AI these jobs use; nothing on the Claude plan (owner, 28 Dec 2026).
+
+ORDER since 2 Jan 2027: Google's free Gemini, OpenRouter's free models, a cheap paid model on OpenRouter (only when the repo Variable
+LLM_PAID names one; never more than LLM_PAID_DAY dollars a day), our own model on Kaggle last: 50 minutes for one script and 30 GPU
+hours a week cannot carry three channels. AI_ORDER changes the order.
 
 The free tier allows 50 requests a day for the whole account, shared by every job and every repo. So instead of an agent
 that takes hundreds of small turns, each job makes a few BIG requests:
@@ -18,7 +22,7 @@ import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, 
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import brain   # our own model on Kaggle, asked first (owner, 31 Dec 2026); Gemini and OpenRouter are the backup
+import brain   # our own model on Kaggle, the last backup since 2 Jan 2027
 
 API = "https://openrouter.ai/api/v1"
 # Free models, best first. Checked live on 28 Dec 2026; the free list changes, so every role ends with OpenRouter's own
@@ -147,17 +151,18 @@ def _gemini(prompt, images, mt, system, role):
     """The answer of the first free Gemini model that gives one, or None: then OpenRouter is asked."""
     parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/png" if Path(p).suffix.lower() == ".png" else "image/jpeg",
                                                    "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
-    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"maxOutputTokens": mt}}
+    # thinking counts as output: with no limit it used 61,000 of 64,000 tokens and the files never came (1 Jan 2027)
+    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"maxOutputTokens": max(mt, 16000), "thinkingConfig": {"thinkingLevel": "low" if role == "code" else "medium"}}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
-    TURNS, bad = 6, set()   # a busy model costs nothing: go round the good ones for a while, an older "-preview" model is asked in the last turns
+    TURNS, bad = 3, set()   # a busy model costs nothing: go round the good ones for a while, an older "-preview" model is asked in the last turns
     for turn in range(TURNS):
         M = [m for m in gemini_models() if m not in bad]
         if role == "code":   # on long scene files it thinks until its answer is cut off (29 Dec 2026): it is for reviews and texts, here only the last choice
             M.sort(key=lambda m: "hydrogen" in m)
         if not M:
             return None
-        for m in [m for m in M if turn >= TURNS - 2 or not m.endswith("-preview")]:
+        for m in [m for m in M if turn >= TURNS - 1 or not m.endswith("-preview")]:
             code, d = _gemini_http(f"models/{m}:generateContent", body); why = str((d.get("error") or {}).get("message", ""))[:120]
             if code == 200:
                 c = (d.get("candidates") or [{}])[0]; u = d.get("usageMetadata") or {}
@@ -181,7 +186,7 @@ def _gemini(prompt, images, mt, system, role):
 
 def ready():
     """Raises Unavailable when no free model can be asked now (checked before long work that needs an answer)."""
-    if not brain.available() and not gemini_models():
+    if not brain.available() and not gemini_models() and not os.environ.get("LLM_PAID", "").strip():
         _guard()
 
 
@@ -196,29 +201,64 @@ def _image(p):
     return {"type": "image_url", "image_url": {"url": f"data:image/{kind};base64," + base64.b64encode(p.read_bytes()).decode()}}
 
 
+def _paid(msgs, role, want):
+    """A cheap paid model, only when the owner switched it on (repo Variable LLM_PAID = model ids, best first) and under the day's limit."""
+    M = [m.strip() for m in os.environ.get("LLM_PAID", "").split(",") if m.strip()]
+    if not M:
+        return None
+    cap = float(os.environ.get("LLM_PAID_DAY", "") or 0.5)
+    code, d = _http("/key", timeout=60)
+    try:
+        spent = float(d["data"]["usage_daily"])
+    except (KeyError, TypeError, ValueError):
+        log("paid: the amount spent today is not known, so nothing is bought"); return None
+    if code != 200 or spent >= cap:
+        log(f"paid: today's limit of ${cap:.2f} is reached"); return None
+    for m in M:
+        code, d = _http("/chat/completions", {"model": m, "messages": msgs, "max_tokens": want, "reasoning": {"effort": "medium"}})
+        if code == 200:
+            ch = (d.get("choices") or [{}])[0]; text = ((ch.get("message") or {}).get("content") or "").strip(); u = d.get("usage") or {}
+            log(f"{role}: answered by {m}, paid ({u.get('prompt_tokens', '?')} in, {u.get('completion_tokens', '?')} out, {ch.get('finish_reason')}, ${float(u.get('cost') or 0):.4f})")
+            if text:
+                return text if ch.get("finish_reason") != "length" else text + "\n<<<CUT>>>"
+        else:
+            log(f"paid: {m} did not answer ({code}): {_err(d)[:160]}")
+            if code in (401, 402):
+                return None
+    return None
+
+
 def ask(prompt, role="write", images=(), max_tokens=None, system=None, gemini_first=False):
-    """One request (3 models tried inside it); if every model of every group is busy, waits and goes round again.
-    Requests that fail are not counted by OpenRouter, so going round costs nothing.
-    Order: our model on Kaggle, Gemini, OpenRouter. gemini_first swaps the first two, for requests too large for Kaggle
-    (ToonMan's scene building; owner, 31 Dec 2026)."""
-    def own():
-        return brain.ask(prompt, images, max_tokens or MAX_TOKENS[role], system)
-
-    def google():
-        return gemini_models() and _gemini(prompt, images, min(max_tokens or MAX_TOKENS[role] * (1 if role == "code" else 2), 64000), system, role)
-
-    for who in (google, own) if gemini_first else (own, google):
-        text = who()
-        if text:
-            return text
-    if gemini_models():
-        log(f"{role}: neither Kaggle nor a free Gemini model answered, asking OpenRouter")
-    _guard()
+    """The first answer, asked in the order at the top of this file. Raises Unavailable when nobody answers.
+    gemini_first is kept for the callers of 31 Dec 2026; Gemini is first for everything now."""
+    want = max_tokens or MAX_TOKENS[role]
     content = [{"type": "text", "text": prompt}, *map(_image, images)] if images else prompt
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
+    why = []
+
+    def free():
+        try:
+            return _free(prompt, msgs, role, images, want)
+        except Unavailable as e:
+            why.append(str(e)); log(f"{role}: no free OpenRouter answer: {e}"); return None
+
+    who = {"gemini": lambda: gemini_models() and _gemini(prompt, images, min(want * (1 if role == "code" else 2), 64000), system, role),
+           "openrouter": free, "paid": lambda: _paid(msgs, role, want),
+           "kaggle": lambda: brain.ask(prompt, images, want, system) if len(prompt) < 450000 else None}   # more does not fit its memory
+    for name in (os.environ.get("AI_ORDER", "").strip() or "gemini,openrouter,paid,kaggle").split(","):
+        text = who[name.strip()]()
+        if text:
+            return text
+    raise Unavailable("no AI answered: " + ("; ".join(why) or "every provider is used up or busy"))
+
+
+def _free(prompt, msgs, role, images, want):
+    """OpenRouter's free models: one request (3 models tried inside it); if every model of every group is busy, waits and goes round again.
+    Requests that fail are not counted by OpenRouter, so going round costs nothing."""
+    _guard()
     chain = models(role); groups = [chain[i:i + 3] for i in range(0, len(chain), 3)]
-    want, last = max_tokens or MAX_TOKENS[role], "nothing tried"
-    for rnd in range(4):
+    last = "nothing tried"
+    for rnd in range(3):
         for g in groups:
             mt = want
             for _ in range(3):
@@ -244,7 +284,7 @@ def ask(prompt, role="write", images=(), max_tokens=None, system=None, gemini_fi
                 raise Unavailable(f"OpenRouter refused the key ({code}): {err[:200]}")
             last = f"{code} from {', '.join(g)}: {err[:200]}"
             log(f"{role}: no answer from {', '.join(g)} ({code}): {err[:160]}")
-        if rnd < 3:
+        if rnd < 2:
             time.sleep(45 * (rnd + 1))
     raise Unavailable(f"no free model answered ({last})")
 
@@ -357,7 +397,7 @@ def _resolve(word, cwd):
 
 def gather(task, cwd, also=(), cap=None):
     """The project files the task names (in `backticks` or as paths), whole folders included, within a size budget."""
-    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "300000" if brain.available() else "550000"))   # our model holds 196K tokens, the answer included
+    cap = cap or int(os.environ.get("LLM_MAX_CONTEXT", "550000"))
     words = []
     for tok in re.findall(r"`([^`\n]{1,300})`", task) + re.findall(r"(?<![\w/])(?:\.\./|code/)?[\w.-]+(?:/[\w.-]+)+/?", task):
         words += tok.split()
@@ -410,21 +450,38 @@ def tree(cwd, depth=2):
     return "\n".join(lines)
 
 
-BLOCK = re.compile(r"<<<FILE\s+(.+?)>>>\r?\n(.*?)\r?\n<<<END>>>", re.S)
+BLOCK = re.compile(r"^<<<[ ]*FILE[ ]+([^\n<>]{1,200}?)[ ]*>{2,3}[^\n]*\n(.*?)(?:^<<<[ ]*END[ ]*>{1,3}|(?=^<<<[ ]*FILE[ ])|(\Z))", re.S | re.M)
 
 
-def apply(text, cwd):
-    """Write the files of an answer. Inside the working folder only; never .git, .github, node_modules or .env files."""
-    done = []
-    for rel, body in BLOCK.findall(text):
+def apply(text, cwd, keep=(), faults=None):
+    """Write the files of an answer. Inside the working folder only; never .git, .github, node_modules or .env files, never a file named in
+    `keep` (made from the voice). A JSON file that cannot be read is not written; its error goes into `faults` (1 Jan 2027: one stray
+    comma stopped a channel for a day, and our own <<<END>>> mark inside a scene stopped a film)."""
+    done, cut = [], "<<<CUT>>>" in text
+    text = text.replace("\r\n", "\n").replace("<<<CUT>>>", "")
+    for rel, body, end in ((m[1], m[2], m[3] is not None) for m in BLOCK.finditer(text)):
+        if end and cut:   # the answer stopped inside this file
+            continue
         rel = rel.strip().strip("`'\"")
         rel = rel[2:] if rel.startswith("./") else rel
         rel = rel[5:] if rel.startswith("code/") and not (cwd / rel).parent.exists() else rel
         p = (cwd / rel)
         if not _within(p, cwd) or {".git", ".github", "node_modules"} & set(Path(rel).parts) or Path(rel).name.startswith(".env"):
             log(f"refused to write {rel}"); continue
+        if Path(rel).name in keep:
+            log(f"{rel} is made from the voice, the answer's version is ignored"); continue
+        body = "\n".join(l for l in body.split("\n") if not re.match(r"\s*<<<", l)).strip("\n")
+        fence = re.fullmatch(r"\s*```[\w-]*\n(.*?)\n```\s*", body, re.S)
+        body = (fence[1] if fence else body) + "\n"
+        if p.suffix == ".json":
+            try:
+                json.loads(body)
+            except ValueError as e:
+                log(f"{rel} is not JSON ({e}), not written")
+                if faults is not None: faults.append(f"{rel} was NOT saved, it is not valid JSON: {e}. Near there: {body[max(0, getattr(e, 'pos', 0) - 120):getattr(e, 'pos', 0) + 60]!r}")
+                continue
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(body + ("\n" if not body.endswith("\n") else ""), encoding="utf-8", newline="\n")
+        p.write_text(body, encoding="utf-8", newline="\n")
         done.append(rel)
     return done
 
@@ -436,31 +493,33 @@ def _check(check, cwd):
     return p.returncode == 0, (p.stdout + p.stderr)[-8000:]
 
 
-def work(task, cwd, role="code", research_first=False, check=None, rounds=1, also=(), gemini_first=False):
+def work(task, cwd, role="code", research_first=False, check=None, rounds=1, also=(), gemini_first=False, keep=()):
     """The whole job in as few requests as possible: 1 (+1 for research) (+1 per failed check, at most `rounds`)."""
     cwd = Path(cwd).resolve()
     notes = research(task) if research_first else ""
     written, feedback, summary = [], "", ""
-    for r in range(rounds + 1):
+    for r in range(max(rounds, 1) + 1):
         ctx = gather(task, cwd, also=[*also, *(cwd / w for w in written)])
         prompt = (f"{PREFACE}\nWORKING FOLDER: {cwd.name}\nFOLDER MAP:\n{tree(cwd)}\n\nTHE TASK:\n{task}\n\n{feedback}"
                   f"{notes}\n\nFILES FROM THE PROJECT:\n{ctx}")
-        text = ask(prompt, role, gemini_first=gemini_first)
+        faults = []; text = ask(prompt, role, gemini_first=gemini_first)
         if text.endswith("<<<CUT>>>"):   # the answer ran out of room: one more request for the files that are missing
-            got = apply(text, cwd); written += got
+            got = apply(text, cwd, keep); written += got
             more = ask(prompt + f"\n\nYOUR ANSWER WAS CUT OFF. You already wrote, and they are saved: {', '.join(got) or 'nothing'}. "
                        "Now write only the files you had not finished or not started, in full, in the same format.", role, gemini_first=gemini_first)
-            text += "\n" + more
-        got = apply(text, cwd); written += [g for g in got if g not in written]
+            text = more
+        got = apply(text, cwd, keep, faults); written += [g for g in got if g not in written]
         m = re.findall(r"SUMMARY:\s*(.+)", text); summary = (m[-1] if m else text[-300:]).strip()
         log(f"wrote {len(got)} file(s): {', '.join(got)[:300]} | {summary[:200]}")
-        if not check:
+        if not check and not faults:
             break
-        ok, out = _check(check, cwd)
+        ok, out = _check(check, cwd) if check else (True, "")
+        if faults:
+            ok, out = False, "\n".join(faults) + "\n" + out
         if ok:
             log("check passed"); break
         log(f"check failed (round {r + 1}): {out[-400:]}")
-        if r == rounds:
+        if r >= max(rounds, 1 if faults else 0):
             break
         feedback = ("YOUR LAST ANSWER IS SAVED (its files are in FILES FROM THE PROJECT below), BUT THE CHECK FAILED. "
                     f"Fix the cause; write every file you change in full.\nCHECK OUTPUT:\n{out}\n\n")

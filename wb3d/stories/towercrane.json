@@ -1,7 +1,7 @@
 {
  "id": "towercrane",
  "order": 13,
- "status": "failed",
+ "status": "building",
  "shape": "small_to_giant",
  "topic": "Trying to haul a heavy water tank onto the roof yanks you into Ramesh's tea instead, and bamboo poles, tipping iron posts and spinning bases fail one by one until a balanced rotating arm climbs floor by floor",
  "why": "Highest-scoring unused idea in wb3d/ideas.json (score 89) whose shape (small_to_giant) differs from the previous film (elevator, fail_ladder). Small-to-giant construction stories perform strongly in Hindi (Engineer Explain in hindi's Rope over a Branch -> Tower Crane hit 2.5 M views). The opening gag—being yanked off your feet by a heavy water tank and crashing into Ramesh's tea—is understood without sound in one second, and every mechanical upgrade (bamboo -> iron pole -> counterweight -> rotating collar -> climbing mast) solves the exact failure before it",
@@ -254,12 +254,10 @@
  "seconds": 64.27,
  "build": {
   "rounds": 0,
-  "fixes": 20,
-  "faults": [
-   "The checks fail:\ntowercrane.json: no sound 'snap'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'"
-  ],
+  "fixes": 0,
+  "faults": [],
   "open": false,
-  "fix_first": true
+  "fix_first": false
  },
- "note": "Not good enough after several rounds: The checks fail:\ntowercrane.json: no sound 'snap'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'\ntowercrane.json: no sound 'metal'"
+ "lane": "a"
 }

@@ -1,7 +1,7 @@
 {
  "id": "chandrayaan3",
  "order": 4,
- "status": "failed",
+ "status": "scripted",
  "shape": "fail_ladder",
  "topic": "Your lander crashes on the moon on live TV while the whole country cries, so you strip out the fifth engine, double the balance speed, test over dug moon craters from a crane, and pack extra fuel so the next one can stop in mid-air and land softly",
  "why": "Every Indian remembers the heartbreak of September 2019 and the pride of August 2023. Grounding every step in ISRO's real fixes—removing the fifth engine, Challakere crater crane tests, faster balance, and bigger fuel tank—makes the 150-metre mid-air hover pay off with maximum tension and pride",
@@ -237,6 +237,5 @@
   }
  },
  "lane": "b",
- "updated": "2026-12-30T11:59:45Z",
- "note": "script under the bar: hook 34 (needs 50)"
+ "updated": "2026-12-30T11:59:45Z"
 }

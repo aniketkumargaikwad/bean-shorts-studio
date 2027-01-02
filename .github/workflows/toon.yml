@@ -21,7 +21,10 @@ env:
   LLM_CODE: ${{ vars.LLM_CODE }}
   LLM_WRITE: ${{ vars.LLM_WRITE }}
   LLM_VISION: ${{ vars.LLM_VISION }}
-  LLM_RESERVE: "20"
+  LLM_RESERVE: "6"
+  LLM_PAID: ${{ vars.LLM_PAID }}          # a cheap paid OpenRouter model as third choice; empty = off (2 Jan 2027)
+  LLM_PAID_DAY: ${{ vars.LLM_PAID_DAY }}  # dollars a day at most
+  AI_ORDER: ${{ vars.AI_ORDER }}          # empty = gemini,openrouter,paid,kaggle
 jobs:
   stock:   # only the ids of videos the owner has approved and that are not posted yet; a job of its own, so that no scene code runs beside the private repo
     runs-on: ubuntu-latest
@@ -104,7 +107,7 @@ jobs:
         env:
           CHUNKS: "9"
           WAIT_MIN: "300"
-          LLM_RESERVE: "8"   # the gate: one free request per review
+          LLM_RESERVE: "0"   # the gate: one free request per review
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |

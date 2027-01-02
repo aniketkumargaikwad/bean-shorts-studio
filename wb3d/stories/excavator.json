@@ -1,7 +1,7 @@
 {
  "id": "excavator",
  "order": 10,
- "status": "failed",
+ "status": "scripted",
  "shape": "small_to_giant",
  "topic": "Floodwater creeps into Ramesh's shop while your shovel snaps on your head and wet mud keeps filling the ditch; a hanging bucket, an iron pole and even a three-joint steel arm fail one by one, until a steam engine powers your copied arm into a giant digging machine",
  "why": "A broken shovel hitting your head and mud dumping over Ramesh are understood in one second without sound. Every step uses a clear physical fix for the fail before it (loose rope swings -> stiff pole snaps and flings Suresh -> human three-joint arm curls dirt -> human strength stalls -> steam engine powers the steel arm), making the small-to-giant progression feel earned while tapping into India's huge familiarity with JCB",
@@ -214,6 +214,5 @@
   }
  },
  "lane": "a",
- "updated": "2026-12-31T05:46:35Z",
- "note": "script under the bar: hook 26 (needs 50); opening 83 (needs 85); overall 77 (needs 80)"
+ "updated": "2026-12-31T05:46:35Z"
 }

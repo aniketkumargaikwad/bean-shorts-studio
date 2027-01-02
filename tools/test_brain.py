@@ -1,0 +1,35 @@
+"""Every fault that stopped the channels on 31 Dec 2026 and 1 Jan 2027, as a test: python tools/test_brain.py (no AI, no network)."""
+import json, os, sys, tempfile
+from pathlib import Path
+R = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(R / "toonman"), str(R / "tools"), str(R / "tools/voices")]
+import llm, build as tb
+d = Path(tempfile.mkdtemp()).resolve(); (d / "a").mkdir()
+
+# 1. our own marks inside a file (roundcover), a path that swallowed the answer (cutrope), a cut answer
+T = "thinking <<<FILE a/x.ts>>>`?\nWait\n<<<FILE a/one.ts>>>\nlet a = 1\n<<<CUT>>>\n<<<FILE a/one.ts>>>\nlet a = 2\n<<<END>>>\n<<<FILE a/two.ts>>>\n```ts\nlet b = 1\n```\n<<<END>>\nSUMMARY: x"
+assert llm.apply(T, d)[-1] == "a/two.ts" and (d / "a/one.ts").read_text() == "let a = 2\n" and (d / "a/two.ts").read_text() == "let b = 1\n"
+assert not any("<<<" in p.read_text() for p in d.rglob("*.ts"))
+assert llm.apply("<<<FILE a/3.ts>>>\nhalf\n<<<CUT>>>", d) == [] and llm.apply("<<<FILE a/3.ts>>>\nwhole", d) == ["a/3.ts"]
+# 2. broken JSON is never saved and the writer hears why (icecubetray)
+(d / "s.json").write_text("{}"); F = []
+assert llm.apply('<<<FILE s.json>>>\n{"a": [1\n ,"b": 2}\n<<<END>>>', d, faults=F) == [] and F and (d / "s.json").read_text() == "{}"
+# 3. files made from the voice stay (cutrope)
+assert llm.apply("<<<FILE a/timeline.ts>>>\nx\n<<<END>>>", d, keep=tb.FROM_VOICE) == [] and not (d / "a/timeline.ts").exists()
+assert llm.apply("<<<FILE ../out.ts>>>\nx\n<<<END>>>\n<<<FILE .github/w.yml>>>\nx\n<<<END>>>", d) == []
+# 4. the error itself goes back, not the stack
+E = "/r/code/src/engine/check/check_logic.ts:27\n   for (const b of SOL)\n      ^\n\nTypeError: SOL is not iterable\n" + "    at x (/r/code/node_modules/tsx/a.js:1:1)\n" * 30 + "Node.js v22\n"
+assert "SOL is not iterable" in tb.reason(E) and len(tb.reason(E)) < 400
+# 5. word times that cannot be right
+def tl(W, tot): (d / "timeline.ts").write_text(f"export const OLD_TOTAL = {tot};\nexport const SHOT_REAL: R = {{}};\nexport const WORDS_REAL: W = {json.dumps(W)};\n"); return tb.untimed(d)
+assert tl([["w", i * .3, i * .3 + .2] for i in range(60)], 540) is None and "start together" in tl([["w", 1.8, 1.9] for i in range(60)], 57)
+# 6. the order of the providers, and one that fails does not stop the next
+seen = []; os.environ.pop("LLM_PAID", None); os.environ.pop("AI_ORDER", None)
+llm.gemini_models = lambda: ["g"]; llm._gemini = lambda *a: seen.append("gemini"); llm._guard = lambda: (seen.append("openrouter"), (_ for _ in ()).throw(llm.Unavailable("used up")))[1]
+llm.brain.ask = lambda *a, **k: seen.append("kaggle") or "hi"
+assert llm.ask("x") == "hi" and seen == ["gemini", "openrouter", "kaggle"], seen
+assert llm._paid([], "write", 10) is None   # off without LLM_PAID
+# ... and the paid step keeps its limit
+os.environ.update(LLM_PAID="m", LLM_PAID_DAY="0.5"); calls = []
+def http(path, body=None, timeout=0): calls.append(path); return 200, {"data": {"usage_daily": http.spent}} if path == "/key" else {"choices": [{"message": {"content": "paid"}, "finish_reason": "stop"}], "usage": {"cost": .01}}
+llm._http = http; http.spent = .6; assert llm._paid([], "write", 10) is None and calls == ["/key"]; http.spent = .1; assert llm._paid([], "write", 10) == "paid"
+print("all fine")

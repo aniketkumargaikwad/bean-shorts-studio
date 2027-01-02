@@ -82,9 +82,18 @@ def judge(s):
     log(f"panel: picked hook {r['scores'][p]}, best is {r['best']} with {max(r['scores'])}, story {r['story']}, retention {r.get('retention')}, comments {r.get('comments')}; {r.get('change')}"); return s
 
 
+def lint(have=(), i=None):
+    """The free checks right after an answer, so that the writer sees what is wrong in the same run."""
+    N = [i] if i else sorted({p.stem for p in STORIES.glob("*.json")} - set(have))
+    if not N: return False, "no new file wb3d/stories/<id>.json was written"
+    try: bad = ws.score(load(N[0]))["under"]
+    except (KeyError, TypeError, IndexError, AttributeError, ValueError) as e: bad = [f"wb3d/stories/{N[0]}.json misses a field or has the wrong shape: {type(e).__name__} {e}. Use exactly the fields of penicillin.json"]
+    return not bad, "\n".join(bad)
+
+
 def script():
     have = {p.stem for p in STORIES.glob("*.json")}; research(); log("now: script Writing a new script")
-    tb.claude(prompt("write", perf=numbers()), 50, tools="Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(python:*),Bash(python3:*),Bash(ls:*),Bash(cat:*)")
+    tb.claude(prompt("write", perf=numbers()), 50, tools="Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(python:*),Bash(python3:*),Bash(ls:*),Bash(cat:*)", check=lambda: lint(have), rounds=2)
     new = sorted({p.stem for p in STORIES.glob("*.json")} - have)
     if not new:
         raise RuntimeError("the writer left no new story")
@@ -112,7 +121,11 @@ def approve_script(s):
     for n in range(6):
         r = ws.score(s)
         if r["pass"] and not r["judged"]:
-            log("now: script The viewer panel reads the script"); s = judge(s); save(s); r = ws.score(s)
+            log("now: script The viewer panel reads the script"); s = judge(s); save(s); r = ws.score(s); j = s["judge"]; top = j["scores"].index(max(j["scores"]))
+            if j["score"] < ws.BAR["judge"] <= j["scores"][top]:   # one of the other hooks is good enough: take it, no rewrite; the panel reads the story with it
+                log(f"hook {top} has {j['scores'][top]} from the panel: taken"); s["hi"]["pick"] = top; s["hi"]["lines"][0]["text"] = s["hi"]["hooks"][top]["text"]; r = ws.score(s)
+                if not r["under"]: s = judge(s); r = ws.score(s)
+                save(s)
         j = s.get("judge") or {}; bad = list(r["under"])
         if r["judged"]:
             bad += [f"{k} {j.get(k, 0)} of the viewer panel (needs {v})" for k, v in PANEL.items() if j.get(k, 0) < v]
@@ -126,7 +139,7 @@ def approve_script(s):
             s["status"], s["note"] = "failed", "script under the bar: " + "; ".join(bad)[:300]; save(s); raise Limit(s["note"])
         note = f"The viewer panel's words: {json.dumps({k: j.get(k) for k in ('scores', 'best', 'why', 'change', 'problems', 'drop', 'would_comment')}, ensure_ascii=False)}. If hook number {j.get('best')} is better, pick it and make line 1 the same; when none reaches 80, write new hooks with a stronger accident." if r["judged"] else ""
         tb.claude(f"The script `wb3d/stories/{s['id']}.json` does not pass: {json.dumps(bad, ensure_ascii=False)}. {note} Rewrite it by the rules in wb3d/prompts/write.md; keep id, order and the facts true. Then run `python wb3d/score.py wb3d/stories/{s['id']}.json`. Change only that file.",
-                  25, tools="Read,Write,Edit,Bash(python:*),Bash(python3:*),WebSearch")
+                  25, tools="Read,Write,Edit,Bash(python:*),Bash(python3:*)", check=lambda: lint(i=s["id"]), rounds=1)
         s = load(s["id"]); s.pop("judge", None); save(s)   # a new text gets a new panel: the old story score stayed until 29 Dec 2026, so no rewrite could pass
 
 
@@ -211,7 +224,32 @@ def broken(i):
     return out
 
 
+NEAR = {"snap": "crack break twig", "metal": "clang clank iron hit", "crash": "boom smash fall", "splash": "water drip", "scream": "gasp crowd", "thud": "hit boom fall", "whoosh": "swish wind"}
+
+
+def sounds(i):
+    """A sound name that does not exist gets the nearest one that does, or goes. 'towercrane' (panel 92) was given up after 20 repairs
+    over "snap" and "metal": the scene repair cannot change a sound list."""
+    import difflib
+    p = FILM / f"3D-leg/sound/{i}.json"
+    if not p.exists(): return
+    mix = (FILM / "3D-leg/tools/mix3d.py").read_text(encoding="utf-8"); have = sorted((set(re.findall(r"^def (\w+)\(", mix, re.M)) - {"put", "note", "load", "rms", "db"}) | {x.stem for x in (CODE / "public/sfx").glob("*.wav")})
+    def near(n):
+        for w in [n, *NEAR.get(n.lower(), "").split()]:
+            hit = [h for h in have if w.lower() in re.split(r"[_\W\d]+", h.lower())] or [h for h in have if len(w) > 3 and w.lower() in h.lower()]
+            if hit: return hit[0]
+        return next(iter(difflib.get_close_matches(n, have, 1, .75)), None)
+    L, out = json.loads(p.read_text(encoding="utf-8")), []
+    for x in L:
+        n = x[1] if x[1] in have else near(str(x[1]))
+        if n != x[1]: log(f"sound '{x[1]}' does not exist: {n or 'left out'}")
+        if n: out.append([x[0], n, *x[2:]])
+    if out and out[0][0] > .1: out[0][0] = 0.0
+    if out and out != L: p.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+
+
 def checks(i, build=True):
+    sounds(i)
     f = FILM / f"3D-leg/films/{i}.json"
     if not f.exists(): return [f"3D-leg/films/{i}.json is missing"]
     F, bad = json.loads(f.read_text(encoding="utf-8")), []; total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]; S = sorted(F["scenes"], key=lambda s: s[1])
@@ -443,7 +481,10 @@ def build(s):
         if b["rounds"] >= MAX_ROUNDS or b["fixes"] >= 20:
             s["status"], s["note"] = "failed", "Not good enough after several rounds: " + "; ".join(faults)[:300]; save(s); raise Limit(s["note"])   # not a bug of the producer: no code repair, the next run starts another film
         if left() < 60 * 60: raise Limit("no time left for another repair, the next run carries on")
-        L = b.get("last", {}); fix_scenes(s, faults, L.get("minor", []))
+        L = b.get("last", {})
+        if bad and not re.search(rf"s_{i}_\w+", "\n".join(bad)):   # the fault is in the scene list or the music, which the scene repair never changes
+            tb.claude(f"The film '{i}' has a fault in its lists, not in its scenes. Repair `3D-leg/films/{i}.json`, `3D-leg/sound/{i}.json` or `3D-leg/sound/{i}_music.json` (formats: `BUILD_RULES.md`; times: `beats.json`). Change no other file.\n" + "\n".join(bad), cwd=FILM, check=lambda: (not (q := checks(i, False)), "\n".join(q)), rounds=1)
+        else: fix_scenes(s, faults, L.get("minor", []))
         b["fix_first"], b["fixes"] = False, b["fixes"] + 1; save(s); pack(i)
 
 

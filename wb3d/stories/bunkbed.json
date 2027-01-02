@@ -1,7 +1,7 @@
 {
  "id": "bunkbed",
  "order": 11,
- "status": "failed",
+ "status": "scripted",
  "shape": "rivals",
  "topic": "Your friend Ramesh kicks you off the narrow shared bed in the dark, and a swinging hammock, a cots-on-cots stack and a bolted rod all fail worse each time, until a solid iron frame lifts one bed above the other and both finally sleep",
  "why": "OverDone 3D's Bunk Bed hit 1.8 M views (600x subscriber count) in the exact 3D 'How You Invented' format (LEARNINGS.md, 27 Dec 2026). The trouble is understood without sound in one second: a friend kicking you off the bed in the dark is the single most universal shared-room pain. Every Indian who has shared a hostel, a train berth or a bedroom will tag their friend at the middle hook (Ramesh face-first in samosas). The rivals shape keeps two characters in constant physical conflict, which is different from the small_to_giant template of the last three films. Three failures escalate in absurdity (hammock crash into wall, cot collapsing on your head, rod snapping into a samosa tray), and the last picture (ship cabin with the same two levels) loops back into the first dark room",
@@ -199,5 +199,5 @@
   }
  },
  "updated": "2026-12-31T17:16:25Z",
- "note": "script under the bar: hook 38 (needs 50)"
+ "lane": "a"
 }

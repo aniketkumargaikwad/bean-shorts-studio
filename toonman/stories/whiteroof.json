@@ -1,7 +1,7 @@
 {
  "id": "whiteroof",
  "order": 15,
- "status": "failed",
+ "status": "building",
  "series": "india",
  "topic": "Why people paint their roof white before summer",
  "why": "Every Indian home has a terrace and every family feels the summer heat, so a white roof is a subject viewers own. The odd act (tipping white paint on the roof in the worst heat) looks like spoiling the roof, and the reason turns it around: the white surface sends sunlight back and keeps the room below cooler. Our floodedroof video is the best film on this channel so far, and this is another roof story with the same 'he is ruining it' shape.",
@@ -303,10 +303,8 @@
  },
  "build": {
   "rounds": 0,
-  "faults": [
-   "The engine's checks fail:\ngates hi: (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_logic.ts:27:21)\n    at Array.forEach (<anonymous>)\n    at logic (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_logic.ts:24:5)\n    at <anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts:25:17)\n    at Object.<anonymous> (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts:60:32)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object.transformer (/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n\nNode.js v22.24.0\n"
-  ],
-  "fix_first": true,
-  "fixes": 10
+  "faults": [],
+  "fix_first": false,
+  "fixes": 0
  }
 }

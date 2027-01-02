@@ -146,8 +146,8 @@ def _kaggle(*a):
 
 
 def _start():
-    """Starts the notebook. A full Kaggle (2 GPU sessions at once, other films hold them) is waited for up to 2.5 hours; a used-up week is not."""
-    until = time.time() + 150 * 60; _S.full = False
+    """Starts the notebook. A full Kaggle (2 GPU sessions at once, other films hold them) is waited for up to 20 minutes; a used-up week is not."""
+    until = time.time() + 20 * 60; _S.full = False
     if not shutil.which("kaggle"):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kaggle"], check=True)
     u = KEY["KAGGLE_USERNAME"]
