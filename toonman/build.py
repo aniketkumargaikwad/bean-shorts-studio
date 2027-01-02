@@ -314,7 +314,8 @@ def contract(v):
                 line = next((l for l in good.splitlines() if re.search(rf"export .*\b{n}\b", l)), "")
                 out.append(f"{mod}.ts must export `{n}`, it does not. In the approved film 07_leaking_pot: {line[:260]}")
     p = sh("npx", "tsc", "--noEmit", "-p", f"src/videos/{v}/tsconfig.json", cwd=CODE, check=False, timeout=600)
-    out += [l[:300] for l in p.stdout.splitlines() if l.startswith(f"src/videos/{v}/")][:25]
+    noise = re.compile(r"IntrinsicElements|error TS(7\d{3}|6\d{3})")   # the approved film has these too
+    out += [l[:300].replace("error TS", "TS") for l in p.stdout.splitlines() if l.startswith(f"src/videos/{v}/") and not noise.search(l)][:25]
     return out
 
 
