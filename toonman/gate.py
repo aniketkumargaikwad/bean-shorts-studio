@@ -114,6 +114,7 @@ Look at every image with Read: hook.jpg (first 2.4 seconds, one frame every 0.2 
 THE QUALITY BAR:
 {(ROOT / 'toonman' / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 
+STORY NUMBER (`order`): {story.get('order')}. Rules that start at a later number do not count for this video.
 TITLE: {s['title']}
 DESCRIPTION UNDER THE VIDEO (the owner wants invented people with easy names in every story; when the event is real, this text says who is invented): {s.get('description', '')[:700]}
 LANGUAGE: {lang}. SPOKEN WORDS (for checking what the picture should show and the subtitle spelling; subtitles may be in Roman letters or show numbers as digits):
