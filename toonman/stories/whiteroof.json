@@ -165,7 +165,7 @@
   },
   "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2027-01-01T12:15:15Z",
+ "updated": "2027-01-02T04:22:02Z",
  "scores": {
   "hi": {
    "overall": 85,
@@ -303,8 +303,10 @@
  },
  "build": {
   "rounds": 0,
-  "faults": [],
-  "fix_first": false,
+  "faults": [
+   "The engine's checks fail:\ngates hi:   const err = new Error(message);\nError: Cannot find module '@story/timeline'\nRequire stack:\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts'\n  ]\ncheck_cuts hi:   const err = new Error(message);\nError: Cannot find module '@story/timeline'\nRequire stack:\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts'\n  ]"
+  ],
+  "fix_first": true,
   "fixes": 0
  }
 }
