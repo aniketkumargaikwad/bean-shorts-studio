@@ -353,8 +353,9 @@ PART = 15   # sheets per request: with all 17 in one the good free models refuse
 def look(s, R, sheets, B):
     log("now: preview The reviewer looks at the preview"); says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]; got = []
     for no, part in enumerate(parts, 1):
-        of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]
-        got.append((a, z, len(part), tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
+        of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]; key = hashlib.sha256(b"".join((R / f"sheet{k + 1}.jpg").read_bytes() for k in part) + says.encode()).hexdigest()[:16]; K = s["build"].setdefault("parts", {})
+        if key in K: log(f"part {no} of {of} was reviewed already"); got.append((a, z, len(part), K[key])); continue
+        r = tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
 Look with Read at every sheet: {', '.join(f'sheet{k + 1}.jpg' for k in part)}. You see part {no} of {of} of the film, frames {a} to {z}; other reviewers see the rest, so judge only what is on these sheets and never call something missing that belongs to other frames. The frame number stands under each picture (30 frames = 1 second).
 WHAT THE VOICE SAYS, with frames:
 {says}
@@ -363,8 +364,8 @@ THE FAMOUS THING (must not be seen or hinted at before the last two lines): {s['
 THE QUALITY BAR:
 {(HOME / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 Score 0-100: hook, story (does the picture tell it without sound), picture (rich places, light, composition), people (poses, hands, faces, nobody floats). 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Name every fault with its frame; "serious" = breaks a hard rule or a normal viewer notices it. No politeness, no invented faults.
-JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500)))
-    return merge(got)
+JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500); got.append((a, z, len(part), r)); K[key] = r; save(s)   # a later part that gets no answer does not cost this one
+    s["build"].pop("parts"); return merge(got)
 
 
 def merge(got):

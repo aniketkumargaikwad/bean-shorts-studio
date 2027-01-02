@@ -65,8 +65,11 @@ import importlib; llm = importlib.reload(llm); llm.agent.wanted = lambda: True; 
 try: llm.work("write `a/8.ts`", d); raise SystemExit("it should wait")
 except llm.Unavailable: pass
 os.environ["LLM_PAID"] = "m"; llm.work("write `a/8.ts`", d); assert (d / "a/8.ts").exists(); os.environ.pop("LLM_PAID")
-# 12. the agent gets a second try after a busy moment, not after long silent work
-import agent; agent.available = lambda: True; agent._install = lambda: True; agent.PAUSE = 0; A = iter([([], 0, "busy"), (["ok"], 3, "")]); agent._go = lambda *a: next(A); assert agent.run("x", ".") == "ok"
+# 12. the agent gets another try after a hang; a question without its answer file is no answer
+import agent; agent = importlib.reload(agent); agent.available = lambda: True; agent._install = lambda: True; agent.PAUSE = 0; A = iter([([], 0, "busy"), (["ok"], 3, "")]); agent._go = lambda *a: next(A); assert agent.run("x", ".") == "ok"
+n = []
+def half(m, p, cwd, *a): n.append(1); len(n) == 2 and (Path(cwd) / "answer.txt").write_text("yes"); return ["let me look"], 5, ""
+agent._go = half; assert agent.ask("q") == "yes" and len(n) == 2
 # 13. a status line that could not be sent is sent later
 import timeline, time; sent = []
 timeline.subprocess = type("S", (), {"run": staticmethod(lambda *a, **k: (sent.append(1), type("R", (), {"returncode": 0 if len(sent) > 1 else 1}))[1]), "TimeoutExpired": TimeoutError}); os.environ.update(GITHUB_RUN_ID="1", GITHUB_REF_NAME="main", TOON_LANG="t")

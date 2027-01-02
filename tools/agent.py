@@ -14,7 +14,7 @@ ASK_MODELS = [m.strip() for m in os.environ.get("AGENT_ASK_MODELS", "").split(",
 MODELS = [m.strip() for m in (os.environ.get("AGENT_MODELS") or "opencode/deepseek-v4.1-flash-free").split(",") if m.strip()]
 LEVEL = os.environ.get("AGENT_ASK_LEVEL", "low")   # how long it thinks about a question
 RCLONE = Path.home() / ".config/rclone/rclone.conf"
-PAUSE = 60
+PAUSE, STALL, TRIES = 30, {True: 4, False: 12}, {True: 3, False: 2}   # seconds between tries; minutes of silence; tries (True = a question)
 _s = {"dead": "", "fails": {}}   # fails: counted apart for work and for questions; two silent reviews must not stop the repairs
 
 
@@ -38,6 +38,35 @@ def _install():
     return True
 
 
+def _tree(pid):
+    kids = {}
+    for l in subprocess.run(["ps", "-eo", "pid=,ppid="], capture_output=True, text=True).stdout.splitlines(): a, b = map(int, l.split()); kids.setdefault(b, []).append(a)
+    out = [pid]
+    for x in out: out += kids.get(x, [])
+    return out
+
+
+def _watch(cmd, cwd, prompt, minutes, stall, home):
+    """Runs it and stops it when nothing came for `stall` minutes: the free model sometimes hangs (2 Jan 2027: 12 minutes on one review, and the
+    finished half of that review was lost). The whole process tree ends, not only sudo: a stopped agent went on writing in the folder."""
+    o, e = Path(str(home) + ".out"), Path(str(home) + ".err"); why = ""
+    with open(o, "wb") as fo, open(e, "wb") as fe:
+        p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=fo, stderr=fe); start = last = time.monotonic(); size = 0
+        try: p.stdin.write(prompt.encode("utf-8")); p.stdin.close()
+        except BrokenPipeError: pass
+        while p.poll() is None:
+            time.sleep(1); n, t = o.stat().st_size, time.monotonic()
+            if n != size: size, last = n, t
+            if t - start > minutes * 60: why = f"stopped after {minutes:.0f} minutes"
+            elif t - last > stall * 60: why = f"stopped: it hung, nothing came for {stall:g} minutes"
+            if why:
+                subprocess.run(["sudo", "kill", "-KILL", *map(str, _tree(p.pid))], capture_output=True)
+                try: p.wait(20)
+                except subprocess.TimeoutExpired: p.kill()
+                break
+    out, err = o.read_text(encoding="utf-8", errors="replace"), why or e.read_text(encoding="utf-8", errors="replace"); o.unlink(); e.unlink(); return out, err
+
+
 def _go(model, prompt, cwd, minutes, steps=0):
     home = Path(tempfile.mkdtemp(prefix="agent-")); cfg = home / ".config/opencode"; cfg.mkdir(parents=True); yes, no = "allow", "deny"
     (cfg / "opencode.json").write_text(json.dumps({"$schema": "https://opencode.ai/config.json", "autoupdate": False, "share": "disabled",
@@ -49,13 +78,10 @@ def _go(model, prompt, cwd, minutes, steps=0):
            "env", "-i", *env, shutil.which("opencode"), "run", "-m", model, "--format", "json", *(["--variant", LEVEL] if steps and LEVEL else [])]
     try: __import__("timeline").flush()   # what happened so far goes to the dashboard first
     except Exception: pass   # noqa: BLE001
-    login = RCLONE.read_bytes() if RCLONE.exists() else None; t = time.time(); texts, tin, tout, steps, err = [], 0, 0, 0, ""
+    login = RCLONE.read_bytes() if RCLONE.exists() else None; t = time.time(); steps0, (texts, tin, tout, steps, err) = steps, ([], 0, 0, 0, "")
     try:
         if login: RCLONE.unlink()
-        try:
-            p = subprocess.run(cmd, cwd=cwd, input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=minutes * 60); out, err = p.stdout, p.stderr
-        except subprocess.TimeoutExpired as e:
-            out = (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else e.stdout or ""; err = f"stopped after {minutes:.0f} minutes"
+        out, err = _watch(cmd, cwd, prompt, minutes, STALL[bool(steps0)], home)
     finally:
         if login: RCLONE.parent.mkdir(parents=True, exist_ok=True); RCLONE.write_bytes(login)
         shutil.rmtree(home, ignore_errors=True)
@@ -70,16 +96,16 @@ def _go(model, prompt, cwd, minutes, steps=0):
     return texts, steps, err
 
 
-def _try(prompt, cwd, minutes, steps=0):
+def _try(prompt, cwd, minutes, steps=0, good=None):
+    """`good`: a question counts as answered only when its answer is there. A hang or a busy moment gets another try."""
     kind = "questions" if steps else "work"
     if not available() or _s["fails"].get(kind, 0) >= 2 or not _install(): return None
     L = ASK_MODELS if steps and ASK_MODELS else MODELS
-    for n, m in enumerate([*L, L[0]]):   # a busy moment of the free model: one more try after a minute
-        if n == len(L): time.sleep(PAUSE)
-        t = time.monotonic(); texts, did, err = _go(m, prompt, cwd, minutes, steps)
-        if texts or did > 1:
+    for n in range(TRIES[bool(steps)]):
+        if n: time.sleep(PAUSE); log(f"try {n + 1}")
+        texts, did, err = _go(L[n % len(L)], prompt, cwd, minutes, steps)
+        if good() if good else texts or did > 1:
             _s["fails"][kind] = 0; return texts[-1] if texts else ""
-        if time.monotonic() - t > 240: break   # it worked and wrote nothing: not a busy moment
     _s["fails"][kind] = _s["fails"].get(kind, 0) + 1
     if _s["fails"][kind] == 2: log(f"no answer twice in a row: no more {kind} for the agent in this run")
     return None
@@ -98,9 +124,8 @@ def ask(prompt, images=(), minutes=12):
         for n, p in enumerate(images):
             q = d / (Path(p).name if not (d / Path(p).name).exists() else f"{n}_{Path(p).name}"); shutil.copy(p, q); names.append(q.name)
         (d / "TASK.md").write_text(prompt, encoding="utf-8")
-        r = _try("Read TASK.md and do what it asks." + (f" Look at every picture with your read tool first: {', '.join(names)}." if names else "") +
+        f = d / "answer.txt"; r = _try("Read TASK.md and do what it asks." + (f" If notes.txt is there already, it holds your notes of an earlier start: go on after them. Look at every picture with your read tool first: {', '.join(names)}." if names else "") +
                  (" Work picture by picture: look at ONE picture, at once write what you see in it in one or two short lines at the end of notes.txt, then take the next one. Do not think long in between." if names else "") +
-                 " At the end write your complete answer, exactly in the form TASK.md wants and nothing else, to the file answer.txt, and stop. A first judgement is enough: decide, write, done. Work only in this folder, no scripts.", d, minutes, 3 * len(names) + 10)   # all pictures at once: it thought until its 32,000 tokens were gone and never answered (2 Jan 2027)
-        f = d / "answer.txt"
+                 " At the end write your complete answer, exactly in the form TASK.md wants and nothing else, to the file answer.txt, and stop. A first judgement is enough: decide, write, done. Work only in this folder, no scripts.", d, minutes, 3 * len(names) + 10, lambda: f.exists() and f.stat().st_size > 1)   # all pictures at once: it thought until its 32,000 tokens were gone and never answered (2 Jan 2027)
         return (f.read_text(encoding="utf-8", errors="replace").strip() or None) if r is not None and f.exists() else None
     finally: shutil.rmtree(d, ignore_errors=True)
