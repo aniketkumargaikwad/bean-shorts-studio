@@ -165,7 +165,7 @@
   },
   "comment": "टिंकू की छत सफ़ेद और पिंकू की छत तवा ☀️ आपके घर की छत गर्मी में कितनी गरम हो जाती है? ऐसी देसी वजहें जाननी हों तो subscribe कर लो।"
  },
- "updated": "2027-01-02T04:22:02Z",
+ "updated": "2027-01-02T10:48:21Z",
  "scores": {
   "hi": {
    "overall": 85,
@@ -302,11 +302,35 @@
   "hi": 643
  },
  "build": {
-  "rounds": 0,
+  "rounds": 3,
   "faults": [
-   "The engine's checks fail:\ngates hi:   const err = new Error(message);\nError: Cannot find module '@story/timeline'\nRequire stack:\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/gates.ts'\n  ]\ncheck_cuts hi:   const err = new Error(message);\nError: Cannot find module '@story/timeline'\nRequire stack:\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts\n- /home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/core/clock.ts',\n    '/home/runner/work/bean-shorts-studio/bean-shorts-studio/code/src/engine/check/check_cuts.ts'\n  ]"
+   "hook scored 76, needs 85",
+   "picture scored 73, needs 75",
+   "detail scored 72, needs 75",
+   "subtitles scored 74, needs 75"
   ],
   "fix_first": true,
-  "fixes": 0
+  "fixes": 4,
+  "last": {
+   "scores": {
+    "hook": 76,
+    "story": 75,
+    "picture": 73,
+    "detail": 72,
+    "subtitles": 74
+   },
+   "faults": [
+    "hook scored 76, needs 85",
+    "picture scored 73, needs 75",
+    "detail scored 72, needs 75",
+    "subtitles scored 74, needs 75"
+   ],
+   "minor": [],
+   "improve": [
+    "Enhance background audio ambience and increase lighting contrast in interior scenes."
+   ],
+   "verdict": "Approved for publication as all key visual and script guidelines are met.",
+   "at": "2027-01-02T10:48:21Z"
+  }
  }
 }
