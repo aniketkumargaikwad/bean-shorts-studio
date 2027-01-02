@@ -441,6 +441,18 @@ THE SCENE FILE {n}.py:
 THE TOOLKIT IT USES (do not change it):
 {kit}"""
 
+    if llm.agent.available():   # it sees what it repairs: builds the scene, draws frames, looks, goes on (2 Jan 2027); a scene that does not build goes back
+        was = {n: path(n).read_text(encoding="utf-8") for n in G if path(n).exists()}; log(f"now: preview The agent repairs {len(G)} scenes"); listed = "\n".join(f"{n}.py (frames {span(n)[0]} to {span(n)[1]}):\n- " + "\n- ".join(L) for n, L in G.items())
+        said = llm.work(f"""Repair scenes of a 3D animated Short (Blender 5.3 Python, files in `3D-leg/blender/`). Rules: `BUILD_RULES.md` and `QUALITY_BAR.md`. What is told: `story.json`; every word with its frame: `beats.json`. Toolkit, never change it: `3D-leg/blender/kit.py`, `3D-leg/blender/person.py`.
+{people(s)}FAULTS A REVIEWER SAW (30 frames = 1 second):
+{listed}
+{("FOR THE WHOLE FILM:" + chr(10) + chr(10).join(rest)) if rest else ""}
+For each scene: draw the frames named above with `bash look.sh <scene> <frame,frame,...>`, look at the sheet with your read tool, repair the cause in the scene file, draw and look again until the fault is gone and nothing else got worse. Build test: `blender -b --factory-startup --python-exit-code 1 -P 3D-leg/blender/<scene>.py -- build`. Change only the scene files named here; keep everything that is fine.""", FILM,
+                        check=lambda: (not (q := [n for n in was if sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", path(n), "--", "build", check=False, timeout=900).returncode]), "these scenes do not build: " + ", ".join(q)), rounds=1)
+        bad = [n for n in was if sh("blender", "-b", "--factory-startup", "--python-exit-code", 1, "-P", path(n), "--", "build", check=False, timeout=900).returncode]
+        for n in bad: path(n).write_text(was[n], encoding="utf-8", newline="\n"); log(f"{n}: does not build, taken back")
+        done = sum(path(n).read_text(encoding="utf-8") != o for n, o in was.items())
+        if done: log(f"{done} of {len(G)} scenes repaired by the agent: {said[-160:]}"); return done
     todo, off = dict(G), None
     for k, n in enumerate(G):
         if off: break

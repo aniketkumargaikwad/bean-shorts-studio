@@ -23,7 +23,7 @@ env:
   LLM_RESERVE: "6"
   LLM_PAID: ${{ vars.LLM_PAID }}          # a cheap paid OpenRouter model as third choice; empty = off (2 Jan 2027)
   LLM_PAID_DAY: ${{ vars.LLM_PAID_DAY }}  # dollars a day at most
-  AI_ORDER: ${{ vars.AI_ORDER }}          # empty = gemini,openrouter,paid,kaggle
+  AI_ORDER: ${{ vars.AI_ORDER }}          # empty = agent,gemini,openrouter,paid,kaggle
   LLM_EYES: "1"   # a review by a model that hardly sees the pictures does not count
 jobs:
   stock:   # only the ids of films the owner has approved and that are not posted yet; a job of its own, so that no scene code runs beside the private repo

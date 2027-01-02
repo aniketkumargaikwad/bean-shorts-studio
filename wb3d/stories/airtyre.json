@@ -1,7 +1,7 @@
 {
  "id": "airtyre",
  "order": 9,
- "status": "failed",
+ "status": "building",
  "shape": "someone_hurt",
  "topic": "Your son's cycle hits a stone and Ramesh drinks his milk tooth with the tea; pillows and a thorn go wrong until air goes around the wheel and saves the last front tooth",
  "why": "A man drinking a child's tooth with his tea is understood without sound in one second, and every parent and every child has lived a wobbly milk tooth. One simple stake runs through the film from the second line: the last front tooth. Each try fails for its own reason (cotton tears, a thorn lets the air out) and each time Ramesh pays in a new way, until his own anger, the football in your face, gives the idea, so the reason why air works is felt and not lectured. The same stone and the same tea come back at the end, now with Ramesh's hand over the glass, the father doing it for his son is true, and the last laugh belongs to Ramesh",
@@ -268,8 +268,8 @@
  "voice_characters": 1011,
  "seconds": 63.13,
  "build": {
-  "rounds": 10,
-  "fixes": 9,
+  "rounds": 0,
+  "fixes": 0,
   "faults": [
    "frame 456 (P4): The hero in the blue suit is shown without his glasses in frames 456-480, breaking his established look.",
    "frame 1170 (S2): The thick segmented brown wheel reads visually as a tyre/tread before the final reveal, risking an early hint of the famous thing.",
@@ -345,6 +345,5 @@
     "frame 1062: Heavy blur continues through 1068, so two sampled frames in a row are unreadable at the roof-to-workshop change."
    ]
   }
- },
- "note": "Not good enough after several rounds: frame 456 (P4): The hero in the blue suit is shown without his glasses in frames 456-480, breaking his established look.; frame 1170 (S2): The thick segmented brown wheel reads visually as a tyre/tread before the final reveal, risking an early hint of the famous thing.; frame 1482 (S2): The wheel is"
+ }
 }

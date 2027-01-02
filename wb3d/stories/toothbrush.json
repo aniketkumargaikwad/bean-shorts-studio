@@ -258,8 +258,8 @@
  "voice_characters": 922,
  "seconds": 57.57,
  "build": {
-  "rounds": 2,
-  "fixes": 7,
+  "rounds": 0,
+  "fixes": 0,
   "faults": [
    "The checks fail:\ntag 'आप' in s_toothbrush_1: the head leaves the upper picture between frames 0 and 60"
   ],

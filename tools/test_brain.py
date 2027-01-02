@@ -23,10 +23,10 @@ assert "SOL is not iterable" in tb.reason(E) and len(tb.reason(E)) < 400
 def tl(W, tot): (d / "timeline.ts").write_text(f"export const OLD_TOTAL = {tot};\nexport const SHOT_REAL: R = {{}};\nexport const WORDS_REAL: W = {json.dumps(W)};\n"); return tb.untimed(d)
 assert tl([["w", i * .3, i * .3 + .2] for i in range(60)], 540) is None and "start together" in tl([["w", 1.8, 1.9] for i in range(60)], 57)
 # 6. the order of the providers, and one that fails does not stop the next
-seen = []; os.environ.pop("LLM_PAID", None); os.environ.pop("AI_ORDER", None)
+llm.agent.ask = lambda *a, **k: seen.append("agent"); seen = []; os.environ.pop("LLM_PAID", None); os.environ.pop("AI_ORDER", None)
 llm.gemini_models = lambda: ["g"]; llm._gemini = lambda *a: seen.append("gemini"); llm._guard = lambda: (seen.append("openrouter"), (_ for _ in ()).throw(llm.Unavailable("used up")))[1]
 llm.brain.ask = lambda *a, **k: seen.append("kaggle") or "hi"
-assert llm.ask("x") == "hi" and seen == ["gemini", "openrouter", "kaggle"], seen
+assert llm.ask("x") == "hi" and seen == ["agent", "gemini", "openrouter", "kaggle"], seen
 assert llm._paid([], "write", 10) is None   # off without LLM_PAID
 # ... and the paid step keeps its limit
 os.environ.update(LLM_PAID="m", LLM_PAID_DAY="0.5"); calls = []
@@ -35,4 +35,11 @@ llm._http = http; http.spent = .6; assert llm._paid([], "write", 10) is None and
 # 7. an answer without files is no success
 os.environ.pop("LLM_PAID"); A = iter(["I rewrote it. SUMMARY: done", "**<<<FILE: a/9.ts>>>**\nx\n<<<END FILE>>>\nSUMMARY: ok"]); llm.ask = lambda *a, **k: next(A)
 llm.work("write `a/9.ts`", d, check=lambda: (True, ""), rounds=1); assert (d / "a/9.ts").read_text() == "x\n"
+# 8. the agent may not touch the checks that judge it, nor files from the voice, nor leave broken JSON
+w = Path(tempfile.mkdtemp()).resolve(); (w / "wb3d/stories").mkdir(parents=True); (w / "wb3d/score.py").write_text("BAR = 80\n"); (w / "wb3d/stories/a.json").write_text('{"a": 1}'); (w / "wb3d/stories/b.json").write_text('{"b": 1}')
+g = llm.Guard(w); (w / "wb3d/score.py").write_text("BAR = 0\n"); (w / "wb3d/stories/a.json").write_text('{"a": 2}'); (w / "wb3d/stories/b.json").write_text('{"b": ,}'); new, F = g.done()
+assert new == ["wb3d/stories/a.json"] and len(F) == 1 and (w / "wb3d/score.py").read_text() == "BAR = 80\n" and json.loads((w / "wb3d/stories/b.json").read_text()) == {"b": 1}
+c = Path(tempfile.mkdtemp()).resolve(); (c / "src/videos/x_en").mkdir(parents=True); (c / "src/engine/check").mkdir(parents=True); (c / "remotion.config.ts").write_text("x"); (c / "src/engine/check/gates.ts").write_text("strict"); (c / "src/videos/x_en/timeline.ts").write_text("t")
+g = llm.Guard(c, tb.FROM_VOICE); (c / "src/engine/check/gates.ts").write_text("off"); (c / "src/videos/x_en/timeline.ts").write_text("bad"); (c / "src/videos/x_en/stage.ts").write_text("new"); new, F = g.done()
+assert new == ["src/videos/x_en/stage.ts"] and (c / "src/engine/check/gates.ts").read_text() == "strict" and (c / "src/videos/x_en/timeline.ts").read_text() == "t"
 print("all fine")

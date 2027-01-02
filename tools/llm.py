@@ -1,6 +1,7 @@
 """The only AI these jobs use; nothing on the Claude plan (owner, 28 Dec 2026).
 
-ORDER since 2 Jan 2027: Google's free Gemini, OpenRouter's free models, a cheap paid model on OpenRouter (only when the repo Variable
+ORDER since 2 Jan 2027: the agent (tools/agent.py: free DeepSeek inside OpenCode; it repaired whiteroof and cutrope in 22 minutes each, which the
+models below had failed 10 times), Google's free Gemini, OpenRouter's free models, a cheap paid model on OpenRouter (only when the repo Variable
 LLM_PAID names one; never more than LLM_PAID_DAY dollars a day), our own model on Kaggle last: 50 minutes for one script and 30 GPU
 hours a week cannot carry three channels. AI_ORDER changes the order.
 
@@ -22,6 +23,7 @@ import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, 
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agent   # a capable model that works in the folder and runs our checks itself, asked first since 2 Jan 2027
 import brain   # our own model on Kaggle, the last backup since 2 Jan 2027
 
 API = "https://openrouter.ai/api/v1"
@@ -181,7 +183,7 @@ def _gemini(prompt, images, mt, system, role):
 
 def ready():
     """Raises Unavailable when no free model can be asked now (checked before long work that needs an answer)."""
-    if not brain.available() and not gemini_models() and not os.environ.get("LLM_PAID", "").strip():
+    if not agent.available() and not brain.available() and not gemini_models() and not os.environ.get("LLM_PAID", "").strip():
         _guard()
 
 
@@ -237,10 +239,10 @@ def ask(prompt, role="write", images=(), max_tokens=None, system=None, gemini_fi
         except Unavailable as e:
             why.append(str(e)); log(f"{role}: no free OpenRouter answer: {e}"); return None
 
-    who = {"gemini": lambda: gemini_models() and _gemini(prompt, images, min(want * (1 if role == "code" else 2), 64000), system, role),
+    who = {"agent": lambda: agent.ask((system + "\n\n" if system else "") + prompt, images, 20 if role == "code" else 12), "gemini": lambda: gemini_models() and _gemini(prompt, images, min(want * (1 if role == "code" else 2), 64000), system, role),
            "openrouter": free, "paid": lambda: _paid(msgs, role, want),
            "kaggle": lambda: brain.ask(prompt, images, want, system) if len(prompt) < 450000 else None}   # more does not fit its memory
-    for name in (os.environ.get("AI_ORDER", "").strip() or "gemini,openrouter,paid,kaggle").split(","):
+    for name in (os.environ.get("AI_ORDER", "").strip() or "agent,gemini,openrouter,paid,kaggle").split(","):
         text = who[name.strip()]()
         if text:
             return text
@@ -488,10 +490,70 @@ def _check(check, cwd):
     return p.returncode == 0, (p.stdout + p.stderr)[-8000:]
 
 
+OURS = {   # the only files an agent may leave changed; everything else is put back, above all the checks that judge its work
+    "root": r"(toonman|wb3d)/(stories/[\w-]+\.json|ideas[\w.]*\.json)$",
+    "code": r"(src/videos/(?!0\d_)[\w-]+/|public/(?!sfx/)|src/engine/chars_pro/cast\.ts$|src/engine/chars_pro/[\w-]+\.tsx?$)",
+    "film": r"(captions\.json$|3D-leg/(blender/s_\w+\.py|labels/|films/[\w-]+\.json|sound/[\w-]+\.json))"}
+
+
+class Guard:
+    """Remembers every small file of the folder; done() puts back what the agent had no business changing, and JSON it broke."""
+    def __init__(self, cwd, keep=()):
+        self.cwd, self.keep = cwd, set(keep); kind = "code" if (cwd / "remotion.config.ts").exists() else "film" if (cwd / "3D-leg").exists() else "root"
+        self.ok, self.was = re.compile(OURS[kind]), {p: p.read_bytes() for p in self._files()}
+
+    def _files(self):
+        for dp, dns, fns in os.walk(self.cwd):
+            dns[:] = [d for d in dns if d not in SKIP and not (Path(dp) == self.cwd and d in ("film", "code"))]
+            for f in fns:
+                p = Path(dp) / f
+                if p.suffix.lower() in TEXT and p.stat().st_size < 3_000_000: yield p
+
+    def done(self):
+        now, back, new, faults = set(self._files()), [], [], []
+        for p in sorted(now | set(self.was)):
+            rel = p.relative_to(self.cwd).as_posix(); old = self.was.get(p); cur = p.read_bytes() if p in now else None
+            if cur == old: continue
+            allowed = self.ok.match(rel) and p.name not in self.keep
+            if allowed and cur is not None and p.suffix == ".json":
+                try: json.loads(cur.decode("utf-8"))
+                except ValueError as e: faults.append(f"{rel} is not valid JSON ({e}); your version was taken back"); allowed = False
+            if allowed: new.append(rel); continue
+            if old is None:
+                if self.ok.match(rel) or p.suffix in (".json", ".ts", ".tsx"): p.unlink(missing_ok=True)   # scratch files elsewhere do no harm
+            else: p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(old); back.append(rel)
+        if back: log(f"put back, not for the agent to change: {', '.join(back)[:300]}")
+        return new, faults
+
+
+def _agent_work(task, cwd, notes, check, rounds, keep):
+    """The job done by the agent, or None when it cannot work now. Our own check has the last word, run again after the guard."""
+    say = ""
+    for r in range(rounds + 1):
+        g = Guard(cwd, keep)
+        said = agent.run(task + (f"\n\n{notes}" if notes else "") + "\n\nWork until it is finished and check it yourself. Never change the checks, tools, prompts or other films: such changes are undone. "
+                         + (f"Never write {', '.join(keep)}: they are made from the voice. " if keep else "") + say, cwd, 45 if cwd != ROOT_ else 15)
+        new, faults = g.done()
+        if said is None and not new: return None
+        log(f"the agent changed {len(new)} file(s): {', '.join(new)[:300]} | {(said or '')[-200:]}")
+        ok, out = _check(check, cwd) if check else (True, "")
+        if faults: ok, out = False, "\n".join(faults) + "\n" + out
+        if not new and not check: ok, out = False, "no file was changed"
+        if ok: log("check passed"); return said or "done"
+        log(f"check failed (round {r + 1}): {out[-400:]}"); say = f"YOUR LAST WORK IS SAVED, BUT OUR CHECK FAILS:\n{out[-6000:]}"
+    return said or "not finished"
+
+
+ROOT_ = Path(__file__).resolve().parent.parent
+
+
 def work(task, cwd, role="code", research_first=False, check=None, rounds=1, also=(), gemini_first=False, keep=()):
     """The whole job in as few requests as possible: 1 (+1 for research) (+1 per failed check, at most `rounds`)."""
     cwd = Path(cwd).resolve()
     notes = research(task) if research_first else ""
+    if "agent" in (os.environ.get("AI_ORDER", "").strip() or "agent") and agent.available():
+        done = _agent_work(task, cwd, notes, check, max(rounds, 1), keep)
+        if done is not None: return done
     written, feedback, summary = [], "", ""
     for r in range(max(rounds, 1) + 1):
         ctx = gather(task, cwd, also=[*also, *(cwd / w for w in written)])

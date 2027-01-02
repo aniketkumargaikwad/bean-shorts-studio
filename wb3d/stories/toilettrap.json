@@ -1,7 +1,7 @@
 {
  "id": "toilettrap",
  "order": 2,
- "status": "failed",
+ "status": "scripted",
  "shape": "fail_ladder",
  "topic": "The bathroom stinks out the whole house at dinner, until one bend in the pipe stops the smell",
  "why": "Everybody owns the thing and knows the shame. The trouble is seen without sound in one second; each fix fails in a different way (perfume makes it worse, Ramesh jumps out of the window, the cloth stops the smell but throws the filth back at Suresh); the last mishap bends the pipe by accident and shows the answer with the cloth already gone (a little standing water turns the gas back); the ending carries a tip people can use (pour water into a toilet nobody has used for weeks) and throws Ramesh back into the first shot",
@@ -217,51 +217,5 @@
   }
  },
  "updated": "2026-12-27T04:28:56Z",
- "judge": {
-  "hook": "आपके bathroom की बदबू से रमेश मुँह के बल biryani में जा गिरा।",
-  "score": 80,
-  "scores": [
-   80,
-   66,
-   70,
-   74,
-   77,
-   79,
-   50,
-   57,
-   62,
-   54
-  ],
-  "best": 0,
-  "story": 77,
-  "why": "Everyone has felt the shame of a stinking bathroom in front of guests, and a man dropping face first into biryani is clear and funny even on mute, though the mother may find stink with food a little gross.",
-  "change": "Make the bend believable and quick by having the heavy, wet cloth visibly sag the soft pipe before it drops out, then merge clue and water into one plain line such as 'pipe खुला था, पर झुके हिस्से में रुके पानी ने बदबू का रास्ता बंद कर दिया', with Ramesh sniffing in disbelief.",
-  "problems": [
-   {
-    "shot": "pole",
-    "what": "A push with a stick that drops the cloth and also bends the pipe into exactly the right shape sounds made up, and three things happen in one sentence, so the mechanic stops believing it."
-   },
-   {
-    "shot": "water",
-    "what": "This is the key idea, but 'gas उससे टकराकर लौट रही थी' sounds like a science class, and 'gas' appears suddenly when everyone has been saying 'बदबू' until now."
-   },
-   {
-    "shot": "clue",
-    "what": "Coming right after the busy pole line, 'pipe पूरा खुला था' confuses people because they just heard that the pipe got bent."
-   },
-   {
-    "shot": "bend",
-    "what": "With clue and water before it, this makes three explaining shots in a row with no joke and no Ramesh or Suresh, so the student swipes here."
-   },
-   {
-    "shot": "name",
-    "what": "'ढाई सौ साल पुरानी तरकीब' is tacked on at the end like a textbook fact and weakens the very good 'बदबू का ढक्कन' line."
-   },
-   {
-    "shot": "end",
-    "what": "The loop back to the biryani is funny, but holiday, dried water, forgetting and falling are too much for one breath, so the useful tip to pour water after a holiday gets lost."
-   }
-  ]
- },
- "note": "script under the bar: story 77 of the viewer panel (needs 80)"
+ "lane": "b"
 }
