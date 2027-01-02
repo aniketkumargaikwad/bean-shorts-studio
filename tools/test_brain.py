@@ -42,4 +42,7 @@ assert new == ["wb3d/stories/a.json"] and len(F) == 1 and (w / "wb3d/score.py").
 c = Path(tempfile.mkdtemp()).resolve(); (c / "src/videos/x_en").mkdir(parents=True); (c / "src/engine/check").mkdir(parents=True); (c / "remotion.config.ts").write_text("x"); (c / "src/engine/check/gates.ts").write_text("strict"); (c / "src/videos/x_en/timeline.ts").write_text("t")
 g = llm.Guard(c, tb.FROM_VOICE); (c / "src/engine/check/gates.ts").write_text("off"); (c / "src/videos/x_en/timeline.ts").write_text("bad"); (c / "src/videos/x_en/stage.ts").write_text("new"); new, F = g.done()
 assert new == ["src/videos/x_en/stage.ts"] and (c / "src/engine/check/gates.ts").read_text() == "strict" and (c / "src/videos/x_en/timeline.ts").read_text() == "t"
+# 9. word times: a snap that squeezes the sentences together is not used
+b4 = json.dumps([{"w": "w", "s": i * .3, "e": i * .3 + .2} for i in range(60)])
+assert not tb.unsnapped(b4, json.dumps([{"w": "w", "s": i * .3 + .2, "e": 1} for i in range(60)])) and "together" in tb.unsnapped(b4, json.dumps([{"w": "w", "s": min(i * .3, 1.8), "e": 2} for i in range(60)]))
 print("all fine")

@@ -10,9 +10,11 @@ import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 VERSION = "1.19.6"
+ASK_MODELS = [m.strip() for m in os.environ.get("AGENT_ASK_MODELS", "").split(",") if m.strip()]   # empty = the same as for work
 MODELS = [m.strip() for m in (os.environ.get("AGENT_MODELS") or "opencode/deepseek-v4.1-flash-free").split(",") if m.strip()]
+LEVEL = os.environ.get("AGENT_ASK_LEVEL", "low")   # how long it thinks about a question
 RCLONE = Path.home() / ".config/rclone/rclone.conf"
-_s = {"dead": "", "fails": 0}
+_s = {"dead": "", "fails": {}}   # fails: counted apart for work and for questions; two silent reviews must not stop the repairs
 
 
 def log(m):
@@ -39,7 +41,7 @@ def _go(model, prompt, cwd, minutes, steps=0):
     keep = {k: os.environ[k] for k in ("PATH", "LANG", "LD_LIBRARY_PATH", "TOON_LANG", "LANE", "FILM", "VIDEO", "pythonLocation") if k in os.environ}
     env = [f"{k}={v}" for k, v in {**keep, "HOME": str(home), "PYTHONUTF8": "1", "CI": "1"}.items()]
     cmd = ["sudo", "unshare", "--pid", "--fork", "--mount-proc", "--kill-child", "setpriv", f"--reuid={os.getuid()}", f"--regid={os.getgid()}", "--clear-groups", "--no-new-privs",
-           "env", "-i", *env, shutil.which("opencode"), "run", "-m", model, "--format", "json"]
+           "env", "-i", *env, shutil.which("opencode"), "run", "-m", model, "--format", "json", *(["--variant", LEVEL] if steps and LEVEL else [])]
     login = RCLONE.read_bytes() if RCLONE.exists() else None; t = time.time(); texts, tin, tout, steps, err = [], 0, 0, 0, ""
     try:
         if login: RCLONE.unlink()
@@ -62,13 +64,14 @@ def _go(model, prompt, cwd, minutes, steps=0):
 
 
 def _try(prompt, cwd, minutes, steps=0):
-    if not available() or not _install(): return None
-    for m in MODELS:
-        texts, steps, err = _go(m, prompt, cwd, minutes, steps)
-        if texts or steps > 1:
-            _s["fails"] = 0; return texts[-1] if texts else ""
-    _s["fails"] += 1
-    if _s["fails"] >= 2: _s["dead"] = "no answer twice in a row"; log("not asked again in this run: " + _s["dead"])
+    kind = "questions" if steps else "work"
+    if not available() or _s["fails"].get(kind, 0) >= 2 or not _install(): return None
+    for m in (ASK_MODELS if steps and ASK_MODELS else MODELS):
+        texts, did, err = _go(m, prompt, cwd, minutes, steps)
+        if texts or did > 1:
+            _s["fails"][kind] = 0; return texts[-1] if texts else ""
+    _s["fails"][kind] = _s["fails"].get(kind, 0) + 1
+    if _s["fails"][kind] == 2: log(f"no answer twice in a row: no more {kind} for the agent in this run")
     return None
 
 
@@ -86,7 +89,8 @@ def ask(prompt, images=(), minutes=12):
             q = d / (Path(p).name if not (d / Path(p).name).exists() else f"{n}_{Path(p).name}"); shutil.copy(p, q); names.append(q.name)
         (d / "TASK.md").write_text(prompt, encoding="utf-8")
         r = _try("Read TASK.md and do what it asks." + (f" Look at every picture with your read tool first: {', '.join(names)}." if names else "") +
-                 " Look at each picture once, several in one step, then decide. Write your complete answer, exactly in the form TASK.md wants and nothing else, to the file answer.txt, and stop. Work only in this folder, no scripts.", d, minutes, len(names) + 8)   # without a limit a review looked for 96 steps and never answered (2 Jan 2027)
+                 (" Work picture by picture: look at ONE picture, at once write what you see in it in one or two short lines at the end of notes.txt, then take the next one. Do not think long in between." if names else "") +
+                 " At the end write your complete answer, exactly in the form TASK.md wants and nothing else, to the file answer.txt, and stop. A first judgement is enough: decide, write, done. Work only in this folder, no scripts.", d, minutes, 3 * len(names) + 10)   # all pictures at once: it thought until its 32,000 tokens were gone and never answered (2 Jan 2027)
         f = d / "answer.txt"
         return (f.read_text(encoding="utf-8", errors="replace").strip() or None) if r is not None and f.exists() else None
     finally: shutil.rmtree(d, ignore_errors=True)

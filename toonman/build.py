@@ -205,10 +205,20 @@ def voice(s, lang):
     before = (d / "words.json").read_text(encoding="utf-8")
     if sh(sys.executable, snap, wav, d / "script.txt", d / "words.json", check=False).returncode:
         (d / "words.json").write_text(before, encoding="utf-8"); log(f"voice {lang}: pauses not matched, keeping Whisper's times")
+    elif why := unsnapped(before, (d / "words.json").read_text(encoding="utf-8")):
+        (d / "words.json").write_text(before, encoding="utf-8"); log(f"voice {lang}: snapping to the pauses went wrong ({why}), keeping Whisper's times")
     sh(sys.executable, CODE / "src/engine/tools/timeline.py", d / "script.txt", d / "words.json", wav, st / "timeline.ts")
     (st / "captions.ts").write_text(captions(toks, lang), encoding="utf-8")
+    if why := untimed(st): raise RuntimeError(f"voice {lang}: the word times are wrong: {why}")   # never build a film on them
     (st / "voice.key").write_text(key)
     log(f"voice {lang}: {tl(st)[2] / 30:.1f} s, {len(toks)} words")
+
+
+def unsnapped(before, after):
+    """Why the snapped word times are worse than the recogniser's own: with fewer clear pauses than sentences the snap tool put every sentence
+    on the same pause (cutrope, 69 of 95 words at 1.826 s; found 2 Jan 2027). The recogniser is rarely more than half a second off."""
+    a, b = json.loads(before), json.loads(after); same = sum(y["s"] <= x["s"] for x, y in zip(b, b[1:])); far = max((abs(x["s"] - y["s"]) for x, y in zip(a, b)), default=0)
+    return f"{same} words start together" if same > max(2, len(b) // 20) else f"a word moved by {far:.1f} s" if far > 1.5 else ""
 
 
 def untimed(st):
@@ -319,9 +329,19 @@ def contract(v):
     return out
 
 
+def house(v):
+    """The channel's fixed look, which the engine does not check: the big lime keyword with the small words around it (whiteroof passed every gate with
+    small white subtitles, 2 Jan 2027)."""
+    src = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in (CODE / f"src/videos/{v}").glob("*.tsx")); out = []
+    if not ("#d6f73a" in src.lower() and "FRAMES" in src and "show(" in src):
+        out.append("set.tsx: the subtitles are not in the channel's style. Copy `Fr`, `TL`, `LIME`, `SH` and the whole `Caption` component unchanged from src/videos/07_leaking_pot/set.tsx (big lime keyword, small white words around it) and render that Caption")
+    return out
+
+
 def checks(i):
     """The engine's own gates: feet on the floor, faces in frame, cuts on whole frames."""
     bad = []
+    bad += [x for lang in langs(load(i)) for x in house(f"{i}_{lang}")]
     for lang in langs(load(i)):
         shutil.copy(CODE / "src/videos/07_leaking_pot/tsconfig.json", CODE / f"src/videos/{i}_{lang}/tsconfig.json")   # the same for every film; a wrong one stopped whiteroof (2 Jan 2027)
         for c in ("gates", "check_cuts"):
