@@ -1,7 +1,7 @@
 {
  "id": "roundcover",
  "order": 15,
- "status": "building",
+ "status": "rendering",
  "series": "everyday",
  "topic": "Why a manhole cover is cut round, not square",
  "why": "Almost everyone has stepped over a manhole cover, and cutting a brand-new one into a circle looks like vandalism in the first second. The reason can be checked on any street: a round cover cannot drop through its own round opening, but a square cover can slip through corner-first. The famous interview puzzle gets a person, a failure and a funny ending, and the subject works for viewers in the US, the UK and everywhere else.",
@@ -148,15 +148,34 @@
   "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
  },
  "listened": "2026-12-31T01:31:16Z",
- "updated": "2027-01-01T00:16:41Z",
+ "updated": "2027-01-02T11:25:35Z",
  "voice_characters": {
   "en": 641
  },
  "build": {
-  "rounds": 0,
+  "rounds": 4,
   "faults": [],
   "fix_first": false,
-  "fixes": 0
+  "fixes": 3,
+  "last": {
+   "scores": {
+    "hook": 92,
+    "story": 95,
+    "picture": 88,
+    "detail": 90,
+    "subtitles": 93
+   },
+   "faults": [],
+   "minor": [
+    "at 21.75 s: During the overhead diagram shot of the manhole cover, Ted's upper body is cropped out of frame, leaving only detached legs visible at the top edge.",
+    "at 24.0 s: The interviewer on the left edge of the desk shot is partially cut off by the frame."
+   ],
+   "improve": [
+    "Reframe the overhead round-cover shot to either step Ted completely out of frame or pull back slightly so his body isn't awkwardly bisected by the top edge."
+   ],
+   "verdict": "This video easily clears the quality bar and is approved for publishing.",
+   "at": "2027-01-02T11:25:16Z"
+  }
  },
  "scores": {
   "en": {
