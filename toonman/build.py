@@ -77,7 +77,7 @@ class Limit(RuntimeError):
     """No free AI right now (today's free requests used up or kept for other jobs): not the story's fault, the next run carries on."""
 
 
-FROM_VOICE = ("timeline.ts", "captions.ts", "cues.ts", "voice.key", "words.json", "script.txt")   # made by this file; an answer never replaces them
+FROM_VOICE = ("timeline.ts", "captions.ts", "cues.ts", "voice.key", "words.json", "script.txt", "tsconfig.json")   # made by this file; an answer never replaces them
 
 
 def claude(prompt, minutes=None, tools=TOOLS, cwd=ROOT, check=None, rounds=1):
@@ -323,6 +323,7 @@ def checks(i):
     """The engine's own gates: feet on the floor, faces in frame, cuts on whole frames."""
     bad = []
     for lang in langs(load(i)):
+        shutil.copy(CODE / "src/videos/07_leaking_pot/tsconfig.json", CODE / f"src/videos/{i}_{lang}/tsconfig.json")   # the same for every film; a wrong one stopped whiteroof (2 Jan 2027)
         for c in ("gates", "check_cuts"):
             p = sh("npx", "tsx", "--tsconfig", f"src/videos/{i}_{lang}/tsconfig.json", f"src/engine/check/{c}.ts", cwd=CODE, check=False, env={"VIDEO": f"{i}_{lang}"})
             if p.returncode:
