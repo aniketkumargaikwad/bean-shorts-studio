@@ -1,7 +1,7 @@
 {
  "id": "roundcover",
  "order": 15,
- "status": "rendering",
+ "status": "held",
  "series": "everyday",
  "topic": "Why a manhole cover is cut round, not square",
  "why": "Almost everyone has stepped over a manhole cover, and cutting a brand-new one into a circle looks like vandalism in the first second. The reason can be checked on any street: a round cover cannot drop through its own round opening, but a square cover can slip through corner-first. The famous interview puzzle gets a person, a failure and a funny ending, and the subject works for viewers in the US, the UK and everywhere else.",
@@ -148,7 +148,7 @@
   "comment": "Fred's square cover ended up as a rat dinner table 🐀 Ever dropped a square lid through its own hole? Subscribe if you like everyday objects with a secret reason 🕳️"
  },
  "listened": "2026-12-31T01:31:16Z",
- "updated": "2027-01-02T11:25:35Z",
+ "updated": "2027-01-02T12:47:15Z",
  "voice_characters": {
   "en": 641
  },
@@ -306,6 +306,109 @@
      "picked": false
     }
    ]
+  }
+ },
+ "qa": {
+  "en": {
+   "score": 85,
+   "pass": false,
+   "owner_approved": false,
+   "scores": {
+    "hook": 90,
+    "story": 88,
+    "picture": 68,
+    "detail": 86,
+    "sound": 90,
+    "subtitles": 88
+   },
+   "why": [
+    "every frame: 1043 frames, black patches at: [686, 710]",
+    "picture scored 68, needs 75"
+   ],
+   "verdict": "Do not publish yet: the film is clear, well told and correct everywhere else, but two frames of black patch at 22.9 s and 23.7 s break the hard rule P3 and need a re-render.",
+   "best": "The hook works: frame 1 is already moving with Ted cutting the cover, both named characters and the odd act are visible before 1 s, and the square-corner-first idea is shown clearly and simply.",
+   "improve": [
+    "Re-render and replace the frames at 22.9 s and 23.7 s so no black patch shows (fixes the only hard-rule break and lifts the picture score).",
+    "Brighten the 3.75-6.0 s polishing shot a little so Fred's face and the cover clear the dim exposure."
+   ],
+   "faults": [
+    {
+     "t": 22.9,
+     "serious": true,
+     "rule": "P3",
+     "what": "Black patch in the picture at frame 686 on the top-down round-cover shot; a broken-picture frame a viewer can see.",
+     "confirmed": false,
+     "check": "Frame 686 and neighbors show a clean top-down round-cover shot with yellow arrows and caption text; no black patch or broken-picture artifact appears."
+    },
+    {
+     "t": 22.9,
+     "serious": true,
+     "rule": "P3",
+     "what": "Black patches flash on screen at frame 686 (during the round-cover arrows shot).",
+     "confirmed": false,
+     "check": "All three frames (f0_0, f0_1, f0_2) show the round-cover arrows shot with a rotating cover and growing text; no black patches or flashes appear."
+    },
+    {
+     "t": 23.7,
+     "serious": true,
+     "rule": "P3",
+     "what": "Black patch again at frame 710, same round-cover shot; second broken frame.",
+     "confirmed": false,
+     "check": "Frame 710 and neighbors are the same intact top-down round-cover shot; no black patch or broken frame is visible."
+    },
+    {
+     "t": 23.7,
+     "serious": true,
+     "rule": "P3",
+     "what": "Second black patch at frame 710 (around the cut from the round-cover shot to the interview scene).",
+     "confirmed": false,
+     "check": "The frames around frame 710 (f1_0, f1_1, f1_2) still show the same round-cover shot, not an interview scene, and contain no black patches; no such cut or patch is visible."
+    }
+   ],
+   "measured": {
+    "file": {
+     "status": "PASS",
+     "note": "1080x1920 30 fps h264 aac"
+    },
+    "loudness": {
+     "status": "PASS",
+     "note": "-14.0 LUFS, true peak -1.5 dBTP"
+    },
+    "dead air": {
+     "status": "PASS",
+     "note": "no dead air > 0.8 s"
+    },
+    "voice": {
+     "status": "PASS",
+     "note": "100% of the script heard, in order"
+    },
+    "black screens": {
+     "status": "PASS",
+     "note": "none"
+    },
+    "frozen picture": {
+     "status": "PASS",
+     "note": "camera/picture never still > 1.2 s"
+    },
+    "first 2 s move": {
+     "status": "PASS",
+     "note": "hook motion 14.38 vs median 3.34 after 2 s"
+    },
+    "cuts": {
+     "status": "PASS",
+     "note": "21 cuts, longest shot 3.3s, cuts in first 2 s: 2"
+    },
+    "look vs references": {
+     "status": "PASS",
+     "note": "at or above the reference band on all six [70 frames]"
+    },
+    "every frame": {
+     "status": "FAIL",
+     "note": "1043 frames, black patches at: [686, 710]"
+    }
+   },
+   "seconds": 34.77,
+   "at": "2027-01-02T12:47:15Z"
   }
  }
 }
