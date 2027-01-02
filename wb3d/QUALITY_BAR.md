@@ -26,4 +26,4 @@ The bar is the owner's approved film (3D penicillin, 27 Dec 2026): `3D-leg/` in 
 - A1 hard: flat natural voice (Bunty), every word heard, no silence over 1 s.
 - A2: a sound on every action; music soft under the voice. -14 LUFS (within 1.5).
 ## File
-- F1 hard: 1080x1920, 30 fps, H.264, yuv420p, BT.709, AAC 48 kHz, 35 to 60 s.
+- F1 hard: 1080x1920, 30 fps, H.264, yuv420p, BT.709, AAC 48 kHz. The length follows the topic (owner, 25 Dec 2026): never a fault by itself; only a stretch that bores is.
