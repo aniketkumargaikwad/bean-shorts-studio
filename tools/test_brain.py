@@ -70,6 +70,11 @@ import agent; agent = importlib.reload(agent); agent.available = lambda: True; a
 n = []
 def half(m, p, cwd, *a): n.append(1); len(n) == 2 and (Path(cwd) / "answer.txt").write_text("yes"); return ["let me look"], 5, ""
 agent._go = half; assert agent.ask("q") == "yes" and len(n) == 2
+# 12b. the free limit of this machine: asked once, not again in this run; a short wait is no reason to stop
+import tempfile as _t; from pathlib import Path as _P; h = _P(_t.mkdtemp()); import time as _time
+assert agent._wait(h) == (0, False, ""); (h / "waits.txt").write_text(json.dumps({"until": (_time.time() + 5) * 1000, "why": "", "text": "busy"}) + "\n"); assert agent._wait(h)[0] < agent.LONG
+(h / "waits.txt").write_text(json.dumps({"until": (_time.time() + 9000) * 1000, "why": "free_tier_limit", "text": "x"}) + "\n"); assert agent._wait(h)[0] > agent.LONG and agent._wait(h)[1]
+n2 = []; agent._go = lambda *a: n2.append(1) or ([], 0, "LIMIT: used up"); agent._s.update(dead="", fails={}); assert agent.run("t", ".") is None and n2 == [1] and agent._s["dead"]; agent._s.update(dead="", fails={})
 # 13. a status line that could not be sent is sent later
 import timeline, time; sent = []
 timeline.subprocess = type("S", (), {"run": staticmethod(lambda *a, **k: (sent.append(1), type("R", (), {"returncode": 0 if len(sent) > 1 else 1}))[1]), "TimeoutExpired": TimeoutError}); os.environ.update(GITHUB_RUN_ID="1", GITHUB_REF_NAME="main", TOON_LANG="t")
