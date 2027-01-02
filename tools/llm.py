@@ -445,7 +445,7 @@ def tree(cwd, depth=2):
     return "\n".join(lines)
 
 
-BLOCK = re.compile(r"^<<<[ ]*FILE[ ]+([^\n<>]{1,200}?)[ ]*>{2,3}[^\n]*\n(.*?)(?:^<<<[ ]*END[ ]*>{1,3}|(?=^<<<[ ]*FILE[ ])|(\Z))", re.S | re.M)
+BLOCK = re.compile(r"^[ \t`*]*<<<[ ]*FILE:?[ ]+([^\n<>]{1,200}?)[ ]*>{2,3}[^\n]*\n(.*?)(?:^[ \t`*]*<<<[ ]*/?END[^\n>]*>{1,3}|(?=^[ \t`*]*<<<[ ]*FILE[: ])|(\Z))", re.S | re.M)
 
 
 def apply(text, cwd, keep=(), faults=None):
@@ -506,6 +506,9 @@ def work(task, cwd, role="code", research_first=False, check=None, rounds=1, als
         got = apply(text, cwd, keep, faults); written += [g for g in got if g not in written]
         m = re.findall(r"SUMMARY:\s*(.+)", text); summary = (m[-1] if m else text[-300:]).strip()
         log(f"wrote {len(got)} file(s): {', '.join(got)[:300]} | {summary[:200]}")
+        if not got and not faults:   # a model that only says what it did (2 Jan 2027: that counted as "check passed")
+            log(f"no file in the answer, it starts: {text[:160]!r}")
+            faults.append("YOUR ANSWER HELD NO FILE, so nothing was changed. Write each file in full between a line <<<FILE path>>> and a line <<<END>>>, as told above.")
         if not check and not faults:
             break
         ok, out = _check(check, cwd) if check else (True, "")

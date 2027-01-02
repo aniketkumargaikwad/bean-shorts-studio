@@ -78,7 +78,7 @@ def judge(s):
     h = s["hi"]["hooks"]
     r = tg.claude(prompt("judge", hooks="\n".join(f"{n}: {x['text']} | seen: {x.get('picture', '')}" for n, x in enumerate(h)), pick=s["hi"].get("pick", 0), title=s["hi"]["title"],
                          story="\n".join(f"{l['shot']}: {l['text']}" for l in s["hi"]["lines"])), ROOT)
-    p = s["hi"].get("pick", 0); s["judge"] = {"hook": h[p]["text"], "score": int(r["scores"][p]), "scores": r["scores"], "best": r["best"], "story": int(r["story"]), "retention": int(r.get("retention") or 0), "comments": int(r.get("comments") or 0), "drop": r.get("drop"), "would_comment": r.get("would_comment"), "why": r.get("why"), "change": r.get("change"), "problems": r.get("problems", [])}
+    p = s["hi"].get("pick", 0); s["judge"] = {"hook": h[p]["text"], "score": int(r["scores"][p]), "scores": r["scores"], "best": r["best"], "story": int(r["story"]), "retention": int(r.get("retention") or 0), "comments": int(r.get("comments") or 0), "drop": r.get("drop"), "jumps": r.get("jumps") or [], "would_comment": r.get("would_comment"), "why": r.get("why"), "change": r.get("change"), "problems": r.get("problems", [])}
     log(f"panel: picked hook {r['scores'][p]}, best is {r['best']} with {max(r['scores'])}, story {r['story']}, retention {r.get('retention')}, comments {r.get('comments')}; {r.get('change')}"); return s
 
 
@@ -100,7 +100,7 @@ def script():
     s = load(new[0]); s["lane"] = LANE; save(s); return s
 
 
-PANEL = {"story": 80, "retention": 80, "comments": 75}   # on top of the hook (80); retention = they stay to the end, comments = they write something
+PANEL = {"story": 80, "retention": 75, "comments": 75}   # retention was 80: the owner's approved film gets 78 (2 Jan 2027)   # on top of the hook (80); retention = they stay to the end, comments = they write something
 
 
 def facts(s):
@@ -129,6 +129,7 @@ def approve_script(s):
         j = s.get("judge") or {}; bad = list(r["under"])
         if r["judged"]:
             bad += [f"{k} {j.get(k, 0)} of the viewer panel (needs {v})" for k, v in PANEL.items() if j.get(k, 0) < v]
+            if len(j.get("jumps") or []) > 3: bad.append("lines that do not follow from the ones before: " + "; ".join(map(str, j["jumps"][:5])))
             if not bad: bad = [f"not true: {x}" for x in facts(s)]
         w = (s.get("owner") or {}).pop("wish", None)
         if w: bad.append(f"the owner wants this changed, it comes first: {w}"); s.pop("judge", None); save(s)
@@ -137,7 +138,7 @@ def approve_script(s):
             s["script_ok"] = now(); save(s); return s
         if n == 5:
             s["status"], s["note"] = "failed", "script under the bar: " + "; ".join(bad)[:300]; save(s); raise Limit(s["note"])
-        note = f"The viewer panel's words: {json.dumps({k: j.get(k) for k in ('scores', 'best', 'why', 'change', 'problems', 'drop', 'would_comment')}, ensure_ascii=False)}. If hook number {j.get('best')} is better, pick it and make line 1 the same; when none reaches 80, write new hooks with a stronger accident." if r["judged"] else ""
+        note = f"The viewer panel's words: {json.dumps({k: j.get(k) for k in ('scores', 'best', 'why', 'change', 'problems', 'jumps', 'drop', 'would_comment')}, ensure_ascii=False)}. If hook number {j.get('best')} is better, pick it and make line 1 the same; when none reaches 80, write new hooks with a stronger accident." if r["judged"] else ""
         tb.claude(f"The script `wb3d/stories/{s['id']}.json` does not pass: {json.dumps(bad, ensure_ascii=False)}. {note} Rewrite it by the rules in wb3d/prompts/write.md; keep id, order and the facts true. Then run `python wb3d/score.py wb3d/stories/{s['id']}.json`. Change only that file.",
                   25, tools="Read,Write,Edit,Bash(python:*),Bash(python3:*)", check=lambda: lint(i=s["id"]), rounds=1)
         s = load(s["id"]); s.pop("judge", None); save(s)   # a new text gets a new panel: the old story score stayed until 29 Dec 2026, so no rewrite could pass

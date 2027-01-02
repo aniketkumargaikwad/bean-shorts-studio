@@ -32,4 +32,7 @@ assert llm._paid([], "write", 10) is None   # off without LLM_PAID
 os.environ.update(LLM_PAID="m", LLM_PAID_DAY="0.5"); calls = []
 def http(path, body=None, timeout=0): calls.append(path); return 200, {"data": {"usage_daily": http.spent}} if path == "/key" else {"choices": [{"message": {"content": "paid"}, "finish_reason": "stop"}], "usage": {"cost": .01}}
 llm._http = http; http.spent = .6; assert llm._paid([], "write", 10) is None and calls == ["/key"]; http.spent = .1; assert llm._paid([], "write", 10) == "paid"
+# 7. an answer without files is no success
+os.environ.pop("LLM_PAID"); A = iter(["I rewrote it. SUMMARY: done", "**<<<FILE: a/9.ts>>>**\nx\n<<<END FILE>>>\nSUMMARY: ok"]); llm.ask = lambda *a, **k: next(A)
+llm.work("write `a/9.ts`", d, check=lambda: (True, ""), rounds=1); assert (d / "a/9.ts").read_text() == "x\n"
 print("all fine")
