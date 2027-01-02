@@ -24,7 +24,7 @@ env:
   LLM_RESERVE: "6"
   LLM_PAID: ${{ vars.LLM_PAID }}          # a cheap paid OpenRouter model as third choice; empty = off (2 Jan 2027)
   LLM_PAID_DAY: ${{ vars.LLM_PAID_DAY }}  # dollars a day at most
-  AI_ORDER: ${{ vars.AI_ORDER }}          # empty = agent,gemini,openrouter,paid,kaggle
+  AI_ORDER: ${{ vars.AI_ORDER }}          # empty = agent,gemini,paid (owner, 2 Jan 2027: no weak models)
 jobs:
   stock:   # only the ids of videos the owner has approved and that are not posted yet; a job of its own, so that no scene code runs beside the private repo
     runs-on: ubuntu-latest
@@ -51,7 +51,7 @@ jobs:
       - uses: ./.github/actions/toon-setup
         with: {rclone_conf: "${{ secrets.RCLONE_CONF }}"}
       - id: b
-        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", APPROVED: "${{ needs.stock.outputs.approved }}", STOCK: "5", CHUNKS: "9", BUDGET_MIN: "330"}
+        env: {AIAWAAZ_MCP_KEY: "${{ secrets.AIAWAAZ_MCP_KEY }}", STORY: "${{ inputs.story }}", TOON_LANG: "${{ inputs.lang }}", APPROVED: "${{ needs.stock.outputs.approved }}", STOCK: "5", CHUNKS: "9", BUDGET_MIN: "330"}
         run: python toonman/build.py run
       - name: Save the story, its scores and its state
         if: always()
@@ -108,8 +108,6 @@ jobs:
           CHUNKS: "9"
           WAIT_MIN: "300"
           LLM_RESERVE: "0"   # the gate: one free request per review
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p code out && rclone copyto "$DRIVE/_work/$ID/story.tgz" story.tgz --retries 5 && tar xzf story.tgz -C code
           rclone copy "$DRIVE/_work/$ID/parts/$L" parts --retries 5

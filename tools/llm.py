@@ -1,9 +1,9 @@
 """The only AI these jobs use; nothing on the Claude plan (owner, 28 Dec 2026).
 
 ORDER since 2 Jan 2027: the agent (tools/agent.py: free DeepSeek inside OpenCode; it repaired whiteroof and cutrope in 22 minutes each, which the
-models below had failed 10 times), Google's free Gemini, OpenRouter's free models, a cheap paid model on OpenRouter (only when the repo Variable
-LLM_PAID names one; never more than LLM_PAID_DAY dollars a day), our own model on Kaggle last: 50 minutes for one script and 30 GPU
-hours a week cannot carry three channels. AI_ORDER changes the order.
+models below had failed 10 times), Google's free Gemini, a cheap paid model on OpenRouter (only when the repo Variable LLM_PAID names one;
+never more than LLM_PAID_DAY dollars a day). OpenRouter's free models and Kaggle are out (owner, 2 Jan 2027: only capable models may write
+or judge); when nobody capable answers the film waits. AI_ORDER changes the order (openrouter and kaggle can still be named there).
 
 The free tier allows 50 requests a day for the whole account, shared by every job and every repo. So instead of an agent
 that takes hundreds of small turns, each job makes a few BIG requests:
@@ -24,9 +24,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent   # a capable model that works in the folder and runs our checks itself, asked first since 2 Jan 2027
-import brain   # our own model on Kaggle, the last backup since 2 Jan 2027
+import brain   # our own model on Kaggle, not asked any more unless AI_ORDER names it
 
 API = "https://openrouter.ai/api/v1"
+
+
+def order():
+    return [x.strip() for x in (os.environ.get("AI_ORDER", "").strip() or "agent,gemini,paid").split(",")]
+
+
 # Free models. Timed on 2 Jan 2027 with 42,000 tokens in: nemotron-3-ultra (550B) 8 s, nemotron-3.5-super-vl 11 s, particle-1 17 s. intellect-4 and
 # glm-5.3 thought until their 8,000 tokens were gone (54 s and 152 s, no answer), so they come last. Three are tried per request.
 FAST = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free"]
@@ -182,9 +188,11 @@ def _gemini(prompt, images, mt, system, role):
 
 
 def ready():
-    """Raises Unavailable when no free model can be asked now (checked before long work that needs an answer)."""
-    if not agent.available() and not brain.available() and not gemini_models() and not os.environ.get("LLM_PAID", "").strip():
-        _guard()
+    """Raises Unavailable when no model can be asked now (checked before long work that needs an answer)."""
+    O = order()
+    if ("agent" in O and agent.available()) or ("gemini" in O and gemini_models()) or ("paid" in O and os.environ.get("LLM_PAID", "").strip()) or ("kaggle" in O and brain.available()): return
+    if "openrouter" in O: return _guard()
+    raise Unavailable("no capable AI answers right now; the film waits for the next run")
 
 
 def _err(d):
@@ -242,8 +250,8 @@ def ask(prompt, role="write", images=(), max_tokens=None, system=None, gemini_fi
     who = {"agent": lambda: agent.ask((system + "\n\n" if system else "") + prompt, images, 20 if role == "code" else 12), "gemini": lambda: gemini_models() and _gemini(prompt, images, min(want * (1 if role == "code" else 2), 64000), system, role),
            "openrouter": free, "paid": lambda: _paid(msgs, role, want),
            "kaggle": lambda: brain.ask(prompt, images, want, system) if len(prompt) < 450000 else None}   # more does not fit its memory
-    for name in (os.environ.get("AI_ORDER", "").strip() or "agent,gemini,openrouter,paid,kaggle").split(","):
-        text = who[name.strip()]()
+    for name in order():
+        text = who[name]()
         if text:
             return text
     raise Unavailable("no AI answered: " + ("; ".join(why) or "every provider is used up or busy"))
@@ -552,7 +560,7 @@ def work(task, cwd, role="code", research_first=False, check=None, rounds=1, als
     """The whole job in as few requests as possible: 1 (+1 for research) (+1 per failed check, at most `rounds`)."""
     cwd = Path(cwd).resolve()
     notes = research(task) if research_first else ""
-    if "agent" in (os.environ.get("AI_ORDER", "").strip() or "agent") and agent.available():
+    if "agent" in order() and agent.available():
         done = _agent_work(task, cwd, notes, check, max(rounds, 1), keep)
         if done is not None: return done
     if cwd != ROOT_ and agent.wanted() and not os.environ.get("AI_ORDER", "").strip() and not os.environ.get("LLM_PAID", "").strip():

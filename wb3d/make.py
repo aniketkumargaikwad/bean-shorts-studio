@@ -9,6 +9,7 @@ Stages: scripted -> voiced -> building -> rendering -> queued (or held -> buildi
 The work of every stage is kept on Drive (_work3d/<id>/), so the next run carries on and no voice is paid for twice."""
 import datetime as dt, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent.parent; HOME, STORIES, FILM, CODE = ROOT / "wb3d", ROOT / "wb3d/stories", ROOT / "film", ROOT / "film/code"
 sys.path[:0] = [str(HOME), str(ROOT / "tools"), str(ROOT / "tools/voices")]
@@ -351,10 +352,12 @@ PART = 15   # sheets per request: with all 17 in one the good free models refuse
 
 
 def look(s, R, sheets, B):
-    log("now: preview The reviewer looks at the preview"); says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]; got = []
-    for no, part in enumerate(parts, 1):
-        of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]; key = hashlib.sha256(b"".join((R / f"sheet{k + 1}.jpg").read_bytes() for k in part) + says.encode()).hexdigest()[:16]; K = s["build"].setdefault("parts", {})
-        if key in K: log(f"part {no} of {of} was reviewed already"); got.append((a, z, len(part), K[key])); continue
+    log("now: preview The reviewer looks at the preview"); says = "\n".join(f"frames {b['from']}-{b['to']}: {b['text']}  [planned: {b['see']}]" for b in B); size = -(-len(sheets) // -(-len(sheets) // PART)); parts = [list(range(k, min(k + size, len(sheets)))) for k in range(0, len(sheets), size)]
+    K = s["build"].setdefault("parts", {})
+
+    def one(no, part):   # the parts are looked at side by side: one after the other they took 51 minutes (2 Jan 2027)
+        of, a, z = len(parts), sheets[part[0]][0], sheets[part[-1]][-1]; key = hashlib.sha256(b"".join((R / f"sheet{k + 1}.jpg").read_bytes() for k in part) + says.encode()).hexdigest()[:16]
+        if key in K: log(f"part {no} of {of} was reviewed already"); return a, z, len(part), K[key]
         r = tg.claude(f"""You are the strict reviewer of a 3D animated Shorts channel. This is the small, rough preview of a film: judge content, action, framing and faults, not noise or sharpness. Subtitles are added later between 54 % and 81 % of the height.
 Look with Read at every sheet: {', '.join(f'sheet{k + 1}.jpg' for k in part)}. You see part {no} of {of} of the film, frames {a} to {z}; other reviewers see the rest, so judge only what is on these sheets and never call something missing that belongs to other frames. The frame number stands under each picture (30 frames = 1 second).
 WHAT THE VOICE SAYS, with frames:
@@ -364,7 +367,10 @@ THE FAMOUS THING (must not be seen or hinted at before the last two lines): {s['
 THE QUALITY BAR:
 {(HOME / 'QUALITY_BAR.md').read_text(encoding='utf-8')}
 Score 0-100: hook, story (does the picture tell it without sound), picture (rich places, light, composition), people (poses, hands, faces, nobody floats). 90 outstanding, 80 as good as a channel with millions of views, 70 visible weaknesses. Name every fault with its frame; "serious" = breaks a hard rule or a normal viewer notices it. No politeness, no invented faults.
-JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500); got.append((a, z, len(part), r)); K[key] = r; save(s)   # a later part that gets no answer does not cost this one
+JSON only: {{"hook":0,"story":0,"picture":0,"people":0,"verdict":"one sentence","faults":[{{"frame":0,"serious":true,"rule":"P2","what":"..."}}],"improve":["..."]}}""", R, timeout=1500); K[key] = r; return a, z, len(part), r
+
+    with ThreadPoolExecutor(3) as T: F = [T.submit(one, n, p) for n, p in enumerate(parts, 1)]   # waits for all of them
+    save(s); got = [f.result() for f in F]   # a part without an answer stops here, the finished ones are kept for the next run
     s["build"].pop("parts"); return merge(got)
 
 
@@ -528,8 +534,6 @@ def state(lane=None):
 def run():
     want = os.environ.get("STORY", "").strip(); n = len(waiting()); log(f"{n} films are not approved yet; at {STOCK} nothing new is made")
     if not want and n >= STOCK: return out(render="false")
-    if not want and LANE != "a" and any(s["status"] != "rendering" for s in state("a")):   # a render needs no AI
-        log("the free AI requests of the day go to the film of lane a first"); return out(render="false")
     if not want and not pick() and n + len(state()) >= STOCK:
         log(f"{n} not approved and {len(state())} being made: no new film is started"); return out(render="false")
     s = None

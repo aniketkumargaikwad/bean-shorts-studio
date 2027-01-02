@@ -6,7 +6,7 @@
   ask(prompt, images, minutes)     one answer, no tools
 
 It never sees a key: its environment is empty, other processes are hidden, and the Drive login is taken away while it works."""
-import json, os, re, shutil, subprocess, sys, tempfile, time
+import json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 
 VERSION = "1.19.6"
@@ -24,6 +24,7 @@ export const Waits = async () => ({ event: async ({ event }) => {
   if (s && s.type === "retry") appendFileSync(process.env.HOME + "/waits.txt", JSON.stringify({ until: s.next, why: (s.action && s.action.reason) || "", text: s.message || "" }) + "\\n")
 } })
 """
+_lock, _login = threading.RLock(), {"n": 0, "b": None}   # several questions can run side by side: the login comes back when the last one is done
 _s = {"dead": "", "fails": {}}   # fails: counted apart for work and for questions; two silent reviews must not stop the repairs
 
 
@@ -40,6 +41,10 @@ def available():
 
 
 def _install():
+    with _lock: return _install_()
+
+
+def _install_():
     if shutil.which("opencode"): return True
     r = subprocess.run(["npm", "i", "-g", "--no-audit", "--no-fund", "--loglevel=error", f"opencode-ai@{VERSION}"], capture_output=True, text=True, timeout=300)
     if not shutil.which("opencode"):
@@ -53,6 +58,18 @@ def _tree(pid):
     out = [pid]
     for x in out: out += kids.get(x, [])
     return out
+
+
+def _hide():
+    with _lock:
+        if not _login["n"] and RCLONE.exists(): _login["b"] = RCLONE.read_bytes(); RCLONE.unlink()
+        _login["n"] += 1
+
+
+def _show():
+    with _lock:
+        _login["n"] -= 1
+        if not _login["n"] and _login["b"]: RCLONE.parent.mkdir(parents=True, exist_ok=True); RCLONE.write_bytes(_login["b"]); _login["b"] = None
 
 
 def _wait(home):
@@ -97,22 +114,22 @@ def _go(model, prompt, cwd, minutes, steps=0):
            "env", "-i", *env, shutil.which("opencode"), "run", "-m", model, "--format", "json", *(["--variant", LEVEL] if steps and LEVEL else [])]
     try: __import__("timeline").flush()   # what happened so far goes to the dashboard first
     except Exception: pass   # noqa: BLE001
-    login = RCLONE.read_bytes() if RCLONE.exists() else None; t = time.time(); steps0, (texts, tin, tout, steps, err) = steps, ([], 0, 0, 0, "")
+    t = time.time(); steps0, (texts, tin, tout, steps, err), hit = steps, ([], 0, 0, 0, ""), 0
+    _hide()
     try:
-        if login: RCLONE.unlink()
         out, err = _watch(cmd, cwd, prompt, minutes, STALL[bool(steps0)], home); w = home / "waits.txt"
         if w.exists(): L = w.read_text(encoding="utf-8", errors="replace").splitlines(); log(f"it had to ask again {len(L)} time(s), last reason: {L[-1][:220]}")
     finally:
-        if login: RCLONE.parent.mkdir(parents=True, exist_ok=True); RCLONE.write_bytes(login)
+        _show()
         shutil.rmtree(home, ignore_errors=True)
     for l in out.splitlines():
         try: e = json.loads(l)
         except ValueError: continue
         part = e.get("part") or {}
         if e.get("type") == "text" and part.get("text"): texts.append(part["text"])
-        elif e.get("type") == "step_finish": u = part.get("tokens") or {}; steps += 1; tin += (u.get("input") or 0) + ((u.get("cache") or {}).get("read") or 0); tout += (u.get("output") or 0) + (u.get("reasoning") or 0)
+        elif e.get("type") == "step_finish": u = part.get("tokens") or {}; steps += 1; hit += (u.get("cache") or {}).get("read") or 0; tin += (u.get("input") or 0) + ((u.get("cache") or {}).get("read") or 0); tout += (u.get("output") or 0) + (u.get("reasoning") or 0)
         elif e.get("type") == "error": err = json.dumps(e.get("error") or e)[:400]
-    log(f"{model}: {steps} steps, {tin} in, {tout} out, {(time.time() - t) / 60:.1f} min{' | ' + re.sub(chr(10), ' ', err)[-300:] if err.strip() else ''}")
+    log(f"{model}: {steps} steps, {tin} in ({hit} from the cache), {tout} out, {(time.time() - t) / 60:.1f} min{' | ' + re.sub(chr(10), ' ', err)[-300:] if err.strip() else ''}")
     return texts, steps, err
 
 

@@ -27,7 +27,9 @@ assert tl([["w", i * .3, i * .3 + .2] for i in range(60)], 540) is None and "sta
 llm.agent.ask = lambda *a, **k: seen.append("agent"); seen = []; os.environ.pop("LLM_PAID", None); os.environ.pop("AI_ORDER", None)
 llm.gemini_models = lambda: ["g"]; llm._gemini = lambda *a: seen.append("gemini"); llm._guard = lambda: (seen.append("openrouter"), (_ for _ in ()).throw(llm.Unavailable("used up")))[1]
 llm.brain.ask = lambda *a, **k: seen.append("kaggle") or "hi"
-assert llm.ask("x") == "hi" and seen == ["agent", "gemini", "openrouter", "kaggle"], seen
+try: llm.ask("x"); raise SystemExit("a weak model answered")
+except llm.Unavailable: pass
+assert seen == ["agent", "gemini"], seen; seen.clear(); os.environ["AI_ORDER"] = "agent,gemini,openrouter,paid,kaggle"; assert llm.ask("x") == "hi" and seen == ["agent", "gemini", "openrouter", "kaggle"], seen; os.environ.pop("AI_ORDER")
 assert llm._paid([], "write", 10) is None   # off without LLM_PAID
 # ... and the paid step keeps its limit
 os.environ.update(LLM_PAID="m", LLM_PAID_DAY="0.5"); calls = []
