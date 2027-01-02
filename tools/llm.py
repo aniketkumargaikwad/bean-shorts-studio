@@ -25,19 +25,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brain   # our own model on Kaggle, the last backup since 2 Jan 2027
 
 API = "https://openrouter.ai/api/v1"
-# Free models, best first. Checked live on 28 Dec 2026; the free list changes, so every role ends with OpenRouter's own
-# free router, which picks any free model that can do the job. Three are tried per request.
+# Free models. Timed on 2 Jan 2027 with 42,000 tokens in: nemotron-3-ultra (550B) 8 s, nemotron-3.5-super-vl 11 s, particle-1 17 s. intellect-4 and
+# glm-5.3 thought until their 8,000 tokens were gone (54 s and 152 s, no answer), so they come last. Three are tried per request.
+FAST = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free"]
+SLOW = ["prime-intellect/intellect-4:free", "z-ai/glm-5.3:free", "openrouter/free"]
 ROLES = {
-    "code": ["z-ai/glm-5.3:free", "~z-ai/glm-latest:free", "prime-intellect/intellect-4:free",
-             "nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free", "recursive/flint-v1.1:free",
-             "openrouter/free"],
-    "write": ["z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "prime-intellect/intellect-4:free",
-              "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "particle-ai/particle-1:free",
-              "openrouter/free"],
-    "vision": ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free",
-               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "particle-ai/particle-1:free", "openrouter/free"],
-    "reason": ["nvidia/nemotron-3-ultra-550b-a55b:free", "z-ai/glm-5.3:free", "prime-intellect/intellect-4:free",
-               "nvidia/nemotron-3.5-super-vl:free", "recursive/flint-v1.1:free", "openrouter/free"],
+    "code": FAST + SLOW, "write": FAST + SLOW, "reason": FAST + SLOW,
+    "vision": ["nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free",
+               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "openrouter/free"],
 }
 MAX_TOKENS = {"code": 64000, "write": 32000, "vision": 8000, "reason": 16000}
 UA = "free-llm-jobs/1.0"
@@ -262,7 +257,7 @@ def _free(prompt, msgs, role, images, want):
         for g in groups:
             mt = want
             for _ in range(3):
-                code, d = _http("/chat/completions", {"models": g, "messages": msgs, "max_tokens": mt})
+                code, d = _http("/chat/completions", {"models": g, "messages": msgs, "max_tokens": mt, "reasoning": {"effort": "medium"}}, timeout=600 if role == "code" else 300)
                 err = _err(d) if code != 200 else ""
                 if code == 400 and re.search(r"max_tokens|maximum|context length|too (long|large)", err, re.I) and mt > 4000:
                     mt //= 2; continue   # this model allows less output: ask again smaller (a 400 costs nothing)
