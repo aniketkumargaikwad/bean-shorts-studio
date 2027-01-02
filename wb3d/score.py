@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "wb3d"; STORIES, DASH, IDEAS = HOME / "stories", HOME / "dashboard.json", HOME / "ideas.json"
 sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
+import shelf  # noqa: E402
 import score as ts  # noqa: E402  (ToonMan's scorer: same skill tools)
 from english import problems, unknown  # noqa: E402
 
@@ -54,7 +55,7 @@ def rules(s, story):
         if early: out.append(f"'{name}' is said too early ({', '.join(early)}): only in the last two lines")
         if name.lower() not in " ".join(l["text"] for l in lines[-2:]).lower(): out.append(f"the last two lines must name '{name}'")
     if story.get("shape") not in SHAPES: out.append(f'"shape" must be one of {", ".join(SHAPES)}')
-    prev = [json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json") if p.stem != story["id"]]
+    prev = [x for x in shelf.stories(STORIES) if x["id"] != story["id"]]
     prev = [p.get("shape") for p in sorted(prev, key=lambda p: p.get("order") or 0) if (p.get("order") or 0) < (story.get("order") or 999)][-3:]
     if prev and story.get("shape") == prev[-1]: out.append("same story shape as the film before: YouTube does not pay for template videos")
     if len(story.get("sources") or []) < 2: out.append("needs 2 sources")
@@ -115,8 +116,8 @@ def panel(story, x):
 
 def rebuild():
     rows = []
-    for p in sorted(STORIES.glob("*.json")):
-        s = json.loads(p.read_text(encoding="utf-8")); r = score(s)
+    for s in shelf.stories(STORIES):
+        r = score(s)
         rows.append({k: s.get(k) for k in ("id", "status", "topic", "why", "sources", "qa", "note", "updated", "order")}
                     | {"channel": "whatsbeyond3d", "scores": {"hi": r}, "hi": {k: s["hi"].get(k) for k in ("title", "lines", "comment")}})
     rows.sort(key=lambda r: -(r.get("order") or 0)); have = {r["id"] for r in rows}

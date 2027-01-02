@@ -528,7 +528,7 @@ class Guard:
 
 def _agent_work(task, cwd, notes, check, rounds, keep):
     """The job done by the agent, or None when it cannot work now. Our own check has the last word, run again after the guard."""
-    say = ""
+    say, changed = "", False
     for r in range(rounds + 1):
         g = Guard(cwd, keep)
         said = agent.run(task + (f"\n\n{notes}" if notes else "") + "\n\nWork until it is finished and check it yourself. Never change the checks, tools, prompts or other films: such changes are undone. "
@@ -538,7 +538,8 @@ def _agent_work(task, cwd, notes, check, rounds, keep):
         log(f"the agent changed {len(new)} file(s): {', '.join(new)[:300]} | {(said or '')[-200:]}")
         ok, out = _check(check, cwd) if check else (True, "")
         if faults: ok, out = False, "\n".join(faults) + "\n" + out
-        if not new and not check: ok, out = False, "no file was changed"
+        if not new and not changed: ok, out = False, "no file of this film was changed, so nothing is repaired" + (f"\n{out}" if out else "")
+        changed = changed or bool(new)
         if ok: log("check passed"); return said or "done"
         log(f"check failed (round {r + 1}): {out[-400:]}"); say = f"YOUR LAST WORK IS SAVED, BUT OUR CHECK FAILS:\n{out[-6000:]}"
     return said or "not finished"
@@ -554,6 +555,9 @@ def work(task, cwd, role="code", research_first=False, check=None, rounds=1, als
     if "agent" in (os.environ.get("AI_ORDER", "").strip() or "agent") and agent.available():
         done = _agent_work(task, cwd, notes, check, max(rounds, 1), keep)
         if done is not None: return done
+    if cwd != ROOT_ and agent.wanted() and not os.environ.get("AI_ORDER", "").strip() and not os.environ.get("LLM_PAID", "").strip():
+        # scenes: the weaker free models never repaired one film but used up its rounds, so it ended as "failed". It waits instead
+        raise Unavailable("the strong free AI (DeepSeek in OpenCode) does not answer right now; the film waits for the next run and loses no round")
     written, feedback, summary = [], "", ""
     for r in range(max(rounds, 1) + 1):
         ctx = gather(task, cwd, also=[*also, *(cwd / w for w in written)])

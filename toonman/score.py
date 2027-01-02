@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SK, STORIES, DASH = ROOT / "tools" / "skillscore", ROOT / "toonman" / "stories", ROOT / "toonman" / "dashboard.json"
 sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
+import shelf  # noqa: E402
 WPS = {"en": 3.3, "hi": 3.6}                      # words a second inside a line, measured on the natural voices of 23 Dec 2026
 BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these is rewritten, not voiced
 # 24 Dec 2026: the two hook scorers read keywords and give 57 to the opening of a 4.6M-view Short ("He scratches four lines into
@@ -202,8 +203,8 @@ def panel(story, r):
 
 def rebuild():
     rows = []
-    for p in sorted(STORIES.glob("*.json")):
-        s = json.loads(p.read_text(encoding="utf-8"))
+    for s in shelf.stories(STORIES):
+        p = STORIES / f"{s['id']}.json"
         s["scores"] = score(s)
         p.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         rows.append({k: s.get(k) for k in ("id", "status", "topic", "why", "series", "sources", "scores", "qa", "note", "updated", "order")}

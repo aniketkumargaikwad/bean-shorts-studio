@@ -45,7 +45,7 @@ jobs:
     outputs: {render: "${{ steps.b.outputs.render }}", id: "${{ steps.b.outputs.id }}", matrix: "${{ steps.b.outputs.matrix }}", langs: "${{ steps.b.outputs.langs }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with: {ref: main, persist-credentials: false}   # main as it is now: a run that waited behind another one must see its film state and code
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: ./.github/actions/toon-setup

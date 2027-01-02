@@ -14,6 +14,7 @@ ASK_MODELS = [m.strip() for m in os.environ.get("AGENT_ASK_MODELS", "").split(",
 MODELS = [m.strip() for m in (os.environ.get("AGENT_MODELS") or "opencode/deepseek-v4.1-flash-free").split(",") if m.strip()]
 LEVEL = os.environ.get("AGENT_ASK_LEVEL", "low")   # how long it thinks about a question
 RCLONE = Path.home() / ".config/rclone/rclone.conf"
+PAUSE = 60
 _s = {"dead": "", "fails": {}}   # fails: counted apart for work and for questions; two silent reviews must not stop the repairs
 
 
@@ -21,8 +22,12 @@ def log(m):
     print(f"[agent] {m}", flush=True)
 
 
+def wanted():
+    return sys.platform.startswith("linux") and os.environ.get("AGENT", "on") != "off"
+
+
 def available():
-    return sys.platform.startswith("linux") and not _s["dead"] and os.environ.get("AGENT", "on") != "off"
+    return wanted() and not _s["dead"]
 
 
 def _install():
@@ -42,6 +47,8 @@ def _go(model, prompt, cwd, minutes, steps=0):
     env = [f"{k}={v}" for k, v in {**keep, "HOME": str(home), "PYTHONUTF8": "1", "CI": "1"}.items()]
     cmd = ["sudo", "unshare", "--pid", "--fork", "--mount-proc", "--kill-child", "setpriv", f"--reuid={os.getuid()}", f"--regid={os.getgid()}", "--clear-groups", "--no-new-privs",
            "env", "-i", *env, shutil.which("opencode"), "run", "-m", model, "--format", "json", *(["--variant", LEVEL] if steps and LEVEL else [])]
+    try: __import__("timeline").flush()   # what happened so far goes to the dashboard first
+    except Exception: pass   # noqa: BLE001
     login = RCLONE.read_bytes() if RCLONE.exists() else None; t = time.time(); texts, tin, tout, steps, err = [], 0, 0, 0, ""
     try:
         if login: RCLONE.unlink()
@@ -66,10 +73,13 @@ def _go(model, prompt, cwd, minutes, steps=0):
 def _try(prompt, cwd, minutes, steps=0):
     kind = "questions" if steps else "work"
     if not available() or _s["fails"].get(kind, 0) >= 2 or not _install(): return None
-    for m in (ASK_MODELS if steps and ASK_MODELS else MODELS):
-        texts, did, err = _go(m, prompt, cwd, minutes, steps)
+    L = ASK_MODELS if steps and ASK_MODELS else MODELS
+    for n, m in enumerate([*L, L[0]]):   # a busy moment of the free model: one more try after a minute
+        if n == len(L): time.sleep(PAUSE)
+        t = time.monotonic(); texts, did, err = _go(m, prompt, cwd, minutes, steps)
         if texts or did > 1:
             _s["fails"][kind] = 0; return texts[-1] if texts else ""
+        if time.monotonic() - t > 240: break   # it worked and wrote nothing: not a busy moment
     _s["fails"][kind] = _s["fails"].get(kind, 0) + 1
     if _s["fails"][kind] == 2: log(f"no answer twice in a row: no more {kind} for the agent in this run")
     return None

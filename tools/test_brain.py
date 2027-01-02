@@ -3,6 +3,7 @@ import json, os, sys, tempfile
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(R / "toonman"), str(R / "tools"), str(R / "tools/voices")]
 import llm, build as tb
+llm.agent.available = llm.agent.wanted = lambda: False   # no real AI in these tests
 d = Path(tempfile.mkdtemp()).resolve(); (d / "a").mkdir()
 
 # 1. our own marks inside a file (roundcover), a path that swallowed the answer (cutrope), a cut answer
@@ -45,4 +46,29 @@ assert new == ["src/videos/x_en/stage.ts"] and (c / "src/engine/check/gates.ts")
 # 9. word times: a snap that squeezes the sentences together is not used
 b4 = json.dumps([{"w": "w", "s": i * .3, "e": i * .3 + .2} for i in range(60)])
 assert not tb.unsnapped(b4, json.dumps([{"w": "w", "s": i * .3 + .2, "e": 1} for i in range(60)])) and "together" in tb.unsnapped(b4, json.dumps([{"w": "w", "s": min(i * .3, 1.8), "e": 2} for i in range(60)]))
+# 10. one broken story or one that keeps crashing does not stop its channel
+import datetime as dt, shelf
+q = Path(tempfile.mkdtemp()); tb.STORIES = q; tb.LANG = "hi"
+def put(i, **k): (q / f"{i}.json").write_text(json.dumps({"id": i, "hi": {"title": "x"}, "status": "building", **k}), encoding="utf-8")
+put("a", order=1); put("b", order=2); (q / "c.json").write_text('{"id": "c",, }'); assert tb.pick()["id"] == "a"
+s = tb.pick()
+for n in range(3): shelf.crashed(s, "boom")
+put("a", order=1, crash=s["crash"]); assert tb.pick()["id"] == "b"
+assert not shelf.parked(s, shelf._utc() + dt.timedelta(hours=25))   # one try a day later
+put("b", status="queued"); assert tb.pick() is None   # so a new story is written
+# 10b. the agent said it is done but changed nothing: it hears it and goes on
+v = Path(tempfile.mkdtemp()).resolve(); (v / "toonman/stories").mkdir(parents=True); told = []
+def lazy(task, cwd, m): told.append(task); len(told) == 2 and (v / "toonman/stories/n.json").write_text("{}"); return "done"
+run0 = llm.agent.run; llm.agent.run = lazy; llm._agent_work("repair", v, "", lambda: (True, ""), 1, ()); llm.agent.run = run0; assert len(told) == 2 and "no file of this film was changed" in told[1], told
+# 11. when the strong model is away a scene waits and loses no round; a text may go to the others
+import importlib; llm = importlib.reload(llm); llm.agent.wanted = lambda: True; llm.agent.available = lambda: True; llm._agent_work = lambda *a: None; llm.ask = lambda *a, **k: "<<<FILE a/8.ts>>>\nx\n<<<END>>>"
+try: llm.work("write `a/8.ts`", d); raise SystemExit("it should wait")
+except llm.Unavailable: pass
+os.environ["LLM_PAID"] = "m"; llm.work("write `a/8.ts`", d); assert (d / "a/8.ts").exists(); os.environ.pop("LLM_PAID")
+# 12. the agent gets a second try after a busy moment, not after long silent work
+import agent; agent.available = lambda: True; agent._install = lambda: True; agent.PAUSE = 0; A = iter([([], 0, "busy"), (["ok"], 3, "")]); agent._go = lambda *a: next(A); assert agent.run("x", ".") == "ok"
+# 13. a status line that could not be sent is sent later
+import timeline, time; sent = []
+timeline.subprocess = type("S", (), {"run": staticmethod(lambda *a, **k: (sent.append(1), type("R", (), {"returncode": 0 if len(sent) > 1 else 1}))[1]), "TimeoutExpired": TimeoutError}); os.environ.update(GITHUB_RUN_ID="1", GITHUB_REF_NAME="main", TOON_LANG="t")
+timeline.live("story 'a' (building)"); timeline.flush(5); timeline.flush(5); assert len(sent) == 2 and timeline._L["seen"] == 1, sent
 print("all fine")

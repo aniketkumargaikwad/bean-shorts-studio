@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; HOME, STORIES, FILM, CODE = ROOT / "wb3d", ROOT / "wb3d/stories", ROOT / "film", ROOT / "film/code"
 sys.path[:0] = [str(HOME), str(ROOT / "tools"), str(ROOT / "tools/voices")]
+import shelf
 import brain   # first: it takes the Kaggle key out of the environment
 import importlib.util
 def _load(name, path):   # ToonMan's producer and gate: same names as ours, so loaded under their own
@@ -505,10 +506,10 @@ def build(s):
 
 # ---------------------------------------------------------------- the run
 def pick():
-    S = sorted((json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")), key=lambda s: s.get("order") or 999)
+    S = sorted(shelf.stories(STORIES), key=lambda s: s.get("order") or 999)
     for st in ("held", "building", "voiced", "rendering", "scripted"):
         for s in S:
-            if s["status"] == st and s.get("lane", "a") == LANE and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS): return s
+            if s["status"] == st and not shelf.parked(s) and s.get("lane", "a") == LANE and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS): return s
 
 
 OPEN = ("scripted", "voiced", "building", "rendering", "held")   # films that are being made
@@ -520,7 +521,7 @@ def waiting():
 
 
 def state(lane=None):
-    S = [json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")]; return [s for s in S if s.get("status") in OPEN and (s["status"] != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and (lane is None or s.get("lane", "a") == lane)]
+    S = shelf.stories(STORIES); return [s for s in S if s.get("status") in OPEN and not shelf.parked(s) and (s["status"] != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and (lane is None or s.get("lane", "a") == lane)]
 
 
 def run():
@@ -541,11 +542,14 @@ def run():
         if s["status"] != "rendering":   # a new story.tgz makes every rendered frame out of date, so a film whose render stopped is not packed again
             pack(i); build(s); s["status"] = "rendering"; save(s); pack(i)
         total = json.loads((vid(i) / "beats.json").read_text(encoding="utf-8"))["total"]
+        if s.pop("crash", None): save(s)
         report("ok", f"'{s['hi']['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
         out(render="true", id=i, matrix=json.dumps([{"k": f"{k:02d}", "f": ",".join(map(str, range(k, total, SHARDS)))} for k in range(SHARDS)]))
     except (Limit, __import__("llm").Unavailable) as e:   # Unavailable: no free OpenRouter answer left today
+        if s and s.pop("crash", None): save(s)
         report("warn", f"'{s['id'] if s else 'new film'}': {e}"); out(render="false")
     except Exception as e:  # noqa: BLE001
+        if s and s.get("status") != "failed": save(shelf.crashed(s, e))
         report("error", f"'{s['id'] if s else 'new film'}': {str(e)[:240]}"); out(render="false"); raise
 
 

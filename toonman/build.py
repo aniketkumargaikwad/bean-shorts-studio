@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TM, STORIES, CODE = ROOT / "toonman", ROOT / "toonman" / "stories", ROOT / "code"
 sys.path[:0] = [str(TM), str(ROOT / "tools"), str(ROOT / "tools" / "voices")]
+import shelf
 import brain   # first: it takes the Kaggle key out of the environment
 from score import langs  # noqa: E402
 DRIVE = "gdrive:YoutubeAutomation/StudioShorts"
@@ -467,10 +468,10 @@ def new_story():
 
 
 def pick():
-    S = sorted((json.loads(p.read_text(encoding="utf-8")) for p in STORIES.glob("*.json")), key=lambda s: s.get("order") or 999)
+    S = sorted(shelf.stories(STORIES), key=lambda s: s.get("order") or 999)
     for st in ("held", "building", "voiced", "rendering", "scripted"):
         for s in S:
-            if s["status"] == st and langs(s) == [LANG] and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and not s.get("made_elsewhere"):
+            if s["status"] == st and not shelf.parked(s) and langs(s) == [LANG] and (st != "held" or s.get("build", {}).get("rounds", 0) < MAX_ROUNDS) and not s.get("made_elsewhere"):
                 return s
     return None
 
@@ -502,8 +503,10 @@ def run():
         if bad and s["status"] == "scripted" and not (s.get("owner") or {}).get("script"):   # the owner may accept a script himself
             claude(f"`python toonman/score.py toonman/stories/{s['id']}.json` does not pass: {bad}. Rewrite the hook and lines (rules: toonman/prompts/write.md) until it passes. Change only that file.", check=[sys.executable, "toonman/score.py", f"toonman/stories/{s['id']}.json"])
             s = load(s["id"]); bad = [l for l, x in score(s).items() if not x["pass"]]
-            if bad:
-                raise RuntimeError(f"script still under the bar: {bad}")
+            if bad:   # a script that never passes was picked again every hour and blocked its channel
+                s["script_tries"] = s.get("script_tries", 0) + 1; why = f"script still under the bar: {bad}"[:300]
+                if s["script_tries"] >= shelf.SCRIPT_TRIES: s["status"], s["note"] = "failed", why
+                save(s); raise Limit(why)
         assert len(langs(s)) == 1, "a story is made for one channel"
         if s["status"] == "scripted" and not s.get("listened"):
             s = listen(s); save(s)
@@ -529,11 +532,14 @@ def run():
         for l in todo:
             tot = tl(CODE / f"src/videos/{s['id']}_{l}")[2]; step = math.ceil(tot / CHUNKS)
             m += [{"lang": l, "k": f"{k:02d}", "r": f"{a}-{min(tot, a + step) - 1}"} for k, a in enumerate(range(0, tot, step))]
+        if s.pop("crash", None): save(s)
         report("ok", f"'{s[LANG]['title']}': preview passed the review ({s.get('build', {}).get('last', {}).get('scores')}), rendering in full HD")
         out(render="true", id=s["id"], matrix=json.dumps(m), langs=json.dumps(todo))
     except (Limit, __import__("llm").Unavailable) as e:   # Unavailable: gate.py's reviewer had no free answer
+        if s and s.pop("crash", None): save(s)
         report("warn", f"'{s['id'] if s else 'new story'}': {e}"); out(render="false")
     except Exception as e:  # noqa: BLE001
+        if s and s.get("status") != "failed": save(shelf.crashed(s, e))
         report("error", f"'{s['id'] if s else 'new story'}': {str(e)[:240]}"); out(render="false"); raise
 
 

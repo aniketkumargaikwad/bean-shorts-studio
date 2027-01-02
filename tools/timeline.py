@@ -5,6 +5,8 @@ the log lines the two producers print anyway (toonman/build.py, wb3d/make.py). N
 """
 import ast, datetime as dt, json, os, re, subprocess, sys, tempfile, threading, time, urllib.request
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shelf
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = "gdrive:YoutubeAutomation/StudioShorts/_live"
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -56,12 +58,12 @@ def parse(lines):
 
 
 # ---------------------------------------------------------------- the running film
-_L = {"lines": [], "sent": 0.0, "busy": None, "media": []}
+_L = {"lines": [], "seen": 0, "sent": 0.0, "busy": None, "media": []}
 
 
 def live(text):
     """Never disturbs a producer: any trouble is swallowed by the caller, the upload runs beside the work."""
-    if not os.environ.get("GITHUB_RUN_ID"): return
+    if not os.environ.get("GITHUB_RUN_ID") or os.environ.get("GITHUB_REF_NAME", "main") != "main": return   # a test run never shows on the dashboard
     _L["lines"].append((iso(dt.datetime.now(dt.timezone.utc)), text[:900]))
     if _L["busy"] is None: _L["busy"] = threading.Thread(target=_loop, daemon=True); _L["busy"].start()
 
@@ -72,14 +74,24 @@ def keep(kind, path, v=None, lang=None):
     if x: _L["media"].append({"kind": kind, "id": x[0]["ID"], "at": x[0]["ModTime"][:19] + "Z", "v": v, **({"lang": lang} if lang else {})}); _L["lines"].append((iso(dt.datetime.now(dt.timezone.utc)), ""))
 
 
+def flush(wait=45):
+    """Before the agent starts: the last lines go to the dashboard while the Drive login is still there."""
+    end = time.monotonic() + wait; _L["now"] = True
+    while _L["busy"] and _L["seen"] != len(_L["lines"]) and time.monotonic() < end: time.sleep(1)
+
+
 def _loop():
     name = f"{'wb3d' if os.environ.get('LANE') else 'toon'}-{os.environ.get('LANE') or os.environ.get('TOON_LANG') or 'x'}.json"; f = Path(tempfile.gettempdir()) / name; seen = -1
     while True:
         n = len(_L["lines"])
         if n != seen:
-            seen = n; d = parse(list(_L["lines"])); f.write_text(json.dumps({**d, "media": _L["media"], "run": os.environ["GITHUB_RUN_ID"], "at": iso(dt.datetime.now(dt.timezone.utc))}, ensure_ascii=False), encoding="utf-8")
-            subprocess.run(["rclone", "copyto", str(f), f"{LIVE}/{name}"], capture_output=True, timeout=90)
-        time.sleep(30)
+            d = parse(list(_L["lines"])); f.write_text(json.dumps({**d, "media": _L["media"], "run": os.environ["GITHUB_RUN_ID"], "at": iso(dt.datetime.now(dt.timezone.utc))}, ensure_ascii=False), encoding="utf-8")
+            try:   # the agent works without the Drive login: what could not be sent is sent afterwards (2 Jan 2027: reviews never showed up)
+                if not subprocess.run(["rclone", "copyto", str(f), f"{LIVE}/{name}"], capture_output=True, timeout=90).returncode: seen = _L["seen"] = n
+            except (subprocess.TimeoutExpired, OSError): pass
+        for _ in range(30):
+            time.sleep(1)
+            if _L.pop("now", None): break
 
 
 # ---------------------------------------------------------------- finished runs
@@ -164,8 +176,8 @@ def build(out):
         for x in ex.map(lambda a: one(*a), todo): R[x["id"]] = x
     M, films = media(), []
     for ch, folder in ((None, "toonman"), ("whatsbeyond3d", "wb3d")):
-        for p in sorted((ROOT / folder / "stories").glob("*.json")):
-            s = json.loads(p.read_text(encoding="utf-8")); i = s["id"]; E = [dict(e) for r in R.values() if r["film"] == i and (r["wf"] == "wb3d") == (folder == "wb3d") for e in r["events"]]; E.sort(key=lambda e: e["at"]); V = reviews(f"{folder}/stories/{p.name}")
+        for s in shelf.stories(ROOT / folder / "stories"):
+            i = s["id"]; E = [dict(e) for r in R.values() if r["film"] == i and (r["wf"] == "wb3d") == (folder == "wb3d") for e in r["events"]]; E.sort(key=lambda e: e["at"]); V = reviews(f"{folder}/stories/{i}.json")
             for e in E:
                 if e["k"] == "review":
                     near = min(V, key=lambda t: abs(secs(t) - secs(e["at"])), default=None)
