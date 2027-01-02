@@ -1,5 +1,53 @@
 [
  {
+  "id": "bigbricks",
+  "series": "money",
+  "topic": "Why people suddenly made giant bricks",
+  "hook": "Jake built his new house with giant bricks. Blake thought he could not measure.",
+  "why": "Britain taxed bricks by the piece from 1784, so makers made them bigger (check the dates and the rule that ended it); same family as our window tax story",
+  "status": "idea"
+ },
+ {
+  "id": "paintedpaper",
+  "series": "money",
+  "topic": "Why people painted their own wallpaper by hand",
+  "hook": "Jake hung blank paper on his best wall. Blake thought the shop had cheated him.",
+  "why": "Britain taxed printed wallpaper from 1712, so people hung plain paper and had it painted (check before writing)",
+  "status": "idea"
+ },
+ {
+  "id": "noclocks",
+  "series": "money",
+  "topic": "Why people got rid of their own clocks",
+  "hook": "Jake carried every clock out of his house. Blake wondered how he would ever be on time.",
+  "why": "Britain taxed every clock in a home for a short time (the date, 1797, is not confirmed yet); inns are said to have hung big clocks for everyone (check both)",
+  "status": "idea"
+ },
+ {
+  "id": "narrowhouse",
+  "series": "homes",
+  "topic": "Why some old houses are barely wider than a door",
+  "hook": "Jake built a house barely wider than his front door. Blake thought he had run out of money.",
+  "why": "Canal houses were charged by the width of the front, so they grew tall and deep (check; the beam with a hook on top is a good gag)",
+  "status": "idea"
+ },
+ {
+  "id": "roofroom",
+  "series": "homes",
+  "topic": "Why people hid a whole floor inside the roof",
+  "hook": "Jake hid a whole floor inside his roof. Blake counted the windows twice.",
+  "why": "Paris limited the height of a house up to the edge of the roof, so people lived inside the roof (check the rule of 1783)",
+  "status": "idea"
+ },
+ {
+  "id": "freezercoin",
+  "series": "homes",
+  "topic": "Why people put a coin on a cup of ice before a holiday",
+  "hook": "Jake froze a coin on a cup of ice and went on holiday. Blake thought he was hiding his savings.",
+  "why": "Anyone can do it: a sunken coin shows that the freezer thawed while nobody was home (check food-safety advice)",
+  "status": "idea"
+ },
+ {
   "id": "cutrope",
   "series": "world",
   "topic": "He orders them to cut the rope of his own lift",

@@ -1,0 +1,146 @@
+{
+ "id": "engineon",
+ "order": 18,
+ "status": "scripted",
+ "series": "trains",
+ "topic": "Why the engine of a standing diesel train is not switched off",
+ "why": "Everybody in India has stood next to a rumbling engine at a station and thought of the wasted diesel; both men have a point, so the viewer can take a side",
+ "sources": [
+  "https://www.drivespark.com/off-beat/why-diesel-train-engines-are-not-turned-off-025034.html",
+  "https://www.orissapost.com/this-is-why-diesel-engines-of-trains-are-left-in-running-state-at-stoppages",
+  "https://rskr.irimee.in/sites/default/files/Braking_System_Used_in%20Indian%20Railways_0.pdf",
+  "https://assamtribune.com/nf-rly-using-auxiliary-power-units-to-save-fuel-cut-cost",
+  "https://sentinelassam.com/cities/guwahati-city/nfr-moves-to-cut-down-fossil-fuel-consumption-492824",
+  "https://scr.indianrailways.gov.in/cris//uploads/files/1749464741688-Fly%20Leaf%20No.%2008%20of%202025%20.pdf"
+ ],
+ "facts": [
+  "An idling diesel engine of Indian Railways burns about 25 litres an hour (Northeast Frontier Railway, CAG audit); the figure is for the older engine types, so the script says about",
+  "The brake pipe of a train is filled to 5 kg/cm2 to release the brakes, and a falling pressure puts them on (IRIMEE, Indian Railways)",
+  "With the engine off the pressure leaks away slowly, and filling a long train again takes time (DriveSpark, OrissaPost); Indian Railways' own tests allow a small leak every few minutes",
+  "The running engine also keeps the batteries charged and can be hard to start again (DriveSpark): left out of the film, one reason is enough",
+  "Many newer or refitted diesel engines have a small extra engine (APU) that fills the air and charges the battery while the big one is off, for about 2.5 to 3 litres an hour (Assam Tribune, Sentinel Assam). So Suresh has a point too",
+  "Most main lines in India are electric today: the film shows a diesel line without overhead wires",
+  "Nobody leaves the cab of a running engine in the film. Ramesh and Suresh are invented"
+ ],
+ "hi": {
+  "title": "खड़ी ट्रेन का इंजन बंद क्यों नहीं करते? 🚂",
+  "title_gloss": "Why don't they switch off the engine of a standing train?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "रमेश खड़ी train में घंटों से diesel जला रहा था। सुरेश को लगा, वो पैसे जला रहा है।",
+    "gloss": "Ramesh had been burning diesel in a standing train for hours. Suresh thought he was burning money.",
+    "screen": "पैसे जल रहे हैं?",
+    "picture": "dark smoke bursts at the lens from a standing diesel engine, Ramesh leans calmly out of the cab window with a cup of tea, Suresh runs in waving a long diesel bill",
+    "sound": "diesel engine rumble and smoke burst"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "रमेश खड़ी train में घंटों से diesel जला रहा था। सुरेश को लगा, वो पैसे जला रहा है।",
+    "see": "A small country station without overhead wires, two long trains stand side by side. Smoke bursts from the roof of the near diesel engine right at the lens; Ramesh, in an orange neck scarf, leans out of the cab with a steel tea cup; Suresh, in a light blue shirt, leans out of the other cab and waves a very long diesel bill"
+   },
+   {
+    "shot": "waste",
+    "text": "खड़ा engine भी हर घंटे करीब पच्चीस liter diesel पी जाता है।",
+    "see": "Side of the engine: a fuel gauge sinks, five yellow five-litre cans appear in a row on the platform and one after the other falls over empty; Suresh holds his head"
+   },
+   {
+    "shot": "rival",
+    "text": "इसलिए सुरेश ने अपना engine बंद किया, और बचत गिनने लगा।",
+    "see": "In Suresh's cab: he turns the big switch, the lamps and the shaking stop, silence; he licks his finger and counts on a pocket calculator, very pleased"
+   },
+   {
+    "shot": "green",
+    "text": "तभी signal हरा हुआ, और रमेश की train आराम से निकल गई।",
+    "see": "The signal at the end of the platform jumps from red to green; Ramesh puts down the tea cup, pulls a lever and his train rolls past Suresh's window, coach after coach"
+   },
+   {
+    "shot": "stuck",
+    "text": "सुरेश ने भी engine चालू किया, लेकिन train हिली तक नहीं।",
+    "see": "Suresh's engine roars, smoke comes out, he pushes the lever with both hands and his whole body; outside, the wheels do not turn a finger's breadth"
+   },
+   {
+    "shot": "reason",
+    "text": "असल में train के brake हवा के pressure से खुलते हैं, और हवा engine भरता है।",
+    "see": "Cut-away of a coach from the side: a pipe runs under the whole train, blue air streams in from the engine and pushes the brake block away from the wheel"
+   },
+   {
+    "shot": "leak",
+    "text": "Engine बंद हुआ, तो हवा धीरे-धीरे निकल गई, और brake अपने आप लग गए।",
+    "see": "The same cut-away: the stream from the engine stops, little puffs escape at the joints between the coaches, a pressure needle sinks and the brake blocks bite the wheels one after another"
+   },
+   {
+    "shot": "compare",
+    "text": "कभी कई दिन से खड़ी cycle का tyre पिचका मिला है? बस, वही हुआ।",
+    "see": "A dusty cycle leans on the station wall, its tyre flat on the ground; Suresh presses it with his thumb and looks slowly back at his train"
+   },
+   {
+    "shot": "refill",
+    "text": "अब सुरेश को पूरी train में फिर हवा भरनी पड़ी, और passengers उसे घूरते रहे।",
+    "see": "Suresh stares at a pressure needle that creeps up very slowly; behind him, a head looks out of every window of the long train, all of them glaring at him"
+   },
+   {
+    "shot": "proof",
+    "text": "अब कई engine में छोटा engine भी है, जो कम diesel में हवा भरता है।",
+    "see": "An open side door of a modern diesel engine: next to the huge sleeping motor, a small one hums and fills the blue air pipe; Suresh points at it proudly, as if he had always known"
+   },
+   {
+    "shot": "side",
+    "text": "तो ज़्यादा समझदार कौन निकला, रमेश या सुरेश?",
+    "see": "The picture is split down the middle: Ramesh with the tea cup on an orange half, Suresh with the calculator on a light blue half, both look into the lens and lift their eyebrows"
+   },
+   {
+    "shot": "loop",
+    "text": "सुरेश अब भी सोच रहा है, क्योंकि अगले station पर फिर...",
+    "see": "The next small station: both trains stand side by side again, Suresh's finger hovers over the switch, and smoke rises from Ramesh's engine towards the lens as in the first picture"
+   }
+  ],
+  "description": "खड़ी train का engine चालू रखना पैसे जलाने जैसा लगता है। लेकिन engine बंद होते ही train के brake की हवा धीरे-धीरे निकलने लगती है।\n\nTrain के brake हवा के pressure से खुलते हैं। Pressure गिरा, तो brake अपने आप लग जाते हैं, और लंबी train में हवा दोबारा भरने में time लगता है। पुराने diesel engine खड़े-खड़े भी घंटे में करीब 25 liter diesel पी जाते हैं, इसलिए अब कई engine में एक छोटा engine लगता है, जो करीब 3 liter में वही काम करता है।\n\nये कहानी diesel engine की है, आज ज़्यादातर बड़ी lines पर electric engine चलते हैं। रमेश और सुरेश इस कहानी के लिए बनाए गए किरदार हैं।\n\n🔔 हर चीज़ के पीछे एक असली वजह होती है। ToonMan Explains Hindi को subscribe करें।",
+  "hashtags": [
+   "#shorts",
+   "#indianrailways",
+   "#hindifacts"
+  ],
+  "tags": [
+   "train ka engine band kyu nahi karte",
+   "diesel engine chalu kyu rehta hai",
+   "train brake kaise kaam karta hai",
+   "indian railways facts hindi",
+   "train facts hindi",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "sounds": {
+   "liter": "लीटर",
+   "cycle": "साइकिल"
+  },
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "loop"
+  },
+  "cast": [
+   "रमेश",
+   "सुरेश"
+  ],
+  "side": true,
+  "roles": {
+   "रमेश": "the calm driver with the orange scarf and the tea cup, his engine keeps running",
+   "सुरेश": "the neat driver in the light blue shirt with the pen and the calculator, he switches off to save diesel"
+  },
+  "comment": "रमेश ने diesel जलाया, सुरेश ने बचाया 😄 आपके घर में हर वक़्त पंखा और light बंद करने वाला सुरेश कौन है? ऐसी train की कहानियाँ पसंद हैं तो subscribe कर लो।"
+ },
+ "owner": {
+  "at": "2027-01-02T09:46:29Z",
+  "step": "script",
+  "choice": "accept",
+  "script": true,
+  "note_from": "approved in chat, 2 Jan 2027"
+ },
+ "script_ok": "2027-01-02T09:46:29Z",
+ "listened": "2027-01-02T09:46:29Z",
+ "updated": "2027-01-02T09:46:29Z"
+}

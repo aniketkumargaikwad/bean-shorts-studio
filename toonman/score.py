@@ -22,7 +22,12 @@ BAR = {"hook": 65, "opening": 80, "overall": 75}  # a story under any of these i
 # 25 Dec 2026: they reward "you" and a speaker in quotes, which the owner's storyteller rule forbids. Nine told openings with names scored 25 to 42
 # (weak ones without danger or number 25, good ones 32 to 42), so 30 is the line for them.
 HOOK_WITH_SHAPE = 30
-WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10, "narrator": 0, "comment": 0}   # the last two: pass or refuse
+WEIGHT = {"hook": .20, "opening": .20, "shape": .25, "pacing": .15, "title": .10, "human": .10, "narrator": 0, "comment": 0, "series": 0}   # the last three: pass or refuse
+# Owner, 2 Jan 2027, for stories from number 18 on (the films already in production keep the old rules): the same two people in every film of a
+# channel, English about 60 s, no Hindi explaining in the first 13 s, and every second film ends by asking the viewer to pick a side.
+SERIES_FROM, PAIR = 18, {"en": ["Jake", "Blake"], "hi": ["रमेश", "सुरेश"]}
+SECONDS, REASON_FROM = {"en": (50, 68), "hi": (30, 48)}, 13
+in_series = lambda story: (story.get("order") or 999) >= SERIES_FROM
 MOTION = re.compile(r"\b(snaps?|breaks?|falls?|drops?|swings?|runs?|jumps?|slams?|rolls?|spins?|flies|flying|splash\w*|sparks?|pulls?|"
                     r"tears?|crash\w*|leans?|grabs?|throws?|shakes?|bursts?|races?|rush\w*|tilts?|laugh\w*|scream\w*|points?|whips?|drips?|fires?|cuts?)\b", re.I)
 DULL = re.compile(r"^\s*(in \d{4}|did you know|hello|hi |welcome|today|once upon|this is (a|the)|क्या आप जानते|नमस्ते|आज हम|\d{4} (में|की))", re.I)
@@ -81,6 +86,33 @@ def channel_comment(s, lang):
     return {"score": 0 if out else 100, "issues": out}
 
 
+def side_due(story, lang):
+    """Every second film of a channel ends with the pick-a-side question, so the likes of both kinds can be compared. First in line: Hindi with, English without."""
+    old = [x for x in shelf.stories(STORIES) if x["id"] != story.get("id") and x.get(lang) and SERIES_FROM <= (x.get("order") or 0) < (story.get("order") or 999) and x.get("status") != "failed"]
+    return not max(old, key=lambda x: x["order"])[lang].get("side") if old else lang == "hi"
+
+
+def series(story, lang):
+    s, out, t, at = story[lang], [], 0.0, {}
+    for l in s["lines"]:
+        at[l["shot"]] = t; t += secs(l["text"], lang) + .35
+    lo, hi = SECONDS[lang]; pair = PAIR[lang]; side = bool(s.get("side"))
+    if sorted(s.get("cast") or []) != sorted(pair):
+        out.append(f"the two people are always {pair[0]} and {pair[1]} (either one may do the odd act)")
+    if not lo <= t <= hi:
+        out.append(f"{t:.0f} s long, this channel needs {lo} to {hi}")
+    if lang == "hi" and at.get((s.get("shape") or {}).get("reason"), 99) < REASON_FROM:
+        out.append(f"the reason starts before {REASON_FROM} s: only the trouble may grow there")
+    asks = [l for l in s["lines"][-2:] if "?" in l["text"] and all(n in l["text"] for n in pair)]
+    if story.get("status") == "scripted" and side != side_due(story, lang):
+        out.append(f'"side" must be {str(side_due(story, lang)).lower()} this time: every second film ends with the pick-a-side question')
+    if side and not asks:
+        out.append(f"one of the last two lines must ask who was right, {pair[0]} or {pair[1]}")
+    if not side and any("?" in l["text"] for l in s["lines"][-2:]):
+        out.append("this film has no question in its last two lines (\"side\" is false)")
+    return {"score": 0 if out else 100, "issues": out}
+
+
 def tool(rel, *args, stdin=None):
     r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(SK / rel), *args, "--json"], input=stdin,
                        capture_output=True, text=True, encoding="utf-8", timeout=60)
@@ -112,7 +144,7 @@ def opening(h, lang):
     return {"score": 20 * sum(c.values()), "checks": c}
 
 
-def pacing(lines, lang):
+def pacing(lines, lang, span=(28, 48)):
     d = [secs(l["text"], lang) + .35 for l in lines]   # .35 s: the voice's own breath between lines
     total, issues = sum(d), []
     for l, x in zip(lines, d):
@@ -122,8 +154,8 @@ def pacing(lines, lang):
         issues.append("no line asks the viewer something")
     if any(re.search(r"\[[a-z ]+\]|<|!", l["text"]) or l.get("tag") or l.get("pause") for l in lines):
         issues.append("voice text must be plain: no [tags], no <break>, no exclamation marks")
-    if not 28 <= total <= 48:
-        issues.append(f"{total:.0f} s long, aim 30 to 45")
+    if not span[0] <= total <= span[1]:
+        issues.append(f"{total:.0f} s long, aim {span[0]} to {span[1]}")
     return {"score": max(0, 100 - 12 * len(issues)), "seconds": round(total, 1), "issues": issues}
 
 
@@ -163,23 +195,26 @@ def human(s, lang):
     return {"score": max(0, 100 - 15 * len(bad)), "note": "textbook words: " + ", ".join(bad) if bad else "everyday Hindi"}
 
 
-def score_lang(s, lang, strict=False):
+def score_lang(s, lang, strict=False, story=None):
+    new = bool(story) and in_series(story)
     hooks = [dict(h, **hook_score(h["text"] if lang == "en" else h["gloss"])) for h in s["hooks"]]
     h = hooks[s.get("pick", 0)]
     t = tool("yt-package/title.py", "--title", s["title"] if lang == "en" else s["title_gloss"])[0]
-    parts = {"hook": {"score": h["score"]}, "opening": opening(h, lang), "pacing": pacing(s["lines"], lang),
+    parts = {"hook": {"score": h["score"]}, "opening": opening(h, lang), "pacing": pacing(s["lines"], lang, SECONDS[lang]) if new else pacing(s["lines"], lang),
              "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]}, "human": human(s, lang)}
     if shape(s, lang):
         parts["shape"] = shape(s, lang)
     if strict:
         parts["narrator"], parts["comment"] = narrator(s, lang), channel_comment(s, lang)
+        if new:
+            parts["series"] = series(story, lang)
     overall = round(sum(WEIGHT[k] * v["score"] for k, v in parts.items()) / sum(WEIGHT[k] for k in parts))
     got = {"hook": h["score"], "opening": parts["opening"]["score"], "overall": overall}
     bar = {**BAR, "hook": HOOK_WITH_SHAPE} if (parts.get("shape") or {}).get("score") == 100 else BAR
     under = [f"{k} {got[k]} (needs {v})" for k, v in bar.items() if got[k] < v]
     if parts["human"].get("refused"):
         under.append(parts["human"]["note"])
-    under += parts.get("narrator", {}).get("issues", []) + parts.get("comment", {}).get("issues", [])
+    under += parts.get("narrator", {}).get("issues", []) + parts.get("comment", {}).get("issues", []) + parts.get("series", {}).get("issues", [])
     return {"overall": overall, "pass": not under, "under": under, "hook": h["text"], "parts": parts,
             "hooks": sorted(({"text": x["text"], "gloss": x.get("gloss"), "score": x["score"], "yt": x["yt"], "ig": x["ig"],
                               "weakest": x["weakest"], "picked": x is h} for x in hooks), key=lambda x: -x["score"])}
@@ -187,7 +222,7 @@ def score_lang(s, lang, strict=False):
 
 def score(story):
     strict = story.get("status") != "queued" and not story.get("made_elsewhere")   # films finished before the rule keep their scores
-    return {l: score_lang(story[l], l, strict) for l in langs(story)}
+    return {l: score_lang(story[l], l, strict, story) for l in langs(story)}
 
 
 def panel(story, r):

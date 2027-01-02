@@ -1,0 +1,155 @@
+{
+ "id": "brickwindow",
+ "order": 19,
+ "status": "scripted",
+ "series": "money",
+ "topic": "Why people in England bricked up their own windows",
+ "why": "Bricking up your own good window looks mad in the first second; it is about a home, a bill and outsmarting a tax; the bricked-up windows can still be seen on old British houses",
+ "sources": [
+  "https://www.lincolninst.edu/publications/articles/window-tax",
+  "https://www.nationalarchives.gov.uk/education/resources/georgian-britain-age-modernity/window-tax/",
+  "https://en.wikipedia.org/wiki/Window_tax",
+  "https://soane.org/node/2633",
+  "https://api.parliament.uk/historic-hansard/commons/1831/jul/01/excise-acts-duty-on-candles"
+ ],
+ "facts": [
+  "The window tax began in England in 1696 and was repealed in 1851 (National Archives, Wikipedia): more than 150 years",
+  "In the years after 1747 a house with fewer than ten windows paid no window tax; with 10 to 14 windows it paid 6 pence for every window, so the tenth window cost tax on all ten (Lincoln Institute, Oates and Schwab). Other years had other limits, so the script says around 1750",
+  "In records of 493 homes in Ludlow, 1747 to 1757, the number of homes jumps at exactly 9, 14 and 19 windows, just under each limit (same study). The script says only: in one old town, a lot of homes had exactly nine",
+  "People bricked up windows to avoid the tax (National Archives). Not every blocked window comes from it: some were built blank for looks (Wikipedia). Do not claim that 'daylight robbery' comes from this tax, there is no proof",
+  "Doctors and others argued that lack of light made people ill, which helped to end the tax (National Archives)",
+  "Candles were taxed too, 1709 or 1710 to 1831 (Soane museum; Commons debate on the repeal, 1 July 1831)",
+  "Jake and Blake are invented"
+ ],
+ "en": {
+  "title": "Why He Bricks Up His Own Windows 🧱",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "Jake bricked up his own perfectly good window. Blake thought he had lost his mind.",
+    "screen": "Good window. Gone.",
+    "picture": "Jake slaps a brick into a bright sunny window right at the lens, mortar drips, his calm face behind the gap as the room goes darker; Blake's head pops up outside with his mouth open",
+    "sound": "brick thud and mortar scrape"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "Jake bricked up his own perfectly good window. Blake thought he had lost his mind.",
+    "see": "England, about 1750, two neighbouring brick houses on a cobbled street in the morning sun. From inside the room: Jake, in a red waistcoat, slaps a brick into the window right at the lens, mortar drips; outside, Blake in a blue coat presses his face to the last gap, mouth open"
+   },
+   {
+    "shot": "rival",
+    "text": "So Blake kept all ten of his, and his house stayed bright and sunny.",
+    "see": "Street view of both houses: Blake polishes the last of his ten shining windows with a cloth and bows to it; next door Jake's bricked-up window sits between nine others"
+   },
+   {
+    "shot": "taxman",
+    "text": "Then the tax man came down the street, counting glass.",
+    "see": "A thin tax man in a tall black hat and long coat walks towards the lens, a big ledger under his arm, pointing his feather pen at one window after another"
+   },
+   {
+    "shot": "nine",
+    "text": "Jake had nine windows left, so he owed nothing for them.",
+    "see": "The tax man counts Jake's windows, a chalk-white number 9 pops up over the house; he shuts the ledger with a sour face, Jake leans in the doorway and waves"
+   },
+   {
+    "shot": "ten",
+    "text": "But Blake had ten, and he got a bill for every single one.",
+    "see": "The number over Blake's house jumps to 10; the tax man tears off slip after slip and sticks one on each window, Blake's smile drops further with each slip"
+   },
+   {
+    "shot": "reason",
+    "text": "This was England around 1750, when homes were taxed by the window.",
+    "see": "The camera pulls back over the whole street: every house has a number floating over it, the tax man walks from door to door"
+   },
+   {
+    "shot": "rule",
+    "text": "Nine were free, but the tenth one made you pay for all ten.",
+    "see": "Ten small windows stand in a row on Blake's table like toy blocks: nine stay white, the tenth slides in and all ten flip to red with a coin on each"
+   },
+   {
+    "shot": "compare",
+    "text": "Ever had a suitcase one pound over the limit? It hurt exactly like that.",
+    "see": "A quick cut to an airport scale of today: Blake's blue suitcase, the needle creeps one line over, a red lamp lights up; he tries to lift it with one finger"
+   },
+   {
+    "shot": "proof",
+    "text": "So in one old town, a lot of homes had exactly nine windows.",
+    "see": "A town street seen along the houses, 9, 9, 9 pops up over one after another; the tax man drops his shoulders and kicks a pebble"
+   },
+   {
+    "shot": "givein",
+    "text": "Blake gave in and bricked one up too, and his window bill disappeared.",
+    "see": "Blake, mortar on his glasses, pushes a brick into his favourite window and closes his eyes; the slips on the other nine fall off like leaves"
+   },
+   {
+    "shot": "sick",
+    "text": "But doctors said dark rooms were making people sick.",
+    "see": "Blake's room is now dim; a doctor with a lantern looks at his pale face and points at the bricked-up window"
+   },
+   {
+    "shot": "end1851",
+    "text": "The tax still lasted until 1851, more than 150 years in all.",
+    "see": "The two houses stay, the street changes around them: carriages, lamps and clothes get newer, until a paper with 1851 is pasted over the tax man's ledger"
+   },
+   {
+    "shot": "coins",
+    "text": "As for Jake, he saved a nice pile of coins.",
+    "see": "Back in Jake's room, almost black: Jake hugs a tall pile of coins at the table, only his eyes and the edges of the coins shine"
+   },
+   {
+    "shot": "dark",
+    "text": "But it was too dark to count them.",
+    "see": "He holds a coin right to his eye, squints, and the whole pile slides off the table in the dark with a crash"
+   },
+   {
+    "shot": "loop",
+    "text": "So he lit a candle, and candles were taxed too. And to pay for those...",
+    "see": "A candle lights Jake's happy face; the tax man's tall hat rises behind the flame with the feather pen ready; Jake looks at his next window and reaches for a brick, exactly as in the first picture"
+   }
+  ],
+  "description": "Bricking up your own good window looks mad. In England around 1750 it could save you a whole tax bill.\n\nFor some years a home with fewer than ten windows paid no window tax, but the tenth window made you pay for all ten. Records from one old town show many homes with exactly nine. The tax began in 1696 and ended in 1851, after doctors and others said dark homes made people ill. Candles were taxed as well, until 1831.\n\nThe limits changed over the years, and not every blocked window on an old house comes from this tax. Jake and Blake are invented for this story.\n\n🔔 There is a real reason behind everything. Subscribe to ToonMan Explains.",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#money"
+  ],
+  "tags": [
+   "window tax",
+   "why are old windows bricked up",
+   "window tax england",
+   "bricked up windows",
+   "strange taxes in history",
+   "tax avoidance history",
+   "candle tax",
+   "toonman explains"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "compare",
+   "joke": "loop"
+  },
+  "cast": [
+   "Jake",
+   "Blake"
+  ],
+  "side": false,
+  "roles": {
+   "Jake": "the calm one in the red waistcoat who bricks up his window",
+   "Blake": "the neat neighbour in the blue coat and round glasses who loves his ten windows"
+  },
+  "comment": "Jake gave up his sunlight to save money 🧱 What would you never give up at home, even if it was taxed? Subscribe if you like finding out why people did such odd things, there is always a real reason."
+ },
+ "owner": {
+  "at": "2027-01-02T09:46:29Z",
+  "step": "script",
+  "choice": "accept",
+  "script": true,
+  "note_from": "approved in chat, 2 Jan 2027"
+ },
+ "script_ok": "2027-01-02T09:46:29Z",
+ "listened": "2027-01-02T09:46:29Z",
+ "updated": "2027-01-02T09:46:29Z"
+}

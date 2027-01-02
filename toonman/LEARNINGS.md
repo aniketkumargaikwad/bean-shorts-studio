@@ -42,6 +42,12 @@
   Two of them were the second copy of a film already on our other channel (of 46 such pairs, 7 second copies and 1 first copy stayed under 50 views).
   One film for one channel only (the rule since 25 Dec) ends that. Our English Bean channel also had 2 to 9 views on its first five films, then about 1,000 each.
 
+## Decided by the owner on 2 Jan 2027, after the three-channel analysis (stories from number 18 on)
+- English: homes, money, outsmarting the system, about 60 s. The hits of comparable channels run 50 to 80 s, so "aim for 34 to 42 s" above no longer holds for English.
+- Hindi: trains and everyday home things (sand train 21,275 views with 84 % watched, flooded roof 20,977 with 88 %); no explaining in the first 13 s.
+- The same two people in every film: Jake and Blake, रमेश and सुरेश.
+- Every second film ends with a pick-a-side question (`"side": true`). A test: compare likes per 1,000 views of both kinds after about 5 films each, then keep or drop it.
+
 ## Small channels that broke out with the same kind of video
 - "Why Though?" (2,300 subscribers): plain questions ("Why is Mars red?") had a median near 4,800 views, none over 40,000. After it changed to
   one shape, a person doing something that looks stupid, the median was near 29,600, ten passed 40,000 and one reached 4.6 million

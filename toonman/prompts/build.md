@@ -4,6 +4,9 @@ Story: `story.json`. Quality bar: `QUALITY_BAR.md`. Read both, then `code/CODE_R
 THE STANDARD is `code/src/videos/07_leaking_pot/` (the owner approved it). Read every file of it: world.ts, stage.ts, takes.ts, set.tsx, bazaar.tsx, paint.ts, look.ts, captions.ts, solids.ts, sfx.json. Match its richness: photo textures through `useStd`, dressed ground, sky, foreground clutter, sun or lamp light with shadows, detailed cast (`PRO_CAST = true`).
 
 What is ready for you: `code/src/videos/{id}_{L}/` with `timeline.ts` (real {language} voice: SHOT_REAL, WORDS_REAL, END_REAL) and `captions.ts`. The two people of the story are named in `{L}.cast`: make them easy to tell apart at a glance (clothes, colour, shape), and keep each one the same person in every shot.
+The same two people play in every film of the channel, and viewers must know them at once (owner, 2 Jan 2027; when the cast is one of these pairs, in any story from `order` 18 on). Clothes and hats follow the story and its time; hair, face and main colour never change:
+- Jake: messy brown hair, sleepy eyes, half a smile, always something RED. Blake: neat black side parting, round glasses, raised eyebrow, always something BLUE.
+- रमेश: curly black hair, moustache, calm eyes, always something ORANGE. सुरेश: oiled side parting, round glasses, a pen in his pocket, always something LIGHT BLUE.
 
 Build in `code/src/videos/{id}_{L}/`: world.ts, stage.ts, takes.ts, look.ts, set.tsx, solids.ts, tsconfig.json, your set file(s), sfx.json and cues.json. NEVER use a spoken word in the code. Time everything with:
 - `R.<shot>` (shot start) and `endOf('<shot>')`;

@@ -1,5 +1,37 @@
 [
  {
+  "id": "wheeltap",
+  "series": "trains",
+  "topic": "Why a railway man hits the train's wheels with a hammer",
+  "hook": "रमेश खड़ी train के पहियों पर हथौड़ा मार रहा है। सुरेश को लगा, वो train तोड़ देगा।",
+  "why": "The ring of the wheel can tell a good wheel from a cracked one; looks like vandalism at once (check how it is done in India today)",
+  "status": "idea"
+ },
+ {
+  "id": "curveoil",
+  "series": "trains",
+  "topic": "Why they put grease on a railway curve",
+  "hook": "रमेश पटरी के मोड़ पर grease लगा रहा है। सुरेश को लगा, अब train फिसल जाएगी।",
+  "why": "Grease goes on the side of the rail where the wheel rubs, never on top; the exact opposite of our best film, the sand train (check)",
+  "status": "idea"
+ },
+ {
+  "id": "wetbricks",
+  "series": "india",
+  "topic": "Why a mason drowns brand-new bricks in water",
+  "hook": "रमेश ने नई ईंटें पानी में डुबो दीं। सुरेश को लगा, घर गल जाएगा।",
+  "why": "A dry brick drinks the water out of the cement; everyone who ever built a house has seen it (check the IS code or a civil-engineering source)",
+  "status": "idea"
+ },
+ {
+  "id": "neemwheat",
+  "series": "india",
+  "topic": "Why families put neem leaves in the wheat bin",
+  "hook": "रमेश ने साल भर के गेहूँ में कड़वे पत्ते मिला दिए। सुरेश को लगा, अब रोटी कड़वी बनेगी।",
+  "why": "In many Indian homes; neem keeps grain insects away (check studies, and how well it works)",
+  "status": "idea"
+ },
+ {
   "id": "buriedpot",
   "series": "india",
   "topic": "A farmer buries a perfectly good water pot in his field",

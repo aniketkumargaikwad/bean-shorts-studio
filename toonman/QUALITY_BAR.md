@@ -22,8 +22,10 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
   one voice reads it all, so a character's words sound like a second person cutting in. The lines follow on from each other like one told story.
 - S10 hard: the people have names from the first line, an easy pair that rhymes or belongs together (रमेश और सुरेश, करण और अर्जुन, Tim and Jim). Never
   "इसने...", "He..." or "This man..." for someone who has no name yet. True stories keep the real names.
+  Stories from `order` 18 on always have Jake and Blake (English) or रमेश और सुरेश (Hindi), with the same hair, face and main colour in every film (owner, 2 Jan 2027).
+- S12: in every second story (`"side": true`) the line before the last asks the viewer who was right (owner, 2 Jan 2027).
 - S11: English gets subjects known worldwide, Hindi gets subjects from Indian life (owner, 25 Dec 2026).
-- S4 hard: the whole story is told, about 30 to 45 s, with an ending. Never only the opening.
+- S4 hard: the whole story is told, with an ending. Hindi about 30 to 48 s, English 30 to 68 s (new English stories about 60 s; owner, 2 Jan 2027). Never only the opening.
 - S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
   script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.
 
