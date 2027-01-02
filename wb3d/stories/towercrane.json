@@ -207,7 +207,7 @@
    "offset": 0.3
   }
  },
- "updated": "2027-01-02T06:30:35Z",
+ "updated": "2027-01-02T11:41:30Z",
  "judge": {
   "hook": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
   "score": 92,
@@ -253,13 +253,135 @@
  "voice_characters": 980,
  "seconds": 64.27,
  "build": {
-  "rounds": 0,
-  "fixes": 1,
+  "rounds": 2,
+  "fixes": 3,
   "faults": [
-   "The checks fail:\ntag 'आप' in s_towercrane_1: the head leaves the upper picture between frames 6 and 55\ntag 'रमेश' in s_towercrane_1: the head leaves the upper picture between frames 65 and 110\ntag 'सुरेश' in s_towercrane_1: the head leaves the upper picture between frames 200 and 250\ntag 'सुरेश' in s_towercrane_3: the head leaves the upper picture between frames 681 and 730\ntag 'सुरेश' in s_towercrane_5: the head leaves the upper picture between frames 1259 and 1310"
+   "frame 12 (P2): Tea splash spheres and a flat puddle disc hang frozen in mid-air through frame 54.",
+   "frame 78 (P2): Hero's upper arms collapse into his torso, leaving forearms sticking out of his chest.",
+   "frame 120 (P2): Hero's legs and body clip through the ladder and brick parapet wall through frame 132.",
+   "frame 138 (P2): Both men have missing upper arms and hover their hands beside the rope without gripping it.",
+   "frame 138 (R1): Completely static stretch from frame 138 to 222 with nothing new happening.",
+   "frame 366 (P2): Black pulley block floats in mid-air under the roof slab through frame 438.",
+   "frame 444 (P2): Both men's feet sink into the sandbags on the ground.",
+   "frame 456 (P2): Both men pose stiffly with hands in empty air instead of holding or assembling the mast.",
+   "frame 654 (P2): Falling yellow mast clips through the scaffolding while Suresh levitates off without a rope.",
+   "frame 756 (P2): Rope floats in front of the hero's hands without being held.",
+   "frame 864 (P1): Frames 864-954 cut to an empty, plain set with a wooden plank floating above its shadow.",
+   "frame 864 (S1): Frames 864-954 stay completely frozen for 3 seconds and fail to show the mast, pushing, or brick fall.",
+   "frame 960 (P2): Character stands on a wooden plank hovering in mid-air with no structural support.",
+   "frame 1020 (P2): Character legs and feet clip down through the floating wooden plank.",
+   "frame 1068 (P1): Supporting character model is completely untextured blank white geometry without facial details.",
+   "frame 1176 (P2): Crane model becomes semi-transparent and clips ghost-like through the building mesh.",
+   "frame 1254 (P2): Character hovers in mid-air behind ladder while wooden rungs clip directly through his thighs and crotch.",
+   "frame 1362 (P2): Climbing frame section and character float isolated in open space without any connection to the building or crane mast.",
+   "frame 1464 (P2): Two characters are merged together on a floating platform while the yellow lattice section passes through their bodies.",
+   "frame 1518 (P1): Empty set with a plain brown block building and blue glass panels floating out into mid-air.",
+   "frame 1848 (P2): Ramesh faces away with a missing right arm, stiff left arm, and a saucer floating down untouched by his hand.",
+   "hook scored 55, needs 82",
+   "story scored 38, needs 78",
+   "picture scored 35, needs 78",
+   "people scored 30, needs 78"
   ],
   "open": false,
-  "fix_first": false
+  "fix_first": true,
+  "last": {
+   "scores": {
+    "hook": 55,
+    "story": 38,
+    "picture": 35,
+    "people": 30
+   },
+   "faults": [
+    "frame 12 (P2): Tea splash spheres and a flat puddle disc hang frozen in mid-air through frame 54.",
+    "frame 78 (P2): Hero's upper arms collapse into his torso, leaving forearms sticking out of his chest.",
+    "frame 120 (P2): Hero's legs and body clip through the ladder and brick parapet wall through frame 132.",
+    "frame 138 (P2): Both men have missing upper arms and hover their hands beside the rope without gripping it.",
+    "frame 138 (R1): Completely static stretch from frame 138 to 222 with nothing new happening.",
+    "frame 366 (P2): Black pulley block floats in mid-air under the roof slab through frame 438.",
+    "frame 444 (P2): Both men's feet sink into the sandbags on the ground.",
+    "frame 456 (P2): Both men pose stiffly with hands in empty air instead of holding or assembling the mast.",
+    "frame 654 (P2): Falling yellow mast clips through the scaffolding while Suresh levitates off without a rope.",
+    "frame 756 (P2): Rope floats in front of the hero's hands without being held.",
+    "frame 864 (P1): Frames 864-954 cut to an empty, plain set with a wooden plank floating above its shadow.",
+    "frame 864 (S1): Frames 864-954 stay completely frozen for 3 seconds and fail to show the mast, pushing, or brick fall.",
+    "frame 960 (P2): Character stands on a wooden plank hovering in mid-air with no structural support.",
+    "frame 1020 (P2): Character legs and feet clip down through the floating wooden plank.",
+    "frame 1068 (P1): Supporting character model is completely untextured blank white geometry without facial details.",
+    "frame 1176 (P2): Crane model becomes semi-transparent and clips ghost-like through the building mesh.",
+    "frame 1254 (P2): Character hovers in mid-air behind ladder while wooden rungs clip directly through his thighs and crotch.",
+    "frame 1362 (P2): Climbing frame section and character float isolated in open space without any connection to the building or crane mast.",
+    "frame 1464 (P2): Two characters are merged together on a floating platform while the yellow lattice section passes through their bodies.",
+    "frame 1518 (P1): Empty set with a plain brown block building and blue glass panels floating out into mid-air.",
+    "frame 1848 (P2): Ramesh faces away with a missing right arm, stiff left arm, and a saucer floating down untouched by his hand.",
+    "hook scored 55, needs 82",
+    "story scored 38, needs 78",
+    "picture scored 35, needs 78",
+    "people scored 30, needs 78"
+   ],
+   "minor": [
+    "frame 15: Hero stands nearly frozen until frame 72 with minimal scene change.",
+    "frame 138: Hero lacks glasses and wears the same white outfit as Suresh.",
+    "frame 258: Tank levitates upward while the men barely move their arms.",
+    "frame 288: Bamboo pole never bends under weight before snapping at frame 354.",
+    "frame 444: Bright yellow lattice mast already hints at the tower crane too early.",
+    "frame 714: Glitchy beige spheres pop out of Suresh's torso in the sand pile.",
+    "frame 1560: Over seven seconds (1518-1734) of slow pullback with frozen characters and no new action.",
+    "frame 1884: Ramesh never turns to show his face or reaction, and the saucer lands next to the kettle instead of covering a cup."
+   ],
+   "improve": [
+    "Fix upper-arm rigging and hand-to-rope gripping on both characters.",
+    "Remove the 138-222 dead stretch and add active rope-pulling and bamboo-bending animation.",
+    "Clear frozen tea splashes, floating pulley blocks, and foot/wall clipping.",
+    "Give the hero his glasses in all scenes and distinct clothing from Suresh.",
+    "Animate hands gripping the mast and ropes properly during assembly and lifting.",
+    "Fix mast collision with scaffolding and animate Suresh being pulled down realistically.",
+    "Replace the frozen 864-954 sequence with the full construction set showing Suresh pushing the rigid crane and falling onto bricks.",
+    "Fix all floating environment assets and anchor platforms properly to structural ground or scaffolding."
+   ],
+   "verdict": "The opening action lands quickly, but severe character arm deformations, frozen liquid physics, and a near-three-second static stretch break the illusion. | Fails hard rules due to hands not holding objects, mast clipping, and a 3-second frozen empty-set shot with a floating plank. | Unacceptable quality with broken character rigging, floating objects, untextured models, and severe geometry clipping throughout. | Part 4 fails the quality bar due to severe character clipping, missing limbs, empty sets, and a seven-second static pullback.",
+   "at": "2027-01-02T11:41:26Z"
+  },
+  "best": {
+   "avg": 39.5,
+   "round": 2,
+   "faults": [
+    "frame 12 (P2): Tea splash spheres and a flat puddle disc hang frozen in mid-air through frame 54.",
+    "frame 78 (P2): Hero's upper arms collapse into his torso, leaving forearms sticking out of his chest.",
+    "frame 120 (P2): Hero's legs and body clip through the ladder and brick parapet wall through frame 132.",
+    "frame 138 (P2): Both men have missing upper arms and hover their hands beside the rope without gripping it.",
+    "frame 138 (R1): Completely static stretch from frame 138 to 222 with nothing new happening.",
+    "frame 366 (P2): Black pulley block floats in mid-air under the roof slab through frame 438.",
+    "frame 444 (P2): Both men's feet sink into the sandbags on the ground.",
+    "frame 456 (P2): Both men pose stiffly with hands in empty air instead of holding or assembling the mast.",
+    "frame 654 (P2): Falling yellow mast clips through the scaffolding while Suresh levitates off without a rope.",
+    "frame 756 (P2): Rope floats in front of the hero's hands without being held.",
+    "frame 864 (P1): Frames 864-954 cut to an empty, plain set with a wooden plank floating above its shadow.",
+    "frame 864 (S1): Frames 864-954 stay completely frozen for 3 seconds and fail to show the mast, pushing, or brick fall.",
+    "frame 960 (P2): Character stands on a wooden plank hovering in mid-air with no structural support.",
+    "frame 1020 (P2): Character legs and feet clip down through the floating wooden plank.",
+    "frame 1068 (P1): Supporting character model is completely untextured blank white geometry without facial details.",
+    "frame 1176 (P2): Crane model becomes semi-transparent and clips ghost-like through the building mesh.",
+    "frame 1254 (P2): Character hovers in mid-air behind ladder while wooden rungs clip directly through his thighs and crotch.",
+    "frame 1362 (P2): Climbing frame section and character float isolated in open space without any connection to the building or crane mast.",
+    "frame 1464 (P2): Two characters are merged together on a floating platform while the yellow lattice section passes through their bodies.",
+    "frame 1518 (P1): Empty set with a plain brown block building and blue glass panels floating out into mid-air.",
+    "frame 1848 (P2): Ramesh faces away with a missing right arm, stiff left arm, and a saucer floating down untouched by his hand.",
+    "hook scored 55, needs 82",
+    "story scored 38, needs 78",
+    "picture scored 35, needs 78",
+    "people scored 30, needs 78"
+   ],
+   "minor": [
+    "frame 15: Hero stands nearly frozen until frame 72 with minimal scene change.",
+    "frame 138: Hero lacks glasses and wears the same white outfit as Suresh.",
+    "frame 258: Tank levitates upward while the men barely move their arms.",
+    "frame 288: Bamboo pole never bends under weight before snapping at frame 354.",
+    "frame 444: Bright yellow lattice mast already hints at the tower crane too early.",
+    "frame 714: Glitchy beige spheres pop out of Suresh's torso in the sand pile.",
+    "frame 1560: Over seven seconds (1518-1734) of slow pullback with frozen characters and no new action.",
+    "frame 1884: Ramesh never turns to show his face or reaction, and the saucer lands next to the kettle instead of covering a cup."
+   ]
+  }
  },
  "lane": "a"
 }
