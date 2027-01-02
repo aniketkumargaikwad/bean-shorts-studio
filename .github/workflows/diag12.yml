@@ -1,0 +1,34 @@
+name: diag12
+on: {push: {branches: [brain-diag12]}}
+permissions: {contents: read}
+env: {DRIVE: "gdrive:YoutubeAutomation/StudioShorts", ID: roundcover, L: en, PYTHONUTF8: "1"}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "false"}
+      - run: |
+          pip -q install numpy pillow 2>&1 | tail -1
+          rclone copyto "$DRIVE/toonman-explains/held/$ID.mp4" hd.mp4; rclone copyto "$DRIVE/_work/$ID/versions/20270102T112030Z.en.mp4" pv.mp4
+          python toonman/diag12.py hd.mp4 pv.mp4
+          rclone copy sheets "$DRIVE/_gate/diag12"
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {r: ["684-688", "708-712"]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: ./.github/actions/toon-setup
+        with: {rclone_conf: "${{ secrets.RCLONE_CONF }}", whisper: "false"}
+      - run: |
+          pip -q install numpy pillow 2>&1 | tail -1
+          mkdir code && rclone copyto "$DRIVE/_work/$ID/versions/20270102T112030Z.tgz" s.tgz && tar xzf s.tgz -C code && cd code
+          npm ci --no-audit --no-fund --loglevel=error && npx remotion browser ensure
+          VIDEO="${ID}_$L" REMOTION_LOOK=full REMOTION_GL=swangle npx remotion render src/index.ts Video out/c.mp4 --frames="${{ matrix.r }}" --muted --codec h264 --crf 12 --scale=2 --concurrency=2 --timeout=400000 --log=error
+          cd .. && python toonman/diag12.py --part code/out/c.mp4 "${{ matrix.r }}"
+          rclone copy sheets "$DRIVE/_gate/diag12"
