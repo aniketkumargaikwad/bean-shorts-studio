@@ -1,0 +1,303 @@
+{
+ "id": "pickleoil",
+ "order": 17,
+ "status": "building",
+ "series": "india",
+ "topic": "Why a finished jar of mango pickle is drowned in oil",
+ "why": "Every Indian household has a pickle jar sealed under oil, and almost nobody can say why. The odd act (pouring a whole bottle of oil on perfect pickle) reads in one second, the doubt is natural, and the mechanism (oil blocks air, no air no mould) is the same principle as oiling a wrench so it does not rust, something every Indian has seen in a garage. The shape matches our best Hindi performer (floodedroof, 14k views, 85% watched): somebody seems to ruin a new thing, the neighbour does it the normal way, it goes wrong, the reason is surprising, the joke is visual and shareable. The subject is Indian, the comparison is Indian, the jar is on every shelf",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Indian_pickle",
+  "https://en.wikipedia.org/wiki/Food_preservation",
+  "https://en.wikipedia.org/wiki/Anaerobic_digestion"
+ ],
+ "facts": [
+  "Traditional Indian pickle (achar) is sealed with a layer of oil (mustard, groundnut, or sesame) after the fruit and spices have settled; the oil seal is a standard step in home pickle making (Wikipedia, Indian pickle; universal Indian home practice)",
+  "Oil is less dense than water and the aqueous pickle juice, so it floats on top and forms a physical barrier between the pickle and the air (basic physics of immiscible liquids)",
+  "Mould and most surface spoilage organisms are aerobic: they need oxygen to grow. Removing air contact from the surface prevents them (basic microbiology, standard food-preservation science)",
+  "Without the oil seal, the exposed surface of moist pickle in warm, humid Indian conditions develops visible mould within two to three days (common kitchen experience; the two-to-three-day figure is the script's dramatic framing, not a precise measurement)",
+  "The oil seal keeps pickle fresh for months, commonly two to six months in traditional home practice (Wikipedia, Indian pickle: stored in oil for months)",
+  "Iron or steel submerged in oil does not rust because the oil blocks oxygen and moisture from reaching the metal surface (basic chemistry of oxidation; the same anaerobic barrier principle)",
+  "Ramesh and Suresh are invented for this story. The oil-sealing practice and the anaerobic mechanism are real and universal in Indian households"
+ ],
+ "hi": {
+  "title": "बना-तैयार अचार पर तेल क्यों डालते हैं? 🫙",
+  "title_gloss": "Why do they pour oil on finished pickle?",
+  "pick": 0,
+  "hooks": [
+   {
+    "text": "रमेश ने बने-तैयार अचार पर पूरा तेल डाल दिया। सुरेश को लगा, अचार ख़राब हो गया।",
+    "gloss": "Ramesh poured all the oil over finished pickle. Suresh thought it was ruined.",
+    "screen": "ख़राब?",
+    "picture": "Ramesh in a white kurta tips a full glass oil bottle right at the lens, a golden stream pours over a big open jar of bright orange mango pickle, his calm smiling face right behind the stream; Suresh in a vest behind him covers his mouth with both hands, eyes wide",
+    "sound": "oil pour and splash"
+   },
+   {
+    "text": "रमेश ने अचार को तेल में डुबो दिया। सुरेश ने नाक पकड़ ली।",
+    "gloss": "Ramesh drowned the pickle in oil. Suresh grabbed his nose.",
+    "screen": "तेल का अचार?",
+    "picture": "oil splashes past the lens from a tilted jar, Suresh's hand clamps his nose",
+    "sound": "oil splash"
+   },
+   {
+    "text": "रमेश ने आधा बरतन तेल बने अचार पर सिरा दिया। सुरेश को लगा, अब इसे पकाने होगा।",
+    "gloss": "Ramesh poured half a pot of oil over the finished pickle. Suresh thought he would have to cook it now.",
+    "screen": "पकाना है?",
+    "picture": "a big brass pot of oil tips at the lens, Suresh behind holds up a spatula in confusion",
+    "sound": "brass clink and pour"
+   },
+   {
+    "text": "रमेश ने अचार पर तेल की मोटी परत चढ़ा दी। सुरेश को लगा, अचार तैरने लगा है।",
+    "gloss": "Ramesh spread a thick layer of oil on the pickle. Suresh thought it started swimming.",
+    "screen": "तैर रहा है?",
+    "picture": "a thick golden layer settles over the pickle at the lens, one pickle piece bobs up, Suresh's jaw drops",
+    "sound": "oil settle and drip"
+   },
+   {
+    "text": "रमेश ने बने अचार के बरतन को तेल में उलट दिया। सुरेश ने तबकियाँ गिननी शुरू कर दीं।",
+    "gloss": "Ramesh turned the pickle pot into a pot of oil. Suresh started counting his plates.",
+    "screen": "सब तेल?",
+    "picture": "an upended pot dumps golden oil at the lens, Suresh behind counts on his fingers",
+    "sound": "brass clatter and pour"
+   },
+   {
+    "text": "रमेश ने अचार को तेल के नीचे गाड़ दिया। सुरेश ज़ाँत की दवा पकड़कर भागा।",
+    "gloss": "Ramesh buried the pickle under oil. Suresh grabbed his medicine and ran.",
+    "screen": "मर जाएगा?",
+    "picture": "oil floods over the pickle at the lens, Suresh runs past with a medicine box",
+    "sound": "oil flood and running feet"
+   },
+   {
+    "text": "रमेश ने अचार के ऊपर एक पतली छत जैसा तेल बिछा दिया। सुरेश चाय से मुँह साफ़ किया।",
+    "gloss": "Ramesh spread a thin roof of oil over the pickle. Suresh cleaned his mouth with tea.",
+    "screen": "छत?",
+    "picture": "a thin golden sheet slides over the pickle at the lens like a roof, Suresh sips tea with a grimace",
+    "sound": "oil spread and tea slurp"
+   },
+   {
+    "text": "रमेश ने सारी बोतल तेल बने अचार पर खाली कर दी। सुरेश को लगा, अब इसे फ्राइ करने होगा।",
+    "gloss": "Ramesh emptied a whole bottle of oil over the finished pickle. Suresh thought he would have to fry it now.",
+    "screen": "फ्राइ?",
+    "picture": "the last drops of oil fall from an empty bottle at the lens, Suresh behind holds up a frying pan",
+    "sound": "last drops drip and pan clank"
+   }
+  ],
+  "lines": [
+   {
+    "shot": "hook",
+    "text": "रमेश ने बने-तैयार अचार पर पूरा तेल डाल दिया। सुरेश को लगा, अचार ख़राब हो गया।",
+    "see": "Sunny kitchen counter. Ramesh in a white kurta tips a full glass oil bottle right at the lens; a golden stream pours over a big open jar of bright orange mango pickle, his calm smiling face right behind the stream. Behind him Suresh in a printed vest covers his mouth with both hands, eyes wide, a wooden spoon clattering in his other hand"
+   },
+   {
+    "shot": "rival",
+    "text": "सुरेश ने अपना अचार बिना तेल के, ढक्कन खुला रखा, और बिल्कुल नाफ़रमान भी नहीं था।",
+    "see": "Suresh's own pickle jar on the same counter, lid resting on the table beside it, the pickle surface dry and fully exposed to the air. Suresh sits back with arms crossed, smug, a little fly buzzes around the jar and he waves it away"
+   },
+   {
+    "shot": "spots",
+    "text": "लेकिन दो दिन बाद, सुरेश के अचार पर काले धब्बे पड़ गए।",
+    "see": "Close on Suresh's jar: the top layer of pickle is covered in fuzzy black spots. Suresh peels back his nose with one finger, grabs the jar, and drops it with a thud; the fly lands back on it"
+   },
+   {
+    "shot": "reason",
+    "text": "क्योंकि अचार में नमी होती है, और हवा मिलते ही ऊपर काले धब्बे पड़ जाते हैं।",
+    "see": "Cutaway inside Ramesh's jar: the oil layer floats on top, a thin golden wall between the pickle and the air. Small grey puffs labelled with a tiny O2 symbol bounce off the oil surface and slide away, unable to get in"
+   },
+   {
+    "shot": "wrench",
+    "text": "कभी तेल में डूबा लोहा देखा है? वो जंग नहीं खाता, क्योंकि हवा पहुँचती ही नहीं।",
+    "see": "A steel wrench fully submerged in a jar of golden oil on a windowsill, perfectly clean and shiny. Next to it on the dusty counter, an identical wrench covered in orange rust. Suresh points at the clean one, then at the rusty one, and his face changes"
+   },
+   {
+    "shot": "seal",
+    "text": "रमेश का तेल भी वही कर रहा है, ऊपर तैरकर पूरे अचार को हवा से अलग कर देता है।",
+    "see": "Back to Ramesh's jar: the oil layer glows gold, tiny arrows show air pressing against it and bouncing off. Below the oil, the mango pieces and spices sit in warm golden light, perfectly orange and intact"
+   },
+   {
+    "shot": "village",
+    "text": "गाँव की हर औरत ऐसे ही अचार बनाती है, और महीनों तक ताज़ा रहता है।",
+    "see": "A row of oil-sealed pickle jars on a wooden shelf in a village kitchen, a woman's hand in a bangle puts a cloth lid on the last one. A paper calendar on the wall shows three months have passed; the jars are unchanged"
+   },
+   {
+    "shot": "oil",
+    "text": "सुरेश ने भी तेल डाला, लेकिन इतना कि बस तेल बचा।",
+    "see": "Suresh's jar is now ninety percent golden oil, one tiny pickle piece floating at the very bottom. He strains to fish it out with a long chopstick, his face red with effort; the pickle piece bounces away"
+   },
+   {
+    "shot": "loop",
+    "text": "और अब हर बार रमेश के पास जाकर पूछता है, कितना तेल...",
+    "see": "Suresh walks up to Ramesh's counter, reaches for the same glass oil bottle, and lifts it, straight into the first picture with the golden stream about to pour"
+   }
+  ],
+  "description": "बना-तैयार अचार पर तेल डालना पागलपन लगता है। पर वही तेल अचार को महीनों ताज़ा रखता है।\n\nतेल हवा को अंदर आने से रोकता है। हवा नहीं, तो काले धब्बे नहीं। ठीक उसी तरह जैसे तेल में डूबा लोहा जंग नहीं खाता।\n\nरमेश और सुरेश हमारी कहानी के किरदार हैं। अचार पर तेल डालने का तरीका हर भारतीय घर में असली है।\n\n🔔 हर चीज़ के पीछे एक राज़। सब्सक्राइब कीजिए ToonMan Explains Hindi।",
+  "hashtags": [
+   "#shorts",
+   "#hindifacts",
+   "#achar"
+  ],
+  "tags": [
+   "achar par tel kyu dalte hain",
+   "pickle oil seal hindi",
+   "achar fresh kaise rakhein",
+   "indian pickle facts hindi",
+   "tel ki parat",
+   "rochak tathya",
+   "toonman explains hindi"
+  ],
+  "thumb_at": 1.0,
+  "shape": {
+   "reason": "reason",
+   "compare": "wrench",
+   "joke": "oil"
+  },
+  "cast": [
+   "रमेश",
+   "सुरेश"
+  ],
+  "roles": {
+   "रमेश": "the calm home cook in the white kurta, with the oil bottle",
+   "सुरेश": "the neat neighbour in the printed vest who keeps his pickle open"
+  },
+  "comment": "तेल की एक पतली परत, और महीनों का ताज़ा अचार 🫙 आपके घर में अचार कितने दिन तक ताज़ा रहता है? ऐसी देसी जुगाड़ों की असली वजहें पसंद हैं तो subscribe कर लो।"
+ },
+ "listened": "2027-01-02T02:24:47Z",
+ "updated": "2027-01-02T02:26:34Z",
+ "voice_characters": {
+  "hi": 606
+ },
+ "build": {
+  "rounds": 0,
+  "faults": []
+ },
+ "scores": {
+  "hi": {
+   "overall": 81,
+   "pass": true,
+   "under": [],
+   "hook": "रमेश ने बने-तैयार अचार पर पूरा तेल डाल दिया। सुरेश को लगा, अचार ख़राब हो गया।",
+   "parts": {
+    "hook": {
+     "score": 35
+    },
+    "opening": {
+     "score": 80,
+     "checks": {
+      "first sentence spoken in 2.8 s or less": true,
+      "no slow opener (year, definition, greeting)": true,
+      "picture starts in the middle of an action": false,
+      "on-screen words: 1 to 5, not the spoken line": true,
+      "a sound hits at 0.0 s": true
+     }
+    },
+    "pacing": {
+     "score": 88,
+     "seconds": 40.1,
+     "issues": [
+      "'seal' runs 5.6 s: split it"
+     ]
+    },
+    "title": {
+     "score": 94,
+     "issues": [
+      "no-number: no number, date or name - the most reliable single fix"
+     ]
+    },
+    "human": {
+     "score": 100,
+     "note": "everyday Hindi"
+    },
+    "shape": {
+     "score": 100,
+     "checks": {
+      "line 1: someone does an odd thing, now (no question, no 'your')": true,
+      "someone doubts it within 6 s": true,
+      "the reason starts between 25 % and 55 % of the film": true,
+      "an everyday comparison the viewer has felt": true,
+      "a surprise or joke in the last 6 s, and the last line runs into line 1": true
+     }
+    },
+    "narrator": {
+     "score": 100,
+     "issues": []
+    },
+    "comment": {
+     "score": 100,
+     "issues": []
+    }
+   },
+   "hooks": [
+    {
+     "text": "रमेश ने अचार को तेल में डुबो दिया। सुरेश ने नाक पकड़ ली।",
+     "gloss": "Ramesh drowned the pickle in oil. Suresh grabbed his nose.",
+     "score": 37,
+     "yt": 34,
+     "ig": 39,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने अचार को तेल के नीचे गाड़ दिया। सुरेश ज़ाँत की दवा पकड़कर भागा।",
+     "gloss": "Ramesh buried the pickle under oil. Suresh grabbed his medicine and ran.",
+     "score": 36,
+     "yt": 34,
+     "ig": 38,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने बने-तैयार अचार पर पूरा तेल डाल दिया। सुरेश को लगा, अचार ख़राब हो गया।",
+     "gloss": "Ramesh poured all the oil over finished pickle. Suresh thought it was ruined.",
+     "score": 35,
+     "yt": 34,
+     "ig": 36,
+     "weakest": "stakes",
+     "picked": true
+    },
+    {
+     "text": "रमेश ने अचार पर तेल की मोटी परत चढ़ा दी। सुरेश को लगा, अचार तैरने लगा है।",
+     "gloss": "Ramesh spread a thick layer of oil on the pickle. Suresh thought it started swimming.",
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने बने अचार के बरतन को तेल में उलट दिया। सुरेश ने तबकियाँ गिननी शुरू कर दीं।",
+     "gloss": "Ramesh turned the pickle pot into a pot of oil. Suresh started counting his plates.",
+     "score": 34,
+     "yt": 34,
+     "ig": 34,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने अचार के ऊपर एक पतली छत जैसा तेल बिछा दिया। सुरेश चाय से मुँह साफ़ किया।",
+     "gloss": "Ramesh spread a thin roof of oil over the pickle. Suresh cleaned his mouth with tea.",
+     "score": 33,
+     "yt": 34,
+     "ig": 32,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने आधा बरतन तेल बने अचार पर सिरा दिया। सुरेश को लगा, अब इसे पकाने होगा।",
+     "gloss": "Ramesh poured half a pot of oil over the finished pickle. Suresh thought he would have to cook it now.",
+     "score": 32,
+     "yt": 34,
+     "ig": 31,
+     "weakest": "stakes",
+     "picked": false
+    },
+    {
+     "text": "रमेश ने सारी बोतल तेल बने अचार पर खाली कर दी। सुरेश को लगा, अब इसे फ्राइ करने होगा।",
+     "gloss": "Ramesh emptied a whole bottle of oil over the finished pickle. Suresh thought he would have to fry it now.",
+     "score": 27,
+     "yt": 34,
+     "ig": 19,
+     "weakest": "stakes",
+     "picked": false
+    }
+   ]
+  }
+ }
+}
