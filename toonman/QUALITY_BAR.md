@@ -27,7 +27,7 @@ When the owner gives a new note, add it here the same day; the reviewer (`toonma
 - S11: English gets subjects known worldwide, Hindi gets subjects from Indian life (owner, 25 Dec 2026).
 - S4 hard: the whole story is told, with an ending. Hindi about 30 to 48 s, English 30 to 68 s (new English stories about 60 s; owner, 2 Jan 2027). Never only the opening.
 - S5 hard: Hindi is everyday spoken Hindi, never textbook Hindi, and every word people say in English is written in English letters in the
-  script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does.
+  script and the subtitles: train, soldier, war, pen, signal (never ट्रेन, सोल्जर). The voice then says it like a person does. The word itself is the everyday one too: school, never पाठशाला; building, never इमारत (owner, 2 Jan 2027).
 
 ## 3. Picture and detail
 - P1 hard: characters are flat 2D drawings: big white head, thick dark outline, drawn clothes, thin dark limbs. Never 3D dolls.

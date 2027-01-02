@@ -178,19 +178,20 @@ def shape(s, lang):
     return {"score": 20 * sum(c.values()), "checks": c}
 
 
-def human(s, lang):
+def human(s, lang, fresh=False):
     text = "\n".join(l["text"] for l in s["lines"])
     if lang == "en":
         r = tool("ig-human/detect.py", "-", stdin=text)
         return {"score": round(r["human_score"]), "note": r["verdict"]}
     from hinglish import SWAP
-    from english import problems, unknown
+    from english import problems, textbook_note, unknown
     done = s.get("owner_approved")   # a finished video the owner accepted is not refused afterwards
     wrong, new = ([], []) if done else (problems(text), unknown(text, s.get("sounds")))
-    if wrong or new:   # the owner's rule, so not a matter of points: the script is refused
+    say = textbook_note("\n".join([text, s["title"], s.get("comment") or ""])) if fresh else ""
+    if wrong or new or say:   # the owner's rule, so not a matter of points: the script is refused
         return {"score": 0, "refused": True, "note": "; ".join(filter(None, [
             "write in English letters: " + ", ".join(f"{a} -> {b}" for a, b in dict(wrong).items()) if wrong else "",
-            "add to hi.sounds how these sound in Hindi letters: " + ", ".join(new) if new else ""]))}
+            "add to hi.sounds how these sound in Hindi letters: " + ", ".join(new) if new else "", say]))}
     bad = [w for w in SWAP if re.search(rf"(?<!\S){re.escape(w)}(?=[\s।,!?…]|$)", text)]
     return {"score": max(0, 100 - 15 * len(bad)), "note": "textbook words: " + ", ".join(bad) if bad else "everyday Hindi"}
 
@@ -201,7 +202,7 @@ def score_lang(s, lang, strict=False, story=None):
     h = hooks[s.get("pick", 0)]
     t = tool("yt-package/title.py", "--title", s["title"] if lang == "en" else s["title_gloss"])[0]
     parts = {"hook": {"score": h["score"]}, "opening": opening(h, lang), "pacing": pacing(s["lines"], lang, SECONDS[lang]) if new else pacing(s["lines"], lang),
-             "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]}, "human": human(s, lang)}
+             "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]}, "human": human(s, lang, bool(story) and story.get("status") == "scripted")}
     if shape(s, lang):
         parts["shape"] = shape(s, lang)
     if strict:

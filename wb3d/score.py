@@ -15,7 +15,7 @@ HOME = ROOT / "wb3d"; STORIES, DASH, IDEAS = HOME / "stories", HOME / "dashboard
 sys.path[:0] = [str(ROOT / "toonman"), str(ROOT / "tools")]
 import shelf  # noqa: E402
 import score as ts  # noqa: E402  (ToonMan's scorer: same skill tools)
-from english import problems, unknown  # noqa: E402
+from english import problems, textbook_note, unknown  # noqa: E402
 
 CPS = 18.0                                             # characters a second: the approved film says 1,180 characters in 65.7 s
 BAR = {"judge": 80, "opening": 80, "overall": 80}
@@ -80,11 +80,12 @@ def pacing(lines):
     return {"score": max(0, 100 - 15 * len(out)), "seconds": round(total, 1), "issues": out}
 
 
-def human(s):
+def human(s, fresh=False):
     text = "\n".join([l["text"] for l in s["lines"]] + [s["title"]]); wrong, new = problems(text), unknown(text, s.get("sounds"))
-    if wrong or new:
+    say = textbook_note(text + "\n" + (s.get("comment") or "")) if fresh else ""   # owner, 2 Jan 2027: "school", never "पाठशाला"
+    if wrong or new or say:
         return {"score": 0, "refused": True, "note": "; ".join(filter(None, ["write in English letters: " + ", ".join(f"{a} -> {b}" for a, b in dict(wrong).items()) if wrong else "",
-                                                                            "add to sounds how these sound in Hindi letters: " + ", ".join(new) if new else ""]))}
+                                                                            "add to sounds how these sound in Hindi letters: " + ", ".join(new) if new else "", say]))}
     from hinglish import SWAP
     bad = [w for w in SWAP if re.search(rf"(?<!\S){re.escape(w)}(?=[\s।,!?…]|$)", text)]
     return {"score": max(0, 100 - 15 * len(bad)), "note": "textbook words: " + ", ".join(bad) if bad else "everyday Hindi"}
@@ -94,7 +95,7 @@ def score(story):
     s = story["hi"]; hooks = [dict(h, **ts.hook_score(h["gloss"])) for h in s["hooks"]]; h = hooks[s.get("pick", 0)]; j = story.get("judge") or {}
     t = ts.tool("yt-package/title.py", "--title", s["title_gloss"])[0]
     parts = {"hook": {"score": h["score"]}, "opening": opening(h), "pacing": pacing(s["lines"]), "title": {"score": t["score"], "issues": [f"{a}: {b}" for a, b in t.get("issues", [])]},
-             "human": human(s), "rules": rules(s, story), "comment": ts.channel_comment(s, "hi")}
+             "human": human(s, story.get("status") == "scripted"), "rules": rules(s, story), "comment": ts.channel_comment(s, "hi")}
     if j.get("hook") == h["text"]:
         parts["judge"] = {"score": j["score"], "note": j.get("why", "")}
     overall = round(sum(WEIGHT[k] * parts[k]["score"] for k in WEIGHT if k in parts) / sum(WEIGHT[k] for k in WEIGHT if k in parts))
