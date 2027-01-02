@@ -207,7 +207,7 @@
    "offset": 0.3
   }
  },
- "updated": "2027-01-02T04:37:53Z",
+ "updated": "2027-01-02T06:30:35Z",
  "judge": {
   "hook": "आपने भारी tank खींचा, पर उड़कर रमेश की चाय में जा गिरे।",
   "score": 92,
@@ -254,14 +254,12 @@
  "seconds": 64.27,
  "build": {
   "rounds": 0,
-  "fixes": 0,
+  "fixes": 1,
   "faults": [
-   "The checks fail:\ntag 'आप' in s_towercrane_1: the head leaves the upper picture between frames 6 and 55\ntag 'रमेश' in s_towercrane_1: the head leaves the upper picture between frames 65 and 110\ntag 'सुरेश' in s_towercrane_1: the head leaves the upper picture between frames 200 and 250\ntag 'सुरेश' in s_towercrane_3: the head leaves the upper picture between frames 681 and 730\ntag 'सुरेश' in s_towercrane_5: the head leaves the upper picture between frames 1259 and 1310",
-   "The checks fail:\ntag 'आप' in s_towercrane_1: the head leaves the upper picture between frames 6 and 55\ntag 'रमेश' in s_towercrane_1: the head leaves the upper picture between frames 65 and 110\ntag 'सुरेश' in s_towercrane_1: the head leaves the upper picture between frames 200 and 250\ntag 'सुरेश' in s_towercrane_3: the head leaves the upper picture between frames 681 and 730\ntag 'सुरेश' in s_towercrane_5: the head leaves the upper picture between frames 1259 and 1310",
    "The checks fail:\ntag 'आप' in s_towercrane_1: the head leaves the upper picture between frames 6 and 55\ntag 'रमेश' in s_towercrane_1: the head leaves the upper picture between frames 65 and 110\ntag 'सुरेश' in s_towercrane_1: the head leaves the upper picture between frames 200 and 250\ntag 'सुरेश' in s_towercrane_3: the head leaves the upper picture between frames 681 and 730\ntag 'सुरेश' in s_towercrane_5: the head leaves the upper picture between frames 1259 and 1310"
   ],
   "open": false,
-  "fix_first": true
+  "fix_first": false
  },
  "lane": "a"
 }
